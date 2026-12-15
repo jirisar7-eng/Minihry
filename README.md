@@ -1,6 +1,6 @@
-# Samovy minihry — prototyp
+# Samovy minihry — prototyp 0.2
 
-Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr šesti her schválil Jiří 15. 12. 2026. Tohle je první hratelný prototyp — nic z něj zatím neběží v produkci.
+Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr šesti her schválil Jiří 15. 12. 2026. Tohle je hratelný prototyp verze 0.2 — nic z něj zatím neběží v produkci.
 
 Repo projektu: https://github.com/jirisar7-eng/Minihry.git
 
@@ -20,7 +20,7 @@ Stačí otevřít samotný `index.html` v prohlížeči — na počítači, mobi
 
 Na telefonu: stáhni si `index.html` z GitHubu a otevři ho v prohlížeči. Po zapnutí GitHub Pages půjde prototyp otevřít i přímo z GitHubu.
 
-Pro náhled konkrétní hry jde použít adresu s parametrem, např. `index.html?hra=puzzle` nebo `index.html?hra=pexeso&vek=2-4` (věk: `2-4`, `4-6`, `6-9`).
+Pro náhled konkrétní hry jde použít adresu s parametrem, např. `index.html?hra=puzzle`, `index.html?hra=pexeso&vek=2-4` (věk: `2-4`, `4-6`, `6-9`), `index.html?lang=sk` (slovenština) nebo `index.html?rodice=1` (rovnou PIN).
 
 ## Co prototyp umí
 
@@ -34,7 +34,10 @@ Pro náhled konkrétní hry jde použít adresu s parametrem, např. `index.html
   6. **První písmena** — obrázek a slovo s vynechaným prvním písmenem, česká slova.
 - Každá hra má viditelné **✕ Ukončit**, zadání jednou větou, průběh tečkami, klidnou zpětnou vazbu (pochvala / „Zkus to znovu“, žádný trest) a závěrečnou obrazovku **Hotovo** s volbami Hrát znovu a Domů.
 - Pravidla jako v Samovi: žádné časové limity, blikání, reklamy, chat ani externí odkazy pro děti; velké dotykové plochy (min. 56 px), dětský text min. 17 px, max. 3 odpovědi, jedna věc na obrazovce, respektuje `prefers-reduced-motion`. Uvnitř her jsou emoji jen tam, kde nesou přesnou odpověď (zvířata, počítání, písmena).
-- Zvolený věk se ukládá jen lokálně v prohlížeči (`localStorage`), žádná data se nikam neposílají.
+- Zvolený věk a jazyk se ukládají jen lokálně v prohlížeči (`localStorage`), žádná data se nikam neposílají.
+- **Slovenština kompletně:** celé rozhraní i všech šest her slovensky (Samove minihry), včetně slovenských slov v Prvních písmenech (MAČKA, SLNKO, LOPTA, MOTÝĽ…). Přepíná se v rodičovské části, výchozí je čeština.
+- **Rodičovská část za PINem** (nové v 0.2): při prvním použití si rodič nastaví 4místný PIN (zadává se dvakrát), potom se jím vstupuje. Velká číselná klávesnice, po 3 špatných pokusech krátká pauza. Uvnitř: jazyk CZ/SK, výchozí věk dítěte, zapnutí/vypnutí jednotlivých her (vypnutá hra na Domů není, aspoň jedna musí zůstat zapnutá — předzvěst přepínačů ze Synthesis Controlu), přehled pokroku (kolikrát dítě každou hru dohrálo, ukládá se lokálně), vynulování pokroku, změna PINu a O aplikaci s odkazem na Bezpečně se Samem (odkaz je jen tady, ne pro děti).
+- **PIN a soukromí:** PIN se nikdy neukládá v čitelné podobě — v `localStorage` je jen sůl a SHA-256 hash (`crypto.subtle`, záložně vlastní SHA-256 pro prostředí bez něj). PIN se nikdy nesynchronizuje. Zapomenutý PIN nejde zjistit ani obejít: nabídne se jen reset rodičovské části, který smaže PIN, nastavení her i pokrok.
 
 ## Převzaté obrázky (zdroj: Bezpečně se Samem)
 
@@ -57,16 +60,15 @@ Každý obrázek byl před použitím vizuálně zkontrolován, že tematicky se
 
 ## Co je záměrně jen zástupné
 
-- **Pro rodiče** — tlačítko zatím jen vysvětlí, že rodičovská část bude za PINem. PIN, nastavení a profily v prototypu nejsou.
-- **Bezpečně se Samem** v patičce — jen text, žádný odkaz (děti nemají z aplikace odcházet; propojení se vyřeší v hotové verzi přes rodičovskou část).
+- **Profily dětí a účty** — zatím nejsou; přijdou se Synthesis ID (společný rodičovský účet). Pokrok se ukládá jen lokálně v zařízení.
+- **Bezpečně se Samem** v patičce — jen text, žádný odkaz pro děti; skutečný odkaz je jen v rodičovské části za PINem.
 - **Zvuk a předčítání** — zatím žádné; zadání je jen textem.
-- **Slovenština** — prototyp je česky; SK verze (Samove minihry) přijde s hotovou aplikací.
-- **Pokrok a odměny** — hvězdičky na obrazovce Hotovo jsou jen pochvala, nic se neukládá ani nepočítá.
+- **Odměny** — hvězdičky na obrazovce Hotovo jsou jen pochvala, nic se za ně neodemyká.
 
 ## Další kroky
 
-1. Jiří prototyp vyzkouší na mobilu a tabletu, připomínky ke hrám a grafice.
+1. Jiří prototyp 0.2 vyzkouší na mobilu a tabletu (PIN, rodičovská část, slovenština), připomínky ke hrám a grafice.
 2. Push do repa https://github.com/jirisar7-eng/Minihry.git (po schválení).
-3. Rozhodnout technologii hotové aplikace (jedna platforma web/PWA/APK jako u Sama) a napojení na Synthesis Control jako samostatný projekt.
-4. Rodičovská část za PINem, profily dětí, předčítání zadání, CZ+SK.
-5. Další hry z druhé vlny: omalovánky, bludiště, najdi rozdíl, vzory a řady, kvízy, zvuky zvířat.
+3. Rozhodnout technologii hotové aplikace (jedna platforma web/PWA/APK jako u Sama).
+4. Připojení na Synthesis Control (projekt, přepínače her) a Synthesis ID (společný rodičovský účet, profily dětí, synchronizace pokroku jen se souhlasem; PIN se nikdy nesynchronizuje).
+5. Zvuk a předčítání zadání, další hry z druhé vlny: omalovánky, bludiště, najdi rozdíl, vzory a řady, kvízy, zvuky zvířat.
