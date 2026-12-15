@@ -1,0 +1,1 @@
+{"description":"Samovy minihry — klidné dětské hry se Samem (prototyp, jeden offline soubor index.html)","devDependencies":{"jsdom":"^31.0.1"},"name":"samovy-minihry","private":true,"scripts":{"test":"node tests/run-tests.js"},"version":"0.3.1"}

@@ -1,6 +1,6 @@
-# Samovy minihry — prototyp 0.3
+# Samovy minihry — prototyp 0.3.1
 
-Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026 („Další hry teď“, „Každá kategorie bude mít desítky variací.“). Tohle je hratelný prototyp verze 0.3 — nic z něj zatím neběží v produkci.
+Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026 („Další hry teď“, „Každá kategorie bude mít desítky variací.“). Tohle je hratelný prototyp verze 0.3.1 — nic z něj zatím neběží v produkci.
 
 Repo projektu: https://github.com/jirisar7-eng/Minihry.git
 
@@ -11,6 +11,8 @@ samovy-minihry/
 ├── index.html      ← celá aplikace v jednom souboru (HTML + CSS + JS, obrázky vložené uvnitř)
 ├── assets/         ← zdrojové kopie obrázků Sama, karet her a omalovánek (aplikace je nepotřebuje)
 ├── nahledy/        ← screenshoty prototypu (můžou zůstat i mimo repo)
+├── tests/          ← automatizované průchody (jsdom), spouští se přes npm test
+├── package.json    ← jen pro testy (jsdom jako devDependency)
 └── README.md
 ```
 
@@ -29,7 +31,7 @@ Každá hra je **kategorie** a pod ní jsou **variace** (témata/sady/úrovně).
 - kategorie: `SYN-MINIHY-GAME-<HRA>` (např. `SYN-MINIHY-GAME-PEXESO`)
 - variace: `SYN-MINIHY-GAME-<HRA>-<VARIACE>` (např. `SYN-MINIHY-GAME-PEXESO-ZVIRATA`)
 
-**Variace ≠ konkrétní zadání.** V prototypu 0.3 je 57 pojmenovaných variací (4–6 na hru, CZ+SK). Z každé variace generátor/výběr skládá mnoho konkrétních zadání, takže dítě nehraje pořád totéž — desítky zadání na kategorii vznikají kombinací témat a generování, ne ručním kurátorováním desítek sad:
+**Variace ≠ konkrétní zadání.** V prototypu je 57 pojmenovaných variací (4–6 na hru, CZ+SK). Z každé variace generátor/výběr skládá mnoho konkrétních zadání, takže dítě nehraje pořád totéž — desítky zadání na kategorii vznikají kombinací témat a generování, ne ručním kurátorováním desítek sad:
 
 | Kategorie (věk) | Variace | Jak vznikají desítky konkrétních zadání |
 | --- | --- | --- |
@@ -57,8 +59,30 @@ Každá hra je **kategorie** a pod ní jsou **variace** (témata/sady/úrovně).
 - Zvolený věk a jazyk se ukládají jen lokálně v prohlížeči (`localStorage`), žádná data se nikam neposílají. Uložené nastavení z 0.2 dál funguje — nové hry jsou výchozí zapnuté.
 - **Slovenština kompletně:** celé rozhraní, všech deset her i názvy variací slovensky (Samove minihry, Omaľovánky, Bludisko, Nájdi rozdiel, Vzory a rady…), včetně slovenských slov v Prvních písmenech. Přepíná se v rodičovské části, výchozí je čeština.
 - **Rodičovská část za PINem:** při prvním použití si rodič nastaví 4místný PIN (zadává se dvakrát), potom se jím vstupuje. Velká číselná klávesnice, po 3 špatných pokusech krátká pauza. Uvnitř: jazyk CZ/SK, výchozí věk dítěte, zapnutí/vypnutí všech deseti her (vypnutá hra na Domů není, aspoň jedna musí zůstat zapnutá — předzvěst přepínačů ze Synthesis Controlu), přehled pokroku po hrách (datově se ukládá i pokrok po variacích a poslední hraná variace), vynulování pokroku, změna PINu, synchronizace (viz níže) a O aplikaci s odkazem na Bezpečně se Samem (odkaz je jen tady, ne pro děti).
-- **Synchronizace — jen lokální příprava (0.3):** serverová synchronizace zatím není připojená a data zůstávají v zařízení. V rodičovské části jde vytvořit rodinné ID (`SYN-MINIHY-FAMILY-<uuid>`) a ID zařízení (`SYN-MINIHY-DEVICE-<uuid>`), uložené lokálně, zobrazené zkráceně s kopírováním celého ID. Párování přes kód/QR a později účet Synthesis ID přijdou se serverovou částí po schválení Jiřího — párovací kód se zatím negeneruje a párování nefunguje.
+- **Synchronizace — jen lokální příprava:** serverová synchronizace zatím není připojená a data zůstávají v zařízení. V rodičovské části jde vytvořit rodinné ID (`SYN-MINIHY-FAMILY-<uuid>`) a ID zařízení (`SYN-MINIHY-DEVICE-<uuid>`), uložené lokálně, zobrazené zkráceně s kopírováním celého ID. Párování přes kód/QR a později účet Synthesis ID přijdou se serverovou částí po schválení Jiřího — párovací kód se zatím negeneruje a párování nefunguje.
 - **PIN a soukromí:** PIN se nikdy neukládá v čitelné podobě — v `localStorage` je jen sůl a SHA-256 hash (`crypto.subtle`, záložně vlastní SHA-256 pro prostředí bez něj). PIN se nikdy nesynchronizuje. Zapomenutý PIN nejde zjistit ani obejít: nabídne se jen reset rodičovské části, který smaže PIN, nastavení her i pokrok (rodinné ID a ID zařízení zůstávají).
+
+## Opravy 0.3.1 (fáze 1b: opravy a důkazy)
+
+Žádné nové hry ani změna designu — jen opravy nálezů N1–N3 z auditu FÁZE 0 (15. 12. 2026, pořadí schválil Jiří):
+
+- **N1 mrtvý kód pryč:** šest her (Ťukni, Pexeso, Třídění, Puzzle, Počítej, Písmena) bylo v souboru definovaných dvakrát; první sada (~306 řádků) byla přepsaná pozdějšími definicemi a nikdy se nevolala. Odstraněná, každá hra je definovaná právě jednou.
+- **N2 přepínač vynucený v logice:** vypnutá hra šla spustit adresou `index.html?hra=pexeso`, protože `startGame` nekontroloval rodičovský přepínač. Teď `startGame` vypnutou (i neznámou) hru nespustí žádnou cestou — ani adresou, ani s parametrem variace, ani tlačítkem Hrát znovu — a klidně vrátí dítě na Domů. Platí i pro výběr variace vypnuté hry.
+- **N3 testy v repu:** viz níže.
+
+## Testy
+
+Automatizované průchody v `tests/run-tests.js` (jsdom) ovládají hry přes DOM jako dítě — ťukají na karty, variace a odpovědi. Kryjí: katalog (10 her, 57 variací, jedinečná ID), dohrání všech 10 her do Hotovo vč. uložení pokroku, variace a „Překvap mě“, řešitelnost 60 generovaných bludišť, PIN (nastavení, špatný i správný, uložení jen soli a hashe), přepínače her vč. regresních testů N2 (vypnutá hra adresou `?hra=…`), migraci nastavení z 0.2, slovenštinu a synchronizační ID. Celkem **52 kontrol**.
+
+Spuštění jedním příkazem (po prvním `npm install`), v Termuxu na telefonu stejně jako na počítači:
+
+```
+npm install && npm test
+```
+
+Stav ověření 0.3.1 (15. 12. 2026): `node --check` extrahovaného JS OK; testovací sada **52/52 OK** z čistého spuštění; regresní důkaz — stejná sada proti staré verzi 0.3 padá přesně na 10 kontrolách (6× N1, 2× N2, 2× verze) a zbytek prochází, takže testy opravy skutečně hlídají a chování her se nezměnilo. Screenshot Domů po opravách vizuálně zkontrolovaný, design beze změny.
+
+Neověřené dál: skutečný telefon/tablet Jiřího, slovenština rodilým mluvčím, kopírování ID do schránky na zařízení, jiné prohlížeče, pauza/reset/změna PINu v automatizaci, výkon canvasu omalovánek na zařízení.
 
 ## Převzaté obrázky (zdroj: Bezpečně se Samem)
 
@@ -100,7 +124,7 @@ Všechny obrázky v `assets/` jsou schválené ilustrace převzaté z `maly-zach
 
 ## Další kroky
 
-1. Jiří prototyp 0.3 vyzkouší na mobilu a tabletu (nové hry, variace, synchronizační ID), připomínky ke hrám a grafice.
+1. Jiří prototyp 0.3.1 vyzkouší na mobilu a tabletu (nové hry, variace, synchronizační ID), připomínky ke hrám a grafice.
 2. Push do repa https://github.com/jirisar7-eng/Minihry.git (po schválení).
 3. Rozhodnout technologii hotové aplikace (jedna platforma web/PWA/APK jako u Sama).
 4. Připojení na Synthesis Control (projekt, přepínače her a variací podle katalogových ID) a Synthesis ID (nejdřív párování přes ID/kód/QR, později společný rodičovský účet, profily dětí, synchronizace pokroku jen se souhlasem; PIN se nikdy nesynchronizuje).
