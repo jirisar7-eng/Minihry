@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Vzory a řady (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Vzory a řady (modul, skládá scripts/build.js). */
 /* ================= 10) Vzory a řady ================= */
 function gameVzory(){
   var SETS={

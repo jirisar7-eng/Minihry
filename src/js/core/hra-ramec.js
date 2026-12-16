@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — rámec hry: zpětná vazba, Hotovo, odpovědi (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — rámec hry: zpětná vazba, Hotovo, odpovědi (modul, skládá scripts/build.js). */
 function feedback(msg,good){
   var f=$("feedback");
   f.textContent=msg||"";

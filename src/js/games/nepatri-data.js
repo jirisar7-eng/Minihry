@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — data hry Kdo sem nepatří? (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — data hry Kdo sem nepatří? (modul, skládá scripts/build.js). */
 /* ---------- Kdo sem nepatří? ---------- */
 /* Vždy 3 obrázky: dva sdílejí vlastnost, jeden nepatří. Se dvěma
    obrázky by řešení nebylo jednoznačné, proto tu „méně objektů“

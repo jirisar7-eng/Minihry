@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — data hry Počasí a roční období (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — data hry Počasí a roční období (modul, skládá scripts/build.js). */
 WORLD_SETS.pocasi = {
 JARO:[
  WQ("🌸","Co kvete na jaře?","Čo kvitne na jar?",

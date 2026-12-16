@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Co právě dělá? (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Co právě dělá? (modul, skládá scripts/build.js). */
 /* ---------- Co právě dělá? obrázek → slovo (slovesa) ---------- */
 /* Položka: [emoji, sloveso CZ, sloveso SK]. V sadě jsou slovesa
    navzájem odlišná, aby byla právě jedna správná odpověď. */

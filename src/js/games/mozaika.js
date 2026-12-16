@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Barevná mozaika (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Barevná mozaika (modul, skládá scripts/build.js). */
 /* ---------- Barevná mozaika: podle vzoru i volně ---------- */
 var MOSAIC_COLORS={P:"#E58BB1",Y:"#E9A820",O:"#F2994A",R:"#D96A4E",
                    G:"#1F7A68",B:"#3E7FB8",W:"#BFE3F2",D:"#8A5A33"};

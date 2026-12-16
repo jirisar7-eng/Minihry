@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — katalog hry tecky (variace + kategorie) (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — katalog hry tecky (variace + kategorie) (modul, skládá scripts/build.js). */
 VARIATION_RECORDS.tecky = [
     V("DOMECEK","🏠","Domeček","Domček"),
     V("HVEZDA","⭐","Hvězda","Hviezda"),

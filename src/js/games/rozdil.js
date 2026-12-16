@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Najdi rozdíl (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Najdi rozdíl (modul, skládá scripts/build.js). */
 /* ================= 9) Najdi rozdíl ================= */
 function gameRozdil(){
   var SCENES={

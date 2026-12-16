@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — testovací háčky window.SAMOVY_MINIHY (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — testovací háčky window.SAMOVY_MINIHY (modul, skládá scripts/build.js). */
 var PHASE8={
   shapePictures:SHAPE_PICTURES,makeShapeRound:makeShapeRound,
   codelaSets:CODELA_SETS,makeCodelaRound:makeCodelaRound,

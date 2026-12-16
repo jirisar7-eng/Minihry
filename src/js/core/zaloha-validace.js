@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — záloha: přísná validace a sanitizace (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — záloha: přísná validace a sanitizace (modul, skládá scripts/build.js). */
 /* ================= Záloha a obnova (0.11.1, sanitizace exportu 0.11.2) =================
    Jen lokální soubor JSON, jen v rodičovské části za PINem.
    Export: nastavení, jazyk, věk, přepínače her, pokrok po hrách

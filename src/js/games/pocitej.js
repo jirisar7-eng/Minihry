@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Počítej obrázky (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Počítej obrázky (modul, skládá scripts/build.js). */
 /* ================= 5) Počítej obrázky (variace) ================= */
 function gamePocitej(){
   /* sada: [emoji, cs popisek, sk popisek] */

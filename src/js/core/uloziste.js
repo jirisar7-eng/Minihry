@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — stav v localStorage (klíče se nemění) (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — stav v localStorage (klíče se nemění) (modul, skládá scripts/build.js). */
 /* ================= Stav (localStorage) ================= */
 function storeGet(key,fallback){
   try{ var v=localStorage.getItem(key); return v===null?fallback:JSON.parse(v); }

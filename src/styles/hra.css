@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — styly herní obrazovky (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — styly herní obrazovky (modul, skládá scripts/build.js). */
 /* ---------- Hra ---------- */
 .game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 10px}
 .game-title{font-size:23px;font-weight:800}

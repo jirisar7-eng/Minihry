@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — přístupnost a vykreslení nastavení (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — přístupnost a vykreslení nastavení (modul, skládá scripts/build.js). */
 function systemReduceMotion(){
   try{
     return !!(window.matchMedia &&

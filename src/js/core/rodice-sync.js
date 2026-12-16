@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — rodičovská část: hlášky a synchronizační ID (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — rodičovská část: hlášky a synchronizační ID (modul, skládá scripts/build.js). */
 /* ================= Rodičovská část ================= */
 function parentNote(msg,ok){
   var n=$("parent-note");

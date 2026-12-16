@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Bludiště (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Bludiště (modul, skládá scripts/build.js). */
 /* ================= 8) Bludiště ================= */
 function generateMaze(cols,rows){
   /* walls[y][x] = [nahoru, doprava, dolů, doleva] */

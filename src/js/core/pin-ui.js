@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — PIN: obrazovka a klávesnice (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — PIN: obrazovka a klávesnice (modul, skládá scripts/build.js). */
 function pinTitles(){
   if(pinMode==="setup") return [t("pinSetupTitle"),t("pinSetupSub")];
   if(pinMode==="confirm"||pinMode==="changeConfirm") return [t("pinConfirmTitle"),t("pinConfirmSub")];

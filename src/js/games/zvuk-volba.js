@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — společná zvuková volba (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — společná zvuková volba (modul, skládá scripts/build.js). */
 function makeSoundRound(pool,count){
   var target=pick(pool);
   var wrong=pool.filter(function(id){ return id!==target; });

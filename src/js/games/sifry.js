@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Tajné šifry (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Tajné šifry (modul, skládá scripts/build.js). */
 /* ---------- Tajné šifry: obrázková a písmenná šifra s klíčem ---------- */
 var SIFRY_THEMES={
   "ZVIRATA-OBRAZKY":{set:"ZVIRATA",mode:"picture"},

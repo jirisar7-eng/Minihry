@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — adaptace obtížnosti a záznam kol (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — adaptace obtížnosti a záznam kol (modul, skládá scripts/build.js). */
 var CREATIVE_GAMES={omalovanky:true,kresleni:true,nalepky:true,mozaika:true,xylofon:true};
 function isCreative(gameId){ return !!CREATIVE_GAMES[gameId]; }
 function resultRecord(gameId){

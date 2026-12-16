@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — styly Domů (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — styly Domů (modul, skládá scripts/build.js). */
 /* ---------- Domů ---------- */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px}
 .brand{font-size:28px;font-weight:800;letter-spacing:.2px}

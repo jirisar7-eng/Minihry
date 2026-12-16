@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — výtvory a galerie za PINem (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — výtvory a galerie za PINem (modul, skládá scripts/build.js). */
 /* ================= Výtvory (fáze 4) =================
    Ukládání jen se souhlasem rodiče (settings.saveCreations, výchozí
    vypnuto, přepínač za PINem) a jen lokálně v tomto zařízení.

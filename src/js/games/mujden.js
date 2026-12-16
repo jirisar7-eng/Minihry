@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Můj den (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Můj den (modul, skládá scripts/build.js). */
 function makeDaySequence(varId,steps,used){
   var pool=(DAY_SEQUENCES[varId]||DAY_SEQUENCES.DEN).filter(function(s){
     return s.steps.length===steps&&

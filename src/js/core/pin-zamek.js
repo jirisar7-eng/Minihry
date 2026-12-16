@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — PIN: pauza po špatných pokusech (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — PIN: pauza po špatných pokusech (modul, skládá scripts/build.js). */
 /* ================= PIN =================
    PIN se nikdy neukládá čitelně: v localStorage je jen sůl a
    PBKDF2-HMAC-SHA256 hash (crypto.subtle, záložně vlastní

@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Omalovánky (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Omalovánky (modul, skládá scripts/build.js). */
 /* ================= 7) Omalovánky ================= */
 function gameOmalovanky(){
   var tpl=OMALOVANKY.filter(function(o){return o.id===currentVariation;})[0]||OMALOVANKY[0];

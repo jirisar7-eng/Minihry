@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — styly výběru variací a obrázkových her (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — styly výběru variací a obrázkových her (modul, skládá scripts/build.js). */
 /* Výběr variace (tématu) */
 .var-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (min-width:640px){.var-grid{grid-template-columns:1fr 1fr 1fr}}

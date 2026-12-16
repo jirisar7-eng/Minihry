@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — obecné pomocné funkce a navigace obrazovek (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — obecné pomocné funkce a navigace obrazovek (modul, skládá scripts/build.js). */
 /* ================= Pomocné ================= */
 function $(id){ return document.getElementById(id); }
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }

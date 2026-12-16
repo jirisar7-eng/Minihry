@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — katalog hry kresleni (variace + kategorie) (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — katalog hry kresleni (variace + kategorie) (modul, skládá scripts/build.js). */
 VARIATION_RECORDS.kresleni = [
     V("ZAHRADA","🌻","Zahrada","Záhrada"),
     V("LES","🌲","Les","Les"),

@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Spoj tečky (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Spoj tečky (modul, skládá scripts/build.js). */
 /* ============================================================
    Fáze 5c (0.10): Spoj tečky, Klidné bubliny, Samův obchůdek,
    Tajné šifry. Bez časového tlaku, trestů, reklam i sběru dat;

@@ -2,7 +2,7 @@
   "schema": "synthesis-minihy-catalog/1",
   "project": "samovy-minihry",
   "projectCatalogId": "SYN-MINIHY",
-  "appVersion": "0.12.0",
+  "appVersion": "0.13.0",
   "generatedFrom": "src/js/katalog/*.js (build -> dist/index.html, CATALOG)",
   "note": "Jen data pro budoucí Synthesis Control. Aplikace catalog.json za běhu nečte, žádný server není připojený. ID jsou stabilní a nerecyklují se.",
   "categoryCount": 36,

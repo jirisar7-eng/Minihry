@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Poznej nástroj (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Poznej nástroj (modul, skládá scripts/build.js). */
 function gameNastroj(){
   gameSoundChoice({
     pools:INSTRUMENT_POOLS,items:INSTRUMENTS,

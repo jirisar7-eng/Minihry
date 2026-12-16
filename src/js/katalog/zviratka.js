@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — katalog hry zviratka (variace + kategorie) (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — katalog hry zviratka (variace + kategorie) (modul, skládá scripts/build.js). */
 VARIATION_RECORDS.zviratka = [
     V("FARMA","🐮","Na farmě","Na farme"),
     V("LES","🦉","V lese","V lese"),

@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Počasí (společný běh světa) (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Počasí (společný běh světa) (modul, skládá scripts/build.js). */
 function makeWorldRound(gameId,varId,count){
   var pool=(WORLD_SETS[gameId]||{})[varId]||[];
   var question=pick(pool);

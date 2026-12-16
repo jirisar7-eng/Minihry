@@ -11,5 +11,5 @@
     "test": "node scripts/build.js && node tests/run-tests.js",
     "test:etapa": "node scripts/build.js && node tests/etapa-katalog.js && node tests/etapa-zaloha-pin.js && node tests/etapa-lokalizace-pristupnost.js"
   },
-  "version": "0.12.0"
+  "version": "0.13.0"
 }

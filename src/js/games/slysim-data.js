@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — data hry Co slyšíš? (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — data hry Co slyšíš? (modul, skládá scripts/build.js). */
 /* ---------- Co slyšíš? a Poznej nástroj: společná volba ---------- */
 var ENV_SOUNDS={
   zvon:{emoji:"🔔",name:{cs:"Zvon",sk:"Zvon"},

@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — jazyk CZ/SK a texty obrazovek (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — jazyk CZ/SK a texty obrazovek (modul, skládá scripts/build.js). */
 /* ================= Jazyk ================= */
 function applyLang(){
   document.documentElement.lang = lang;

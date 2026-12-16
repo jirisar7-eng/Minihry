@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Skládání slov (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Skládání slov (modul, skládá scripts/build.js). */
 function wordParts(entry,language,mode){
   if(mode==="letters") return entry.word[language].split("");
   return entry.syllables[language].slice();

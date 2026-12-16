@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — Domů: karty her a ovládání (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — Domů: karty her a ovládání (modul, skládá scripts/build.js). */
 /* ================= Domů ================= */
 function renderHome(){
   document.querySelectorAll(".age-btn").forEach(function(b){

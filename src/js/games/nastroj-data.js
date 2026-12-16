@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — data hry Poznej nástroj (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — data hry Poznej nástroj (modul, skládá scripts/build.js). */
 var INSTRUMENTS={
   klavir:{emoji:"🎹",name:{cs:"Klavír",sk:"Klavír"},
         clue:{cs:"🎹 Má černé a bílé klávesy.",sk:"🎹 Má čierne a biele klávesy."}},

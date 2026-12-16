@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — katalog: sestavení CATALOG/GAMES/VARIATIONS a Sam podle věku (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — katalog: sestavení CATALOG/GAMES/VARIATIONS a Sam podle věku (modul, skládá scripts/build.js). */
 function gameCatalogId(gameId){ return "SYN-MINIHY-GAME-"+gameId.toUpperCase(); }
 function variationCatalogId(gameId,varId){ return gameCatalogId(gameId)+"-"+varId; }
 

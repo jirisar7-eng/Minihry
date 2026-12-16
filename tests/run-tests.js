@@ -33,7 +33,7 @@ function loadApp(search, seed, setup) {
       window.scrollTo = () => {};
       /* jsdom nemá crypto.subtle; prohlížeč na https ano. Bez něj by
          PIN (PBKDF2) běžel pomalou záložní cestou — ta se testuje
-         zvlášť v 0.12.0 sekci run-tests.js. */
+         zvlášť v 0.13.0 sekci run-tests.js. */
       Object.defineProperty(window, "crypto",
         { value: require("crypto").webcrypto, configurable: true });
       if (seed) for (const [k, v] of Object.entries(seed))
@@ -397,7 +397,7 @@ async function enterPin(w, pin) {
 
   let w = loadApp("");
   const hook = w.SAMOVY_MINIHY;
-  check("verze aplikace 0.12.0", hook && hook.version === "0.12.0");
+  check("verze aplikace 0.13.0", hook && hook.version === "0.13.0");
   check("36 kategorií her", hook.games.length === 36);
   const varCounts = hook.games.map(g => (hook.variations[g.id] || []).length);
   check("360 variací celkem (320 z 0.10 + 40 nových)", varCounts.reduce((a, b) => a + b, 0) === 360);
@@ -459,8 +459,8 @@ async function enterPin(w, pin) {
   check("PIN uložený jen jako sůl + hash, nikdy čitelně",
     pinRec && pinRec.salt && pinRec.hash && pinRec.hash !== "1234" &&
     !JSON.stringify(pinRec).includes('"1234"'));
-  check("rodičovská část ukazuje verzi 0.12.0",
-    ($(w, "p-version") || {}).textContent?.includes("0.12.0"));
+  check("rodičovská část ukazuje verzi 0.13.0",
+    ($(w, "p-version") || {}).textContent?.includes("0.13.0"));
   check("přepínače pro všech 36 her", $$(w, "#parent-games .toggle").length === 36);
   check("pokrok v rodičovské části pro všech 36 her",
     $$(w, "#parent-progress .progress-row").length === 36);
@@ -555,8 +555,8 @@ async function enterPin(w, pin) {
   check("katalog: GAMES/VARIATIONS jsou pohledy na katalog",
     w.SAMOVY_MINIHY.games === cat &&
     w.SAMOVY_MINIHY.variations.tukni === cat[0].variations);
-  check("aplikace označená jako lokální verze 0.12.0",
-    $(w, "foot-version").textContent.includes("0.12.0") &&
+  check("aplikace označená jako lokální verze 0.13.0",
+    $(w, "foot-version").textContent.includes("0.13.0") &&
     $(w, "foot-version").textContent.includes("lokální"));
 
   /* ---------- fáze 2: lokalizace přes klíče ---------- */
@@ -2262,13 +2262,13 @@ async function enterPin(w, pin) {
     }));
   check("SK texty bez českých písmen ř/ě/ů",
     !/[řěůŘĚŮ]/.test(JSON.stringify(hookA.strings.sk)));
-  check("verze 0.12.0 konzistentní: title, patička, package.json i package-lock",
-    HTML.includes("<title>Samovy minihry — prototyp 0.12.0") &&
-    $(w, "foot-version").textContent.includes("0.12.0") &&
+  check("verze 0.13.0 konzistentní: title, patička, package.json i package-lock",
+    HTML.includes("<title>Samovy minihry — prototyp 0.13.0") &&
+    $(w, "foot-version").textContent.includes("0.13.0") &&
     JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package.json"),
-      "utf8")).version === "0.12.0" &&
+      "utf8")).version === "0.13.0" &&
     JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package-lock.json"),
-      "utf8")).version === "0.12.0");
+      "utf8")).version === "0.13.0");
   check("velikost dist/index.html pod 600 kB (obrázky jako soubory)",
     Buffer.byteLength(HTML, "utf8") < 600 * 1024);
 
@@ -2504,7 +2504,7 @@ async function enterPin(w, pin) {
   const backupTextA = JSON.stringify(backupA);
   check("export: formát, verze formátu i aplikace, datum",
     backupA.format === "samovy-minihry-zaloha" &&
-    backupA.formatVersion === 1 && backupA.appVersion === "0.12.0" &&
+    backupA.formatVersion === 1 && backupA.appVersion === "0.13.0" &&
     !isNaN(Date.parse(backupA.exportedAt)));
   check("export: nastavení, jazyk, věk, přepínače, pokrok i variace, ID",
     backupA.data.lang === "cs" && backupA.data.age === "6-9" &&
@@ -2611,7 +2611,7 @@ async function enterPin(w, pin) {
     ["novější verze formátu", JSON.stringify(
       { ...backupA, formatVersion: 2 })],
     ["záloha z novější aplikace", JSON.stringify(
-      { ...backupA, appVersion: "0.13" })],
+      { ...backupA, appVersion: "0.14" })],
     ["soubor s PIN hashem", JSON.stringify(
       { ...backupA, data: { ...backupA.data,
         pin: { salt: "x", hash: "y" } } })],
@@ -2829,8 +2829,8 @@ async function enterPin(w, pin) {
   check("0.11.2 vysvětlení Ne­patří bez obrázku mimo obrazovku", oddWhyOk);
 
 
-  /* ---------- 0.12.0: modularizace + GPT opravy ---------- */
-  console.log("0.12.0 — modularizace, SW, obnova zálohy, PIN PBKDF2:");
+  /* ---------- 0.13.0: modularizace + GPT opravy ---------- */
+  console.log("0.13.0 — modularizace, SW, obnova zálohy, PIN PBKDF2:");
   const nodeCrypto = require("crypto");
   const rootDir = path.join(__dirname, "..");
   function walkFiles(dir) {
@@ -2840,17 +2840,17 @@ async function enterPin(w, pin) {
   }
   const srcFiles = walkFiles(path.join(rootDir, "src"));
   const srcText = srcFiles.filter(f => /\.(js|css|html|json)$/.test(f));
-  check("0.12.0 zdroj v malých modulech (práh 24 KiB na soubor)",
+  check("0.13.0 zdroj v malých modulech (práh 24 KiB na soubor)",
     srcText.length >= 130 &&
     srcText.every(f => fs.statSync(f).size <= 24 * 1024));
   const katalogFiles = fs.readdirSync(
     path.join(rootDir, "src", "js", "katalog"))
     .filter(f => f.endsWith(".js") && f !== "zaklad.js" &&
                  f !== "sestaveni.js");
-  check("0.12.0 každá z 36 her má katalogový soubor i soubor hry",
+  check("0.13.0 každá z 36 her má katalogový soubor i soubor hry",
     katalogFiles.length === 36 && katalogFiles.every(f =>
       fs.existsSync(path.join(rootDir, "src", "js", "games", f))));
-  check("0.12.0 dist: obrázky jako soubory, offline jeden soubor z buildu",
+  check("0.13.0 dist: obrázky jako soubory, offline jeden soubor z buildu",
     !HTML.includes("data:image/webp;base64,") &&
     fs.readdirSync(path.join(rootDir, "dist", "assets")).length ===
       fs.readdirSync(path.join(rootDir, "assets")).length &&
@@ -2894,7 +2894,7 @@ async function enterPin(w, pin) {
     await waited;
     swInstallOk = swSkipped;
   } catch (e) { swInstallOk = false; }
-  check("0.12.0 SW install přežije jeden 404 v precache (odolný precache)",
+  check("0.13.0 SW install přežije jeden 404 v precache (odolný precache)",
     swInstallOk && !swCode.includes("addAll"));
 
   /* Obnova zálohy: fault injection selhání localStorage. */
@@ -2958,7 +2958,7 @@ async function enterPin(w, pin) {
       ["kvóta úložiště (vytvory)", "samovy-minihry-vytvory", "quota"],
       ["read-back nesedí (pokrok)", "samovy-minihry-pokrok", "readback"]]) {
     const r = await faultCase(key, mode);
-    check("0.12.0 obnova zálohy selže bezpečně: " + label,
+    check("0.13.0 obnova zálohy selže bezpečně: " + label,
       backupKeys.every(k => r.after[k] === r.before[k]) &&
       r.note.includes("nepodarilo obnoviť") &&
       r.note.includes("Pôvodné dáta zostali bez zmeny") &&
@@ -2967,7 +2967,7 @@ async function enterPin(w, pin) {
   }
   const rRollback = await faultCase(
     "samovy-minihry-pokrok-variace", "always");
-  check("0.12.0 obnova zálohy: selhání i rollbacku se hlásí poctivě",
+  check("0.13.0 obnova zálohy: selhání i rollbacku se hlásí poctivě",
     rRollback.note.includes("nepodarilo vrátiť celé") &&
     rRollback.after["samovy-minihry-lang"] ===
       rRollback.before["samovy-minihry-lang"] &&
@@ -2980,7 +2980,7 @@ async function enterPin(w, pin) {
     .createHash("sha256").update(legacySalt + ":1234").digest("hex") };
   w = loadApp("", { "samovy-minihry-pin": legacyRec });
   const pinHook = w.SAMOVY_MINIHY.pin;
-  check("0.12.0 PBKDF2 fallback sedí s referencí (vektor)",
+  check("0.13.0 PBKDF2 fallback sedí s referencí (vektor)",
     pinHook.pbkdf2Fallback("1234", legacySalt, 1000) ===
       nodeCrypto.pbkdf2Sync("1234", Buffer.from(legacySalt, "hex"),
         1000, 32, "sha256").toString("hex") &&
@@ -2992,14 +2992,14 @@ async function enterPin(w, pin) {
                            hash: legacyRec.hash }));
   $(w, "parent-btn").click();
   await enterPin(w, "9999");
-  check("0.12.0 starý PIN záznam: špatný PIN záznam nemigruje",
+  check("0.13.0 starý PIN záznam: špatný PIN záznam nemigruje",
     visible(w, "screen-pin") &&
     w.localStorage.getItem("samovy-minihry-pin") ===
       JSON.stringify(legacyRec));
   await enterPin(w, "1234");
   await sleep(30);
   const migrated = JSON.parse(w.localStorage.getItem("samovy-minihry-pin"));
-  check("0.12.0 starý PIN záznam se po správném PINu migruje na PBKDF2 v2",
+  check("0.13.0 starý PIN záznam se po správném PINu migruje na PBKDF2 v2",
     visible(w, "screen-parent") && migrated.v === 2 &&
     migrated.algo === "pbkdf2-sha256" && migrated.iter === 100000 &&
     /^[0-9a-f]{32}$/.test(migrated.salt) &&
@@ -3012,7 +3012,7 @@ async function enterPin(w, pin) {
   await enterPin(w, "9999");
   const migratedWrong = visible(w, "screen-pin");
   await enterPin(w, "1234");
-  check("0.12.0 migrovaný PIN: špatný odmítne, správný pustí dál",
+  check("0.13.0 migrovaný PIN: špatný odmítne, správný pustí dál",
     migratedWrong && visible(w, "screen-parent"));
   /* Bez crypto.subtle: záložní PBKDF2 cesta (migrace i ověření). */
   const noSubtle = win => {
@@ -3036,9 +3036,27 @@ async function enterPin(w, pin) {
   w = loadApp("", { "samovy-minihry-pin": fallbackRec }, noSubtle);
   $(w, "parent-btn").click();
   await enterPin(w, "1234");
-  check("0.12.0 PIN bez crypto.subtle: fallback migruje i ověří",
+  check("0.13.0 PIN bez crypto.subtle: fallback migruje i ověří",
     fallbackMigrated && visible(w, "screen-parent"));
 
+
+  /* 0.13.0 — obsahové položky jako obrázky ve stylu Sama. */
+  console.log("0.13.0 — obrázky položek místo emoji:");
+  const polFiles = fs.readdirSync(path.join(__dirname, "..", "assets"))
+    .filter(f => f.startsWith("pol-") && f.endsWith(".webp"));
+  check("0.13.0 každá položka má vlastní obrázek (336 souborů)",
+    polFiles.length === 336);
+  w = loadApp("?hra=tukni");
+  await sleep(60);
+  const polImgs = w.document.querySelectorAll("img.polozka-obrazek");
+  check("0.13.0 hra vykresluje položky jako obrázky",
+    polImgs.length > 0 &&
+    [...polImgs].every(i => /assets\/pol-[0-9a-f-]+\.webp/.test(i.getAttribute("src"))));
+  const offlineHtml = fs.readFileSync(path.join(__dirname, "..", "dist",
+    "samovy-minihry-offline.html"), "utf8");
+  check("0.13.0 offline soubor obsahuje obrázky položek (data URI)",
+    offlineHtml.includes("POLOZKY_DATA") &&
+    offlineHtml.includes("data:image/webp;base64,"));
 
   console.log(`\n${checks - failures}/${checks} kontrol OK` +
     (failures ? `, ${failures} FAIL` : ""));

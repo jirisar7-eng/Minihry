@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Třídění do košíků (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Třídění do košíků (modul, skládá scripts/build.js). */
 /* ================= 3) Třídění do košíků (variace) ================= */
 function gameTrideni(){
   /* košík: [id, cs, sk, emoji]; položka: [emoji, cs, sk, kategorie] */

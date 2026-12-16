@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — katalog hry vzory (variace + kategorie) (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — katalog hry vzory (variace + kategorie) (modul, skládá scripts/build.js). */
 VARIATION_RECORDS.vzory = [
     V("BARVY","🎨","Barvy","Farby"),
     V("TVARY","🔷","Tvary","Tvary"),

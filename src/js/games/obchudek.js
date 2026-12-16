@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Samův obchůdek (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Samův obchůdek (modul, skládá scripts/build.js). */
 /* ---------- Samův obchůdek: zaplať přesně mincemi ---------- */
 /* Položka: [emoji, název CZ, název SK, nejnižší cena, nejvyšší cena].
    CZ: koruny, mince 1/2/5/10 Kč. SK: eura, mince 1 € a 2 €

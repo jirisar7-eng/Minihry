@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — společné pro hry fáze 3 (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — společné pro hry fáze 3 (modul, skládá scripts/build.js). */
 /* ================= Fáze 3: nejvyšší přínos (0.5) =================
    Pět nových kategorií podle auditu FÁZE 0 §7 a kapitoly 07:
    Čí je to stín?, Co k sobě patří?, Kdo sem nepatří?, Co se stalo?,

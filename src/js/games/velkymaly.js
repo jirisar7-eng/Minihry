@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Velký a malý (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Velký a malý (modul, skládá scripts/build.js). */
 /* ---------- Velký a malý: porovnávání velikostí a množství ---------- */
 /* Stejný obrázek v jasně odlišné velikosti, nebo stejné obrázky
    v jasně odlišném počtu (rozdíl aspoň 2). Žádná sporná fyzika:

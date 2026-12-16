@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — nápověda a pauza (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — nápověda a pauza (modul, skládá scripts/build.js). */
 var HINT_KEYS = {
   tukni:"hintTukni", pexeso:"hintPexeso", trideni:"hintTrideni",
   puzzle:"hintPuzzle", pocitej:"hintPocitej", pismena:"hintPismena",

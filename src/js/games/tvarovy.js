@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Tvarový kouzelník (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Tvarový kouzelník (modul, skládá scripts/build.js). */
 /* ================= 0.11: tvarový kouzelník, slovesa, opaky, porovnávání =================
    Čtyři nové kategorie, každá 10 variací CZ+SK. Jednoznačná zadání,
    max. 3 odpovědi, bez časového tlaku a bez trestů. Emoce,

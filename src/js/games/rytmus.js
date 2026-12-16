@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Zopakuj rytmus (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Zopakuj rytmus (modul, skládá scripts/build.js). */
 /* ---------- Zopakuj rytmus: pořadí podle teček, bez časového tlaku ---------- */
 var RHYTHM_PADS={
   "BUBEN-ZVONEK":[

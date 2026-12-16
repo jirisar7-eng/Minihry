@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — zvuk: barvy tónů a zvuky prostředí (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — zvuk: barvy tónů a zvuky prostředí (modul, skládá scripts/build.js). */
 function playTimbre(kind,freq,delay){
   delay=delay||0;
   if(kind==="klavir"){

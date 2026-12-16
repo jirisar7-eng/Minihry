@@ -75,7 +75,7 @@ function listFiles(dir) {
 const assets = listFiles("assets");
 const icons = listFiles("icons");
 const refs = [...new Set([...indexHtml.matchAll(/(?:assets|icons)\/[\w.-]+/g)]
-  .map(m => m[0]))];
+  .map(m => m[0]))].filter(r => !r.endsWith("-"));
 for (const ref of refs) {
   if (!fs.existsSync(path.join(ROOT, ref)))
     fail("aplikace odkazuje neexistující soubor " + ref);
@@ -127,6 +127,12 @@ for (const ref of refs) {
     ";base64," + fs.readFileSync(path.join(ROOT, ref)).toString("base64");
   offline = offline.split(ref).join(data);
 }
+const polData = {};
+for (const f of assets.filter(f => f.startsWith("pol-")))
+  polData[f] = "data:image/webp;base64," +
+    fs.readFileSync(path.join(ROOT, "assets", f)).toString("base64");
+offline = offline.replace("<script>", "<script>\nvar POLOZKY_DATA=" +
+  JSON.stringify(polData) + ";");
 fs.writeFileSync(path.join(DIST, "samovy-minihry-offline.html"),
                  offline, "utf8");
 

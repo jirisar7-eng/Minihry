@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Co se stalo? (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Co se stalo? (modul, skládá scripts/build.js). */
 /* ---------- Co se stalo? ---------- */
 /* Příběhy jsou příčinné proměny a děje s jasným pořadím (růst,
    proměna zvířete, den, cesta), ne volné řazení bez jediné

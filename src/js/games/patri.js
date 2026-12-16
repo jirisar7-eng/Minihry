@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Co k sobě patří? (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Co k sobě patří? (modul, skládá scripts/build.js). */
 /* ---------- Co k sobě patří? ---------- */
 /* Dvojice {a: obrázek v zadání, b: správná odpověď}. V rámci sady
    se žádné a ani b neopakuje, takže jiná dvojice nemůže být

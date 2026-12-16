@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — katalog: základ (Synthesis ID) (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — katalog: základ (Synthesis ID) (modul, skládá scripts/build.js). */
 /* ============================================================
    Katalog kategorií a variací (Synthesis ID)
    Hra = kategorie: SYN-MINIHY-GAME-<HRA>

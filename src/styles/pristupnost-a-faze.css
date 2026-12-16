@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — styly přístupnosti a fází 3–5b (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — styly přístupnosti a fází 3–5b (modul, skládá scripts/build.js). */
 /* Přístupnost modulárně (rodičovské přepínače, výchozí klidné) */
 body.calm{--shadow:0 2px 8px rgba(24,51,46,.05)}
 body.calm *{transition:none !important;animation:none !important}

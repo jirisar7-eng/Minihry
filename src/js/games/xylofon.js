@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Samův xylofon (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Samův xylofon (modul, skládá scripts/build.js). */
 /* ---------- Samův xylofon: volné hraní a písničky podle barev ---------- */
 var XYLO_NOTES=[
   {n:"do",f:261.63,c:"#D96A4E"},{n:"re",f:293.66,c:"#E8873A"},

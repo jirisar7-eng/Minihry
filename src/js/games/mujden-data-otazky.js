@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — data hry Můj den: otázky (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — data hry Můj den: otázky (modul, skládá scripts/build.js). */
 var DAY_QUESTIONS={
   RANO:[
     WQ("🌅","Co děláme ráno, když vstaneme?","Čo robíme ráno, keď vstaneme?",

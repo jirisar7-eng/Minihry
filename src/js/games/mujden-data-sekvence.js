@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — data hry Můj den: sekvence (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — data hry Můj den: sekvence (modul, skládá scripts/build.js). */
 /* ---------- Můj den: řazení dne a co kdy děláme ---------- */
 /* Kroky [emoji, CZ, SK] v jednoznačném pořadí částí dne a režimu. */
 function DS(steps){ return {steps:steps}; }

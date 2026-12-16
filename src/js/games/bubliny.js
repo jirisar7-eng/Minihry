@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Klidné bubliny (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Klidné bubliny (modul, skládá scripts/build.js). */
 /* ---------- Klidné bubliny: pomalé, neutíkají, bez spěchu ---------- */
 /* Položka: [emoji, název CZ, název SK]. Barvy mají vlastní tvar
    s tvarem pro zadání; čísla a písmena se generují. */

@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — svět kolem nás: základ dat (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — svět kolem nás: základ dat (modul, skládá scripts/build.js). */
 /* ---------- Svět kolem nás: počasí a zvířátka ---------- */
 /* Otázka: emoji, otázka CZ/SK, 3 možnosti [emoji, popisek CZ, SK,
    1 = správná], vysvětlení CZ/SK. Jednoznačné, jednoduché fakty. */

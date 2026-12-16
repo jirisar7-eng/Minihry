@@ -1,0 +1,4 @@
+/* Samovy minihry 0.13.0 — obrázky obsahových položek ve stylu Sama. */
+.polozka-obrazek{width:1.25em;height:1.25em;object-fit:cover;border-radius:.22em;vertical-align:-.28em;margin:0 .04em;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.big-picture .polozka-obrazek,.emoji .polozka-obrazek{width:1em;height:1em}
+.shadow-emoji .polozka-obrazek{filter:brightness(0);opacity:.85}

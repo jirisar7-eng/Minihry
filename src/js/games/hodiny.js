@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Hodiny (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Hodiny (modul, skládá scripts/build.js). */
 /* ================= Fáze 5b: čas, slova, den a třídění (0.8) =================
    Hodiny kreslí kód jako SVG, ručičky se počítají z času (malá
    ručička se mezi hodinami posouvá přesně o polovinu), takže

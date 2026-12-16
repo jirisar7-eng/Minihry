@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Ťukni a najdi (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Ťukni a najdi (modul, skládá scripts/build.js). */
 /* ================= 1) Ťukni a najdi (variace) ================= */
 function gameTukni(){
   /* položka: [emoji, cs 4. pád, cs popisek, sk 4. pád, sk popisek] */

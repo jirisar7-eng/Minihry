@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — PIN: hash, sůl, platnost záznamu (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — PIN: hash, sůl, platnost záznamu (modul, skládá scripts/build.js). */
 function sha256Fallback(ascii){
   function rr(v,a){ return (v>>>a)|(v<<(32-a)); }
   var maxWord=Math.pow(2,32), result="";
@@ -54,7 +54,7 @@ function sha256Fallback(ascii){
   return result;
 }
 /* Starý záznam (do 0.11.2): jeden SHA-256(sůl+":"+PIN).
-   Nový záznam (0.12.0, v:2): PBKDF2-HMAC-SHA256, 100 000 iterací,
+   Nový záznam (0.13.0, v:2): PBKDF2-HMAC-SHA256, 100 000 iterací,
    sůl 16 B. Starý záznam se po prvním správném zadání PINu sám
    přepíše na nový (migrace v pin-ui.js); špatný PIN nic nemění.
    Bez crypto.subtle (např. otevření ze souboru) počítá PBKDF2

@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra První písmena (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra První písmena (modul, skládá scripts/build.js). */
 /* ================= 6) První písmena (variace) ================= */
 function gamePismena(){
   var WORDS = {

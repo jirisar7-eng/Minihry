@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — předčítání (speechSynthesis) (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — předčítání (speechSynthesis) (modul, skládá scripts/build.js). */
 function speak(text){
   if(!settings.sound || !text) return false;
   try{

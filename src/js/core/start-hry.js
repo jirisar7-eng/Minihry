@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — spuštění hry a reakce na jinou záložku (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — spuštění hry a reakce na jinou záložku (modul, skládá scripts/build.js). */
 function startGame(id,varId){
   var game=catalogGame(id);
   /* Rodičovský přepínač je vynucený tady, ne jen schovaná karta:

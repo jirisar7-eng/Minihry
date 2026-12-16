@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — záloha: export, obnova a ovládání (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — záloha: export, obnova a ovládání (modul, skládá scripts/build.js). */
 function makeBackup(){
   var cleanSettings={};
   Object.keys(SETTINGS_DEFAULTS).forEach(function(k){
@@ -48,7 +48,7 @@ function backupDateText(iso){
       lang==="sk" ? "sk-SK" : "cs-CZ");
   }catch(e){ return iso; }
 }
-/* Bezpečná obnova (0.12.0): snapshot původních klíčů, zápis bez
+/* Bezpečná obnova (0.13.0): snapshot původních klíčů, zápis bez
    polykání chyb, zpětné čtení (read-back) a při jakémkoli selhání
    rollback na původní hodnoty. Teprve po ověřeném zápisu se mění
    stav v paměti a hlásí úspěch; při selhání poctivá hláška.

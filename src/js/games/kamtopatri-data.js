@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — data hry Kam to patří? (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — data hry Kam to patří? (modul, skládá scripts/build.js). */
 /* ---------- Kam to patří? třídění odpadu a věcí ---------- */
 /* Místo: emoji, barva, název CZ/SK, kam (4. pád) CZ/SK, důvod CZ/SK.
    Věc: emoji, název CZ/SK, index místa, vysvětlení CZ/SK (nebo null,

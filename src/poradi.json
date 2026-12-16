@@ -9,7 +9,8 @@
     "styles/pristupnost-a-faze.css",
     "styles/hry-faze5c.css",
     "styles/hry-0-11.css",
-    "styles/layout-kompaktni.css"
+    "styles/layout-kompaktni.css",
+    "styles/polozky.css"
   ],
   "html": [
     "html/hlava.html",
@@ -23,6 +24,10 @@
     "js/i18n/cs.js",
     "js/i18n/sk.js",
     "js/data/obrazky.js",
+    "js/data/polozky-mapa-1.js",
+    "js/data/polozky-mapa-2.js",
+    "js/data/polozky-mapa-3.js",
+    "js/data/polozky.js",
     "js/katalog/zaklad.js",
     "js/katalog/tukni.js",
     "js/katalog/pexeso.js",

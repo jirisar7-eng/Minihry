@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Vytvoř si obrázek (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Vytvoř si obrázek (modul, skládá scripts/build.js). */
 /* ---------- Vytvoř si obrázek: nálepky na pozadí ---------- */
 var STICKER_LABELS={
   "🌻":["Slunečnice","Slnečnica"],"🌷":["Tulipán","Tulipán"],

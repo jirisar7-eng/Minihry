@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — zvuk: WebAudio syntéza (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — zvuk: WebAudio syntéza (modul, skládá scripts/build.js). */
 /* ================= Fáze 5a: zvukové hry (0.7) =================
    Zvuk se syntetizuje lokálně přes WebAudio, žádné externí soubory,
    žádný mikrofon. Hlasitost je klidná: obálka každého tónu má vrchol

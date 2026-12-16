@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Nakresli si svět (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Nakresli si svět (modul, skládá scripts/build.js). */
 /* ---------- Nakresli si svět: čisté plátno ---------- */
 var DRAW_BG={ZAHRADA:"#F2F9EC",LES:"#EDF6EE",OBLOHA:"#EEF6FD",
              DOMOV:"#FFF6EC",ZVIRATA:"#FFF9EE",RYBNIK:"#EAF5FA",

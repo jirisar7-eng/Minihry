@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — rodičovská část: přepínače a pokrok (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — rodičovská část: přepínače a pokrok (modul, skládá scripts/build.js). */
 function renderParent(){
   renderSettings();
   renderCreations();

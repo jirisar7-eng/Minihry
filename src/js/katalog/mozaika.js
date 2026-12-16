@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — katalog hry mozaika (variace + kategorie) (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — katalog hry mozaika (variace + kategorie) (modul, skládá scripts/build.js). */
 VARIATION_RECORDS.mozaika = [
     V("KVET","🌷","Květina","Kvet"),
     V("SLUNCE","☀️","Slunce","Slnko"),

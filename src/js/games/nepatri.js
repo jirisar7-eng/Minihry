@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Kdo sem nepatří? (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Kdo sem nepatří? (modul, skládá scripts/build.js). */
 function makeOddRound(varId,level){
   var pool=ODD_SETS[varId]||ODD_SETS.ZVIRATA;
   var fit=pool.filter(function(g){ return g.level<=level; });

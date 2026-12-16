@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — obrázky karet a omalovánek (soubory v assets/) (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — obrázky karet a omalovánek (soubory v assets/) (modul, skládá scripts/build.js). */
 /* Obrázky nových karet a puzzle variací (převzaté ze Sama) */
 var IMG = {
   hodiny:"assets/hra-hodiny.webp",

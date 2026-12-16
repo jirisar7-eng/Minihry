@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Pexeso (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Pexeso (modul, skládá scripts/build.js). */
 /* ================= 2) Pexeso (variace) ================= */
 function gamePexeso(){
   var SETS = {

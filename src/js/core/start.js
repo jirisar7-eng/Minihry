@@ -1,6 +1,7 @@
-/* Samovy minihry 0.12.0 — start aplikace, parametry adresy, PWA registrace (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — start aplikace, parametry adresy, PWA registrace (modul, skládá scripts/build.js). */
 applyLang();
 show("home");
+spustNahraduPolozek();
 /* Náhledy přes adresu: index.html?hra=puzzle, ?lang=sk, ?vek=2-4, ?rodice=1 */
 try{
   var params=new URLSearchParams(location.search);

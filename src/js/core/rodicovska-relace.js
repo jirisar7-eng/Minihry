@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — rodičovská relace a uložení PINu (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — rodičovská relace a uložení PINu (modul, skládá scripts/build.js). */
 var parentAuthed=false;
 var parentAuthHash=null;
 var parentAuthAt=0;

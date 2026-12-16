@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — nastavení: zvuk, přístupnost, adaptace (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — nastavení: zvuk, přístupnost, adaptace (modul, skládá scripts/build.js). */
 /* ================= Nastavení: zvuk, přístupnost, adaptace =================
    Výchozí stav je klidný: zvuk zapnutý (reproduktor u zadání funguje
    hned), ale nic se samo nepřečte — automatické čtení zapíná rodič.

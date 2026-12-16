@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Kam to patří? (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Kam to patří? (modul, skládá scripts/build.js). */
 function makeSortRound(varId,count,used){
   var set=SORT_SETS[varId]||SORT_SETS.ODPAD;
   var pool=set.items.filter(function(it){

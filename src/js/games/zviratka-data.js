@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — data hry Naše zvířátka (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — data hry Naše zvířátka (modul, skládá scripts/build.js). */
 WORLD_SETS.zviratka = {
 FARMA:[
  WQ("🐮","Kdo dává mléko?","Kto dáva mlieko?",

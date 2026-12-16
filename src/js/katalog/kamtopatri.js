@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — katalog hry kamtopatri (variace + kategorie) (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — katalog hry kamtopatri (variace + kategorie) (modul, skládá scripts/build.js). */
 VARIATION_RECORDS.kamtopatri = [
     V("ODPAD","♻️","Třídíme odpad","Triedime odpad"),
     V("KUCHYN","🍽️","V kuchyni","V kuchyni"),

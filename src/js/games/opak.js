@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Najdi opak (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Najdi opak (modul, skládá scripts/build.js). */
 /* ---------- Najdi opak: dvojice slov s obrázky ---------- */
 /* Variace = jedna dvojice opačných slov; příklady [emoji, strana]
    ukazují obě strany. Zadání vždy říká slovo, odpověď je jeho opak. */

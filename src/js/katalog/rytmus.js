@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — katalog hry rytmus (variace + kategorie) (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — katalog hry rytmus (variace + kategorie) (modul, skládá scripts/build.js). */
 VARIATION_RECORDS.rytmus = [
     V("BUBEN-ZVONEK","🥁","Buben a zvonek","Bubon a zvonček"),
     V("DVA-TONY","🎵","Dva tóny","Dva tóny"),

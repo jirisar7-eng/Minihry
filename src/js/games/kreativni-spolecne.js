@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — společné pro kreativní hry (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — společné pro kreativní hry (modul, skládá scripts/build.js). */
 /* ================= Fáze 4: kreativita a svět (0.6) =================
    Kreativita: Nakresli si svět (čisté plátno), Vytvoř si obrázek
    (nálepky na pozadí), Barevná mozaika (podle vzoru i volně).

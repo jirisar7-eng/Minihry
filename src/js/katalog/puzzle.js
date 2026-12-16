@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — katalog hry puzzle (variace + kategorie) (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — katalog hry puzzle (variace + kategorie) (modul, skládá scripts/build.js). */
 VARIATION_RECORDS.puzzle = [
     V("SAM-NA-CESTE","🐶","Sam na cestě","Sam na ceste"),
     V("SAM-SPI","🌙","Sam spí","Sam spí"),

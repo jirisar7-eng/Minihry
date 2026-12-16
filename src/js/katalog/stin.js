@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — katalog hry stin (variace + kategorie) (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — katalog hry stin (variace + kategorie) (modul, skládá scripts/build.js). */
 VARIATION_RECORDS.stin = [
     V("ZVIRATA","🐶","Zvířata","Zvieratá"),
     V("DOPRAVA","🚗","Doprava","Doprava"),

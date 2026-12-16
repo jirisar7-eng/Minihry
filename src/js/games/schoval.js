@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — hra Kdepak se schoval? (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — hra Kdepak se schoval? (modul, skládá scripts/build.js). */
 /* ---------- Kdepak se schoval? ---------- */
 /* Scénová variace hledání: pojmenovaný obrázek v přehledné scéně
    (3×3, pro nejmenší a „méně objektů“ 2×3). Cíl je ve scéně

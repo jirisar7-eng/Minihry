@@ -1,4 +1,4 @@
-/* Samovy minihry 0.12.0 — data hry Skládání slov (modul, skládá scripts/build.js). */
+/* Samovy minihry 0.13.0 — data hry Skládání slov (modul, skládá scripts/build.js). */
 /* ---------- Skládání slov: písmena a slabiky ťukáním ---------- */
 /* Slovo: [emoji, slovo CZ, slovo SK, slabiky CZ, slabiky SK].
    Slabiky se v každém jazyce skládají přesně na dané slovo. */
