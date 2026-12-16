@@ -3,21 +3,21 @@
 function gamePocitej(){
   /* sada: [emoji, cs popisek, sk popisek] */
   var SETS = {
-    OVOCE:[["🍎","jablíčka","jablká"],["🍌","banány","banány"],["🍓","jahody","jahody"],["🍐","hrušky","hrušky"],["🍇","hrozny","hrozno"],["🍊","pomeranče","pomaranče"]],
+    OVOCE:[["🍎","jablíčka","jablká"],["🍌","banány","banány"],["🍓","jahody","jahody"],["🍐","hrušky","hrušky"],["🫝","třešně","čerešne"],["🍊","pomeranče","pomaranče"]],
     ZVIRATA:[["🐶","pejsci","psíky"],["🐱","kočičky","mačičky"],["🐰","králíčci","králiky"],["🦋","motýli","motýle"],["🐷","prasátka","prasiatka"],["🦉","sovy","sovy"]],
-    PRIRODA:[["🌻","květiny","kvety"],["🌳","stromy","stromy"],["🍄","houby","huby"],["🌷","tulipány","tulipány"],["🍂","listy","lístie"],["🌲","borovice","borovice"]],
+    PRIRODA:[["🌻","květiny","kvety"],["🌳","stromy","stromy"],["🍄","houby","huby"],["🌷","tulipány","tulipány"],["🍂","listy","listy"],["🌲","borovice","borovice"]],
     HRACKY:[["⚽","míče","lopty"],["🎈","balónky","balóniky"],["🧸","medvídci","medvedíky"],["🪁","draci","šarkany"],["🎲","kostky","kocky"],["🧩","puzzle","puzzle"]],
     DOPRAVA:[["🚗","auta","autá"],["🚌","autobusy","autobusy"],["🚲","kola","bicykle"],["🚂","vláčky","vláčiky"],["✈️","letadla","lietadlá"],["⛵","plachetnice","plachetnice"]],
     TVARY:[["⭐","hvězdičky","hviezdičky"],["❤️","srdíčka","srdiečka"],["🔵","kolečka","kolieska"],["🟨","čtverečky","štvorčeky"],
            ["🔺","trojúhelníky","trojuholníky"],["🟣","fialová kolečka","fialové kolieska"]],
     ZELENINA:[["🥕","mrkve","mrkvy"],["🍅","rajčata","paradajky"],["🥒","okurky","uhorky"],
               ["🌽","kukuřice","kukurice"],["🥦","brokolice","brokolice"],["🧅","cibule","cibule"]],
-    OBLECENI:[["🧦","ponožky","ponožky"],["🧢","čepice","čiapky"],["🧤","rukavice","rukavice"],
+    OBLECENI:[["🧦","páry ponožek","páry ponožiek"],["🧢","čepice","čiapky"],["🧤","páry rukavic","páry rukavíc"],
               ["👟","boty","topánky"],["👕","trička","tričká"],["🧣","šály","šály"]],
     HUDBA:[["🎹","klavíry","klavíry"],["🥁","bubny","bubny"],["🎺","trumpety","trúbky"],
            ["🎸","kytary","gitary"],["🔔","zvonky","zvončeky"],["🎻","housle","husle"]],
-    POCASI:[["🌧️","kapky deště","kvapky dažďa"],["❄️","sněhové vločky","snehové vločky"],
-            ["☁️","mraky","oblaky"],["⭐","hvězdy","hviezdy"],["🌈","duhy","dúhy"],["🍂","listy","lístie"]]
+    POCASI:[["💧","kapky vody","kvapky vody"],["❄️","sněhové vločky","snehové vločky"],
+            ["☁️","mraky","oblaky"],["⭐","hvězdy","hviezdy"],["🌈","duhy","dúhy"],["🍂","listy","listy"]]
   };
   var sets=SETS[currentVariation]||SETS.OVOCE;
   var range = age==="2-4" ? [1,3] : (age==="4-6" ? [2,6] : [4,10]);

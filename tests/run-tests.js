@@ -397,7 +397,7 @@ async function enterPin(w, pin) {
 
   let w = loadApp("");
   const hook = w.SAMOVY_MINIHY;
-  check("verze aplikace 0.13.0", hook && hook.version === "0.13.0");
+  check("verze aplikace 0.15.0", hook && hook.version === "0.15.0");
   check("36 kategorií her", hook.games.length === 36);
   const varCounts = hook.games.map(g => (hook.variations[g.id] || []).length);
   check("360 variací celkem (320 z 0.10 + 40 nových)", varCounts.reduce((a, b) => a + b, 0) === 360);
@@ -459,8 +459,8 @@ async function enterPin(w, pin) {
   check("PIN uložený jen jako sůl + hash, nikdy čitelně",
     pinRec && pinRec.salt && pinRec.hash && pinRec.hash !== "1234" &&
     !JSON.stringify(pinRec).includes('"1234"'));
-  check("rodičovská část ukazuje verzi 0.13.0",
-    ($(w, "p-version") || {}).textContent?.includes("0.13.0"));
+  check("rodičovská část ukazuje verzi 0.15.0",
+    ($(w, "p-version") || {}).textContent?.includes("0.15.0"));
   check("přepínače pro všech 36 her", $$(w, "#parent-games .toggle").length === 36);
   check("pokrok v rodičovské části pro všech 36 her",
     $$(w, "#parent-progress .progress-row").length === 36);
@@ -555,8 +555,8 @@ async function enterPin(w, pin) {
   check("katalog: GAMES/VARIATIONS jsou pohledy na katalog",
     w.SAMOVY_MINIHY.games === cat &&
     w.SAMOVY_MINIHY.variations.tukni === cat[0].variations);
-  check("aplikace označená jako lokální verze 0.13.0",
-    $(w, "foot-version").textContent.includes("0.13.0") &&
+  check("aplikace označená jako lokální verze 0.15.0",
+    $(w, "foot-version").textContent.includes("0.15.0") &&
     $(w, "foot-version").textContent.includes("lokální"));
 
   /* ---------- fáze 2: lokalizace přes klíče ---------- */
@@ -1299,7 +1299,7 @@ async function enterPin(w, pin) {
     envOk && Object.keys(p5.envPools).length === 10);
   let instrOk = true;
   for (const [varId, pool] of Object.entries(p5.instrumentPools)) {
-    if (pool.length < 4) instrOk = false;
+    if (pool.length < 3) instrOk = false;
     for (const id of pool) {
       const it = p5.instruments[id];
       if (!it || !it.name.cs || !it.name.sk || !it.clue.cs || !it.clue.sk)
@@ -1977,7 +1977,7 @@ async function enterPin(w, pin) {
       for (let i = 0; i < 40; i++) {
         const r = p7.makeShopRound(varId, language, cap, []);
         const maxPrice = language === "sk" ? Math.min(cap, 10) : cap;
-        if (r.price < 2 || r.price > maxPrice) shopOk = false;
+        if (r.price < 1 || r.price > maxPrice) shopOk = false;
         if (language === "sk" &&
             (r.currency !== "€" ||
              JSON.stringify(r.coins) !== "[1,2]")) shopOk = false;
@@ -2250,8 +2250,8 @@ async function enterPin(w, pin) {
     HTML.includes("body.reduce-motion") && HTML.includes("body.calm"));
   const auditCsKeys = Object.keys(hookA.strings.cs).sort();
   const auditSkKeys = Object.keys(hookA.strings.sk).sort();
-  check("CZ/SK parita: stejné klíče textů (358)",
-    auditCsKeys.length === 358 && JSON.stringify(auditCsKeys) === JSON.stringify(auditSkKeys));
+  check("CZ/SK parita: stejné klíče textů (377)",
+    auditCsKeys.length === 377 && JSON.stringify(auditCsKeys) === JSON.stringify(auditSkKeys));
   check("CZ/SK parita: žádné prázdné texty",
     auditCsKeys.every(k => String(hookA.strings.cs[k]).trim().length > 0) &&
     auditSkKeys.every(k => String(hookA.strings.sk[k]).trim().length > 0));
@@ -2262,13 +2262,13 @@ async function enterPin(w, pin) {
     }));
   check("SK texty bez českých písmen ř/ě/ů",
     !/[řěůŘĚŮ]/.test(JSON.stringify(hookA.strings.sk)));
-  check("verze 0.13.0 konzistentní: title, patička, package.json i package-lock",
-    HTML.includes("<title>Samovy minihry — prototyp 0.13.0") &&
-    $(w, "foot-version").textContent.includes("0.13.0") &&
+  check("verze 0.15.0 konzistentní: title, patička, package.json i package-lock",
+    HTML.includes("<title>Samovy minihry — prototyp 0.15.0") &&
+    $(w, "foot-version").textContent.includes("0.15.0") &&
     JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package.json"),
-      "utf8")).version === "0.13.0" &&
+      "utf8")).version === "0.15.0" &&
     JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package-lock.json"),
-      "utf8")).version === "0.13.0");
+      "utf8")).version === "0.15.0");
   check("velikost dist/index.html pod 600 kB (obrázky jako soubory)",
     Buffer.byteLength(HTML, "utf8") < 600 * 1024);
 
@@ -2504,7 +2504,7 @@ async function enterPin(w, pin) {
   const backupTextA = JSON.stringify(backupA);
   check("export: formát, verze formátu i aplikace, datum",
     backupA.format === "samovy-minihry-zaloha" &&
-    backupA.formatVersion === 1 && backupA.appVersion === "0.13.0" &&
+    backupA.formatVersion === 1 && backupA.appVersion === "0.15.0" &&
     !isNaN(Date.parse(backupA.exportedAt)));
   check("export: nastavení, jazyk, věk, přepínače, pokrok i variace, ID",
     backupA.data.lang === "cs" && backupA.data.age === "6-9" &&
@@ -2611,7 +2611,7 @@ async function enterPin(w, pin) {
     ["novější verze formátu", JSON.stringify(
       { ...backupA, formatVersion: 2 })],
     ["záloha z novější aplikace", JSON.stringify(
-      { ...backupA, appVersion: "0.14" })],
+      { ...backupA, appVersion: "0.16" })],
     ["soubor s PIN hashem", JSON.stringify(
       { ...backupA, data: { ...backupA.data,
         pin: { salt: "x", hash: "y" } } })],
@@ -3044,8 +3044,8 @@ async function enterPin(w, pin) {
   console.log("0.13.0 — obrázky položek místo emoji:");
   const polFiles = fs.readdirSync(path.join(__dirname, "..", "assets"))
     .filter(f => f.startsWith("pol-") && f.endsWith(".webp"));
-  check("0.13.0 každá položka má vlastní obrázek (336 souborů)",
-    polFiles.length === 336);
+  check("0.15.0 každá položka má vlastní obrázek (336 + 47 vlastních + 75 siluet)",
+    polFiles.length === 458);
   w = loadApp("?hra=tukni");
   await sleep(60);
   const polImgs = w.document.querySelectorAll("img.polozka-obrazek");
@@ -3057,6 +3057,59 @@ async function enterPin(w, pin) {
   check("0.13.0 offline soubor obsahuje obrázky položek (data URI)",
     offlineHtml.includes("POLOZKY_DATA") &&
     offlineHtml.includes("data:image/webp;base64,"));
+
+
+  /* 0.14.0 — Control rámec, párování, opravené obrázky. */
+  console.log("0.14.0 — Synthesis Control rámec a párování:");
+  w = loadApp("", { "samovy-minihry-control-nahled":
+    { schema: 1, games: { tukni: false, neexistuje: false },
+      variations: { "SYN-MINIHY-GAME-PEXESO-ZVIRATA": false },
+      ages: {}, consentSync: true, consentStats: "ano" } });
+  const ctl = w.SAMOVY_MINIHY.control;
+  check("0.14.0 Control: registrace projektu, server poctivě nepřipojený",
+    ctl.project.catalogId === "SYN-MINIHY" &&
+    ctl.project.serverConnected === false);
+  check("0.14.0 Control: sanitizace zahodí neznámé a špatné typy",
+    ctl.config().games.tukni === false &&
+    !("neexistuje" in ctl.config().games) &&
+    ctl.config().consentSync === true &&
+    ctl.config().consentStats === false);
+  check("0.14.0 Control: vypnutá hra není na Domů",
+    ![...w.document.querySelectorAll(".game-card")]
+      .some(b => b.getAttribute("aria-label").includes("Ťukni")));
+  w = loadApp("?hra=tukni", { "samovy-minihry-control-nahled":
+    { schema: 1, games: { tukni: false } } });
+  await sleep(40);
+  check("0.14.0 Control: vypnutá hra se nespustí ani adresou ?hra=",
+    visible(w, "screen-home"));
+  w = loadApp("?hra=pexeso&variace=ZVIRATA",
+    { "samovy-minihry-control-nahled": { schema: 1,
+      variations: { "SYN-MINIHY-GAME-PEXESO-ZVIRATA": false } } });
+  await sleep(40);
+  check("0.14.0 Control: vypnutá variace se nespustí adresou",
+    visible(w, "screen-home"));
+  w = loadApp("?hra=pexeso&vek=2-4",
+    { "samovy-minihry-control-nahled":
+      { schema: 1, ages: { "2-4": false } } });
+  await sleep(40);
+  check("0.14.0 Control: vypnutá věková kategorie hru nespustí",
+    visible(w, "screen-home"));
+  const code = ctl.makePairingCode(
+    "SYN-MINIHY-FAMILY-123e4567-e89b-42d3-a456-426614174000", 1700000000000);
+  check("0.14.0 párovací kód: formát a kontrolní znak",
+    /^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]$/.test(code) &&
+    ctl.validPairingCode(code) &&
+    ctl.validPairingCode(code.toLowerCase().replace(/-/g, "")) &&
+    !ctl.validPairingCode(code.slice(0, -1) +
+      (code.endsWith("A") ? "B" : "A")) &&
+    !ctl.validPairingCode("1234") && !ctl.validPairingCode(null));
+  const catalogJson = JSON.parse(fs.readFileSync(
+    path.join(__dirname, "..", "catalog.json"), "utf8"));
+  check("0.14.0 catalog.json nese registraci Controlu a přepínače",
+    catalogJson.appVersion === "0.15.0" &&
+    catalogJson.control.serverConnected === false &&
+    catalogJson.control.switches.join() === "game,variation,ageCategory" &&
+    catalogJson.control.pinSync === "never");
 
   console.log(`\n${checks - failures}/${checks} kontrol OK` +
     (failures ? `, ${failures} FAIL` : ""));

@@ -19,6 +19,23 @@ function gameVzory(){
     if(set.kind==="size") return '<span style="font-size:'+(item.big?"64px":"34px")+'">'+item.e+"</span>";
     return item;
   }
+  var COLOR_NAMES={"#D96A4E":{cs:"červená",sk:"červená"},
+    "#3E7FB8":{cs:"modrá",sk:"modrá"},"#E9A820":{cs:"žlutá",sk:"žltá"},
+    "#1F7A68":{cs:"zelená",sk:"zelená"},"#7A6FC2":{cs:"fialová",sk:"fialová"},
+    "#E58BB1":{cs:"růžová",sk:"ružová"}};
+  var SHAPE_NAMES={"●":{cs:"kolečko",sk:"koliesko"},
+    "▲":{cs:"trojúhelník",sk:"trojuholník"},"■":{cs:"čtverec",sk:"štvorec"},
+    "★":{cs:"hvězdička",sk:"hviezdička"},"♥":{cs:"srdíčko",sk:"srdiečko"}};
+  function itemLabel(set,item){
+    if(set.kind==="color")
+      return (COLOR_NAMES[item]||{cs:item,sk:item})[lang];
+    if(set.kind==="shape")
+      return (SHAPE_NAMES[item[0]]||{cs:item[0],sk:item[0]})[lang];
+    if(set.kind==="size")
+      return (item.big?(lang==="sk"?"veľký ":"velký ")
+                      :(lang==="sk"?"malý ":"malý "))+item.e;
+    return String(item);
+  }
   function itemKey(set,item){
     if(set.kind==="shape") return item[0];
     if(set.kind==="size") return item.e+(item.big?"-big":"-small");
@@ -80,7 +97,8 @@ function gameVzory(){
       if(opts.every(function(o){return itemKey(set,o)!==itemKey(set,cand);})) opts.push(cand);
     }
     renderChoices(opts.map(function(o){
-      return {html:itemHtml(set,o),label:t("vzoryTask"),correct:itemKey(set,o)===itemKey(set,answer)};
+      return {html:itemHtml(set,o),label:itemLabel(set,o),
+        correct:itemKey(set,o)===itemKey(set,answer)};
     }),function(){ round++; next(); });
     var row2=document.createElement("div"); row2.className="pattern-row";
     seqIdx.forEach(function(idx){

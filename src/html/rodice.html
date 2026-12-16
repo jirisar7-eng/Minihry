@@ -121,6 +121,30 @@
     </div>
 
     <div class="parent-card">
+      <h3 id="p-control-title">Synthesis Control</h3>
+      <p class="muted" id="p-control-text"></p>
+      <div class="progress-row"><span id="control-project-label"></span><span class="progress-count" id="control-project"></span></div>
+      <p class="muted" id="control-state"></p>
+      <p class="muted" id="control-switches"></p>
+      <div class="toggle-row"><span id="control-consent-sync-label"></span><button class="toggle" type="button" id="control-consent-sync"></button></div>
+      <div class="toggle-row"><span id="control-consent-stats-label"></span><button class="toggle" type="button" id="control-consent-stats"></button></div>
+      <h3 id="p-pairing-title">Párování zařízení</h3>
+      <p class="muted" id="p-pairing-text"></p>
+      <div class="progress-row"><span id="pairing-code-label"></span><span class="progress-count" id="pairing-code">—</span></div>
+      <p class="muted" id="pairing-state"></p>
+      <div class="parent-actions">
+        <button class="btn secondary" type="button" id="pairing-create"></button>
+      </div>
+      <div class="parent-actions">
+        <input id="pairing-input" type="text" autocomplete="off" autocapitalize="characters" maxlength="11" aria-label="Párovací kód">
+        <button class="btn secondary" type="button" id="pairing-check"></button>
+      </div>
+      <div class="parent-actions">
+        <button class="btn secondary hidden" type="button" id="pwa-install"></button>
+      </div>
+    </div>
+
+    <div class="parent-card">
       <h3 id="p-about-title">O aplikaci</h3>
       <p id="p-about-text"></p>
       <p class="muted" id="p-privacy-text"></p>

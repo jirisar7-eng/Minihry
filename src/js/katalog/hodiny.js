@@ -2,11 +2,11 @@
 VARIATION_RECORDS.hodiny = [
     V("CELE","🕐","Celé hodiny","Celé hodiny"),
     V("PUL","🕜","Půlhodiny","Polhodiny"),
-    V("CELE-PUL","🕒","Celé a půl","Celé a pol"),
+    V("CELE-PUL","🕧","Celé a půl","Celé a pol"),
     V("DOPOLEDNE","🌅","Dopoledne","Dopoludnie"),
     V("ODPOLEDNE","🌤️","Odpoledne","Popoludnie"),
     V("VYZVA","⭐","Velká výzva","Veľká výzva"),
-    V("RANO","🌅","Ranní hodiny","Ranné hodiny",true),
+    V("RANO","🌄","Ranní hodiny","Ranné hodiny",true),
     V("POLEDNE","☀️","Kolem poledne","Okolo poludnia",true),
     V("VECER","🌇","Večerní hodiny","Večerné hodiny",true),
     V("CTVRTHODINY","🕒","Čtvrthodiny","Štvrťhodiny",true)

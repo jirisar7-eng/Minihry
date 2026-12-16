@@ -11,7 +11,7 @@
 var SHAPE_NAMES={
   circle:{cs:"Kolečko",sk:"Koliesko"},square:{cs:"Čtverec",sk:"Štvorec"},
   triangle:{cs:"Trojúhelník",sk:"Trojuholník"},rect:{cs:"Obdélník",sk:"Obdĺžnik"},
-  oval:{cs:"Oválný tvar",sk:"Oválny tvar"},star:{cs:"Hvězdička",sk:"Hviezdička"},
+  oval:{cs:"Ovál",sk:"Ovál"},star:{cs:"Hvězdička",sk:"Hviezdička"},
   heart:{cs:"Srdíčko",sk:"Srdiečko"},diamond:{cs:"Kosočtverec",sk:"Kosoštvorec"}
 };
 var SHAPE_COLORS={

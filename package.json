@@ -9,7 +9,8 @@
     "build": "node scripts/build.js",
     "catalog": "node scripts/build.js && node scripts/generate-catalog.js",
     "test": "node scripts/build.js && node tests/run-tests.js",
-    "test:etapa": "node scripts/build.js && node tests/etapa-katalog.js && node tests/etapa-zaloha-pin.js && node tests/etapa-lokalizace-pristupnost.js"
+    "test:etapa": "node scripts/build.js && node tests/etapa-katalog.js && node tests/etapa-zaloha-pin.js && node tests/etapa-lokalizace-pristupnost.js",
+    "verify:release": "node scripts/overeni-vydani.js"
   },
-  "version": "0.13.0"
+  "version": "0.15.0"
 }

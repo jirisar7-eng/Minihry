@@ -24,18 +24,20 @@ function gamePismena(){
            sk:[["🎒","RUKSAK"],["📚","KNIHA"],["✏️","CERUZKA"],["📏","PRAVÍTKO"],["🎨","FARBY"],["🧮","POČÍTADLO"],["📓","ZOŠIT"],["🖍️","PASTELKA"]]}
   };
   var pool=(WORDS[currentVariation]||WORDS.ZVIRATA)[lang];
-  var letters="ABCDEFGHIJKLMNOPRSTUVZ";
+  var letters=("ABCDEFGHIJKLMNOPRSTUVZ"+
+    (lang==="sk"?"ÁÄČĎÉÍĽĹŇÓÔŔŠŤÚÝŽ":"ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ"))
+    .split("").concat(["CH"]);
   var queue=sample(pool,5);
   var round=0,total=queue.length;
   function next(){
     if(round>=total){ finish(t("donePismena")); return; }
     setDots(round,total); feedback("");
     var item=queue[round];
-    var first=item[1].charAt(0);
+    var first=item[1].indexOf("CH")===0?"CH":item[1].charAt(0);
     setTask(t("pismenaTask"));
     var opts=[first];
     while(opts.length<optionCount()){
-      var l=letters.charAt(Math.floor(Math.random()*letters.length));
+      var l=pick(letters);
       if(opts.indexOf(l)===-1) opts.push(l);
     }
     renderChoices(opts.map(function(l){
@@ -43,7 +45,7 @@ function gamePismena(){
     }),function(){ round++; next(); },"letter");
     var choicesEl=$("game-body").firstChild;
     var pic=document.createElement("div"); pic.className="big-picture";
-    pic.innerHTML='<div class="emoji">'+item[0]+'</div><div class="word">_'+item[1].slice(1)+"</div>";
+    pic.innerHTML='<div class="emoji">'+item[0]+'</div><div class="word">_'+item[1].slice(first.length)+"</div>";
     $("game-body").insertBefore(pic,choicesEl);
   }
   next();

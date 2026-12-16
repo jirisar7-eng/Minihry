@@ -17,7 +17,7 @@ function gameTrideni(){
              ["🍓","Jahoda","Jahoda","a"],["🍇","Hrozny","Hrozno","a"],
              ["🥕","Mrkev","Mrkva","b"],["🍅","Rajče","Paradajka","b"],
              ["🥒","Okurka","Uhorka","b"],["🌽","Kukuřice","Kukurica","b"],
-             ["🍉","Meloun","Melón","a"],["🍒","Třešně","Čerešne","a"],
+             ["🍉","Meloun","Melón","a"],["🫝","Třešeň","Čerešňa","a"],
              ["🥦","Brokolice","Brokolica","b"],["🧅","Cibule","Cibuľa","b"]]},
     "PRIRODA-DOMOV":{
       baskets:[["a","Příroda","Príroda","🌻"],["b","Domov","Domov","🏠"]],
@@ -38,15 +38,15 @@ function gameTrideni(){
     "LETA-JEZDI":{
       baskets:[["a","Létá","Lieta","✈️"],["b","Jezdí","Jazdí","🚗"]],
       items:[["✈️","Letadlo","Lietadlo","a"],["🚁","Vrtulník","Vrtuľník","a"],
-             ["🎈","Balónek","Balónik","a"],["🦋","Motýl","Motýľ","a"],
+             ["🚀","Raketa","Raketa","a"],["🦋","Motýl","Motýľ","a"],
              ["🚗","Auto","Auto","b"],["🚌","Autobus","Autobus","b"],
              ["🚲","Kolo","Bicykel","b"],["🚂","Vláček","Vláčik","b"],
              ["🐝","Včelka","Včielka","a"],["🪁","Drak","Šarkan","a"],
              ["🚜","Traktor","Traktor","b"],["🛴","Koloběžka","Kolobežka","b"]]},
     "PTACI-RYBY":{
-      baskets:[["a","Ptáci","Vtáky","🐦"],["b","Žijí ve vodě","Žijú vo vode","🐟"]],
-      items:[["🦉","Sova","Sova","a"],["🦆","Kachna","Kačica","a"],
-             ["🐧","Tučňák","Tučniak","a"],["🦢","Labuť","Labuť","a"],
+      baskets:[["a","Ptáci","Vtáky","🐦"],["b","Ryby a mořská zvířata","Ryby a morské zvieratá","🐟"]],
+      items:[["🦉","Sova","Sova","a"],["🦤","Vrána","Vrana","a"],
+             ["🦉","Sýček","Kuvik","a"],["🐦","Vlaštovka","Lastovička","a"],
              ["🕊️","Holubice","Holubica","a"],["🐔","Slepice","Sliepka","a"],
              ["🐟","Ryba","Ryba","b"],["🐠","Tropická ryba","Tropická ryba","b"],
              ["🦈","Žralok","Žralok","b"],["🐡","Ryba s bodlinami","Ryba s bodlinami","b"],
@@ -57,7 +57,7 @@ function gameTrideni(){
              ["🥚","Vejce","Vajce","a"],["🍰","Dort","Torta","a"],
              ["🍎","Jablko","Jablko","a"],["🥕","Mrkev","Mrkva","a"],
              ["🥛","Mléko","Mlieko","b"],["🧃","Džus","Džús","b"],
-             ["🍵","Čaj","Čaj","b"],["☕","Kakao","Kakao","b"],
+             ["🍵","Čaj","Čaj","b"],["🧋","Kakao","Kakao","b"],
              ["💧","Voda","Voda","b"],["🥤","Limonáda","Limonáda","b"]]},
     "HUDBA-SPORT":{
       baskets:[["a","Hudební nástroje","Hudobné nástroje","🎵"],["b","Sport","Šport","⚽"]],
@@ -74,13 +74,13 @@ function gameTrideni(){
              ["🥣","Mísa","Misa","a"],["🍴","Vidlička","Vidlička","a"],
              ["🪥","Kartáček na zuby","Zubná kefka","b"],["🧼","Mýdlo","Mydlo","b"],
              ["🛁","Vana","Vaňa","b"],["🧴","Šampon","Šampón","b"],
-             ["🪣","Kbelík","Vedro","b"],["🧽","Houbička","Hubka","b"]]},
+             ["🪮","Hřeben","Hrebeň","b"],["🧼","Mýdlo na ruce","Mydlo na ruky","b"]]},
     "CERVENE-MODRE":{
       baskets:[["a","Červené","Červené","🔴"],["b","Modré","Modré","🔵"]],
       items:[["🔴","Červené kolečko","Červené koliesko","a"],["🍎","Jablko","Jablko","a"],
              ["🍓","Jahoda","Jahoda","a"],["🌹","Růže","Ruža","a"],
              ["🚗","Červené auto","Červené auto","a"],["❤️","Srdíčko","Srdiečko","a"],
-             ["🔵","Modré kolečko","Modré koliesko","b"],["🫐","Borůvky","Čučoriedky","b"],
+             ["🔵","Modré kolečko","Modré koliesko","b"],["🫜","Borůvka","Čučoriedka","b"],
              ["🐳","Velryba","Veľryba","b"],["👖","Modré kalhoty","Modré nohavice","b"],
              ["💧","Kapka vody","Kvapka vody","b"],["📘","Modrá kniha","Modrá kniha","b"]]}
   };

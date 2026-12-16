@@ -16,7 +16,7 @@ function renderVariationPicker(game){
   surprise.type="button"; surprise.className="var-card surprise";
   surprise.innerHTML='<span class="var-emoji">🎲</span><span>'+t("surprise")+"</span>";
   surprise.addEventListener("click",function(){
-    startGame(game.id, pick(VARIATIONS[game.id]).id);
+    startGame(game.id, pick(controlAllowedVariations(game.id)).id);
   });
   top.appendChild(surprise);
   body.appendChild(top);
@@ -47,12 +47,13 @@ function renderVariationPicker(game){
     });
     body.appendChild(grid);
   }
-  var known=VARIATIONS[game.id].filter(function(v){ return !v.isNew; });
-  var more=VARIATIONS[game.id].filter(function(v){ return v.isNew; });
+  var allowed=controlAllowedVariations(game.id);
+  var known=allowed.filter(function(v){ return !v.isNew; });
+  var more=allowed.filter(function(v){ return v.isNew; });
   if(more.length&&known.length){
     heading(t("varKnown")); gridFor(known);
     heading(t("varMore")); gridFor(more);
   }else{
-    gridFor(VARIATIONS[game.id]);
+    gridFor(allowed);
   }
 }

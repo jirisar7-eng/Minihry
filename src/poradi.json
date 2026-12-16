@@ -83,6 +83,8 @@
     "js/core/rodicovska-relace.js",
     "js/core/pin-ui.js",
     "js/core/rodice-sync.js",
+    "js/core/control-ramec.js",
+    "js/core/pwa-instalace.js",
     "js/core/zaloha-validace.js",
     "js/core/zaloha-export-obnova.js",
     "js/core/rodice.js",

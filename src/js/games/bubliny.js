@@ -30,7 +30,7 @@ var BUBLINY_SETS={
   TVARY:[["●","Kolečko","Koliesko","#3E7FB8"],["▲","Trojúhelník","Trojuholník","#D96A4E"],
     ["■","Čtverec","Štvorec","#1F7A68"],["★","Hvězdička","Hviezdička","#E9A820"],
     ["♥","Srdíčko","Srdiečko","#C23B4E"],["◆","Kosočtverec","Kosoštvorec","#7A6FC2"],
-    ["⬭","Oválný tvar","Oválny tvar","#E8873A"]]
+    ["⬭","Ovál","Ovál","#E8873A"]]
 };
 var BUBLINY_COLORS=[
   {c:"#D96A4E",cs:["červenou","Červená"],sk:["červenú","Červená"]},

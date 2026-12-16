@@ -83,7 +83,9 @@ function gameVelkymaly(){
         span.style.lineHeight="1.15";
         if(r.item.color) span.style.color=r.item.color;
         b.appendChild(span);
-        b.setAttribute("aria-label",r.item.label[lang]);
+        b.setAttribute("aria-label",(opt.value>=68
+          ?(lang==="sk"?"veľký ":"velký "):(lang==="sk"?"malý ":"malý "))
+          +r.item.label[lang]);
       }else{
         var group=document.createElement("span");
         group.className="compare-group";

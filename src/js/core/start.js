@@ -1,4 +1,6 @@
 /* Samovy minihry 0.13.0 — start aplikace, parametry adresy, PWA registrace (modul, skládá scripts/build.js). */
+bindControl();
+bindInstallPrompt();
 applyLang();
 show("home");
 spustNahraduPolozek();

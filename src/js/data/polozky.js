@@ -3,11 +3,49 @@
    (assets/pol-<kódy>.webp). Data her, ID, pokrok i zálohy se nemění;
    emoji zůstává v datech jako klíč položky a pro odečítač. UI symboly
    (✕, ★, 🔊…) a tvary/barvy, které jsou samotnou látkou, se nenahrazují. */
+/* Vlastní položky 0.15.0: emoji klíč -> soubor obrázku. Klíč je
+   jen vnitřní identifikátor v datech (dítě vidí obrázek, odečítač
+   popisek); používá se tam, kde emoji obrázek ukazoval jinou věc,
+   než říká popisek (audit obsahu O-03 až O-06). */
+var POLOZKY_VLASTNI = {
+  "🪵":"pol-zalud.webp","🪭":"pol-xylofon.webp",
+  "⭕":"pol-tamburina.webp","🩹":"pol-guma.webp",
+  "👑":"pol-celenka.webp","🪓":"pol-hrable.webp",
+  "🍮":"pol-jogurt.webp","🧂":"pol-lahev-voda.webp",
+  "🦤":"pol-vrana.webp","🐕":"pol-stene.webp",
+  "🐈":"pol-kote.webp","🐄":"pol-tele.webp",
+  "🐎":"pol-hribe.webp","🐏":"pol-jehne.webp",
+  "❤️":"pol-srdicko.webp","🔒":"pol-zamek.webp",
+  "⚪":"pol-snehova-koule.webp","🪯":"pol-konev.webp",
+  "🦩":"pol-mouka.webp","🦚":"pol-ryze.webp",
+  "🪽":"pol-testoviny.webp","🪩":"pol-leporelo.webp",
+  "🪪":"pol-omalovanky-kniha.webp","🪬":"pol-atlas.webp",
+  "🧇":"pol-kolac.webp","🧉":"pol-mineralka.webp",
+  "🧋":"pol-kakao.webp","🫀":"pol-komiks.webp",
+  "🫁":"pol-marmelada.webp","🫂":"pol-svacina-box.webp",
+  "🫃":"pol-plna-sklenice.webp","🫄":"pol-prazdna-sklenice.webp",
+  "🫅":"pol-kratka-tuzka.webp","🫆":"pol-dlouha-tuzka.webp",
+  "🫎":"pol-zabi-vajicka.webp","🫏":"pol-pulec.webp",
+  "🫒":"pol-seminko.webp","🫓":"pol-semenacek.webp",
+  "🫔":"pol-ozdoby.webp","🫕":"pol-jahodovy-kvet.webp",
+  "🫘":"pol-otevrena-kniha.webp","🫚":"pol-zavrena-kniha.webp",
+  "🫜":"pol-boruvka.webp","🫝":"pol-tresen.webp",
+  "🫞":"pol-granule.webp","🫟":"pol-seno.webp",
+  "⬭":"pol-oval.webp"
+};
 var POLOZKY = {};
 [POLOZKY_EMOJI_1, POLOZKY_EMOJI_2, POLOZKY_EMOJI_3].forEach(function(s){
   s.split(" ").forEach(function(e){ if(e) POLOZKY[e] = 1; });
 });
+Object.keys(POLOZKY_VLASTNI).forEach(function(e){ POLOZKY[e] = 1; });
 function polozkaSoubor(emoji){
+  var vlastni = POLOZKY_VLASTNI[emoji] ||
+    POLOZKY_VLASTNI[emoji.replace("\uFE0F","")];
+  if (vlastni){
+    if (typeof POLOZKY_DATA !== "undefined" && POLOZKY_DATA[vlastni])
+      return POLOZKY_DATA[vlastni];
+    return "assets/" + vlastni;
+  }
   var kody = [];
   for (var i = 0; i < emoji.length; i++){
     var c = emoji.codePointAt(i);
@@ -73,4 +111,20 @@ function spustNahraduPolozek(){
     }, 0);
   });
   polozkyObserver.observe(document.body, {childList: true, subtree: true});
+}
+
+/* Silueta pro hru Čí je to stín? (0.15.0, nález O-01): předem
+   vyříznutý tvar předmětu s průhledným pozadím
+   (assets/pol-stin-<kódy>.webp), ne ztmavený celý obrázek. */
+function stinSoubor(emoji){
+  var kody = [];
+  for (var i = 0; i < emoji.length; i++){
+    var c = emoji.codePointAt(i);
+    if (c > 0xFFFF) i++;
+    if (c !== 0xFE0F) kody.push(c.toString(16));
+  }
+  var soubor = "pol-stin-" + kody.join("-") + ".webp";
+  if (typeof POLOZKY_DATA !== "undefined" && POLOZKY_DATA[soubor])
+    return POLOZKY_DATA[soubor];
+  return "assets/" + soubor;
 }

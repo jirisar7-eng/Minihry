@@ -32,10 +32,10 @@ var DAY_QUESTIONS={
       [["🌞","V poledne","Na poludnie",1],["🌅","Ráno","Ráno",0],
        ["🌇","Večer","Večer",0]],
       "V poledne je slunce nejvýš.","Na poludnie je slnko najvyššie."),
-    WQ("🍎","Kdy jíme svačinu?","Kedy jeme olovrant?",
+    WQ("🍎","Kdy jíme odpolední svačinu?","Kedy jeme popoludňajší olovrant?",
       [["🌤️","Odpoledne","Popoludnia",1],["🌙","V noci","V noci",0],
        ["🥣","Místo snídaně","Namiesto raňajok",0]],
-      "Svačinu jíme odpoledne mezi obědem a večeří.",
+      "Odpolední svačinu jíme odpoledne mezi obědem a večeří.",
       "Olovrant jeme popoludnia medzi obedom a večerou.")],
   VECER:[
     WQ("🌙","Co děláme večer před spaním?","Čo robíme večer pred spaním?",
@@ -119,7 +119,7 @@ var DAY_QUESTIONS={
   ODPOLEDNE:[
     WQ("🍎","Kdy jíme odpolední svačinu?","Kedy jeme popoludňajší olovrant?",
       [["🌤️","Odpoledne","Popoludnie",1],["🌅","Ráno","Ráno",0],["🌙","V noci","V noci",0]],
-      "Odpolední svačinu jíme odpoledne.","Popoludňajší olovrant jeme popoludní."),
+      "Odpolední svačinu jíme odpoledne.","Popoludňajší olovrant jeme popoludnia."),
     WQ("🧸","Co děláme po obědě?","Čo robíme po obede?",
       [["🧸","Hrajeme si","Hráme sa",1],["🌙","Spíme celou noc","Spíme celú noc",0],["🥣","Snídáme","Raňajkujeme",0]],
       "Po obědě si hrajeme.","Po obede sa hráme."),

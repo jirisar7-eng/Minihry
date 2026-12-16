@@ -15,7 +15,7 @@ const { JSDOM, VirtualConsole } = require("jsdom");
 
 const ROOT = path.join(__dirname, "..");
 const HTML = fs.readFileSync(path.join(ROOT, "dist", "index.html"), "utf8");
-const EXPECTED_VERSION = "0.13.0";
+const EXPECTED_VERSION = "0.15.0";
 const QUICK = process.env.ETAPA_QUICK === "1"; /* jen pro vývoj skriptu */
 
 const results = [];
@@ -406,7 +406,7 @@ const catalog = hook.catalog;
   const f = JSON.parse(fs.readFileSync(path.join(ROOT, "catalog.json"), "utf8"));
   const diffs = [];
   const topKeys = ["schema", "project", "projectCatalogId", "appVersion",
-    "generatedFrom", "note", "categoryCount", "variationCount", "categories"];
+    "generatedFrom", "note", "control", "categoryCount", "variationCount", "categories"];
   if (JSON.stringify(Object.keys(f).sort()) !== JSON.stringify(topKeys.slice().sort()))
     diffs.push("klíče nejvyšší úrovně: " + Object.keys(f).join(","));
   if (f.schema !== "synthesis-minihy-catalog/1") diffs.push("schema=" + f.schema);
@@ -1278,7 +1278,9 @@ const H = hw.SAMOVY_MINIHY;
       const seq = $$(w, ".cipher-slot .cipher-sym").map(s => s.textContent);
       const word = seq.map(s => inv[s] || "?").join("");
       let spelled = true;
-      for (const ch of word) {
+      const wordLetters = word.replace(/ch/g, "\u0001").split("")
+        .map(c => c === "\u0001" ? "ch" : c);
+      for (const ch of wordLetters) {
         const tile = $$(w, ".cipher-tile:not([disabled])")
           .find(t => t.textContent === ch);
         if (!tile) { spelled = false; break; }

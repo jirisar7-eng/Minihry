@@ -15,7 +15,7 @@ var SHADOW_SETS = {
     ["🌻","Slunečnice","Slnečnica"],["🌳","Strom","Strom"],
     ["🌲","Borovice","Borovica"],["🍄","Houba","Huba"],
     ["🌷","Tulipán","Tulipán"],["🦋","Motýl","Motýľ"],
-    ["🍂","Listí","Lístie"],["🌈","Duha","Dúha"]],
+    ["🍂","List","List"],["🌈","Duha","Dúha"]],
   DOMOV:[
     ["🏠","Domeček","Domček"],["🪑","Židle","Stolička"],
     ["🛏️","Postel","Posteľ"],["🚪","Dveře","Dvere"],
@@ -31,7 +31,7 @@ var SHADOW_SETS = {
     ["🔴","Kolečko","Koliesko"],["🟦","Čtverec","Štvorec"],
     ["🔺","Trojúhelník","Trojuholník"],["⭐","Hvězda","Hviezda"],
     ["❤️","Srdíčko","Srdiečko"],["🔷","Kosočtverec","Kosoštvorec"],
-    ["🌙","Měsíc","Mesiac"]],
+    ["⬭","Ovál","Ovál"]],
   JIDLO:[
     ["🍞","Chléb","Chlieb"],["🧀","Sýr","Syr"],
     ["🥚","Vejce","Vajce"],["🍰","Dort","Torta"],
@@ -51,7 +51,7 @@ var SHADOW_SETS = {
     ["☀️","Slunce","Slnko"],["🌧️","Déšť","Dážď"],
     ["❄️","Sníh","Sneh"],["🌈","Duha","Dúha"],
     ["☁️","Mrak","Oblak"],["⭐","Hvězda","Hviezda"],
-    ["🌙","Měsíc","Mesiac"],["🍂","Listí","Lístie"]]
+    ["🌙","Měsíc","Mesiac"],["🍂","List","List"]]
 };
 function makeShadowRound(varId,count){
   var pool=SHADOW_SETS[varId]||SHADOW_SETS.ZVIRATA;
@@ -71,7 +71,8 @@ function gameStin(){
     var pic=document.createElement("div");
     pic.className="big-picture";
     pic.innerHTML='<span class="emoji shadow-emoji" role="img" aria-label="'+
-      t("stinAlt")+'">'+r.target[0]+"</span>";
+      t("stinAlt")+'" data-emoji-keep="1"><img class="stin-obrazek" alt="" src="'+
+      stinSoubor(r.target[0])+'"></span>';
     $("game-body").insertBefore(pic,$("game-body").firstChild);
   }
   next();

@@ -1,6 +1,7 @@
 /* Samovy minihry 0.13.0 — rodičovská část: přepínače a pokrok (modul, skládá scripts/build.js). */
 function renderParent(){
   renderSettings();
+  renderControl();
   renderCreations();
   document.querySelectorAll("#parent-age-seg button").forEach(function(b){
     b.classList.toggle("on", b.dataset.age===age);

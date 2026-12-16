@@ -5,7 +5,7 @@ VARIATION_RECORDS.pocitej = [
     V("PRIRODA","🌻","Příroda","Príroda"),
     V("HRACKY","⚽","Hračky","Hračky"),
     V("DOPRAVA","🚗","Doprava","Doprava"),
-    V("TVARY","⭐","Hvězdy a srdíčka","Hviezdy a srdiečka"),
+    V("TVARY","⭐","Tvary","Tvary"),
     V("ZELENINA","🥕","Zelenina","Zelenina",true),
     V("OBLECENI","🧦","Oblečení","Oblečenie",true),
     V("HUDBA","🎵","Hudba","Hudba",true),

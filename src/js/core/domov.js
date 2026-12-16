@@ -12,7 +12,7 @@ function renderHome(){
   var g=$("games"); g.innerHTML="";
   var ageRange={"2-4":[2,4],"4-6":[4,6],"6-9":[6,9]}[age];
   var lastGroup=null;
-  GAMES.filter(function(game){ return enabledGames[game.id]; })
+  GAMES.filter(function(game){ return enabledGames[game.id] && controlAllowsGame(game.id); })
     .sort(function(a,b){
       function fits(g){ return (g.minAge<=ageRange[1]&&g.maxAge>=ageRange[0])?0:1; }
       return fits(a)-fits(b) || a.minAge-b.minAge;

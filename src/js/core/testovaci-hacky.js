@@ -64,5 +64,9 @@ window.SAMOVY_MINIHY={
           make:makeBackup,validate:validateBackup,
           parseText:parseBackupText,apply:applyBackup},
   pin:{pbkdf2Iter:PIN_PBKDF2_ITER,pbkdf2Fallback:pbkdf2Fallback,
-       recordValid:pinRecordValid}
+       recordValid:pinRecordValid},
+  control:{project:CONTROL_PROJECT,config:controlConfig,
+    sanitize:sanitizeControl,allowsGame:controlAllowsGame,
+    allowsVariation:controlAllowsVariation,allowsAge:controlAllowsAge,
+    makePairingCode:makePairingCode,validPairingCode:validPairingCode}
 };

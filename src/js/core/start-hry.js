@@ -6,7 +6,9 @@ function startGame(id,varId){
      ani ze stale karty/výběru po vypnutí v jiné záložce — stav
      se před startem znovu načte z úložiště (A2-V05/V06). */
   refreshEnabledGames();
-  if(!game || !enabledGames[id]){
+  if(!game || !enabledGames[id] || !controlAllowsGame(id) ||
+     !controlAllowsAge(age) ||
+     (varId && !controlAllowsVariation(id,varId))){
     currentGame=null; currentVariation=null;
     renderHome(); show("home"); return;
   }
@@ -44,11 +46,14 @@ function startGame(id,varId){
    Rozehraná vypnutá hra se ukončí, rodičovská relace se zamkne. */
 try{
   window.addEventListener("storage",function(e){
-    if(!e.key||e.key==="samovy-minihry-hry"){
+    if(!e.key||e.key==="samovy-minihry-hry"||
+       e.key==="samovy-minihry-control-nahled"){
       refreshEnabledGames();
       renderHome();
       if(screenVisible("parent")) renderParent();
-      if(currentGame&&!enabledGames[currentGame]&&
+      if(currentGame&&(!enabledGames[currentGame]||
+       !controlAllowsGame(currentGame)||
+       (currentVariation&&!controlAllowsVariation(currentGame,currentVariation)))&&
          (screenVisible("game")||screenVisible("done"))){
         currentGame=null; currentVariation=null; lock=true;
         stopSpeech(); stopSounds(); setPaused(false);

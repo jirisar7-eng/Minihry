@@ -31,16 +31,16 @@ var SORT_SETS={
          "Krabice je z papíru.","Krabica je z papiera."),
       SI("✉️","Obálka","Obálka",0,
          "Obálka je z papíru.","Obálka je z papiera."),
-      SI("🧴","Plastová láhev","Plastová fľaša",1,
+      SI("🧂","Plastová láhev","Plastová fľaša",1,
          "Láhev je z plastu.","Fľaša je z plastu."),
       SI("🥤","Plastový kelímek","Plastový kelímok",1,
          "Kelímek je z plastu.","Kelímok je z plastu."),
       SI("🛍️","Plastový sáček","Plastové vrecko",1,
          "Sáček je z plastu.","Vrecko je z plastu."),
-      SI("🍯","Sklenice","Pohár",2,
+      SI("🫁","Sklenice marmelády","Pohár marmelády",2,
          "Sklenice je ze skla.","Pohár je zo skla."),
-      SI("🥛","Skleněný pohár","Sklenený pohár",2,
-         "Pohár je ze skla.","Pohár je zo skla."),
+      SI("🧂","Skleněná láhev","Sklenená fľaša",2,
+         "Láhev je ze skla.","Fľaša je zo skla."),
       SI("🫙","Zavařovací sklenice","Zavárací pohár",2,
          "Zavařovací sklenice je ze skla.","Zavárací pohár je zo skla.")]},
   KUCHYN:{
@@ -58,7 +58,7 @@ var SORT_SETS={
          "Špinavé nádobí se myje v dřezu.",
          "Špinavý riad sa umýva v dreze.")],
     items:[
-      SI("🥛","Mléko","Mlieko",0),SI("🍶","Jogurt","Jogurt",0),
+      SI("🥛","Mléko","Mlieko",0),SI("🍮","Jogurt","Jogurt",0),
       SI("🧀","Sýr","Syr",0),
       SI("🍽️","Čistý talíř","Čistý tanier",1),
       SI("☕","Čistý hrnek","Čistý hrnček",1),
@@ -131,8 +131,8 @@ var SORT_SETS={
       SI("🌱","Semínka","Semienka",1),
       SI("🌷","Cibulka květiny","Cibuľka kvetu",1),
       SI("🥕","Semínka mrkve","Semienka mrkvy",1),
-      SI("🧹","Hrábě","Hrable",2),
-      SI("🪣","Konev","Krhlá",2),
+      SI("🪓","Hrábě","Hrable",2),
+      SI("🪯","Konev","Krhla",2),
       SI("🪴","Květináč","Kvetináč",2)]},
   NAKUP:{
     places:[
@@ -148,13 +148,13 @@ var SORT_SETS={
          "do spíže","do špajze",
          "Suché jídlo patří do spíže.","Suché jedlo patrí do špajze.")],
     items:[
-      SI("🥛","Mléko","Mlieko",0),SI("🍶","Jogurt","Jogurt",0),
+      SI("🥛","Mléko","Mlieko",0),SI("🍮","Jogurt","Jogurt",0),
       SI("🧀","Sýr","Syr",0),
       SI("🍦","Zmrzlina","Zmrzlina",1),
       SI("🫛","Mražený hrášek","Mrazený hrášok",1),
       SI("🧊","Led","Ľad",1),
-      SI("🌾","Mouka","Múka",2),SI("🍚","Rýže","Ryža",2),
-      SI("🍝","Těstoviny","Cestoviny",2)]},
+      SI("🦩","Mouka","Múka",2),SI("🦚","Rýže","Ryža",2),
+      SI("🪽","Těstoviny","Cestoviny",2)]},
   PREDSIN:{
     places:[
       SP("👟","#3E7FB8","Botník","Botník",
@@ -188,9 +188,9 @@ var SORT_SETS={
       SI("✏️","Tužka","Ceruzka",0),SI("🖍️","Pastelka","Pastelka",0),
       SI("📏","Pravítko","Pravítko",0),
       SI("📓","Sešit","Zošit",1),SI("🥪","Svačina","Desiata",1),
-      SI("🧴","Láhev na pití","Fľaša na pitie",1),
+      SI("🧂","Láhev na pití","Fľaša na pitie",1),
       SI("📖","Kniha","Kniha",2),SI("📰","Časopis","Časopis",2),
-      SI("🗺️","Atlas","Atlas",2)]},
+      SI("🪬","Atlas","Atlas",2)]},
   "ZVIRATKO-DOMA":{
     places:[
       SP("🍽️","#D96A4E","Miska","Miska",
@@ -198,17 +198,17 @@ var SORT_SETS={
          "Jídlo a voda pro zvířátko patří do misky.","Jedlo a voda pre zvieratko patria do misky."),
       SP("🛏️","#7A6FC2","Pelech","Pelech",
          "do pelechu","do pelecha",
-         "Na pelechu zvířátko odpočívá.","Na pelechu zvieratko odpočíva."),
+         "V pelechu zvířátko odpočívá.","V pelechu zvieratko odpočíva."),
       SP("🧸","#1F7A68","Krabice na hračky","Krabica na hračky",
          "do krabice na hračky","do krabice na hračky",
          "Hračky zvířátka patří do krabice.","Hračky zvieratka patria do krabice.")],
     items:[
       SI("🦴","Kost","Kosť",0),SI("🥫","Konzerva","Konzerva",0),
       SI("💧","Voda","Voda",0),
-      SI("🛏️","Pelíšek","Peliešok",1),SI("🧶","Klubíčko","Klbo",1),
-      SI("🧦","Ponožka","Ponožka",1),
-      SI("⚽","Míček","Loptička",2),SI("🎾","Tenisový míček","Tenisová loptička",2),
-      SI("🧸","Plyšák","Plyšák",2)]},
+      SI("🛏️","Pelíšek","Peliešok",1),SI("🛋️","Polštářek","Vankúšik",1),
+      SI("🧣","Deka","Deka",1),
+      SI("⚽","Míček","Loptička",2),
+      SI("🧸","Plyšák","Plyšák",2),SI("🧶","Klubíčko","Klbko",2)]},
   KNIHOVNA:{
     places:[
       SP("📚","#3E7FB8","Police na knihy","Polica na knihy",
@@ -222,9 +222,9 @@ var SORT_SETS={
          "Svačina a láhev patří do batohu.","Desiata a fľaša patria do ruksaka.")],
     items:[
       SI("📖","Kniha","Kniha",0),SI("📰","Časopis","Časopis",0),
-      SI("🗺️","Atlas","Atlas",0),
+      SI("🪬","Atlas","Atlas",0),
       SI("📓","Sešit","Zošit",1),SI("✏️","Tužka","Ceruzka",1),
       SI("🖍️","Pastelka","Pastelka",1),
-      SI("🥪","Svačina","Desiata",2),SI("🧴","Láhev na pití","Fľaša na pitie",2),
+      SI("🥪","Svačina","Desiata",2),SI("🧂","Láhev na pití","Fľaša na pitie",2),
       SI("🔑","Klíče","Kľúče",2)]}
 };

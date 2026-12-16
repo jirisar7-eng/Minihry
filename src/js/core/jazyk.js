@@ -58,6 +58,17 @@ function applyLang(){
   $("sync-copy-device").textContent = t("pSyncCopyDevice");
   $("p-sync-note").textContent = t("pSyncNote");
   renderSyncIds();
+  $("p-control-title").textContent = t("pControl");
+  $("p-control-text").textContent = t("pControlText");
+  $("control-project-label").textContent = t("pControlProject");
+  $("control-consent-sync-label").textContent = t("pConsentSync");
+  $("control-consent-stats-label").textContent = t("pConsentStats");
+  $("p-pairing-title").textContent = t("pPairing");
+  $("p-pairing-text").textContent = t("pPairingText");
+  $("pairing-code-label").textContent = t("pPairingCode");
+  $("pairing-create").textContent = t("pPairingCreate");
+  $("pairing-check").textContent = t("pPairingCheck");
+  $("pwa-install").textContent = t("pInstall");
   $("p-about-title").textContent = t("pAbout");
   $("p-about-text").textContent = t("pAboutText");
   $("p-privacy-text").textContent = t("pPrivacy");

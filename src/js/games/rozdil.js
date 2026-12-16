@@ -5,7 +5,7 @@ function gameRozdil(){
     ZAHRADA:{bg:"linear-gradient(#DFF2EC,#F6EFD8)",items:["☀️","🌳","🌻","🦋","🐶","🌷","🍄","🐰","🌈"]},
     LES:{bg:"linear-gradient(#DCEFE2,#EFF6EC)",items:["🌲","🦉","🍄","🦊","🌿","🐿️","🌰","🦔","🌙"]},
     RYBNIK:{bg:"linear-gradient(#D9EEF9,#EAF7F1)",items:["☀️","🦆","🐟","🌿","🐸","⛵","🦢","🌻","☁️"]},
-    OBLOHA:{bg:"linear-gradient(#DCEEFF,#FFF6DE)",items:["☀️","☁️","✈️","🎈","🦋","⭐","🌈","🕊️","☁️"]},
+    OBLOHA:{bg:"linear-gradient(#DCEEFF,#FFF6DE)",items:["☀️","☁️","✈️","🎈","🦋","⭐","🌈","🕊️","🪁"]},
     FARMA:{bg:"linear-gradient(#FFF3D6,#EAF4DE)",items:["🏠","🐷","🐮","🐔","🌻","🚜","🐶","🌳","☀️"]},
     DOMOV:{bg:"linear-gradient(#FDEBE6,#FFF8EE)",items:["🏠","🛋️","🪴","📚","🕰️","🧸","🪟","🐱","💡"]},
     LOUKA:{bg:"linear-gradient(#FFF6DE,#EAF4DE)",items:["☀️","🌼","🦋","🐝","🐞","🌷","🐰","🌳","🌈"]},
@@ -46,10 +46,11 @@ function gameRozdil(){
         b.type="button"; b.className="diff-item";
         b.style.left=positions[i][0]+"%"; b.style.top=positions[i][1]+"%";
         b.textContent=(side===1&&changed[i])?changed[i]:emoji;
-        b.setAttribute("aria-label",t("rozdilItem"));
+        b.setAttribute("aria-label",t("rozdilItem")+" "+(i+1)+", "+(side===0?t("rozdilFirst"):t("rozdilSecond")));
         b.dataset.index=i; b.dataset.side=side;
         b.addEventListener("click",function(){
           if(lock||found[i]) return;
+          if(side===0){ feedback(t("rozdilTask"),false); return; }
           if(changed[i]){
             found[i]=true; recordResult(true);
             wrap.querySelectorAll('.diff-item[data-index="'+i+'"]').forEach(function(el){

@@ -1,21 +1,21 @@
 /* Samovy minihry 0.13.0 — hra Co k sobě patří? (modul, skládá scripts/build.js). */
 /* ---------- Co k sobě patří? ---------- */
 /* Dvojice {a: obrázek v zadání, b: správná odpověď}. V rámci sady
-   se žádné a ani b neopakuje, takže jiná dvojice nemůže být
-   druhou správnou odpovědí. */
+   se žádné a ani b neopakuje; odpovědi jsou volené tak, aby
+   v rámci sady pokud možno nepatřily i k jinému zadání. */
 function PR(a,b){ return {a:a,b:b}; }
 var PAIR_SETS = {
   ZVIRATA:[
-    PR(["🐶","Pejsek","Psík"],["🦴","Kost","Kosť"]),
-    PR(["🐱","Kočička","Mačička"],["🥛","Mléko","Mlieko"]),
-    PR(["🐰","Králíček","Králik"],["🥕","Mrkev","Mrkva"]),
+    PR(["🐶","Pejsek","Psík"],["⚽","Míček","Loptička"]),
+    PR(["🐱","Kočička","Mačička"],["🫞","Granule","Granule"]),
+    PR(["🐰","Králíček","Králik"],["🫟","Seno","Seno"]),
     PR(["🐵","Opička","Opica"],["🍌","Banán","Banán"]),
     PR(["🐼","Panda","Panda"],["🎋","Bambus","Bambus"]),
     PR(["🐝","Včelka","Včielka"],["🌻","Slunečnice","Slnečnica"]),
-    PR(["🐴","Koníček","Koník"],["🌾","Obilí","Obilie"])],
+    PR(["🐴","Koníček","Koník"],["🥕","Mrkev","Mrkva"])],
   DOMOV:[
     PR(["🔒","Zámek","Zámok"],["🔑","Klíč","Kľúč"]),
-    PR(["🪥","Kartáček na zuby","Zubná kefka"],["🦷","Zuby","Zuby"]),
+    PR(["🪥","Kartáček na zuby","Zubná kefka"],["🦷","Zub","Zub"]),
     PR(["🧦","Ponožka","Ponožka"],["👟","Bota","Topánka"]),
     PR(["☂️","Deštník","Dáždnik"],["🌧️","Déšť","Dážď"]),
     PR(["✏️","Tužka","Ceruzka"],["📄","Papír","Papier"]),
@@ -26,16 +26,16 @@ var PAIR_SETS = {
     PR(["🥞","Palačinky","Palacinky"],["🍯","Med","Med"]),
     PR(["🍵","Čaj","Čaj"],["🍋","Citron","Citrón"]),
     PR(["🥛","Mléko","Mlieko"],["🍪","Sušenka","Sušienka"]),
-    PR(["🍝","Těstoviny","Cestoviny"],["🍅","Rajče","Paradajka"]),
+    PR(["🪽","Těstoviny","Cestoviny"],["🍅","Rajče","Paradajka"]),
     PR(["🍓","Jahoda","Jahoda"],["🍰","Dort","Torta"]),
     PR(["🥚","Vejce","Vajce"],["🍳","Smažené vejce","Vyprážané vajce"])],
   PRIRODA:[
-    PR(["🌰","Žalud","Žaluď"],["🌳","Strom","Strom"]),
+    PR(["🪵","Žalud","Žaluď"],["🌳","Strom","Strom"]),
     PR(["🐛","Housenka","Húsenica"],["🦋","Motýl","Motýľ"]),
     PR(["🥚","Vejce","Vajce"],["🐣","Kuřátko","Kuriatko"]),
     PR(["🌻","Slunečnice","Slnečnica"],["☀️","Slunce","Slnko"]),
     PR(["❄️","Sníh","Sneh"],["⛄","Sněhulák","Snehuliak"]),
-    PR(["🌱","Klíček","Klíčok"],["🌷","Tulipán","Tulipán"]),
+    PR(["🫒","Semínko","Semienko"],["🫓","Klíček","Klíčok"]),
     PR(["🌧️","Déšť","Dážď"],["🌈","Duha","Dúha"])],
   DOPRAVA:[
     PR(["🚗","Auto","Auto"],["🛣️","Silnice","Cesta"]),

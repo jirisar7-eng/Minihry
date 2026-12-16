@@ -4,38 +4,43 @@
    CZ: koruny, mince 1/2/5/10 Kč. SK: eura, mince 1 € a 2 €
    (5 € není mince, proto se v SK obchůdku nepoužívá).
    Žádné skutečné peníze ani nákupy, jen počítání. */
-function SH(e,cs,sk,lo,hi){ return {emoji:e,name:{cs:cs,sk:sk},lo:lo,hi:hi}; }
+/* Ceny zvlášť pro CZ (Kč) a SK (€): v eurech stojí drobnosti
+   1–3 €, větší věci víc; stejná čísla pro obě měny by učila
+   nereálné ceny (audit F-24). Strop podle věku dál platí. */
+function SH(e,cs,sk,lo,hi,skLo,skHi){
+  return {emoji:e,name:{cs:cs,sk:sk},lo:lo,hi:hi,skLo:skLo,skHi:skHi};
+}
 var SHOP_SETS={
-  OVOCE:[SH("🍎","Jablko","Jablko",3,8),SH("🍐","Hruška","Hruška",3,8),
-    SH("🍌","Banán","Banán",4,9),SH("🍊","Pomeranč","Pomaranč",4,10),
-    SH("🍓","Jahody","Jahody",6,14),SH("🍇","Hrozny","Hrozno",6,16)],
-  ZELENINA:[SH("🥕","Mrkev","Mrkva",3,7),SH("🥒","Okurka","Uhorka",4,9),
-    SH("🍅","Rajče","Paradajka",4,10),SH("🫑","Paprika","Paprika",5,12),
-    SH("🥔","Brambory","Zemiaky",5,14),SH("🫛","Hrášek","Hrášok",4,10)],
-  PECIVO:[SH("🥖","Rohlík","Rožok",2,5),SH("🍞","Chléb","Chlieb",6,16),
-    SH("🥐","Croissant","Croissant",5,12),SH("🥨","Preclík","Praclík",4,9),
-    SH("🍰","Koláč","Koláč",6,15),SH("🧁","Muffin","Muffin",5,12)],
-  NAPOJE:[SH("🥛","Mléko","Mlieko",5,14),SH("🧃","Džus","Džús",5,13),
-    SH("🍵","Čaj","Čaj",4,10),SH("☕","Kakao","Kakao",5,12),
-    SH("🥤","Limonáda","Limonáda",5,14),SH("💧","Minerálka","Minerálka",3,8)],
-  HRACKY:[SH("⚽","Míč","Lopta",8,20),SH("🪀","Jojo","Jojo",5,14),
-    SH("🎲","Kostka","Kocka",4,10),SH("🖍️","Pastelky","Pastelky",6,16),
-    SH("🫧","Bublifuk","Bublifuk",4,11),SH("🚙","Autíčko","Autíčko",8,20)],
-  SKOLA:[SH("✏️","Tužka","Ceruzka",3,8),SH("📓","Sešit","Zošit",5,13),
-    SH("📏","Pravítko","Pravítko",4,11),SH("🧽","Guma","Guma",3,7),
-    SH("🖍️","Pastelka","Pastelka",3,8),SH("🖇️","Lepidlo","Lepidlo",4,10)],
-  OBLECENI:[SH("🧦","Ponožky","Ponožky",6,16),SH("🧢","Čepice","Čiapka",8,20),
-    SH("🧤","Rukavice","Rukavice",7,18),SH("🧣","Šála","Šál",8,20),
-    SH("👕","Tričko","Tričko",9,20),SH("🧻","Kapesník","Vreckovka",2,6)],
-  KVETINY:[SH("🌹","Růže","Ruža",6,16),SH("🌷","Tulipán","Tulipán",5,14),
-    SH("🌻","Slunečnice","Slnečnica",6,15),SH("🌼","Sedmikráska","Sedmokráska",3,8),
-    SH("🪻","Fialka","Fialka",4,10),SH("💐","Kytice","Kytica",9,20)],
-  KNIHY:[SH("📖","Pohádka","Rozprávka",8,20),SH("🎨","Omalovánky","Omaľovánky",5,14),
-    SH("🌍","Atlas","Atlas",9,20),SH("💬","Komiks","Komiks",6,16),
-    SH("📚","Básničky","Básničky",6,15),SH("🧩","Leporelo","Leporelo",7,18)],
-  SPORT:[SH("🏸","Pálka","Pálka",7,18),SH("🥏","Létající talíř","Lietajúci tanier",6,16),
-    SH("🧢","Čelenka","Čelenka",4,11),SH("🍶","Láhev na vodu","Fľaša na vodu",6,16),
-    SH("📣","Píšťalka","Píšťalka",3,9),SH("🪁","Drak","Šarkan",8,20)]
+  OVOCE:[SH("🍎","Jablko","Jablko",8,15,1,2),SH("🍐","Hruška","Hruška",8,15,1,2),
+    SH("🍌","Banán","Banán",8,15,1,2),SH("🍊","Pomeranč","Pomaranč",10,18,1,3),
+    SH("🍓","Jahoda","Jahoda",12,20,2,4),SH("🍇","Hrozny","Hrozno",12,20,2,4)],
+  ZELENINA:[SH("🥕","Mrkev","Mrkva",6,12,1,2),SH("🥒","Okurka","Uhorka",8,15,1,2),
+    SH("🍅","Rajče","Paradajka",8,15,1,2),SH("🫑","Paprika","Paprika",10,18,1,3),
+    SH("🥔","Brambora","Zemiak",10,20,2,4),SH("🫛","Hrášek","Hrášok",8,15,1,3)],
+  PECIVO:[SH("🥖","Rohlík","Rožok",3,6,1,1),SH("🍞","Chléb","Chlieb",15,20,2,3),
+    SH("🥐","Croissant","Croissant",12,20,1,3),SH("🥨","Preclík","Praclík",8,15,1,2),
+    SH("🧇","Koláč","Koláč",12,20,2,3),SH("🧁","Muffin","Muffin",12,20,2,3)],
+  NAPOJE:[SH("🥛","Mléko","Mlieko",15,20,1,2),SH("🧃","Džus","Džús",12,20,1,3),
+    SH("🍵","Čaj","Čaj",10,18,1,2),SH("🧋","Kakao","Kakao",12,20,2,3),
+    SH("🥤","Limonáda","Limonáda",12,20,1,3),SH("🧉","Minerálka","Minerálka",10,18,1,2)],
+  HRACKY:[SH("⚽","Míč","Lopta",15,20,3,6),SH("🪀","Jojo","Jojo",10,20,2,4),
+    SH("🎲","Kostka","Kocka",8,15,1,3),SH("🖍️","Pastelka","Pastelka",12,20,2,4),
+    SH("🫧","Bublifuk","Bublifuk",8,15,1,3),SH("🚙","Autíčko","Autíčko",15,20,3,6)],
+  SKOLA:[SH("✏️","Tužka","Ceruzka",5,10,1,2),SH("📓","Sešit","Zošit",10,20,1,3),
+    SH("📏","Pravítko","Pravítko",8,15,1,2),SH("🩹","Guma","Guma",5,10,1,2),
+    SH("🖍️","Pastelka","Pastelka",5,10,1,2),SH("🖇️","Lepidlo","Lepidlo",8,15,1,3)],
+  OBLECENI:[SH("🧦","Ponožky","Ponožky",12,20,2,4),SH("🧢","Čepice","Čiapka",15,20,3,6),
+    SH("🧤","Rukavice","Rukavice",12,20,2,5),SH("🧣","Šála","Šál",15,20,3,6),
+    SH("👕","Tričko","Tričko",15,20,4,8),SH("🧻","Kapesník","Vreckovka",5,10,1,2)],
+  KVETINY:[SH("🌹","Růže","Ruža",15,20,2,4),SH("🌷","Tulipán","Tulipán",12,20,1,3),
+    SH("🌻","Slunečnice","Slnečnica",12,20,2,4),SH("🌼","Sedmikráska","Sedmokráska",5,10,1,2),
+    SH("🪻","Fialka","Fialka",8,15,1,3),SH("💐","Kytice","Kytica",15,20,4,8)],
+  KNIHY:[SH("📖","Pohádka","Rozprávka",15,20,4,8),SH("🪪","Omalovánky","Omaľovánky",10,20,2,4),
+    SH("🪬","Atlas","Atlas",15,20,4,8),SH("🫀","Komiks","Komiks",12,20,3,6),
+    SH("📚","Básničky","Básničky",12,20,3,6),SH("🪩","Leporelo","Leporelo",12,20,3,6)],
+  SPORT:[SH("🏸","Pálka","Pálka",12,20,3,6),SH("🥏","Létající talíř","Lietajúci tanier",12,20,2,5),
+    SH("👑","Čelenka","Čelenka",8,15,2,4),SH("🧂","Láhev na vodu","Fľaša na vodu",12,20,3,6),
+    SH("📣","Píšťalka","Píšťalka",8,15,2,4),SH("🪁","Drak","Šarkan",15,20,3,6)]
 };
 var SHOP_TIER2={ZELENINA:1,NAPOJE:1,SKOLA:1,KVETINY:1,SPORT:1};
 function shopCurrency(language){ return language==="sk"?"€":"Kč"; }
@@ -55,7 +60,9 @@ function makeShopRound(varId,language,cap,used){
   if(!pool.length) pool=SHOP_SETS[varId]||SHOP_SETS.OVOCE;
   var item=pick(pool);
   var maxPrice=language==="sk"?Math.min(cap,10):cap;
-  var lo=Math.min(item.lo,maxPrice), hi=Math.min(item.hi,maxPrice);
+  var rawLo=language==="sk"?item.skLo:item.lo;
+  var rawHi=language==="sk"?item.skHi:item.hi;
+  var lo=Math.min(rawLo,maxPrice), hi=Math.min(rawHi,maxPrice);
   if(hi<lo) hi=lo;
   var price=lo+Math.floor(Math.random()*(hi-lo+1));
   return {item:item,price:price,cap:maxPrice,

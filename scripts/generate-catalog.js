@@ -38,6 +38,15 @@ const catalog = {
   appVersion: app.version,
   generatedFrom: "src/js/katalog/*.js (build -> dist/index.html, CATALOG)",
   note: "Jen data pro budoucí Synthesis Control. Aplikace catalog.json za běhu nečte, žádný server není připojený. ID jsou stabilní a nerecyklují se.",
+  control: {
+    registrationSchema: app.control.project.registrationSchema,
+    serverConnected: app.control.project.serverConnected,
+    switches: ["game", "variation", "ageCategory"],
+    switchEnforcement: "client (server enforcement comes with the server part)",
+    consents: ["sync", "anonymousStats"],
+    pairing: "family-id code, 10 min validity, local preparation only",
+    pinSync: "never"
+  },
   categoryCount: app.catalog.length,
   variationCount: app.catalog.reduce((n, g) => n + g.variations.length, 0),
   categories: app.catalog.map(g => ({

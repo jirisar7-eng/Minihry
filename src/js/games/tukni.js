@@ -61,7 +61,7 @@ function gameTukni(){
     {s:"★",c:"#E9A820",cs:["hvězdičku","Hvězdička"],sk:["hviezdičku","Hviezdička"]},
     {s:"♥",c:"#C23B4E",cs:["srdíčko","Srdíčko"],sk:["srdiečko","Srdiečko"]},
     {s:"◆",c:"#7A6FC2",cs:["kosočtverec","Kosočtverec"],sk:["kosoštvorec","Kosoštvorec"]},
-    {s:"⬭",c:"#E8873A",cs:["ovál","Oválný tvar"],sk:["ovál","Oválny tvar"]}
+    {s:"⬭",c:"#E8873A",cs:["ovál","Ovál"],sk:["ovál","Ovál"]}
   ];
   var round=0,total=5;
   function next(){

@@ -2,8 +2,8 @@
 var INSTRUMENTS={
   klavir:{emoji:"🎹",name:{cs:"Klavír",sk:"Klavír"},
         clue:{cs:"🎹 Má černé a bílé klávesy.",sk:"🎹 Má čierne a biele klávesy."}},
-  xylofon:{emoji:"🌈",name:{cs:"Xylofon",sk:"Xylofón"},
-        clue:{cs:"🌈 Má barevné kameny a cinká.",sk:"🌈 Má farebné kamene a cinká."}},
+  xylofon:{emoji:"🪭",name:{cs:"Xylofon",sk:"Xylofón"},
+        clue:{cs:"🪭 Má barevné kameny a cinká.",sk:"🪭 Má farebné kamene a cinká."}},
   buben:{emoji:"🥁",name:{cs:"Buben",sk:"Bubon"},
         clue:{cs:"🥁 Bouchá se do něj paličkami.",sk:"🥁 Búcha sa doň paličkami."}},
   zvon:{emoji:"🔔",name:{cs:"Zvon",sk:"Zvon"},
@@ -35,13 +35,13 @@ var INSTRUMENTS={
 };
 var INSTRUMENT_POOLS={
   ZACATEK:["klavir","buben","zvon","fletna"],
-  KLAVESY:["klavir","xylofon","zvon","kytara"],
+  KLAVESY:["klavir","xylofon","kytara","harfa"],
   BICI:["buben","tamburina","drivko","zvon"],
   MELODIE:["fletna","housle","kytara","trumpeta"],
   VSECHNY:["klavir","xylofon","buben","zvon","fletna","housle",
            "kytara","trumpeta","tamburina","drivko"],
   STRUNY:["kytara","housle","banjo","harfa"],
-  DECHY:["fletna","trumpeta","saxofon","akordeon"],
+  DECHY:["fletna","trumpeta","saxofon"],
   "RYTMUS-NASTROJE":["buben","tamburina","drivko","maracas","djembe"],
   KONCERT:["klavir","housle","harfa","saxofon","akordeon"],
   "NOVE-NASTROJE":["banjo","akordeon","saxofon","maracas","djembe"]

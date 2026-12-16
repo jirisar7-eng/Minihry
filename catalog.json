@@ -2,9 +2,25 @@
   "schema": "synthesis-minihy-catalog/1",
   "project": "samovy-minihry",
   "projectCatalogId": "SYN-MINIHY",
-  "appVersion": "0.13.0",
+  "appVersion": "0.15.0",
   "generatedFrom": "src/js/katalog/*.js (build -> dist/index.html, CATALOG)",
   "note": "Jen data pro budoucí Synthesis Control. Aplikace catalog.json za běhu nečte, žádný server není připojený. ID jsou stabilní a nerecyklují se.",
+  "control": {
+    "registrationSchema": "synthesis-control-project/1",
+    "serverConnected": false,
+    "switches": [
+      "game",
+      "variation",
+      "ageCategory"
+    ],
+    "switchEnforcement": "client (server enforcement comes with the server part)",
+    "consents": [
+      "sync",
+      "anonymousStats"
+    ],
+    "pairing": "family-id code, 10 min validity, local preparation only",
+    "pinSync": "never"
+  },
   "categoryCount": 36,
   "variationCount": 360,
   "categories": [
@@ -520,8 +536,8 @@
           "id": "TVARY",
           "catalogId": "SYN-MINIHY-GAME-POCITEJ-TVARY",
           "name": {
-            "cs": "Hvězdy a srdíčka",
-            "sk": "Hviezdy a srdiečka"
+            "cs": "Tvary",
+            "sk": "Tvary"
           },
           "isNew": false
         },
@@ -3682,8 +3698,8 @@
         "sk": "Čo práve robí?"
       },
       "description": {
-        "cs": "Obrázek a správné slovo",
-        "sk": "Obrázok a správne slovo"
+        "cs": "Co se na obrázku děje?",
+        "sk": "Čo sa na obrázku deje?"
       },
       "ageLabel": {
         "cs": "4–9 let",

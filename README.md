@@ -1,6 +1,6 @@
-# Samovy minihry — prototyp 0.13.0 (LOKÁLNÍ, nepushnutá)
+# Samovy minihry — prototyp 0.15.0 (LOKÁLNÍ, nepushnutá)
 
-Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026 („Další hry teď“, „Každá kategorie bude mít desítky variací.“). Tohle je hratelný prototyp verze **0.13.0 — lokální, zatím nepushnutá na GitHub a nikde nenasazená** (obsahové položky uvnitř her jako obrázky ve stylu Sama místo emoji: 336 položek, každá vlastní soubor `assets/pol-*.webp`; žádné nové hry ani variace: dál 36 kategorií × 10 pojmenovaných variací CZ+SK = 360 variací). V aplikaci je verze označená v patičce Domů i v části pro rodiče jako lokální. Poslední pushnutá verze v repu je 0.12.0; 0.13.0 čeká na Jiřího test na mobilu/tabletu a jeho schválení.
+Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026 („Další hry teď“, „Každá kategorie bude mít desítky variací.“). Tohle je hratelný prototyp verze **0.15.0 — lokální, zatím nepushnutá na GitHub a nikde nenasazená** (opravy obsahu a slovenštiny podle auditu 16. 12. 2026; předtím klientský rámec Synthesis Controlu a párování, příprava vydání; dál 36 kategorií × 10 pojmenovaných variací CZ+SK = 360 variací). V aplikaci je verze označená v patičce Domů i v části pro rodiče jako lokální. Poslední pushnutá verze v repu je 0.13.0. **Rozhodnutí Jiřího 16. 12. 2026: první vydání ponese veřejné označení alfa 0.1.0, které odpovídá vnitřní verzi 0.20.10; do té doby se nic nevydává ani nenasazuje.**
 
 Repo projektu: https://github.com/jirisar7-eng/Minihry.git
 
@@ -30,7 +30,7 @@ samovy-minihry/
 ├── catalog.json       ← katalog pro budoucí Synthesis Control (data)
 ├── tests/             ← jsdom testy proti dist/ (run-tests + etapa-*)
 ├── .github/workflows/ ← CI (npm ci, build, test, etapové testy)
-├── package.json + package-lock.json ← jen testy (jsdom), verze 0.13.0
+├── package.json + package-lock.json ← jen testy (jsdom), verze 0.15.0
 ├── dist/              ← výstup buildu (negeneruje se do repa, .gitignore)
 └── README.md
 ```
@@ -108,6 +108,58 @@ Každá hra je **kategorie** a pod ní jsou **variace** (témata/sady/úrovně).
 | Co právě dělá? (4–9) | 10 témat: Doma, Venku, Zvířátka, Sport, Hudba, Jídlo, Škola, U vody, Na zahradě, Večer | 6 sloves na téma CZ i SK (60), obrázek → správné slovo, 5 kol, 2–3 odpovědi, vysvětlení po správné odpovědi |
 | Najdi opak (4–9) | 10 dvojic: Velký/malý, Den/noc, Horký/studený, Rychlý/pomalý, Nahoře/dole, Otevřený/zavřený, Plný/prázdný, Světlý/tmavý, Dlouhý/krátký, Mokrý/suchý | 6 obrázkových příkladů na dvojici (3+3 obě strany), zadání vždy říká slovo, odpověď je jeho opak, 5 kol |
 | Velký a malý (3–9) | 10 témat: Zvířátka, Ovoce, Doprava, Domov, Příroda, Hračky, Jídlo, Tvary, Množství, Velikosti | stejný obrázek v jasně odlišné velikosti (poměr ≥ 1,8) nebo počtu (rozdíl ≥ 2), větší/menší/víc/míň, 5 kol, 2–3 odpovědi |
+
+## 0.15.0 (lokální): obsah a slovenština podle auditu
+
+Vnitřní vývoj směrem k alfa 0.1.0 (vnitřní 0.20.10). **Nic není
+pushnuté ani nasazené.** Žádné nové hry ani variace (dál
+36 kategorií × 10 variací = 360, CZ+SK); ID, pokrok, PIN
+i zálohy beze změny.
+
+- **Čí je to stín? je znovu hratelná:** siluety jsou předem
+  vyříznuté tvary předmětů s průhledným pozadím
+  (`assets/pol-stin-*.webp`), ne ztmavený celý obrázek.
+- **Obrázky:** 6 černých pozadí opravených na krémové; nové
+  obrázky ve stylu Sama pro vážku, žalud, smyčec, xylofon,
+  tamburínu, dřívka, kapesník, lepidlo, gumu, čelenku,
+  píšťalku, hrábě, jogurt, láhev na vodu, celou dýni,
+  vlaštovku, vránu, mláďata (štěně, kotě, tele, hříbě, jehně),
+  botu bez loga, běžný autobus, srdíčko, zámek, sněhovou
+  kouli, konev, jeden banán, rohlík, mouku, hrnec a další
+  položky obchůdku/knih (leporelo, omalovánky, atlas, komiks…).
+- **Fakta:** klavír a struny, ptáci vs. ryby a mořská zvířata,
+  pitné sklo pryč ze zeleného koše, pelech, odpolední svačina,
+  dopoledne bez 12:30, tradiční pojmenování času (čtvrt na
+  čtyři / štvrť na štyri), kočka bez mléka, ceny obchůdku
+  zvlášť v Kč a v eurech, CH jako jedno písmeno.
+- **Slovenština:** klbko, krhla, krátke nohavice, ruksak,
+  mušľa, popoludnia jednotně, desiata/olovrant podle času.
+  Glosář pro rodilého mluvčího: `docs/slovencina-glosar.md`.
+- Rodově neutrální pochvaly CZ i SK, aria popisky vzorů,
+  rozdílu, pexesa a porovnávání, alt puzzle podle variace.
+
+## 0.14.0 (lokální): Control rámec, párování, opravené obrázky
+
+Vnitřní vývoj směrem k alfa 0.1.0 (vnitřní 0.20.10). **Nic není
+pushnuté ani nasazené, žádný server není připojený.**
+
+- **Opravené obrázky položek:** hodiny 🕐/🕒 ukazují přesně 1:00
+  a 3:00, ☀️ bez obličeje vs. 🌞 s obličejem jsou jasně odlišné,
+  🍊 je mandarinka s lístkem, 🐿️ je pruhovaná veverka zemní
+  (chipmunk) s žaludem.
+- **Synthesis Control — klientský rámec:** registrace projektu
+  (`SYN-MINIHY`) v `catalog.json`, karta v rodičovské části za
+  PINem, souhlasy zvlášť pro synchronizaci a anonymní statistiky.
+  Přepínače her, variací a věkových kategorií z náhledu Controlu
+  jsou vynucené v logice (Domů, `?hra=`, variace, Překvap mě,
+  jiná záložka); serverová vynucenost přijde se serverovou částí.
+- **Párování přes rodinné ID:** párovací kód s kontrolním znakem
+  a platností 10 minut, jen za PINem, ověření platnosti lokálně.
+  Skutečné propojení zařízení přijde se serverem; PIN se nikdy
+  nesynchronizuje.
+- **Příprava vydání:** tlačítko instalace PWA v rodičích (jen když
+  ji prohlížeč nabídne), `npm run verify:release` a `VYDANI.md`
+  s cestou k APK po schválení. APK se zatím nestaví.
 
 ## 0.13.0 (lokální): modularizace a GPT opravy
 

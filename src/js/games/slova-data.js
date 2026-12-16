@@ -8,7 +8,7 @@ function WD(e,cs,sk,csSyl,skSyl){
 var WORD_SETS={
   ZVIRATA:[
     WD("🐱","kočka","mačka",["koč","ka"],["mač","ka"]),
-    WD("🐶","štěně","šteniatko",["ště","ně"],["šte","niat","ko"]),
+    WD("🐕","štěně","šteniatko",["ště","ně"],["šte","niat","ko"]),
     WD("🐮","kráva","krava",["krá","va"],["kra","va"]),
     WD("🐐","koza","koza",["ko","za"],["ko","za"]),
     WD("🐑","ovce","ovca",["ov","ce"],["ov","ca"]),
@@ -18,7 +18,7 @@ var WORD_SETS={
     WD("🦊","liška","líška",["liš","ka"],["líš","ka"]),
     WD("🦋","motýl","motýľ",["mo","týl"],["mo","týľ"])],
   JIDLO:[
-    WD("🍎","jablko","jablko",["ja","blko"],["ja","blko"]),
+    WD("🍎","jablko","jablko",["ja","bl","ko"],["ja","bl","ko"]),
     WD("🍌","banán","banán",["ba","nán"],["ba","nán"]),
     WD("🍐","hruška","hruška",["hruš","ka"],["hruš","ka"]),
     WD("🍓","jahoda","jahoda",["ja","ho","da"],["ja","ho","da"]),
@@ -82,7 +82,7 @@ var WORD_SETS={
     WD("👟","bota","topánka",["bo","ta"],["to","pán","ka"]),
     WD("👗","šaty","šaty",["ša","ty"],["ša","ty"]),
     WD("🧥","kabát","kabát",["ka","bát"],["ka","bát"]),
-    WD("🩳","kraťasy","kraťasy",["kra","ťa","sy"],["kra","ťa","sy"])],
+    WD("👒","klobouk","klobúk",["klo","bouk"],["klo","búk"])],
   HUDBA:[
     WD("🎹","klavír","klavír",["kla","vír"],["kla","vír"]),
     WD("🎸","kytara","gitara",["ky","ta","ra"],["gi","ta","ra"]),

@@ -13,5 +13,5 @@ VARIATION_RECORDS.codela = [
 ];
 CATEGORY_RECORDS.push({id:"codela",mechanic:"verb-choice",variations:VARIATION_RECORDS.codela,minAge:4,maxAge:9, img:IMG.codela, pos:"50% 25%", chip:"c-sky",
    name:{cs:"Co právě dělá?",sk:"Čo práve robí?"},
-   desc:{cs:"Obrázek a správné slovo",sk:"Obrázok a správne slovo"},
+   desc:{cs:"Co se na obrázku děje?",sk:"Čo sa na obrázku deje?"},
    age:{cs:"4–9 let",sk:"4–9 rokov"}});

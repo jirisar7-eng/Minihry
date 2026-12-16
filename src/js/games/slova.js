@@ -1,6 +1,17 @@
 /* Samovy minihry 0.13.0 — hra Skládání slov (modul, skládá scripts/build.js). */
+/* CH je v češtině i slovenštině jedno písmeno, ne C+H. */
+function splitLetters(word){
+  var out=[],i=0;
+  while(i<word.length){
+    if((word[i]==="c"||word[i]==="C")&&
+       (word[i+1]==="h"||word[i+1]==="H")){
+      out.push(word.slice(i,i+2)); i+=2;
+    }else{ out.push(word[i]); i++; }
+  }
+  return out;
+}
 function wordParts(entry,language,mode){
-  if(mode==="letters") return entry.word[language].split("");
+  if(mode==="letters") return splitLetters(entry.word[language]);
   return entry.syllables[language].slice();
 }
 function makeWordRound(varId,language,mode,distractors,used){

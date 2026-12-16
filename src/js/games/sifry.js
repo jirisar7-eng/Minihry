@@ -18,15 +18,17 @@ function makeCipherRound(varId,language,distractors,used,minLen,maxLen){
   var theme=SIFRY_THEMES[varId]||SIFRY_THEMES["ZVIRATA-OBRAZKY"];
   var pool=(WORD_SETS[theme.set]||WORD_SETS.ZVIRATA).filter(function(e){
     var w=e.word[language];
-    return w.length>=(minLen||3)&&w.length<=(maxLen||6)&&
+    return splitLetters(w).length>=(minLen||3)&&
+      splitLetters(w).length<=(maxLen||6)&&
       !(used||[]).some(function(u){ return u===e; });
   });
   if(!pool.length)
     pool=(WORD_SETS[theme.set]||WORD_SETS.ZVIRATA).filter(function(e){
-      return e.word[language].length>=3&&e.word[language].length<=6; });
+      var n=splitLetters(e.word[language]).length;
+      return n>=3&&n<=6; });
   var entry=pick(pool);
   var word=entry.word[language];
-  var letters=word.split("");
+  var letters=splitLetters(word);
   var distinct=[];
   letters.forEach(function(ch){
     if(distinct.indexOf(ch)===-1) distinct.push(ch); });

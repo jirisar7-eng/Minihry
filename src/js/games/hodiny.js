@@ -64,11 +64,13 @@ function clockPool(varId){
   }
   if(varId==="CELE") add(hours,[0]);
   else if(varId==="PUL") add(hours,[30]);
-  else if(varId==="DOPOLEDNE") add([7,8,9,10,11,12],[0,30]);
-  else if(varId==="ODPOLEDNE") add([1,2,3,4,5,6],[0,30]);
+  else if(varId==="DOPOLEDNE"){ add([7,8,9,10,11],[0,30]);
+    pool.push({hour:12,minute:0}); } /* 12:30 už je odpoledne */
+  else if(varId==="ODPOLEDNE"){ add([1,2,3,4,5],[0,30]);
+    pool.push({hour:6,minute:0}); }
   else if(varId==="RANO") add([6,7,8,9],[0,30]);
-  else if(varId==="POLEDNE") add([11,12,1,2],[0,30]);
-  else if(varId==="VECER") add([5,6,7,8],[0,30]);
+  else if(varId==="POLEDNE") add([11,12,1],[0,30]);
+  else if(varId==="VECER") add([6,7,8],[0,30]);
   else if(varId==="CTVRTHODINY") add(hours,[15,45]);
   else add(hours,[0,30]); /* CELE-PUL i VYZVA */
   return pool;
@@ -91,6 +93,12 @@ function makeClockRound(varId,count,close,used){
     ? [shifted(0,30),shifted(0,-30),shifted(1,0),shifted(-1,0)]
     : [shifted(2,0),shifted(-2,0),shifted(3,0),shifted(-3,0),
        shifted(0,30),shifted(1,0)];
+  /* U variací Celé/Půl/Čtvrthodiny drží rušivé časy stejné
+     minuty jako cíl, ať variace učí jen svůj druh času. */
+  if(varId==="CELE"||varId==="PUL"||varId==="CTVRTHODINY")
+    candidates=candidates.filter(function(c){
+      return c.minute===target.minute; })
+      .concat([shifted(1,0),shifted(-1,0),shifted(2,0),shifted(-2,0)]);
   var options=[target];
   shuffle(candidates).forEach(function(c){
     if(options.length<count &&
@@ -100,17 +108,31 @@ function makeClockRound(varId,count,close,used){
   });
   return {target:target,options:shuffle(options)};
 }
+/* Tradiční pojmenování času (čtvrt na čtyři, půl čtvrté,
+   tři čtvrtě na čtyři; SK štvrť na štyri, pol štvrtej). */
+var CLOCK_NEXT_CS=["jednu","dvě","tři","čtyři","pět","šest","sedm",
+  "osm","devět","deset","jedenáct","dvanáct"];
+var CLOCK_NEXT_SK=["jednu","dve","tri","štyri","päť","šesť","sedem",
+  "osem","deväť","desať","jedenásť","dvanásť"];
+var CLOCK_HALF_CS=["jedné","druhé","třetí","čtvrté","páté","šesté",
+  "sedmé","osmé","deváté","desáté","jedenácté","dvanácté"];
+var CLOCK_HALF_SK=["jednej","druhej","tretej","štvrtej","piatej",
+  "šiestej","siedmej","ôsmej","deviatej","desiatej","jedenástej",
+  "dvanástej"];
 function clockWhy(time){
+  var next=time.hour===12?1:time.hour+1;
+  var nextName=(lang==="sk"?CLOCK_NEXT_SK:CLOCK_NEXT_CS)[next-1];
+  var halfName=(lang==="sk"?CLOCK_HALF_SK:CLOCK_HALF_CS)[next-1];
   if(time.minute===0)
     return tf("hodinyWhyWhole",{h:time.hour,time:clockLabel(time)});
   if(time.minute===15)
     return tf("hodinyWhyQuarter",
-      {h:time.hour,num:3,time:clockLabel(time)});
+      {h:time.hour,num:3,trad:nextName,time:clockLabel(time)});
   if(time.minute===45)
-    return tf("hodinyWhyThreeQuarter",{time:clockLabel(time)});
-  var next=time.hour===12?1:time.hour+1;
+    return tf("hodinyWhyThreeQuarter",
+      {trad:nextName,time:clockLabel(time)});
   return tf("hodinyWhyHalf",
-    {h:time.hour,next:next,time:clockLabel(time)});
+    {h:time.hour,next:next,trad:halfName,time:clockLabel(time)});
 }
 function gameHodiny(){
   var round=0,total=5,used=[];

@@ -30,7 +30,10 @@ function gamePuzzle(){
   feedback("");
   var body=$("game-body"); body.innerHTML="";
   var prev=document.createElement("div"); prev.className="puzzle-preview";
-  prev.innerHTML='<span>'+t("puzzlePreview")+'</span><img src="'+src+'" alt="'+t("puzzleAlt")+'">';
+  var varRec=(VARIATIONS.puzzle||[]).filter(function(v){
+    return v.id===currentVariation; })[0];
+  var alt=tf("puzzleAlt",{x:varRec?varRec.name[lang]:"Sam"});
+  prev.innerHTML='<span>'+t("puzzlePreview")+'</span><img src="'+src+'" alt="'+alt+'">';
   body.appendChild(prev);
   var grid=document.createElement("div"); grid.className="puzzle";
   grid.style.gridTemplateColumns="repeat("+cols+",1fr)";

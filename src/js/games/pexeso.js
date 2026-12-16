@@ -6,12 +6,12 @@ function gamePexeso(){
     OVOCE:["🍎","🍌","🍐","🍓","🍇","🍊","🍉","🍒","🥕","🧀"],
     DOPRAVA:["🚗","🚌","🚲","✈️","🚂","⛵","🚁","🚜","🛴","🚀"],
     PRIRODA:["🌻","🌳","☀️","⭐","☁️","🌈","🍄","🌷","❄️","🍂"],
-    HRACKY:["⚽","🧸","🪁","🎲","🪀","🎈","🧩","🚀","🎨","🥁"],
+    HRACKY:["⚽","🧸","🪁","🎲","🪀","🎈","🧩","🛴","🖍️","📚"],
     DOMOV:["🏠","🛏️","🪑","🚪","🛋️","🪴","🕰️","🧺","🛁","📚"],
     ZELENINA:["🥕","🍅","🥒","🌽","🥦","🍆","🧅","🥔","🫑","🧄"],
     OBLECENI:["👕","👖","🧦","🧢","🧣","🧤","👟","👗","🩳","🥾"],
     HUDBA:["🎹","🎸","🎻","🎺","🥁","🔔","🪈","🎵","🎧","🪕"],
-    POCASI:["☀️","🌧️","❄️","🌈","☁️","⭐","🌙","🍂","🌸","🌻"]
+    POCASI:["☀️","🌧️","❄️","🌈","☁️","⭐","🌙","🍂","💨","🌦️"]
   };
   var pairs = age==="2-4" ? 3 : (age==="4-6" ? 6 : 8);
   pairs += diffLevel()*2;
@@ -34,6 +34,7 @@ function gamePexeso(){
     b.addEventListener("click",function(){
       if(busy||b.classList.contains("open")) return;
       b.classList.add("open"); b.textContent=face;
+      b.setAttribute("aria-label",face);
       if(!first){ first=b; return; }
       if(first.dataset.face===face){
         recordResult(true);
@@ -45,7 +46,8 @@ function gamePexeso(){
         busy=true; feedback(t("tryAgain"),false);
         var a=first; first=null;
         setTimeout(function(){
-          [a,b].forEach(function(c){ c.classList.remove("open"); c.textContent="🐾"; });
+          [a,b].forEach(function(c){ c.classList.remove("open"); c.textContent="🐾";
+            c.setAttribute("aria-label",t("memCardLabel")); });
           busy=false;
         },1000);
       }
