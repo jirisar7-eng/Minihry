@@ -1,0 +1,110 @@
+/* Samovy minihry 0.12.0 — styly přístupnosti a fází 3–5b (modul, skládá scripts/build.js). */
+/* Přístupnost modulárně (rodičovské přepínače, výchozí klidné) */
+body.calm{--shadow:0 2px 8px rgba(24,51,46,.05)}
+body.calm *{transition:none !important;animation:none !important}
+body.calm .game-card:active,body.calm .var-card:active{transform:none}
+body.big-text{font-size:20px}
+body.big-text .task-text{font-size:25px}
+body.big-text .help-btn,body.big-text .btn,body.big-text .exit-btn,
+body.big-text .parent-btn,body.big-text .age-btn{font-size:20px}
+body.big-text .hero h1{font-size:28px}
+body.big-text .hero p,body.big-text .hint-box,body.big-text .feedback{font-size:21px}
+body.big-text .game-card .gc-name{font-size:21px}
+body.big-text .game-card .gc-desc{font-size:18px}
+body.big-text .var-card{font-size:21px}
+body.big-text .basket{font-size:22px}
+body.big-text .toggle-row,body.big-text .parent-card p{font-size:19px}
+body.reduce-motion *{transition:none !important;animation:none !important}
+body.reduce-motion .game-card:active,body.reduce-motion .var-card:active{transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  .game-card:active{transform:none}
+}
+
+/* Fáze 3: stín, párování, příběh, hledání ve scéně, skupiny na Domů */
+.game-group-title{grid-column:1/-1;font-size:19px;font-weight:800;margin:8px 2px 0}
+.shadow-emoji{filter:brightness(0);opacity:.85}
+.pair-caption{font-size:22px;font-weight:800;margin-top:6px}
+.story-strip{display:flex;gap:10px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.story-slot{width:72px;height:72px;border:3px dashed var(--accent);border-radius:18px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#7A5800}
+.story-slot.filled{border-style:solid;border-color:var(--blue);background:var(--blue-soft)}
+.story-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.story-card{min-height:124px;border:2px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);font-size:54px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px}
+.story-card .story-name{font-size:18px;font-weight:800}
+.story-card.placed{opacity:.45;border-color:var(--blue);background:var(--blue-soft)}
+.story-card.wrong{border-color:var(--coral);background:var(--coral-soft)}
+body.big-text .story-card .story-name{font-size:21px}
+body.big-text .pair-caption{font-size:25px}
+body.big-text .game-group-title{font-size:22px}
+
+/* Fáze 4: kreslení, nálepky, mozaika, svět, galerie výtvorů */
+.draw-canvas{width:100%;height:auto;display:block;border-radius:12px;touch-action:none;background:#fff}
+.brush-dot{display:inline-block;border-radius:50%;background:currentColor;vertical-align:middle;margin-right:8px}
+.sticker-scene{position:relative;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
+.sticker{position:absolute;transform:translate(-50%,-50%);font-size:52px;line-height:1;background:transparent;border:3px solid transparent;border-radius:50%;min-width:68px;min-height:68px;padding:6px}
+.sticker.selected{border-color:var(--accent);background:rgba(255,243,211,.8)}
+.sticker-tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.sticker-btn{width:60px;height:60px;font-size:36px;line-height:1;border-radius:18px;border:2px solid var(--border);background:var(--surface);box-shadow:var(--shadow);padding:0}
+.mosaic-wrap{display:flex;gap:12px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.mosaic{display:grid;gap:2px;flex:1 1 300px;width:min(100%,420px);max-width:420px}
+.mosaic-cell{aspect-ratio:1/1;border:2px solid var(--border);border-radius:10px;background:#fff;min-height:48px;min-width:0;padding:0}
+@media (max-width:560px){
+  .mosaic-wrap{flex-direction:column;align-items:center}
+  .mosaic{flex:none;width:100%}
+  .mosaic-preview{order:-1;width:132px}
+}
+.mosaic-cell.empty{border-color:transparent;background:transparent;box-shadow:none}
+.mosaic-preview{display:grid;gap:2px;width:96px;flex:0 0 auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:10px}
+.mosaic-preview .mp-cell{aspect-ratio:1/1;border-radius:4px;background:#fff}
+.mosaic-preview .mp-label{grid-column:1/-1;font-weight:800;font-size:17px;text-align:center;margin-bottom:4px}
+.choice .choice-label{display:block;font-size:19px;font-weight:800;line-height:1.25;margin-top:6px}
+.choice.world{flex-direction:column;font-size:54px}
+.world-why{background:var(--blue-soft);border:1px solid var(--blue);border-radius:16px;padding:14px 16px;margin:14px 0 0;font-size:19px;font-weight:700;text-align:center}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+@media (min-width:640px){.gallery{grid-template-columns:1fr 1fr 1fr}}
+.creation{border:1px solid var(--border);border-radius:16px;background:var(--surface-soft);padding:10px}
+.creation-preview{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--border)}
+.creation-preview svg{width:100%;height:100%;display:block}
+.creation-preview .mini-sticker{position:absolute;transform:translate(-50%,-50%);font-size:30px;line-height:1}
+.creation-preview .mini-mosaic{display:grid;gap:2px;width:100%;height:100%;padding:8px;box-sizing:border-box}
+.creation-preview .mini-mosaic span{border-radius:3px;background:#fff}
+.creation-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.creation-meta{font-size:15px;font-weight:700;margin:8px 0 6px}
+.creation .btn{min-height:48px;padding:8px 16px;font-size:16px}
+body.big-text .choice .choice-label{font-size:22px}
+body.big-text .world-why{font-size:22px}
+
+/* Fáze 5a: zvukové hry */
+.sound-note{background:var(--accent-soft);border:1px solid var(--accent);border-radius:16px;padding:12px 16px;margin:0 0 14px;font-size:18px;font-weight:700;text-align:center}
+.xylo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:620px;margin:0 auto}
+.xylo-stone{min-height:96px;border:3px solid rgba(24,51,46,.25);border-radius:18px;box-shadow:var(--shadow);color:#fff;font-weight:800;font-size:20px;position:relative;padding:10px 4px}
+.xylo-stone .xylo-name{text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.xylo-stone.next{outline:4px solid var(--ink);outline-offset:2px}
+.xylo-stone.next::after{content:"⭐";position:absolute;top:4px;right:8px;font-size:20px}
+.xylo-stone.hit{outline:4px solid #fff;outline-offset:-7px}
+.rhythm-dots{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 12px;margin-bottom:14px}
+.rhythm-dot{width:58px;height:58px;border-radius:50%;border:4px solid var(--border);background:var(--surface-soft);display:flex;align-items:center;justify-content:center;font-size:27px}
+.rhythm-dot.playing{outline:4px solid var(--accent);outline-offset:2px}
+.rhythm-status{text-align:center;font-size:19px;font-weight:800;margin:0 0 14px;min-height:28px}
+.rhythm-pads{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:0 auto}
+.rhythm-pad{min-height:128px;border:4px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px}
+.rhythm-pad .rhythm-emoji{font-size:56px;line-height:1.1}
+.rhythm-pad .choice-label{font-size:19px;font-weight:800}
+.rhythm-pad.hit{background:var(--accent-soft);outline:4px solid var(--accent);outline-offset:2px}
+.clue-box{background:var(--blue-soft);border:1px solid var(--blue);border-radius:16px;padding:14px 16px;margin:14px 0;font-size:20px;font-weight:800;text-align:center}
+body.big-text .xylo-stone{font-size:23px}
+body.big-text .rhythm-status,body.big-text .clue-box,body.big-text .sound-note{font-size:22px}
+body.big-text .rhythm-pad .choice-label{font-size:22px}
+
+/* Fáze 5b: hodiny, skládání slov, můj den, kam to patří */
+.clock-svg{width:min(300px,80vw);height:auto;display:block;margin:0 auto}
+.word-slots{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 16px}
+.word-slot{min-width:56px;min-height:64px;padding:8px 10px;border:3px dashed var(--accent);border-radius:16px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#7A5800}
+.word-slot.filled{border-style:solid;border-color:var(--blue);background:var(--blue-soft);color:var(--blue-dark)}
+.word-tiles{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.word-tile{min-width:64px;min-height:64px;padding:10px 16px;border:2px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);font-size:30px;font-weight:800}
+.word-tile.used{opacity:.35}
+.word-tile.wrong{border-color:var(--coral);background:var(--coral-soft)}
+.choice.bin-choice{border-top-width:14px}
+body.big-text .word-slot,body.big-text .word-tile{font-size:34px}

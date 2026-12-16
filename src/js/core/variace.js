@@ -1,0 +1,58 @@
+/* Samovy minihry 0.12.0 — výběr variace (tématu) (modul, skládá scripts/build.js). */
+/* ================= Variace: společné ================= */
+var currentVariation = null;
+function variationName(gameId,varId){
+  var v=(VARIATIONS[gameId]||[]).filter(function(x){return x.id===varId;})[0];
+  return v?v.name[lang]:varId;
+}
+function renderVariationPicker(game){
+  setTask(t("chooseTheme"));
+  setDots(0,0); feedback("");
+  var body=$("game-body"); body.innerHTML="";
+  /* 10 témat: „Překvap mě“ velké nahoře, známá témata a pod nadpisem
+     další (nová) témata — dítě scrolluje, nic není schované. */
+  var top=document.createElement("div"); top.className="var-grid";
+  var surprise=document.createElement("button");
+  surprise.type="button"; surprise.className="var-card surprise";
+  surprise.innerHTML='<span class="var-emoji">🎲</span><span>'+t("surprise")+"</span>";
+  surprise.addEventListener("click",function(){
+    startGame(game.id, pick(VARIATIONS[game.id]).id);
+  });
+  top.appendChild(surprise);
+  body.appendChild(top);
+  function heading(text){
+    var h=document.createElement("h3"); h.className="var-heading";
+    h.textContent=text; body.appendChild(h);
+  }
+  function gridFor(list){
+    var grid=document.createElement("div"); grid.className="var-grid";
+    list.forEach(function(v){
+      var b=document.createElement("button");
+      b.type="button"; b.className="var-card";
+      b.dataset.variation=variationCatalogId(game.id,v.id);
+      b.setAttribute("aria-label",v.name[lang]);
+      if(game.id==="omalovanky"){
+        var tpl=OMALOVANKY.filter(function(o){return o.id===v.id;})[0];
+        b.innerHTML='<img src="'+(tpl?tpl.img:"")+'" alt=""><span>'+v.name[lang]+"</span>";
+      }else{
+        b.innerHTML='<span class="var-emoji">'+v.emoji+"</span><span>"+v.name[lang]+"</span>";
+      }
+      if(v.isNew){
+        var badge=document.createElement("span");
+        badge.className="var-badge"; badge.textContent=t("varNew");
+        b.appendChild(badge);
+      }
+      b.addEventListener("click",function(){ startGame(game.id,v.id); });
+      grid.appendChild(b);
+    });
+    body.appendChild(grid);
+  }
+  var known=VARIATIONS[game.id].filter(function(v){ return !v.isNew; });
+  var more=VARIATIONS[game.id].filter(function(v){ return v.isNew; });
+  if(more.length&&known.length){
+    heading(t("varKnown")); gridFor(known);
+    heading(t("varMore")); gridFor(more);
+  }else{
+    gridFor(VARIATIONS[game.id]);
+  }
+}

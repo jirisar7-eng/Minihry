@@ -1,0 +1,13 @@
+/* Samovy minihry 0.12.0 — styly her 0.11 (modul, skládá scripts/build.js). */
+/* ---------- 0.11: tvarový kouzelník, slovesa, opaky, porovnávání ---------- */
+.choice .choice-word{font-size:27px;font-weight:800;line-height:1.25}
+body.big-text .choice .choice-word{font-size:31px}
+.shape-stage{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:16px}
+.shape-stage svg{width:min(520px,100%);height:auto;display:block;margin:0 auto}
+.shape-tray{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.shape-piece{min-width:76px;min-height:76px;border:2px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);padding:8px}
+.shape-piece svg{width:52px;height:52px;display:block;margin:0 auto}
+.shape-piece.used{opacity:.3}
+.shape-piece.wrong{border-color:var(--coral);background:var(--coral-soft)}
+.choice.compare-choice{min-height:132px}
+.compare-group{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;align-items:center;font-size:38px;line-height:1.15;max-width:190px}

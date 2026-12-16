@@ -1,0 +1,89 @@
+/* Samovy minihry 0.12.0 — kompaktní herní layout (modul, skládá scripts/build.js). */
+/* ---------- 0.11.2: kompaktní herní layout, hlavní ovládání nad ohybem ----------
+   Cíl: na 320×720 vidět bez scrollu zadání, lištu i hlavní ovládání
+   (odpovědi, šipky, paletu, nástroje). Dotykové cíle zůstávají ≥48 px;
+   bludiště proto na úzkém telefonu zmenší počet sloupců (viz gameBludiste)
+   a mozaika jde přes celou šířku displeje. */
+.maze{width:min(560px,100%,54vh);margin:0 auto}
+#screen-game{display:flex;flex-direction:column}
+#screen-game .dots{order:6;margin:8px 0 0}
+#screen-game .feedback{order:7}
+.game-title{flex:1;min-width:0}
+.mosaic{flex:none;width:min(420px,calc(100vw - 12px),40vh);margin:0 auto;position:relative;left:50%;transform:translateX(-50%)}
+.mosaic-top{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 6px}
+.mosaic-top .tool-row{margin-top:0;justify-content:flex-start}
+.mosaic-tools{position:sticky;bottom:6px;z-index:5;background:var(--bg);
+  padding:4px 0;border-radius:16px}
+.mosaic-preview{width:48px;padding:4px}
+.mosaic-preview .mp-label{display:none}
+.color-wrap{width:min(100%,76vh);margin:0 auto}
+.palette{gap:6px}
+.swatch{width:48px;height:48px}
+.tool-btn{min-height:48px;padding:8px 14px}
+@media (max-width:560px){
+  main{padding:10px 12px 24px}
+  .game-top{margin:0 0 4px;gap:4px}
+  .game-title{font-size:23px;line-height:1.2;letter-spacing:-.02em}
+  .exit-btn{min-height:48px;padding:8px 2px;flex:0 0 auto}
+  .dot{width:10px;height:10px}
+  .task-card{padding:8px 10px;margin-bottom:8px;gap:8px}
+  .task-card img{width:36px;height:36px}
+  .task-text{font-size:21px;line-height:1.25}
+  .speak-btn{width:48px;height:48px;font-size:24px}
+  .mosaic{width:min(420px,calc(100vw - 12px))}
+  .palette{margin-top:8px}
+  .tool-row{margin-top:6px}
+  .help-bar{margin-bottom:10px}
+  .hint-box{margin-bottom:10px;padding:10px 12px}
+  .feedback{min-height:28px;margin:8px 0 2px}
+  .choices{grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:10px}
+  .choice{min-height:88px;padding:10px;font-size:48px}
+  .choice.world{font-size:42px}
+  .choice .choice-label{font-size:19px}
+  .big-picture{padding:10px;margin-bottom:10px}
+  .big-picture .emoji{font-size:64px}
+  .clock-svg{width:min(240px,72vw,36vh)}
+  .palette{margin-left:-10px;margin-right:-10px;gap:4px}
+  .tool-row{gap:6px;margin-top:8px}
+  .tool-btn{padding:8px 11px}
+  .maze-arrows{margin-top:10px;gap:8px}
+  .maze-arrow{width:56px;height:56px}
+  .cipher-seq{gap:6px;margin-bottom:10px}
+  .cipher-slot{min-width:48px;min-height:68px}
+  .cipher-slot .cipher-sym{font-size:30px}
+  .cipher-slot .cipher-letter{font-size:24px;min-height:28px}
+  .cipher-key{padding:8px;gap:6px;margin-bottom:10px}
+  .cipher-key-card{min-width:52px;padding:4px 6px;font-size:22px}
+  .word-tiles{gap:8px}
+  .word-tile{min-width:56px;min-height:56px;padding:8px 12px;font-size:28px}
+  .pin-card{padding:14px 16px 18px;margin-top:6px}
+  .pin-card img{width:64px;height:64px}
+  .pin-card h2{font-size:23px}
+  .pin-dots{margin:10px 0 2px}
+  .pin-msg{min-height:24px;margin:4px 0 2px}
+  .keypad{gap:9px;margin-top:8px}
+  .key{min-height:56px}
+  .mosaic-wrap{margin-top:0 !important}
+  .mosaic{width:min(420px,calc(100vw - 22px))}
+  .choice.num{font-size:28px;padding:8px 2px}
+  .help-btn{min-height:48px;padding:4px 2px;font-size:17px;line-height:1.1}
+  body.big-text .help-btn{font-size:17px}
+  .task-card{margin-bottom:4px;padding:6px 10px}
+  .task-text{font-size:21px;line-height:1.25}
+  .help-bar{margin-bottom:4px}
+  .mosaic-top{margin-bottom:4px}
+  .mosaic-preview{width:42px}
+  .palette{margin-top:4px}
+  .tool-row{margin-top:2px}
+  main{padding-top:6px}
+}
+@media (max-height:860px) and (min-width:561px){
+  main{padding-top:10px}
+  .task-card{padding:8px 16px;margin-bottom:10px}
+  .task-card img{width:48px;height:48px}
+  .help-bar{margin-bottom:10px}
+  .dots{margin:2px 0 8px}
+  .feedback{min-height:28px;margin:8px 0 2px}
+  .big-picture{padding:10px;margin-bottom:10px}
+  .clock-svg{width:min(260px,80vw,38vh)}
+}

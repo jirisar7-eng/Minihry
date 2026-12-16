@@ -1,31 +1,65 @@
-# Samovy minihry — prototyp 0.11.1 (LOKÁLNÍ, nepushnutá)
+# Samovy minihry — prototyp 0.12.0 (LOKÁLNÍ, nepushnutá)
 
-Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026 („Další hry teď“, „Každá kategorie bude mít desítky variací.“). Tohle je hratelný prototyp verze **0.11.1 — lokální, zatím nepushnutá na GitHub a nikde nenasazená** (lokální záloha a obnova dat v rodičovské části za PINem nad 0.11: leštění z auditu 0.10.1 + čtyři nové bezpečné kategorie, 36 kategorií × 10 pojmenovaných variací CZ+SK = 360 variací, katalog pro budoucí Synthesis Control jako data a PWA soubory připravené lokálně bez nasazení; Jiří 15. 12. 2026 22:00 „Každá kategorie bude mít desítky variací“ a 22:18 schválil pokračovat lokálně třeba až do rána). Verze 0.4–0.11.1 se samostatně nepushovaly. V aplikaci je verze označená v patičce Domů i v části pro rodiče jako lokální. Poslední pushnutá verze v repu je 0.3.1.
+Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026 („Další hry teď“, „Každá kategorie bude mít desítky variací.“). Tohle je hratelný prototyp verze **0.12.0 — lokální, zatím nepushnutá na GitHub a nikde nenasazená** (modularizace zdroje do malých souborů + GPT opravy nad 0.11.2, žádné nové hry ani variace: dál 36 kategorií × 10 pojmenovaných variací CZ+SK = 360 variací). V aplikaci je verze označená v patičce Domů i v části pro rodiče jako lokální. Poslední pushnutá verze v repu je 0.11.1; 0.12.0 čeká na Jiřího test na mobilu/tabletu a jeho schválení.
 
 Repo projektu: https://github.com/jirisar7-eng/Minihry.git
 
-## Struktura složky (připravená k nahrání do repa celá)
+## Struktura (každá funkce a každá hra zvlášť, malé soubory)
+
+Zdroj je rozdělený do malých modulů — žádný textový zdrojový soubor
+v `src/` nemá víc než 24 KiB (hlídá build). Obrázky a ikony jsou
+soubory, ne base64 uvnitř kódu.
 
 ```
 samovy-minihry/
-├── index.html      ← celá aplikace v jednom souboru (HTML + CSS + JS, obrázky vložené uvnitř)
-├── catalog.json    ← katalog kategorií/variací jako data pro budoucí Synthesis Control (generuje se z index.html)
-├── manifest.webmanifest + sw.js + icons/  ← PWA příprava lokálně, zatím nenasazená
-├── scripts/        ← generátor catalog.json (npm run catalog)
-├── assets/         ← zdrojové kopie obrázků Sama, karet her a omalovánek (aplikace je nepotřebuje)
-├── nahledy/        ← screenshoty prototypu (můžou zůstat i mimo repo)
-├── tests/          ← automatizované průchody (jsdom), spouští se přes npm test
-├── package.json    ← jen pro testy (jsdom jako devDependency)
+├── src/
+│   ├── html/          ← obrazovky (hlava, Domů, hra, Hotovo/PIN, rodiče)
+│   ├── styles/        ← CSS po částech (základ, Domů, hra, PIN/rodiče, …)
+│   ├── js/core/       ← jádro po funkcích (úložiště, nastavení, PIN,
+│   │                    záloha, galerie, zvuk, přístupnost, navigace…)
+│   ├── js/i18n/       ← texty cs.js a sk.js
+│   ├── js/katalog/    ← jeden soubor na hru (variace + kategorie)
+│   ├── js/games/      ← jeden soubor na každou z 36 her (+ data/společné)
+│   ├── js/data/       ← obrázky karet a omalovánek (cesty do assets/)
+│   ├── pwa/           ← manifest a service worker (zdroj pro build)
+│   └── poradi.json    ← pořadí modulů pro build (= původní pořadí kódu)
+├── assets/            ← obrázky Sama, karet her a omalovánek (soubory)
+├── icons/             ← PWA ikony (192, 512, maskable, apple-touch)
+├── scripts/build.js   ← build bez závislostí: src/ -> dist/
+├── scripts/generate-catalog.js ← catalog.json z dist/index.html
+├── catalog.json       ← katalog pro budoucí Synthesis Control (data)
+├── tests/             ← jsdom testy proti dist/ (run-tests + etapa-*)
+├── .github/workflows/ ← CI (npm ci, build, test, etapové testy)
+├── package.json + package-lock.json ← jen testy (jsdom), verze 0.12.0
+├── dist/              ← výstup buildu (negeneruje se do repa, .gitignore)
 └── README.md
 ```
 
-## Jak prototyp otevřít
+## Build a otevření
 
-Stačí otevřít samotný `index.html` v prohlížeči — na počítači, mobilu i tabletu. Obrázky jsou vložené přímo v souboru, takže žádná instalace, žádný server a funguje offline. PWA soubory (`manifest.webmanifest`, `sw.js`, `icons/`) k tomu nejsou potřeba; uplatní se až po budoucím nasazení přes https spolu s `index.html` (service worker se registruje jen přes http/https a jeho selhání aplikaci neblokuje).
+```
+npm ci
+npm run build
+```
 
-Na telefonu: stáhni si `index.html` z GitHubu a otevři ho v prohlížeči. Po zapnutí GitHub Pages půjde prototyp otevřít i přímo z GitHubu.
+Build složí `dist/`: `index.html` (CSS+JS vložené, obrázky jako
+soubory v `dist/assets/` a `dist/icons/`), `manifest.webmanifest`,
+`sw.js` (precache všech souborů aplikace; instalace service
+workeru neselže na jednom chybějícím souboru), `catalog.json` a
+`samovy-minihry-offline.html` — jeden offline soubor, do kterého
+build obrázky vloží jako data URI.
 
-Pro náhled konkrétní hry jde použít adresu s parametrem, např. `index.html?hra=bludiste`, `index.html?hra=vzory&variace=CISLA&vek=6-9` (věk: `2-4`, `4-6`, `6-9`), `index.html?lang=sk` (slovenština) nebo `index.html?rodice=1` (rovnou PIN).
+- **Jeden soubor offline:** otevři `dist/samovy-minihry-offline.html`
+  v prohlížeči (počítač, mobil, tablet) — bez serveru, bez instalace.
+- **Web/PWA:** nasadit celou složku `dist/` přes https; service
+  worker se registruje jen přes http/https a jeho selhání aplikaci
+  neblokuje. Zatím nenasazené.
+- Náhled konkrétní hry: `index.html?hra=bludiste`,
+  `index.html?hra=vzory&variace=CISLA&vek=6-9` (věk: `2-4`, `4-6`,
+  `6-9`), `index.html?lang=sk`, `index.html?rodice=1` (rovnou PIN).
+- Testy: `npm test` (build + hlavní sada), `npm run test:etapa`
+  (katalog / záloha+PIN / lokalizace+přístupnost), `npm run catalog`
+  přegeneruje `catalog.json`.
 
 ## Kategorie, variace a konkrétní zadání
 
@@ -74,6 +108,58 @@ Každá hra je **kategorie** a pod ní jsou **variace** (témata/sady/úrovně).
 | Co právě dělá? (4–9) | 10 témat: Doma, Venku, Zvířátka, Sport, Hudba, Jídlo, Škola, U vody, Na zahradě, Večer | 6 sloves na téma CZ i SK (60), obrázek → správné slovo, 5 kol, 2–3 odpovědi, vysvětlení po správné odpovědi |
 | Najdi opak (4–9) | 10 dvojic: Velký/malý, Den/noc, Horký/studený, Rychlý/pomalý, Nahoře/dole, Otevřený/zavřený, Plný/prázdný, Světlý/tmavý, Dlouhý/krátký, Mokrý/suchý | 6 obrázkových příkladů na dvojici (3+3 obě strany), zadání vždy říká slovo, odpověď je jeho opak, 5 kol |
 | Velký a malý (3–9) | 10 témat: Zvířátka, Ovoce, Doprava, Domov, Příroda, Hračky, Jídlo, Tvary, Množství, Velikosti | stejný obrázek v jasně odlišné velikosti (poměr ≥ 1,8) nebo počtu (rozdíl ≥ 2), větší/menší/víc/míň, 5 kol, 2–3 odpovědi |
+
+## 0.12.0 (lokální): modularizace a GPT opravy
+
+Žádné nové hry, variace ani funkce pro dítě (dál 36 kategorií /
+360 variací) — zdroj rozdělený z jednoho 2,36 MB `index.html` do
+malých modulů v `src/` (každá funkce a každá hra zvlášť, práh
+24 KiB na textový zdrojový soubor hlídá build) a GPT opravy.
+Chování, klíče `localStorage`, migrace, zálohy, ID her/variací,
+CZ+SK i PIN pravidla zachované. **Nic není pushnuté ani nasazené.**
+
+- **Build** `node scripts/build.js` (bez závislostí) skládá `dist/`
+  pro web/PWA a volitelný jeden offline soubor
+  `dist/samovy-minihry-offline.html`. Obrázky a PWA ikony jsou
+  soubory (`assets/`, `icons/`), ne base64 v kódu.
+- **Service worker** precachuje všechny soubory aplikace, ale
+  každý zvlášť — jeden 404 instalaci neshodí; chybějící soubor se
+  docachuje při prvním použití.
+- **`package.json` i `package-lock.json` sjednocené na 0.12.0**;
+  čistý checkout ověřený (`npm ci` + `npm test` mimo pracovní
+  složku). CI workflow `.github/workflows/ci.yml`
+  (npm ci → build → test → etapové testy).
+- **Bezpečná obnova zálohy:** snapshot původních klíčů, zápis bez
+  polykání chyb, zpětné čtení (read-back) a při selhání rollback
+  na původní data s poctivou hláškou CZ+SK (i když selže samotný
+  rollback). Fault-injection testy: selhání prvního/prostředního/
+  posledního klíče, kvóta úložiště i read-back.
+- **PIN zpevněný na PBKDF2-HMAC-SHA256** (100 000 iterací, záznam
+  v2): nový PIN se ukládá rovnou tak, starý SHA-256 záznam se po
+  prvním správném zadání sám migruje (špatný PIN nic nemění).
+  Bez `crypto.subtle` (např. otevření ze souboru) počítá PBKDF2
+  vlastní implementace se stejným výsledkem jako WebCrypto
+  (ověřeno vektory i migrací v testech), jen pomaleji.
+- Verze 0.12.0 sjednocená všude: title, patička, rodiče, README,
+  `package.json`, `package-lock.json`, `catalog.json`, service
+  worker. Stav ověření viz níže u testů.
+
+## 0.11.2 (lokální): opravy testovací etapy A1/A2/A3/C
+
+Žádné nové hry, variace ani funkce (dál 36 kategorií / 360 variací) — jen opravy nálezů testovací etapy. **Nic není pushnuté ani nasazené.**
+
+- **Poškozený stav aplikaci neshodí.** Platný JSON špatného typu v `localStorage` (hry/pokrok/nastavení/kola/výtvory…) se při načtení sanitizuje na bezpečný výchozí stav; aplikace vždy nastartuje. Všechny hry vypnuté v úložišti se při startu znovu zapnou (invariant „aspoň jedna hra zapnutá“ platí i při načtení, ne jen v přepínači a importu).
+- **Věk jen z whitelistu** (`2-4`, `4-6`, `6-9`) v záloze, `?vek=` i úložišti — `__proto__`, `constructor`, `toString` ani pole neprojdou.
+- **Vlastní export je vždy importovatelný.** `makeBackup` sanitizuje `progressByVar`, `lastVariation` i `roundResults` (stale/neznámé záznamy se zahodí, cizí pole vč. `pin` do souboru neprojdou); import dál přísně odmítá neplatné záznamy, duplicitní ID výtvorů i výtvor s datem mimo rozsah (`at=1e20` už neukáže „Invalid Date“).
+- **Poškozený PIN záznam** (neplatný JSON, `null`, špatný tvar) nenabídne nastavení nového PINu — brána jde do režimu zadání a cesta ven je jen reset se smazáním dat. Nový PIN se nenastaví ani přes PIN vzniklý mezitím v jiné záložce.
+- **Rodičovská relace jen v paměti:** po návratu Domů (i do hry/Hotovo) a po 10 minutách bez rodičovské akce se znovu zamkne; každá citlivá akce revaliduje PIN záznam v úložišti (smazání/změna PINu v jiné záložce otevřené rodiče okamžitě odhlásí). Skrytá rodičovská tlačítka bez PINu nic neudělají — handlery kontrolují autorizaci, ne jen viditelnost. PIN dál není serverová ochrana; konzole/devtools vlastníka zařízení zůstávají hranicí klientské ochrany.
+- **Stará relace po vypnutí hry jinde** hru nespustí ani nezapočítá pokrok: `storage` listener překreslí Domů a rozehranou vypnutou hru ukončí, start i zápis pokroku přepínače znovu načítají.
+- **Jazyk CZ/SK bez smíšení:** přepnutí jazyka maže přechodnou rodičovskou hlášku v předchozím jazyce a rozehranou hru restartuje v novém jazyce (zadání, titul i odpovědi jednotně).
+- **Dotykové cíle ≥48 px:** bludiště na úzkém displeji používá méně sloupců (320 px → 5, 390 px → 6), aby políčko mělo aspoň 48 px; šipky zůstávají doplněk. Mozaika má buňky i paletu 48 px.
+- **Kompaktní herní layout:** lišta Zopakovat/Nápověda/Pauza text neořezává (ikona nad slovem, i SK a větší text), hlavní ovládání dotčených her (hodiny, šifry, bludiště, Co slyšíš?, omalovánky, mozaika vč. palety a nástrojů) je viditelné bez scrollu na 320×720, 412×915 i 1280×800; tečky pokroku a zpětná vazba můžou být pod ohybem. Paleta mozaiky má 6 barev v jedné řadě (barvy vzoru první) a nástroje mozaiky jsou sticky, aby byly vidět i u sedmiřádkového vzoru a většího textu — s větším textem se u mozaiky počítá s krátkým posunutím. Odpovědi hodin se na úzkém displeji vejdou do tlačítek.
+- **Kdo sem nepatří** vysvětluje jen zobrazené obrázky (už nezmiňuje třetí, nezobrazenou položku skupiny).
+- `catalog.json` přegenerovaný skriptem na verzi aplikace 0.11.2 (dál 36/360), verze cache service workeru 0.11.2. `package.json` má verzi 0.11.2; `package-lock.json` se záměrně neměnil (bod GPT GitHub auditu čeká na Jiřího schválení), takže v locku může dál být starší verze balíčku — na běh aplikace to nemá vliv, lock slouží jen testům.
+- GPT GitHub audit opravy (ikony do repa, `package-lock`, částečná obnova zápisová fáze, CI, označení verze, zpevnění PINu) se v 0.11.2 **neimplementovaly** — implementované jsou až v 0.12.0 výše.
 
 ## 0.11.1 (lokální): záloha a obnova dat
 
@@ -262,15 +348,20 @@ PWA příprava lokálně: `manifest.webmanifest` (název Samovy minihry, krátk�
 
 ## Testy
 
-Automatizované průchody v `tests/run-tests.js` (jsdom) ovládají hry přes DOM jako dítě — ťukají na karty, variace a odpovědi. Kryjí: katalog (36 her, 360 variací, jedinečná ID, mechanika/věk/profily obtížnosti), dohrání všech 36 her do Hotovo vč. uložení pokroku, variace a „Překvap mě“, řešitelnost 60 generovaných bludišť, PIN (nastavení, špatný i správný, uložení jen soli a hashe), přepínače her vč. regresních testů N2 (vypnutá hra adresou `?hra=…`, i se zapnutým zvukem/adaptací), migraci nastavení z 0.2 i z 0.3.1, slovenštinu vč. parity lokalizačních klíčů a kontroly českých zbytků v SK režimu (a naopak), synchronizační ID a fázi 2: zvuk zap/vyp, automatické čtení, SK hlas přes mock `speechSynthesis`, chování bez `speechSynthesis`, nápovědu/pauzu/opakování ve všech hrách, přístupnostní přepínače vč. méně objektů a adaptaci (nabídka těžší/lehčí, odmítnutí, vypnutá adaptace, záznam kol) a fázi 3: názvy CZ+SK, jednoznačnost generátorů (60 zadání na variaci u stínu/párování, všechny úrovně u nepatří, délky příběhů, cíl ve scéně právě jednou), věkové úrovně nových her, nápovědu/pauzu/✕ v nových hrách, vypnutou novou hru nespustitelnou adresou a migraci nastavení z 0.4 (nové hry výchozí zapnuté) a fázi 4: názvy CZ+SK, 72 světových otázek (právě jedna správná, vysvětlení CZ+SK, 40 generovaných kol na variaci), kreslení tahem/gumou/zpět, nálepky přidání/přesun/odebrání, mozaiku podle vzoru i volně vč. odmítnutí špatné barvy, vysvětlení + Další ve světě, ukládání výtvorů jen se souhlasem (bez souhlasu nic, limit 12, galerie jen za PINem, mazání jednoho i všech s potvrzením, přepínač), vypnutou novou hru nespustitelnou adresou a migraci nastavení z 0.5 a fázi 5a: názvy CZ+SK, data (tóny/písničky, vzory rytmu, 5×5 zvuků prostředí, 10 nástrojů, právě jedno řešení), syntézu přes mock WebAudio (tón xylofonu, vrcholy hlasitosti ≤ 0,2, přehrání rytmu/zvuku/nástroje, pauza zvuky zastaví), vypnutý zvuk jako vizuální alternativu (žádný AudioContext, dohrání všech 4 her podle obrázků/teček/nápovědy), chování bez WebAudio, SK, nápovědu/pauzu/✕ v nových hrách, vypnutou novou hru nespustitelnou adresou a migraci nastavení z 0.6 a fázi 5b: názvy CZ+SK, přesnost ručiček hodin vč. koncových bodů v DOM, generovaná zadání hodin všech 10 variací s právě jednou správnou odpovědí, slabiky skládající přesně slovo CZ i SK (10×10 slov), jednoznačnost řazení dne a otázek (40+40), třídění (90 věcí, právě jedno místo, barvy košů CZ+SK), věkové úrovně, SK dohrání, nápovědu/pauzu/✕, vypnutou hru nespustitelnou adresou, migraci nastavení z 0.7 a 0.9: přesně 10 variací v každé kategorii, 118 nových a 162 původních, názvy všech 280 variací CZ i SK, seskupený výběr variace se zvýrazněným „Překvap mě“ a štítky Nové (CZ i SK), vzorek nové variace z každé z 28 mechanik dohraný do Hotovo (max. 3 odpovědi), nápady na kreslení, čtvrthodiny vč. vysvětlení, přehrání nových zvuků a timbrů přes mock WebAudio a migraci z 0.8 (pokrok, pokrok variací, nastavení, vypnutá hra i v nové variaci) a fázi 5c: názvy CZ+SK, tečky (10 tvarů, body od sebe, čísla/písmena, méně objektů), bubliny (všech 10 variací, cíl právě jednou, počty podle věku), obchůdek (10×6 věcí, ceny do 5/10/20, CZ mince Kč a SK jen 1 €/2 €, přesná platba vždy existuje, vrácení mincí), šifry (všech 10 variací CZ i SK, jednoznačný klíč, dekódování sedí), vzorek všech 10 variací každé nové hry dohraný do Hotovo (40 her), nápovědu/pauzu/✕, vypnuté nové hry nespustitelné adresou a migraci z 0.9 a 0.11: názvy CZ+SK, tvarový (10 obrázků, dílky, 2. kolo jiné barvy), slovesa (10×6, právě jedna správná), opaky (10 dvojic, odpověď je opak), porovnávání (hodnoty jasně odlišné, právě jedna správná), všech 10 variací každé nové hry dohraných do Hotovo CZ i vzorek SK, odlišné obrázky všech 36 karet, mozaika nejvýš 6 sloupců, omalovánky do galerie jen se souhlasem a náhled za PINem, migraci z 0.10.1 a 0.11.1 zálohu a obnovu: karta za PINem s poctivým vysvětlením, export (formát/verze, nastavení/jazyk/věk/přepínače/pokrok i variace/ID, výtvory jen se zapnutým ukládáním, nikdy PIN/hash/sůl/session), export tlačítkem do souboru s datem v názvu, import round-trip přes UI vč. potvrzení a zrušení, PIN při obnově beze změny, 12 poškozených/cizích/škodlivých souborů odmítnutých bez ztráty dat, záloha bez výtvorů, SK karta i odmítnutí a migraci z 0.11. Celkem **518 kontrol** (0.11 měla 490, 0.10.1 měla 452, 0.10 měla 426, 0.9 měla 337, 0.8 měla 298, 0.7 měla 253, 0.6 měla 202, 0.5 měla 138, 0.4 měla 97, 0.3.1 měla 52).
+Automatizované průchody v `tests/run-tests.js` (jsdom, proti `dist/` výstupu buildu) ovládají hry přes DOM jako dítě — ťukají na karty, variace a odpovědi. Kryjí: katalog (36 her, 360 variací, jedinečná ID, mechanika/věk/profily obtížnosti), dohrání všech 36 her do Hotovo vč. uložení pokroku, variace a „Překvap mě“, řešitelnost 60 generovaných bludišť, PIN (nastavení, špatný i správný, uložení jen soli a hashe), přepínače her vč. regresních testů N2 (vypnutá hra adresou `?hra=…`, i se zapnutým zvukem/adaptací), migraci nastavení z 0.2 i z 0.3.1, slovenštinu vč. parity lokalizačních klíčů a kontroly českých zbytků v SK režimu (a naopak), synchronizační ID a fázi 2: zvuk zap/vyp, automatické čtení, SK hlas přes mock `speechSynthesis`, chování bez `speechSynthesis`, nápovědu/pauzu/opakování ve všech hrách, přístupnostní přepínače vč. méně objektů a adaptaci (nabídka těžší/lehčí, odmítnutí, vypnutá adaptace, záznam kol) a fázi 3: názvy CZ+SK, jednoznačnost generátorů (60 zadání na variaci u stínu/párování, všechny úrovně u nepatří, délky příběhů, cíl ve scéně právě jednou), věkové úrovně nových her, nápovědu/pauzu/✕ v nových hrách, vypnutou novou hru nespustitelnou adresou a migraci nastavení z 0.4 (nové hry výchozí zapnuté) a fázi 4: názvy CZ+SK, 72 světových otázek (právě jedna správná, vysvětlení CZ+SK, 40 generovaných kol na variaci), kreslení tahem/gumou/zpět, nálepky přidání/přesun/odebrání, mozaiku podle vzoru i volně vč. odmítnutí špatné barvy, vysvětlení + Další ve světě, ukládání výtvorů jen se souhlasem (bez souhlasu nic, limit 12, galerie jen za PINem, mazání jednoho i všech s potvrzením, přepínač), vypnutou novou hru nespustitelnou adresou a migraci nastavení z 0.5 a fázi 5a: názvy CZ+SK, data (tóny/písničky, vzory rytmu, 5×5 zvuků prostředí, 10 nástrojů, právě jedno řešení), syntézu přes mock WebAudio (tón xylofonu, vrcholy hlasitosti ≤ 0,2, přehrání rytmu/zvuku/nástroje, pauza zvuky zastaví), vypnutý zvuk jako vizuální alternativu (žádný AudioContext, dohrání všech 4 her podle obrázků/teček/nápovědy), chování bez WebAudio, SK, nápovědu/pauzu/✕ v nových hrách, vypnutou novou hru nespustitelnou adresou a migraci nastavení z 0.6 a fázi 5b: názvy CZ+SK, přesnost ručiček hodin vč. koncových bodů v DOM, generovaná zadání hodin všech 10 variací s právě jednou správnou odpovědí, slabiky skládající přesně slovo CZ i SK (10×10 slov), jednoznačnost řazení dne a otázek (40+40), třídění (90 věcí, právě jedno místo, barvy košů CZ+SK), věkové úrovně, SK dohrání, nápovědu/pauzu/✕, vypnutou hru nespustitelnou adresou, migraci nastavení z 0.7 a 0.9: přesně 10 variací v každé kategorii, 118 nových a 162 původních, názvy všech 280 variací CZ i SK, seskupený výběr variace se zvýrazněným „Překvap mě“ a štítky Nové (CZ i SK), vzorek nové variace z každé z 28 mechanik dohraný do Hotovo (max. 3 odpovědi), nápady na kreslení, čtvrthodiny vč. vysvětlení, přehrání nových zvuků a timbrů přes mock WebAudio a migraci z 0.8 (pokrok, pokrok variací, nastavení, vypnutá hra i v nové variaci) a fázi 5c: názvy CZ+SK, tečky (10 tvarů, body od sebe, čísla/písmena, méně objektů), bubliny (všech 10 variací, cíl právě jednou, počty podle věku), obchůdek (10×6 věcí, ceny do 5/10/20, CZ mince Kč a SK jen 1 €/2 €, přesná platba vždy existuje, vrácení mincí), šifry (všech 10 variací CZ i SK, jednoznačný klíč, dekódování sedí), vzorek všech 10 variací každé nové hry dohraný do Hotovo (40 her), nápovědu/pauzu/✕, vypnuté nové hry nespustitelné adresou a migraci z 0.9 a 0.11: názvy CZ+SK, tvarový (10 obrázků, dílky, 2. kolo jiné barvy), slovesa (10×6, právě jedna správná), opaky (10 dvojic, odpověď je opak), porovnávání (hodnoty jasně odlišné, právě jedna správná), všech 10 variací každé nové hry dohraných do Hotovo CZ i vzorek SK, odlišné obrázky všech 36 karet, mozaika nejvýš 6 sloupců, omalovánky do galerie jen se souhlasem a náhled za PINem, migraci z 0.10.1 a 0.11.1 zálohu a obnovu: karta za PINem s poctivým vysvětlením, export (formát/verze, nastavení/jazyk/věk/přepínače/pokrok i variace/ID, výtvory jen se zapnutým ukládáním, nikdy PIN/hash/sůl/session), export tlačítkem do souboru s datem v názvu, import round-trip přes UI vč. potvrzení a zrušení, PIN při obnově beze změny, 12 poškozených/cizích/škodlivých souborů odmítnutých bez ztráty dat, záloha bez výtvorů, SK karta i odmítnutí a migraci z 0.11. a 0.11.2 regresní opravy etapy: poškozené typy stavu, všechny hry vypnuté, věk whitelist, sanitizace exportu, duplicitní ID a datum výtvorů, poškozený PIN, skrytá rodičovská tlačítka bez PINu, revalidace rodičů, vypnutí hry v jiné záložce, přepnutí jazyka ve hře a vysvětlení Ne­patří jen ze zobrazených obrázků. a 0.12.0 modularizaci/GPT opravy (malé moduly a práh 24 KiB, 36 katalogových i herních souborů, dist/offline, odolný SW precache vč. simulovaného 404, fault-injection obnovy zálohy, PBKDF2 migrace i fallback). Celkem **546 kontrol** (0.11.2 měla 531, 0.11.1 měla 518, 0.11 měla 490, 0.10.1 měla 452, 0.10 měla 426, 0.9 měla 337, 0.8 měla 298, 0.7 měla 253, 0.6 měla 202, 0.5 měla 138, 0.4 měla 97, 0.3.1 měla 52).
 
-Spuštění jedním příkazem (po prvním `npm install`), v Termuxu na telefonu stejně jako na počítači:
+Spuštění (čistý checkout, v Termuxu na telefonu stejně jako na počítači):
 
 ```
-npm install && npm test
+npm ci && npm test
+npm run test:etapa
 ```
 
 Stav ověření 0.3.1 (15. 12. 2026): `node --check` extrahovaného JS OK; testovací sada **52/52 OK** z čistého spuštění; regresní důkaz — stejná sada proti staré verzi 0.3 padá přesně na 10 kontrolách (6× N1, 2× N2, 2× verze) a zbytek prochází, takže testy opravy skutečně hlídají a chování her se nezměnilo. Screenshot Domů po opravách vizuálně zkontrolovaný, design beze změny.
+
+Stav ověření 0.12.0 lokální (16. 12. 2026, Europe/Prague): `npm test` (build + hlavní sada) **546/546 OK** (0.11.2: 531/531; +15 kontrol modularizace/GPT oprav); etapové testy proti `dist/` bez FAIL — katalog A1 27/27 (360/360 variací CZ i SK), záloha/PIN A2 PASS 56 / FAIL 0 / INFO 6, lokalizace/přístupnost A3 57 PASS / 0 FAIL / 3 NOT TESTED (SK rodilým mluvčím, odečítač/skutečné zařízení, skutečný zvuk/hlas); čistý checkout mimo pracovní složku: `npm ci` + `npm test` 546/546; `npm run catalog` přegeneroval `catalog.json` na 0.12.0 (dál 36/360); dist ověřené přes lokální http (všech 55 precache souborů 200) a v headless Chromium: service worker aktivní, cache `samovy-minihry-0.12.0` 55 položek, offline reload ukazuje 36 karet; screenshoty Domů/her/rodičů mobil 412 a tablet 820 (`nahledy/modularizace-0.12.0/`) vizuálně zkontrolované. Skutečný mobil/tablet Jiřího (ťukání, skutečný zvuk/hlas, PIN na zařízení), slovenština rodilým mluvčím, instalace PWA a offline po nasazení ověřené nejsou. **0.12.0 není pushnutá ani nasazená; poslední pushnutá verze dál 0.11.1.**
+
+Stav ověření 0.11.2 lokální (16. 12. 2026 ráno, Europe/Prague): testovací sada **531/531 OK** (0.11.1: 518/518; +13 regresních kontrol oprav etapy); etapa skripty po opravách bez FAIL — katalog A1 27/27 (360/360 variací CZ i SK), záloha/PIN A2 PASS 56 / FAIL 0 / INFO 6, lokalizace/přístupnost A3 57 PASS / 0 FAIL / 3 NOT TESTED (SK rodilým mluvčím, odečítač/skutečné zařízení, skutečný zvuk/hlas); `npm run catalog` přegeneroval `catalog.json` na verzi aplikace 0.11.2 (dál 36 kategorií / 360 variací); screenshoty headless Chromium dotčených obrazovek 320×720, 412×915 i 1280×800 (`nahledy/opravy-0.11.2/`, vč. SK, PINu a většího textu) vizuálně zkontrolované, hlavní ovládání nad ohybem a žádné dotykové cíle pod 48 px v měřených scénářích. Skutečný mobil/tablet Jiřího (ťukání, skutečný zvuk/hlas), slovenština rodilým mluvčím, instalace PWA a offline po nasazení ověřené nejsou. **0.11.2 není pushnutá ani nasazená; poslední pushnutá verze dál 0.11.1.**
 
 Stav ověření 0.11.1 lokální (15. 12. 2026 pozdě večer, Europe/Prague): `node --check` extrahovaného JS, `sw.js` i testů OK; testovací sada **518/518 OK** (0.11: 490/490; +28 kontrol zálohy a obnovy); `npm run catalog` přegeneroval `catalog.json` na verzi aplikace 0.11.1 (dál 36 kategorií / 360 variací); screenshot rodičovské části se zálohou headless Chromium mobil 390×844 (`nahledy/rodice-zaloha-0.11.1-mobil.png`, vstup přes PIN jako rodič) vizuálně zkontrolovaný. Skutečný mobil/tablet Jiřího (vč. skutečného uložení a výběru souboru zálohy na Androidu), slovenština rodilým mluvčím, instalace PWA a offline po nasazení ověřené nejsou. **0.11.1 není pushnutá ani nasazená; poslední pushnutá verze dál 0.3.1.**
 
@@ -355,8 +446,8 @@ Všechny obrázky v `assets/` jsou schválené ilustrace převzaté z `maly-zach
 
 ## Další kroky
 
-1. Jiří lokální 0.11.1 vyzkouší na mobilu a tabletu (hlavně zálohu a obnovu ze souboru, nové hry 0.11, větší buňky mozaiky, omalovánky v galerii, skutečný zvuk a hlas předčítání CZ i SK), připomínky ke hrám a grafice.
-2. Push 0.11.1 do repa https://github.com/jirisar7-eng/Minihry.git až po schválení Jiřího (zatím jen lokálně; 0.4–0.11 se samostatně nepushovaly).
-3. Rozhodnout technologii hotové aplikace (jedna platforma web/PWA/APK jako u Sama).
+1. Jiří lokální 0.12.0 vyzkouší na mobilu a tabletu (hlavně build/dist a offline soubor, zálohu a obnovu ze souboru, PIN po migraci na PBKDF2, skutečný zvuk a hlas předčítání CZ i SK), připomínky ke hrám a grafice.
+2. Push 0.12.0 do repa https://github.com/jirisar7-eng/Minihry.git až po schválení Jiřího (zatím jen lokálně; do repa patří `src/`, `assets/`, `icons/`, `scripts/`, `tests/`, `.github/`, `catalog.json`, `package*.json`, `README.md`, `.gitignore` — ne `dist/` ani `node_modules/`).
+3. Rozhodnout technologii hotové aplikace (jedna platforma web/PWA/APK jako u Sama) a případné nasazení `dist/` přes https (PWA instalace a offline po nasazení zatím neověřené).
 4. Připojení na Synthesis Control (projekt, přepínače her a variací podle katalogových ID) a Synthesis ID (nejdřív párování přes ID/kód/QR, později společný rodičovský účet, profily dětí, synchronizace pokroku jen se souhlasem; PIN se nikdy nesynchronizuje).
 5. Další fáze podle auditu (další variace a hry, např. mapa pokladu; výběr schvaluje Jiří). Emoce/sociální a bezpečnostní situace až po odborném rámci.

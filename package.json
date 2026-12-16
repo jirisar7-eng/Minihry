@@ -1,13 +1,15 @@
 {
-  "description": "Samovy minihry — klidné dětské hry se Samem (prototyp, jeden offline soubor index.html)",
+  "description": "Samovy minihry — klidné dětské hry se Samem (modulární zdroj v src/, build do dist/)",
   "devDependencies": {
     "jsdom": "^31.0.1"
   },
   "name": "samovy-minihry",
   "private": true,
   "scripts": {
-    "test": "node tests/run-tests.js",
-    "catalog": "node scripts/generate-catalog.js"
+    "build": "node scripts/build.js",
+    "catalog": "node scripts/build.js && node scripts/generate-catalog.js",
+    "test": "node scripts/build.js && node tests/run-tests.js",
+    "test:etapa": "node scripts/build.js && node tests/etapa-katalog.js && node tests/etapa-zaloha-pin.js && node tests/etapa-lokalizace-pristupnost.js"
   },
-  "version": "0.11.1"
+  "version": "0.12.0"
 }

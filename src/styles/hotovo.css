@@ -1,0 +1,16 @@
+/* Samovy minihry 0.12.0 — styly obrazovky Hotovo (modul, skládá scripts/build.js). */
+/* ---------- Hotovo ---------- */
+.done-card{
+  text-align:center;background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;box-shadow:var(--shadow);padding:26px 20px 30px;margin-top:18px;
+}
+.done-card img{width:170px;height:170px;object-fit:contain}
+.done-card h2{font-size:30px;margin:8px 0 4px}
+.done-card p{color:var(--muted);margin:0 0 6px;font-size:18px}
+.stars{font-size:36px;letter-spacing:8px;margin:10px 0 18px}
+.done-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{
+  min-height:56px;padding:12px 26px;border-radius:16px;border:2px solid var(--blue);
+  background:var(--blue);color:#fff;font-weight:800;font-size:18px;
+}
+.btn.secondary{background:var(--surface);color:var(--blue-dark)}

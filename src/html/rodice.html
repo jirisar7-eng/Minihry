@@ -1,0 +1,133 @@
+  <!-- ======== RODIČE ======== -->
+  <section id="screen-parent" class="hidden">
+    <div class="game-top">
+      <div class="game-title" id="parent-title">Pro rodiče</div>
+      <button class="exit-btn" type="button" id="parent-back">✕ Zpět</button>
+    </div>
+    <div class="parent-note" id="parent-note" aria-live="polite"></div>
+
+    <div class="parent-card">
+      <h3 id="p-lang-title">Jazyk</h3>
+      <div class="seg" id="lang-seg">
+        <button type="button" data-lang="cs">Čeština</button>
+        <button type="button" data-lang="sk">Slovenčina</button>
+      </div>
+    </div>
+
+    <div class="parent-card">
+      <h3 id="p-age-title">Výchozí věk dítěte</h3>
+      <div class="seg" id="parent-age-seg">
+        <button type="button" data-age="2-4">2–4</button>
+        <button type="button" data-age="4-6">4–6</button>
+        <button type="button" data-age="6-9">6–9</button>
+      </div>
+    </div>
+
+    <div class="parent-card">
+      <h3 id="p-sound-title">Zvuk a předčítání</h3>
+      <p class="muted" id="p-sound-note"></p>
+      <div id="parent-sound-settings"></div>
+    </div>
+
+    <div class="parent-card">
+      <h3 id="p-access-title">Přístupnost</h3>
+      <p class="muted" id="p-access-note"></p>
+      <div id="parent-access-settings"></div>
+    </div>
+
+    <div class="parent-card">
+      <h3 id="p-adapt-title">Obtížnost</h3>
+      <p class="muted" id="p-adapt-note"></p>
+      <div id="parent-adapt-settings"></div>
+    </div>
+
+    <div class="parent-card">
+      <h3 id="p-creations-title">Výtvory</h3>
+      <p class="muted" id="p-creations-note"></p>
+      <div id="parent-creations-settings"></div>
+      <p class="muted" id="p-creations-count"></p>
+      <div id="parent-gallery"></div>
+      <div class="parent-actions">
+        <button class="btn danger hidden" type="button" id="creations-delete-all"></button>
+      </div>
+      <div class="confirm-box hidden" id="creations-delete-box">
+        <div id="creations-delete-text"></div>
+        <div class="done-actions">
+          <button class="btn danger" type="button" id="creations-delete-yes"></button>
+          <button class="btn secondary" type="button" id="creations-delete-no"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="parent-card">
+      <h3 id="p-games-title">Hry</h3>
+      <p class="muted" id="p-games-note"></p>
+      <div id="parent-games"></div>
+    </div>
+
+    <div class="parent-card">
+      <h3 id="p-progress-title">Pokrok</h3>
+      <div id="parent-progress"></div>
+      <div class="parent-actions">
+        <button class="btn danger" type="button" id="progress-reset"></button>
+      </div>
+      <div class="confirm-box hidden" id="progress-reset-box">
+        <div id="progress-reset-text"></div>
+        <div class="done-actions">
+          <button class="btn danger" type="button" id="progress-reset-yes"></button>
+          <button class="btn secondary" type="button" id="progress-reset-no"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="parent-card">
+      <h3 id="p-pin-title">PIN</h3>
+      <p class="muted" id="p-pin-note"></p>
+      <div class="parent-actions">
+        <button class="btn secondary" type="button" id="pin-change"></button>
+      </div>
+    </div>
+
+    <div class="parent-card">
+      <h3 id="p-backup-title">Záloha a obnova</h3>
+      <p class="muted" id="p-backup-text"></p>
+      <div class="parent-actions">
+        <button class="btn secondary" type="button" id="backup-export"></button>
+        <button class="btn secondary" type="button" id="backup-import"></button>
+      </div>
+      <input class="hidden" type="file" id="backup-file" accept=".json,application/json" aria-hidden="true" tabindex="-1">
+      <div class="confirm-box hidden" id="backup-import-box">
+        <div id="backup-import-text"></div>
+        <div class="done-actions">
+          <button class="btn danger" type="button" id="backup-import-yes"></button>
+          <button class="btn secondary" type="button" id="backup-import-no"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="parent-card">
+      <h3 id="p-sync-title">Synchronizace</h3>
+      <p class="muted" id="p-sync-text"></p>
+      <div id="sync-ids" class="hidden">
+        <div class="progress-row"><span id="sync-family-label"></span><span class="progress-count" id="sync-family-id"></span></div>
+        <div class="progress-row"><span id="sync-device-label"></span><span class="progress-count" id="sync-device-id"></span></div>
+      </div>
+      <div class="parent-actions">
+        <button class="btn secondary" type="button" id="sync-create"></button>
+        <button class="btn secondary hidden" type="button" id="sync-copy-family"></button>
+        <button class="btn secondary hidden" type="button" id="sync-copy-device"></button>
+      </div>
+      <p class="muted" id="p-sync-note"></p>
+    </div>
+
+    <div class="parent-card">
+      <h3 id="p-about-title">O aplikaci</h3>
+      <p id="p-about-text"></p>
+      <p class="muted" id="p-privacy-text"></p>
+      <p class="muted" id="p-future-text"></p>
+      <p><a id="p-sam-link" href="https://zachranar.tatovacesta.cz/" target="_blank" rel="noopener"></a></p>
+      <p class="muted" id="p-version"></p>
+    </div>
+  </section>
+
+</main>

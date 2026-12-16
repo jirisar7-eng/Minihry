@@ -1,0 +1,47 @@
+  <!-- ======== HOTOVO ======== -->
+  <section id="screen-done" class="hidden">
+    <div class="done-card">
+      <img id="done-sam" src="assets/sam-skolni.webp" alt="Sam mává tlapkou na rozloučenou">
+      <h2 id="done-title">Hotovo!</h2>
+      <p id="done-text">Zvládl jsi to. Sam má z tebe radost.</p>
+      <div class="stars" aria-hidden="true">⭐⭐⭐</div>
+      <div class="adapt-box hidden" id="adapt-box">
+        <div id="adapt-text"></div>
+        <div class="done-actions">
+          <button class="btn" type="button" id="adapt-yes"></button>
+          <button class="btn secondary" type="button" id="adapt-no"></button>
+        </div>
+      </div>
+      <div class="done-actions">
+        <button class="btn" type="button" id="again-btn">Hrát znovu</button>
+        <button class="btn secondary" type="button" id="home-btn">Domů</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== PIN ======== -->
+  <section id="screen-pin" class="hidden">
+    <div class="game-top">
+      <div class="game-title" id="pin-top-title">Pro rodiče</div>
+      <button class="exit-btn" type="button" id="pin-back">✕ Zpět</button>
+    </div>
+    <div class="pin-card">
+      <img id="pin-sam" src="" alt="">
+      <h2 id="pin-title">Zadej PIN</h2>
+      <p id="pin-sub"></p>
+      <div class="pin-dots" id="pin-dots" aria-hidden="true">
+        <span class="pin-dot"></span><span class="pin-dot"></span>
+        <span class="pin-dot"></span><span class="pin-dot"></span>
+      </div>
+      <div class="pin-msg" id="pin-msg" aria-live="polite"></div>
+      <div class="keypad" id="keypad"></div>
+      <button class="link-btn hidden" type="button" id="pin-forgot">Zapomněl jsem PIN</button>
+      <div class="confirm-box hidden" id="pin-reset-box">
+        <div id="pin-reset-text"></div>
+        <div class="done-actions">
+          <button class="btn danger" type="button" id="pin-reset-yes"></button>
+          <button class="btn secondary" type="button" id="pin-reset-no"></button>
+        </div>
+      </div>
+    </div>
+  </section>

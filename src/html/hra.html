@@ -1,0 +1,32 @@
+  <!-- ======== HRA ======== -->
+  <section id="screen-game" class="hidden">
+    <div class="game-top">
+      <div class="game-title" id="game-title"></div>
+      <button class="exit-btn" type="button" id="exit-btn">✕ Ukončit</button>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="task-card">
+      <img id="task-sam" src="assets/sam-hlava.webp" alt="">
+      <div class="task-text" id="task-text"></div>
+      <button class="speak-btn" type="button" id="speak-btn" aria-label="Přečíst zadání">🔊</button>
+    </div>
+    <div class="help-bar">
+      <button class="help-btn" type="button" id="repeat-btn">🔁 Zopakovat</button>
+      <button class="help-btn" type="button" id="hint-btn">💡 Nápověda</button>
+      <button class="help-btn" type="button" id="pause-btn">⏸ Pauza</button>
+    </div>
+    <div class="hint-box hidden" id="hint-box" aria-live="polite"></div>
+    <div id="game-body"></div>
+    <div class="pause-overlay hidden" id="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="pause-card">
+        <img id="pause-sam" src="" alt="">
+        <h2 id="pause-title">Pauza</h2>
+        <p id="pause-text">Odpočiň si. Hra na tebe počká.</p>
+        <div class="done-actions">
+          <button class="btn" type="button" id="pause-resume">Pokračovat</button>
+          <button class="btn secondary" type="button" id="pause-home">Domů</button>
+        </div>
+      </div>
+    </div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+  </section>

@@ -1,6 +1,6 @@
-/* Generuje catalog.json z katalogu uvnitř index.html (jeden zdroj
-   pravdy: CATEGORY_RECORDS -> CATALOG v aplikaci).
-   Použití: node scripts/generate-catalog.js
+/* Generuje catalog.json z katalogu v dist/index.html (jeden zdroj
+   pravdy: src/js/katalog/*.js -> CATALOG v aplikaci).
+   Použití: npm run catalog (nejdřív build, pak tenhle skript)
    Katalog je jen data pro budoucí Synthesis Control; aplikace ho
    za běhu nečte a nikam se neposílá. */
 "use strict";
@@ -9,7 +9,12 @@ const path = require("path");
 const { JSDOM, VirtualConsole } = require("jsdom");
 
 const root = path.join(__dirname, "..");
-const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const distIndex = path.join(root, "dist", "index.html");
+if (!fs.existsSync(distIndex)) {
+  console.error("Chybí dist/index.html — nejdřív: node scripts/build.js");
+  process.exit(1);
+}
+const html = fs.readFileSync(distIndex, "utf8");
 const dom = new JSDOM(html, {
   url: "https://example.test/index.html",
   runScripts: "dangerously",
@@ -31,7 +36,7 @@ const catalog = {
   project: "samovy-minihry",
   projectCatalogId: "SYN-MINIHY",
   appVersion: app.version,
-  generatedFrom: "index.html (CATEGORY_RECORDS -> CATALOG)",
+  generatedFrom: "src/js/katalog/*.js (build -> dist/index.html, CATALOG)",
   note: "Jen data pro budoucí Synthesis Control. Aplikace catalog.json za běhu nečte, žádný server není připojený. ID jsou stabilní a nerecyklují se.",
   categoryCount: app.catalog.length,
   variationCount: app.catalog.reduce((n, g) => n + g.variations.length, 0),
@@ -52,7 +57,8 @@ const catalog = {
     }))
   }))
 };
-const out = path.join(root, "catalog.json");
-fs.writeFileSync(out, JSON.stringify(catalog, null, 2) + "\n", "utf8");
+const text = JSON.stringify(catalog, null, 2) + "\n";
+fs.writeFileSync(path.join(root, "catalog.json"), text, "utf8");
+fs.writeFileSync(path.join(root, "dist", "catalog.json"), text, "utf8");
 console.log(`catalog.json: ${catalog.categoryCount} kategorií, ` +
   `${catalog.variationCount} variací, verze aplikace ${catalog.appVersion}`);

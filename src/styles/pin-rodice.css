@@ -1,0 +1,64 @@
+/* Samovy minihry 0.12.0 — styly PINu a rodičovské části (modul, skládá scripts/build.js). */
+/* ---------- PIN a rodičovská část ---------- */
+.pin-card{
+  text-align:center;background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;box-shadow:var(--shadow);padding:24px 20px 28px;margin-top:14px;
+}
+.pin-card img{width:96px;height:96px;object-fit:contain}
+.pin-card h2{font-size:26px;margin:6px 0 4px}
+.pin-card p{color:var(--muted);margin:0 0 6px;font-size:16px}
+.pin-dots{display:flex;gap:14px;justify-content:center;margin:18px 0 6px}
+.pin-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--blue);background:transparent}
+.pin-dot.full{background:var(--blue)}
+.pin-msg{min-height:28px;font-weight:700;color:var(--danger);margin:8px 0 4px}
+.pin-msg.ok{color:var(--blue-dark)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:340px;margin:14px auto 6px}
+.key{
+  min-height:68px;border-radius:18px;border:2px solid var(--border);
+  background:var(--surface-soft);font-size:28px;font-weight:800;box-shadow:var(--shadow);
+}
+.key:active{background:var(--blue-soft)}
+.key:disabled{opacity:.45;cursor:default}
+.key.wide{font-size:17px}
+.link-btn{
+  min-height:52px;border:none;background:transparent;color:var(--blue-dark);
+  font-weight:700;font-size:16px;text-decoration:underline;padding:8px 12px;
+}
+.confirm-box{
+  background:var(--coral-soft);border:1px solid var(--coral);border-radius:16px;
+  padding:14px;margin:14px auto 4px;max-width:440px;font-size:16px;
+}
+.confirm-box .done-actions{margin-top:12px}
+.parent-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px 18px;margin-bottom:14px;
+}
+.parent-card h3{margin:0 0 10px;font-size:19px}
+.parent-card p{margin:0 0 8px;font-size:16px;color:var(--ink)}
+.parent-card .muted{color:var(--muted);font-size:15px}
+.seg{display:flex;gap:10px}
+.seg button{
+  flex:1;min-height:52px;border-radius:14px;border:2px solid var(--border);
+  background:var(--surface);font-weight:800;font-size:17px;
+}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.toggle-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 0;border-bottom:1px solid var(--border);font-size:17px;font-weight:600;
+}
+.toggle-row:last-child{border-bottom:none}
+.toggle{
+  min-width:86px;min-height:48px;border-radius:999px;border:2px solid var(--border);
+  background:var(--surface-soft);font-weight:800;font-size:15px;color:var(--muted);
+}
+.toggle.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.progress-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 0;border-bottom:1px solid var(--border);font-size:16px;
+}
+.progress-row:last-child{border-bottom:none}
+.progress-count{font-weight:800;color:var(--blue-dark);white-space:nowrap}
+.parent-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.btn.danger{background:var(--surface);border-color:var(--danger);color:var(--danger)}
+.parent-note{min-height:26px;font-weight:700;color:var(--danger);margin:4px 2px 10px}
+.parent-note.ok{color:var(--blue-dark)}

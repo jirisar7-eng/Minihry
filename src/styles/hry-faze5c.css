@@ -1,0 +1,39 @@
+/* Samovy minihry 0.12.0 — styly her fáze 5c (modul, skládá scripts/build.js). */
+/* ---------- Fáze 5c: tečky, bubliny, obchůdek, šifry ---------- */
+.dot-stage{position:relative;aspect-ratio:5/4;max-width:620px;margin:14px auto 0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.dot-reveal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:150px;line-height:1}
+.dot-lines{position:absolute;inset:0;width:100%;height:100%}
+.dot-btn{position:absolute;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;border:3px solid var(--sky);background:var(--surface);box-shadow:var(--shadow);font-size:20px;font-weight:900;color:var(--ink);padding:0;z-index:2}
+.dot-btn.next{outline:4px solid var(--accent);outline-offset:2px;background:var(--accent-soft)}
+.dot-btn.done{background:var(--blue);border-color:var(--blue);color:#fff}
+.dot-btn.wrong{border-color:var(--coral);background:var(--coral-soft)}
+.bubble-field{position:relative;height:400px;max-width:620px;margin:0 auto;background:linear-gradient(180deg,var(--sky-soft),var(--surface-soft));border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.bubble{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:3px solid rgba(62,127,184,.55);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,.35) 45%,rgba(62,127,184,.18));box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:8px;color:var(--ink);animation:bubbleFloat 7s ease-in-out infinite alternate}
+.bubble .bubble-emoji{font-size:46px;line-height:1.1}
+.bubble .bubble-label{font-size:17px;font-weight:800;line-height:1.15;text-align:center}
+.bubble .bubble-big{font-size:52px;font-weight:900;line-height:1.1}
+.bubble.wrong{border-color:var(--coral);background:var(--coral-soft)}
+.bubble.popped{border-color:var(--accent);background:var(--accent-soft);animation:none}
+@keyframes bubbleFloat{from{margin-top:-7px}to{margin-top:7px}}
+.shop-item{text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;margin-bottom:12px}
+.shop-item .emoji{font-size:62px;line-height:1.1}
+.shop-price{display:inline-block;background:var(--accent-soft);border:2px solid var(--accent);border-radius:999px;padding:4px 18px;font-size:26px;font-weight:900;margin-top:8px}
+.shop-tray{min-height:64px;background:var(--surface-soft);border:2px dashed var(--blue);border-radius:var(--radius);padding:12px;margin-bottom:12px;text-align:center}
+.shop-tray-label{font-size:18px;font-weight:800;margin-bottom:8px}
+.shop-tray-coins{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:44px;align-items:center}
+.shop-sum{font-size:20px;font-weight:900;text-align:center;margin:0 0 12px}
+.coin-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:14px}
+.coin{width:76px;height:76px;border-radius:50%;border:3px solid #B8860B;background:radial-gradient(circle at 35% 30%,#FFE9A8,#F2C94C 60%,#D9A514);box-shadow:var(--shadow);font-size:19px;font-weight:900;color:#5A4300;padding:4px}
+.coin.silver{border-color:#8A97A5;background:radial-gradient(circle at 35% 30%,#FFFFFF,#D7DEE6 60%,#A9B6C2);color:#33414E}
+.coin.tray-coin{width:56px;height:56px;font-size:17px}
+.cipher-seq{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 16px}
+.cipher-slot{min-width:58px;min-height:82px;border:3px dashed var(--accent);border-radius:16px;background:var(--accent-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px}
+.cipher-slot .cipher-sym{font-size:34px;line-height:1.1;font-weight:900}
+.cipher-slot .cipher-letter{font-size:26px;font-weight:900;min-height:32px;color:var(--blue-dark)}
+.cipher-slot.filled{border-style:solid;border-color:var(--blue);background:var(--blue-soft)}
+.cipher-key{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;margin-bottom:16px}
+.cipher-key-title{flex-basis:100%;text-align:center;font-size:18px;font-weight:900}
+.cipher-key-card{min-width:64px;border:2px solid var(--border);border-radius:14px;background:var(--surface-soft);padding:6px 8px;text-align:center;font-size:24px;font-weight:900}
+.cipher-key-card small{display:block;font-size:17px;color:var(--muted)}
+body.big-text .bubble .bubble-label,body.big-text .shop-tray-label,body.big-text .cipher-key-title{font-size:20px}
+body.big-text .dot-btn{font-size:23px}

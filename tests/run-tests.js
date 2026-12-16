@@ -1,5 +1,6 @@
-/* Samovy minihry — automatizované průchody (jsdom).
-   Spuštění: npm test   (jednou předtím: npm install)
+/* Samovy minihry — automatizované průchody (jsdom) proti dist/
+   výstupu buildu. Spuštění: npm test (build + testy; jednou
+   předtím: npm ci)
    Hry se ovládají přes DOM jako dítě: ťukání na karty a odpovědi,
    bez zásahu do vnitřních proměnných aplikace. Jediné testovací
    háčky jsou window.SAMOVY_MINIHY (katalog, generátor bludiště). */
@@ -8,7 +9,7 @@ const fs = require("fs");
 const path = require("path");
 const { JSDOM, VirtualConsole } = require("jsdom");
 
-const HTML = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+const HTML = fs.readFileSync(path.join(__dirname, "..", "dist", "index.html"), "utf8");
 
 let checks = 0, failures = 0;
 function check(name, cond) {
@@ -30,6 +31,11 @@ function loadApp(search, seed, setup) {
       window.setTimeout = fn => { fn(); return 1; };
       window.clearTimeout = () => {};
       window.scrollTo = () => {};
+      /* jsdom nemá crypto.subtle; prohlížeč na https ano. Bez něj by
+         PIN (PBKDF2) běžel pomalou záložní cestou — ta se testuje
+         zvlášť v 0.12.0 sekci run-tests.js. */
+      Object.defineProperty(window, "crypto",
+        { value: require("crypto").webcrypto, configurable: true });
       if (seed) for (const [k, v] of Object.entries(seed))
         window.localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
       if (setup) setup(window);
@@ -359,7 +365,7 @@ async function enterPin(w, pin) {
     const key = $$(w, "#keypad .key").find(k => k.textContent === d);
     if (key) key.click();
   }
-  await sleep(80); /* hash PINu je asynchronní */
+  await sleep(250); /* PBKDF2 hash PINu je asynchronní */
 }
 
 (async function main() {
@@ -391,7 +397,7 @@ async function enterPin(w, pin) {
 
   let w = loadApp("");
   const hook = w.SAMOVY_MINIHY;
-  check("verze aplikace 0.11.1", hook && hook.version === "0.11.1");
+  check("verze aplikace 0.12.0", hook && hook.version === "0.12.0");
   check("36 kategorií her", hook.games.length === 36);
   const varCounts = hook.games.map(g => (hook.variations[g.id] || []).length);
   check("360 variací celkem (320 z 0.10 + 40 nových)", varCounts.reduce((a, b) => a + b, 0) === 360);
@@ -453,8 +459,8 @@ async function enterPin(w, pin) {
   check("PIN uložený jen jako sůl + hash, nikdy čitelně",
     pinRec && pinRec.salt && pinRec.hash && pinRec.hash !== "1234" &&
     !JSON.stringify(pinRec).includes('"1234"'));
-  check("rodičovská část ukazuje verzi 0.11.1",
-    ($(w, "p-version") || {}).textContent?.includes("0.11.1"));
+  check("rodičovská část ukazuje verzi 0.12.0",
+    ($(w, "p-version") || {}).textContent?.includes("0.12.0"));
   check("přepínače pro všech 36 her", $$(w, "#parent-games .toggle").length === 36);
   check("pokrok v rodičovské části pro všech 36 her",
     $$(w, "#parent-progress .progress-row").length === 36);
@@ -549,8 +555,8 @@ async function enterPin(w, pin) {
   check("katalog: GAMES/VARIATIONS jsou pohledy na katalog",
     w.SAMOVY_MINIHY.games === cat &&
     w.SAMOVY_MINIHY.variations.tukni === cat[0].variations);
-  check("aplikace označená jako lokální verze 0.11.1",
-    $(w, "foot-version").textContent.includes("0.11.1") &&
+  check("aplikace označená jako lokální verze 0.12.0",
+    $(w, "foot-version").textContent.includes("0.12.0") &&
     $(w, "foot-version").textContent.includes("lokální"));
 
   /* ---------- fáze 2: lokalizace přes klíče ---------- */
@@ -2168,7 +2174,7 @@ async function enterPin(w, pin) {
 
   console.log("Audit 0.10.1 — PWA soubory (lokální, bez nasazení):");
   const manifest = JSON.parse(fs.readFileSync(
-    path.join(__dirname, "..", "manifest.webmanifest"), "utf8"));
+    path.join(__dirname, "..", "dist", "manifest.webmanifest"), "utf8"));
   check("manifest: název, start_url, scope, display a barvy",
     manifest.name === "Samovy minihry" && !!manifest.short_name &&
     manifest.start_url === "./index.html" && manifest.scope === "./" &&
@@ -2177,7 +2183,7 @@ async function enterPin(w, pin) {
     manifest.background_color === "#EEF6F3");
   check("manifest: ikony 192, 512 a maskable existují a jsou PNG správné velikosti",
     manifest.icons.length >= 3 && manifest.icons.every(icon => {
-      const file = path.join(__dirname, "..", icon.src);
+      const file = path.join(__dirname, "..", "dist", icon.src);
       if (!fs.existsSync(file)) return false;
       const buf = fs.readFileSync(file);
       const isPng = buf.slice(1, 4).toString("latin1") === "PNG";
@@ -2187,14 +2193,14 @@ async function enterPin(w, pin) {
     }));
   check("manifest: maskable ikona označená purpose maskable",
     manifest.icons.some(i => i.purpose === "maskable"));
-  const sw = fs.readFileSync(path.join(__dirname, "..", "sw.js"), "utf8");
+  const sw = fs.readFileSync(path.join(__dirname, "..", "dist", "sw.js"), "utf8");
   check("service worker: verze cache sedí s verzí aplikace",
     sw.includes(`samovy-minihry-${hookA.version}`));
   check("service worker: cachuje jen vlastní soubory, maže staré cache, externí ignoruje",
     sw.includes("./index.html") && sw.includes("./manifest.webmanifest") &&
     sw.includes("caches.delete") && sw.includes("url.origin") &&
     !/https?:\/\//.test(sw));
-  check("index.html odkazuje manifest a ikony relativně (funguje i samotný)",
+  check("dist/index.html odkazuje manifest a ikony relativně",
     HTML.includes('rel="manifest" href="manifest.webmanifest"') &&
     HTML.includes('href="icons/icon-192.png"') &&
     HTML.includes('name="theme-color"'));
@@ -2244,8 +2250,8 @@ async function enterPin(w, pin) {
     HTML.includes("body.reduce-motion") && HTML.includes("body.calm"));
   const auditCsKeys = Object.keys(hookA.strings.cs).sort();
   const auditSkKeys = Object.keys(hookA.strings.sk).sort();
-  check("CZ/SK parita: stejné klíče textů (356)",
-    auditCsKeys.length === 356 && JSON.stringify(auditCsKeys) === JSON.stringify(auditSkKeys));
+  check("CZ/SK parita: stejné klíče textů (358)",
+    auditCsKeys.length === 358 && JSON.stringify(auditCsKeys) === JSON.stringify(auditSkKeys));
   check("CZ/SK parita: žádné prázdné texty",
     auditCsKeys.every(k => String(hookA.strings.cs[k]).trim().length > 0) &&
     auditSkKeys.every(k => String(hookA.strings.sk[k]).trim().length > 0));
@@ -2256,13 +2262,15 @@ async function enterPin(w, pin) {
     }));
   check("SK texty bez českých písmen ř/ě/ů",
     !/[řěůŘĚŮ]/.test(JSON.stringify(hookA.strings.sk)));
-  check("verze 0.11.1 konzistentní: title, patička i package.json",
-    HTML.includes("<title>Samovy minihry — prototyp 0.11.1") &&
-    $(w, "foot-version").textContent.includes("0.11.1") &&
+  check("verze 0.12.0 konzistentní: title, patička, package.json i package-lock",
+    HTML.includes("<title>Samovy minihry — prototyp 0.12.0") &&
+    $(w, "foot-version").textContent.includes("0.12.0") &&
     JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package.json"),
-      "utf8")).version === "0.11.1");
-  check("velikost index.html pod 2,5 MB (jeden offline soubor)",
-    Buffer.byteLength(HTML, "utf8") < 2.5 * 1024 * 1024);
+      "utf8")).version === "0.12.0" &&
+    JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package-lock.json"),
+      "utf8")).version === "0.12.0");
+  check("velikost dist/index.html pod 600 kB (obrázky jako soubory)",
+    Buffer.byteLength(HTML, "utf8") < 600 * 1024);
 
 
   /* ---------- 0.11: leštění z auditu + 4 nové kategorie ---------- */
@@ -2496,7 +2504,7 @@ async function enterPin(w, pin) {
   const backupTextA = JSON.stringify(backupA);
   check("export: formát, verze formátu i aplikace, datum",
     backupA.format === "samovy-minihry-zaloha" &&
-    backupA.formatVersion === 1 && backupA.appVersion === "0.11.1" &&
+    backupA.formatVersion === 1 && backupA.appVersion === "0.12.0" &&
     !isNaN(Date.parse(backupA.exportedAt)));
   check("export: nastavení, jazyk, věk, přepínače, pokrok i variace, ID",
     backupA.data.lang === "cs" && backupA.data.age === "6-9" &&
@@ -2603,7 +2611,7 @@ async function enterPin(w, pin) {
     ["novější verze formátu", JSON.stringify(
       { ...backupA, formatVersion: 2 })],
     ["záloha z novější aplikace", JSON.stringify(
-      { ...backupA, appVersion: "0.12" })],
+      { ...backupA, appVersion: "0.13" })],
     ["soubor s PIN hashem", JSON.stringify(
       { ...backupA, data: { ...backupA.data,
         pin: { salt: "x", hash: "y" } } })],
@@ -2668,6 +2676,369 @@ async function enterPin(w, pin) {
     $(w, "backup-import-text").textContent.includes("Obnoviť zálohu") &&
     $(w, "backup-import-yes").textContent === "Áno, obnoviť");
   $(w, "backup-import-no").click();
+
+
+  /* ---------- 0.11.2: opravy testovací etapy A1/A2/A3/C ---------- */
+  console.log("0.11.2 — regresní opravy etapy:");
+  /* Platný JSON špatného typu v úložišti aplikaci neshodí. */
+  const wrongTypeSeeds = [
+    { "samovy-minihry-hry": "42" },
+    { "samovy-minihry-hry": "null" },
+    { "samovy-minihry-hry": '"abc"' },
+    { "samovy-minihry-pokrok": "42" },
+    { "samovy-minihry-pokrok": "null" },
+    { "samovy-minihry-nastaveni": '"text"' },
+    { "samovy-minihry-nastaveni": "42" },
+    { "samovy-minihry-nastaveni": "null" },
+    { "samovy-minihry-kola": "[]" },
+    { "samovy-minihry-pokrok-variace": "7" },
+    { "samovy-minihry-posledni-variace": "true" },
+    { "samovy-minihry-vytvory": "{}" },
+    { "samovy-minihry-lang": "42" }
+  ];
+  check("0.11.2 poškozené typy stavu: aplikace vždy nastartuje (36 karet)",
+    wrongTypeSeeds.every(seed => {
+      const wx = loadApp("", seed);
+      return !!wx.SAMOVY_MINIHY && $$(wx, ".game-card").length === 36;
+    }));
+  /* Všechny hry vypnuté v úložišti: Domů není prázdné, export jde importovat. */
+  const allOff = {};
+  loadApp("").SAMOVY_MINIHY.games.forEach(g => allOff[g.id] = false);
+  w = loadApp("", { "samovy-minihry-hry": allOff });
+  check("0.11.2 všechny hry vypnuté v LS: zapnou se, export importovatelný",
+    $$(w, ".game-card").length === 36 &&
+    !!w.SAMOVY_MINIHY.backup.parseText(
+      JSON.stringify(w.SAMOVY_MINIHY.backup.make())));
+  /* Věk přes zděděné vlastnosti objektu neprojde (záloha, URL, LS). */
+  w = loadApp("?vek=__proto__", { "samovy-minihry-vek": "constructor" });
+  const ageBackup = w.SAMOVY_MINIHY.backup.make();
+  check("0.11.2 věk __proto__/constructor/pole odmítnut všude",
+    $(w, "hero-sam").getAttribute("src").startsWith("assets/") &&
+    $$(w, ".age-btn.on").length === 1 &&
+    ["__proto__", "constructor", "toString", ["4-6"]].every(a =>
+      !w.SAMOVY_MINIHY.backup.validate(
+        { ...ageBackup, data: { ...ageBackup.data, age: a } })));
+  /* Export čistí stale/poškozená pole, cizí pole vč. pin neprojdou. */
+  w = loadApp("", {
+    "samovy-minihry-pokrok-variace":
+      { tukni: { "SYN-MINIHY-GAME-TUKNI-STARA": 3 }, neznama: { x: 1 } },
+    "samovy-minihry-posledni-variace":
+      { tukni: "SYN-MINIHY-GAME-TUKNI-STARA" },
+    "samovy-minihry-kola":
+      { tukni: { correct: 1, wrong: 0, hints: 0, sessions: 1,
+                 level: 5, last: [true], pin: "7391" } }
+  });
+  const cleanExport = JSON.stringify(w.SAMOVY_MINIHY.backup.make());
+  check("0.11.2 vlastní export ze stale stavu jde importovat, bez pin pole",
+    !!w.SAMOVY_MINIHY.backup.parseText(cleanExport) &&
+    !cleanExport.includes("7391"));
+  /* Duplicitní ID výtvorů a at mimo rozsah import odmítne. */
+  const dupBackup = JSON.parse(JSON.stringify(backupA));
+  dupBackup.data.creations = [creationRec, creationRec];
+  const hugeAtBackup = JSON.parse(JSON.stringify(backupA));
+  hugeAtBackup.data.creations = [{ ...creationRec, at: 1e20 }];
+  check("0.11.2 duplicitní ID výtvorů a at=1e20 odmítnuty",
+    !w.SAMOVY_MINIHY.backup.validate(dupBackup) &&
+    !w.SAMOVY_MINIHY.backup.validate(hugeAtBackup));
+  /* Poškozený PIN záznam: ne nové nastavení, jen zadání/reset. */
+  w = loadApp("", { "samovy-minihry-pin": "{poskozeny-json",
+    "samovy-minihry-pokrok": { tukni: 7 } });
+  $(w, "parent-btn").click();
+  check("0.11.2 poškozený PIN: brána nenabídne nové nastavení",
+    !$(w, "pin-title").textContent.includes("Nastav PIN") &&
+    visible(w, "pin-forgot"));
+  await enterPin(w, "1111");
+  check("0.11.2 poškozený PIN: zadání odmítnuto, data zůstávají",
+    visible(w, "screen-pin") &&
+    JSON.parse(w.localStorage.getItem("samovy-minihry-pokrok")).tukni === 7);
+  /* Skrytá rodičovská tlačítka bez PINu nic neudělají. */
+  w = loadApp("", { ...seed011 });
+  let hiddenBlob = null;
+  w.URL.createObjectURL = b => { hiddenBlob = b; return "blob:t"; };
+  w.URL.revokeObjectURL = () => {};
+  $(w, "backup-export").click();
+  const soundBeforeHidden =
+    JSON.parse(w.localStorage.getItem("samovy-minihry-nastaveni")).sound;
+  $$(w, "#screen-parent [data-setting]")
+    .find(b => b.dataset.setting === "sound").click();
+  $(w, "pin-change").click();
+  check("0.11.2 skrytá rodičovská tlačítka bez PINu neaktivní",
+    !hiddenBlob &&
+    JSON.parse(w.localStorage.getItem("samovy-minihry-nastaveni")).sound ===
+      soundBeforeHidden &&
+    !visible(w, "screen-pin"));
+  /* Otevření rodiče po smazání PINu v jiné záložce dál neexportuje. */
+  w = loadApp("", { ...seed011 });
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  w.localStorage.removeItem("samovy-minihry-pin");
+  let staleBlob = null;
+  w.URL.createObjectURL = b => { staleBlob = b; return "blob:t"; };
+  w.URL.revokeObjectURL = () => {};
+  $(w, "backup-export").click();
+  check("0.11.2 rodiče po smazání PINu jinde: export zablokovaný, zpět Domů",
+    !staleBlob && visible(w, "screen-home"));
+  /* Stará relace po vypnutí hry v jiné záložce nehraje ani nepočítá. */
+  w = loadApp("?hra=tukni&variace=ZVIRATA", { ...pinSeed });
+  w.localStorage.setItem("samovy-minihry-hry",
+    JSON.stringify({ tukni: false }));
+  const staleDone = solveChoices(w);
+  check("0.11.2 vypnutí během hraní: nedohráno, pokrok nezapočítán",
+    !staleDone && visible(w, "screen-home") &&
+    !(JSON.parse(w.localStorage.getItem("samovy-minihry-pokrok") ||
+      "{}").tukni > 0));
+  w = loadApp("", { ...pinSeed });
+  w.localStorage.setItem("samovy-minihry-hry",
+    JSON.stringify({ pexeso: false }));
+  w.document.querySelector(
+    '[data-catalog="SYN-MINIHY-GAME-PEXESO"]').click();
+  check("0.11.2 stale karta Domů po vypnutí jinde hru nespustí",
+    visible(w, "screen-home") && !visible(w, "screen-game"));
+  /* Přepnutí jazyka uprostřed hry: jednotný jazyk, hláška se maže. */
+  w = loadApp("?hra=nepatri&variace=ZVIRATA");
+  w.setLang("sk");
+  check("0.11.2 přepnutí jazyka ve hře: zadání i titul slovensky",
+    $(w, "task-text").textContent ===
+      "Ťukni na obrázok, ktorý sem nepatrí." &&
+    $(w, "game-title").textContent === "Kto sem nepatrí?");
+  /* Vysvětlení Kdo sem nepatří zmiňuje jen zobrazené obrázky. */
+  w = loadApp("");
+  const oddPool = w.SAMOVY_MINIHY.phase3.odd;
+  let oddWhyOk = true;
+  for (const varId of Object.keys(oddPool)) {
+    for (let i = 0; i < 40; i++) {
+      const r = w.SAMOVY_MINIHY.phase3.makeOddRound(varId, 3);
+      const shown = r.options.map(o => o[1].toLowerCase());
+      const group = oddPool[varId].find(g => g.odd === r.odd &&
+        r.options.every(o => o === g.odd || g.items.includes(o)));
+      if (!group) { oddWhyOk = false; continue; }
+      const hiddenItem = group.items.find(it => !r.options.includes(it));
+      const hiddenRe = hiddenItem && new RegExp(
+        "(^|[^a-záčďéěíňóřšťúůýž])" +
+        hiddenItem[1].toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+        "([^a-záčďéěíňóřšťúůýž]|$)");
+      /* Skryté jméno obsažené ve zobrazeném (Tenis / Stolní tenis)
+         není zmínka obrázku mimo obrazovku. */
+      if (hiddenItem && hiddenRe.test(r.why.cs.toLowerCase()) &&
+          !shown.some(n => n.includes(hiddenItem[1].toLowerCase())))
+        oddWhyOk = false;
+      if (!shown.some(n => r.why.cs.toLowerCase().includes(n)))
+        oddWhyOk = false;
+    }
+  }
+  check("0.11.2 vysvětlení Ne­patří bez obrázku mimo obrazovku", oddWhyOk);
+
+
+  /* ---------- 0.12.0: modularizace + GPT opravy ---------- */
+  console.log("0.12.0 — modularizace, SW, obnova zálohy, PIN PBKDF2:");
+  const nodeCrypto = require("crypto");
+  const rootDir = path.join(__dirname, "..");
+  function walkFiles(dir) {
+    return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e =>
+      e.isDirectory() ? walkFiles(path.join(dir, e.name))
+                      : [path.join(dir, e.name)]);
+  }
+  const srcFiles = walkFiles(path.join(rootDir, "src"));
+  const srcText = srcFiles.filter(f => /\.(js|css|html|json)$/.test(f));
+  check("0.12.0 zdroj v malých modulech (práh 24 KiB na soubor)",
+    srcText.length >= 130 &&
+    srcText.every(f => fs.statSync(f).size <= 24 * 1024));
+  const katalogFiles = fs.readdirSync(
+    path.join(rootDir, "src", "js", "katalog"))
+    .filter(f => f.endsWith(".js") && f !== "zaklad.js" &&
+                 f !== "sestaveni.js");
+  check("0.12.0 každá z 36 her má katalogový soubor i soubor hry",
+    katalogFiles.length === 36 && katalogFiles.every(f =>
+      fs.existsSync(path.join(rootDir, "src", "js", "games", f))));
+  check("0.12.0 dist: obrázky jako soubory, offline jeden soubor z buildu",
+    !HTML.includes("data:image/webp;base64,") &&
+    fs.readdirSync(path.join(rootDir, "dist", "assets")).length ===
+      fs.readdirSync(path.join(rootDir, "assets")).length &&
+    fs.readdirSync(path.join(rootDir, "dist", "icons")).length === 4 &&
+    fs.readFileSync(path.join(rootDir, "dist",
+      "samovy-minihry-offline.html"), "utf8")
+      .includes("data:image/webp;base64,"));
+  /* Service worker: instalace nesmí selhat na jednom 404. */
+  const swCode = fs.readFileSync(
+    path.join(rootDir, "dist", "sw.js"), "utf8");
+  const swHandlers = {};
+  let swSkipped = false;
+  const swSandbox = {
+    console,
+    URL,
+    fetch: () => Promise.reject(new Error("offline")),
+    caches: {
+      open: () => Promise.resolve({
+        add: url => url.includes("icon-512")
+          ? Promise.reject(new Error("404"))
+          : Promise.resolve(),
+        put: () => Promise.resolve()
+      }),
+      keys: () => Promise.resolve([]),
+      delete: () => Promise.resolve(true),
+      match: () => Promise.resolve(undefined)
+    },
+    self: null
+  };
+  swSandbox.self = {
+    addEventListener: (name, fn) => { swHandlers[name] = fn; },
+    skipWaiting: () => { swSkipped = true; return Promise.resolve(); },
+    clients: { claim: () => Promise.resolve() },
+    location: { origin: "https://example.test" }
+  };
+  require("vm").runInNewContext(swCode, swSandbox);
+  let swInstallOk = false;
+  try {
+    let waited = null;
+    swHandlers.install({ waitUntil: p => { waited = p; } });
+    await waited;
+    swInstallOk = swSkipped;
+  } catch (e) { swInstallOk = false; }
+  check("0.12.0 SW install přežije jeden 404 v precache (odolný precache)",
+    swInstallOk && !swCode.includes("addAll"));
+
+  /* Obnova zálohy: fault injection selhání localStorage. */
+  const backupKeys = ["samovy-minihry-lang", "samovy-minihry-vek",
+    "samovy-minihry-nastaveni", "samovy-minihry-hry",
+    "samovy-minihry-pokrok", "samovy-minihry-pokrok-variace",
+    "samovy-minihry-posledni-variace", "samovy-minihry-kola",
+    "samovy-minihry-vytvory", "samovy-minihry-family-id",
+    "samovy-minihry-device-id", "samovy-minihry-pin"];
+  async function faultCase(failKey, mode) {
+    const win = loadApp("", { ...pinSeed,
+      "samovy-minihry-lang": '"sk"',
+      "samovy-minihry-vek": "2-4",
+      "samovy-minihry-nastaveni": { sound: true, saveCreations: true },
+      "samovy-minihry-pokrok": { tukni: 99 },
+      "samovy-minihry-pokrok-variace":
+        { tukni: { "SYN-MINIHY-GAME-TUKNI-ZVIRATA": 7 } },
+      "samovy-minihry-vytvory": [{ ...creationRec,
+        id: "SYN-MINIHY-CREATION-pred-obnovou" }],
+      "samovy-minihry-family-id": JSON.stringify(
+        "SYN-MINIHY-FAMILY-99999999-8888-4777-8666-555555555555")
+    });
+    $(win, "parent-btn").click();
+    await enterPin(win, "1234");
+    await importFile(win, backupTextA);
+    const before = {};
+    backupKeys.forEach(k => { before[k] = win.localStorage.getItem(k); });
+    const proto = win.Storage.prototype;
+    const origSet = proto.setItem, origGet = proto.getItem;
+    let thrown = false, getCount = 0;
+    proto.setItem = function (k, v) {
+      if (mode !== "readback" && k === failKey &&
+          (mode === "always" || !thrown)) {
+        thrown = true;
+        const e = new Error(mode === "quota" ? "quota" : "zápis selhal");
+        if (mode === "quota") e.name = "QuotaExceededError";
+        throw e;
+      }
+      return origSet.call(this, k, v);
+    };
+    if (mode === "readback") {
+      proto.getItem = function (k) {
+        const v = origGet.call(this, k);
+        if (k === failKey && ++getCount === 2) return '{"tukni":12345}';
+        return v;
+      };
+    }
+    $(win, "backup-import-yes").click();
+    await sleep(30);
+    proto.setItem = origSet; proto.getItem = origGet;
+    const after = {};
+    backupKeys.forEach(k => { after[k] = win.localStorage.getItem(k); });
+    return { win, before, after,
+             note: $(win, "parent-note").textContent };
+  }
+  for (const [label, key, mode] of [
+      ["první klíč (lang)", "samovy-minihry-lang", "once"],
+      ["prostřední klíč (pokrok-variace)",
+       "samovy-minihry-pokrok-variace", "once"],
+      ["poslední klíč (device-id)", "samovy-minihry-device-id", "once"],
+      ["kvóta úložiště (vytvory)", "samovy-minihry-vytvory", "quota"],
+      ["read-back nesedí (pokrok)", "samovy-minihry-pokrok", "readback"]]) {
+    const r = await faultCase(key, mode);
+    check("0.12.0 obnova zálohy selže bezpečně: " + label,
+      backupKeys.every(k => r.after[k] === r.before[k]) &&
+      r.note.includes("nepodarilo obnoviť") &&
+      r.note.includes("Pôvodné dáta zostali bez zmeny") &&
+      visible(r.win, "screen-parent") &&
+      r.win.SAMOVY_MINIHY.getSettings().sound === true);
+  }
+  const rRollback = await faultCase(
+    "samovy-minihry-pokrok-variace", "always");
+  check("0.12.0 obnova zálohy: selhání i rollbacku se hlásí poctivě",
+    rRollback.note.includes("nepodarilo vrátiť celé") &&
+    rRollback.after["samovy-minihry-lang"] ===
+      rRollback.before["samovy-minihry-lang"] &&
+    rRollback.after["samovy-minihry-pokrok"] ===
+      rRollback.before["samovy-minihry-pokrok"]);
+
+  /* PIN: PBKDF2 záznam v2, migrace starého záznamu, fallback. */
+  const legacySalt = "00112233445566778899aabbccddeeff";
+  const legacyRec = { salt: legacySalt, hash: nodeCrypto
+    .createHash("sha256").update(legacySalt + ":1234").digest("hex") };
+  w = loadApp("", { "samovy-minihry-pin": legacyRec });
+  const pinHook = w.SAMOVY_MINIHY.pin;
+  check("0.12.0 PBKDF2 fallback sedí s referencí (vektor)",
+    pinHook.pbkdf2Fallback("1234", legacySalt, 1000) ===
+      nodeCrypto.pbkdf2Sync("1234", Buffer.from(legacySalt, "hex"),
+        1000, 32, "sha256").toString("hex") &&
+    pinHook.pbkdf2Iter === 100000 &&
+    pinHook.recordValid(legacyRec) &&
+    !pinHook.recordValid({ v: 2, algo: "pbkdf2-sha256", iter: 5,
+                           salt: legacySalt, hash: legacyRec.hash }) &&
+    !pinHook.recordValid({ v: 3, salt: legacySalt,
+                           hash: legacyRec.hash }));
+  $(w, "parent-btn").click();
+  await enterPin(w, "9999");
+  check("0.12.0 starý PIN záznam: špatný PIN záznam nemigruje",
+    visible(w, "screen-pin") &&
+    w.localStorage.getItem("samovy-minihry-pin") ===
+      JSON.stringify(legacyRec));
+  await enterPin(w, "1234");
+  await sleep(30);
+  const migrated = JSON.parse(w.localStorage.getItem("samovy-minihry-pin"));
+  check("0.12.0 starý PIN záznam se po správném PINu migruje na PBKDF2 v2",
+    visible(w, "screen-parent") && migrated.v === 2 &&
+    migrated.algo === "pbkdf2-sha256" && migrated.iter === 100000 &&
+    /^[0-9a-f]{32}$/.test(migrated.salt) &&
+    migrated.salt !== legacySalt &&
+    migrated.hash === nodeCrypto.pbkdf2Sync("1234",
+      Buffer.from(migrated.salt, "hex"), 100000, 32, "sha256")
+      .toString("hex"));
+  w = loadApp("", { "samovy-minihry-pin": migrated });
+  $(w, "parent-btn").click();
+  await enterPin(w, "9999");
+  const migratedWrong = visible(w, "screen-pin");
+  await enterPin(w, "1234");
+  check("0.12.0 migrovaný PIN: špatný odmítne, správný pustí dál",
+    migratedWrong && visible(w, "screen-parent"));
+  /* Bez crypto.subtle: záložní PBKDF2 cesta (migrace i ověření). */
+  const noSubtle = win => {
+    Object.defineProperty(win, "crypto", { configurable: true,
+      value: { getRandomValues: a => {
+        for (let i = 0; i < a.length; i++)
+          a[i] = Math.floor(Math.random() * 256);
+        return a;
+      } } });
+  };
+  w = loadApp("", { "samovy-minihry-pin": legacyRec }, noSubtle);
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  await sleep(30);
+  const fallbackRec = JSON.parse(
+    w.localStorage.getItem("samovy-minihry-pin"));
+  const fallbackMigrated = visible(w, "screen-parent") &&
+    fallbackRec.v === 2 && fallbackRec.hash === nodeCrypto.pbkdf2Sync(
+      "1234", Buffer.from(fallbackRec.salt, "hex"), 100000, 32, "sha256")
+      .toString("hex");
+  w = loadApp("", { "samovy-minihry-pin": fallbackRec }, noSubtle);
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  check("0.12.0 PIN bez crypto.subtle: fallback migruje i ověří",
+    fallbackMigrated && visible(w, "screen-parent"));
+
 
   console.log(`\n${checks - failures}/${checks} kontrol OK` +
     (failures ? `, ${failures} FAIL` : ""));

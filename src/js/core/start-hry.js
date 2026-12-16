@@ -1,0 +1,64 @@
+/* Samovy minihry 0.12.0 — spuštění hry a reakce na jinou záložku (modul, skládá scripts/build.js). */
+function startGame(id,varId){
+  var game=catalogGame(id);
+  /* Rodičovský přepínač je vynucený tady, ne jen schovaná karta:
+     vypnutá (nebo neznámá) hra se nespustí ani adresou ?hra=…,
+     ani ze stale karty/výběru po vypnutí v jiné záložce — stav
+     se před startem znovu načte z úložiště (A2-V05/V06). */
+  refreshEnabledGames();
+  if(!game || !enabledGames[id]){
+    currentGame=null; currentVariation=null;
+    renderHome(); show("home"); return;
+  }
+  document.body.dataset.game=id;
+  currentGame=id; lock=false; countedFinish=false; feedback("");
+  sessionHints=0; lastAutoSpoken=""; currentTaskText="";
+  paused=false; $("pause-overlay").classList.add("hidden");
+  $("hint-box").classList.add("hidden");
+  $("adapt-box").classList.add("hidden"); adaptOffer=null;
+  stopSpeech(); stopSounds();
+  $("game-title").textContent=game.name[lang];
+  show("game");
+  if(!varId){ currentVariation=null; renderVariationPicker(game); return; }
+  currentVariation=varId;
+  lastVariation[id]=variationCatalogId(id,varId);
+  storeSet("samovy-minihry-posledni-variace",lastVariation);
+  ({tukni:gameTukni,pexeso:gamePexeso,trideni:gameTrideni,
+    puzzle:gamePuzzle,pocitej:gamePocitej,pismena:gamePismena,
+    omalovanky:gameOmalovanky,bludiste:gameBludiste,
+    rozdil:gameRozdil,vzory:gameVzory,
+    stin:gameStin,patri:gamePatri,nepatri:gameNepatri,
+    pribeh:gamePribeh,schoval:gameSchoval,
+    kresleni:gameKresleni,nalepky:gameNalepky,mozaika:gameMozaika,
+    pocasi:gamePocasi,zviratka:gameZviratka,
+    xylofon:gameXylofon,rytmus:gameRytmus,
+    slysim:gameSlysim,nastroj:gameNastroj,
+    hodiny:gameHodiny,slova:gameSlova,mujden:gameMujden,
+    kamtopatri:gameKamtopatri,
+    tecky:gameTecky,bubliny:gameBubliny,obchudek:gameObchudek,
+    sifry:gameSifry,tvarovy:gameTvarovy,codela:gameCodela,
+    opak:gameOpak,velkymaly:gameVelkymaly})[id]();
+}
+
+/* Jiná záložka: vypnutí hry / změna PINu se projeví i tady.
+   Rozehraná vypnutá hra se ukončí, rodičovská relace se zamkne. */
+try{
+  window.addEventListener("storage",function(e){
+    if(!e.key||e.key==="samovy-minihry-hry"){
+      refreshEnabledGames();
+      renderHome();
+      if(screenVisible("parent")) renderParent();
+      if(currentGame&&!enabledGames[currentGame]&&
+         (screenVisible("game")||screenVisible("done"))){
+        currentGame=null; currentVariation=null; lock=true;
+        stopSpeech(); stopSounds(); setPaused(false);
+        renderHome(); show("home");
+      }
+    }
+    if(!e.key||e.key==="samovy-minihry-pin"){
+      if(parentAuthed&&!requireParent()&&screenVisible("parent")){
+        renderHome(); show("home");
+      }
+    }
+  });
+}catch(e){}
