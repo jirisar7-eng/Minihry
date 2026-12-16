@@ -1,6 +1,6 @@
-# Samovy minihry — prototyp 0.3.1
+# Samovy minihry — prototyp 0.11.1 (LOKÁLNÍ, nepushnutá)
 
-Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026 („Další hry teď“, „Každá kategorie bude mít desítky variací.“). Tohle je hratelný prototyp verze 0.3.1 — nic z něj zatím neběží v produkci.
+Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026 („Další hry teď“, „Každá kategorie bude mít desítky variací.“). Tohle je hratelný prototyp verze **0.11.1 — lokální, zatím nepushnutá na GitHub a nikde nenasazená** (lokální záloha a obnova dat v rodičovské části za PINem nad 0.11: leštění z auditu 0.10.1 + čtyři nové bezpečné kategorie, 36 kategorií × 10 pojmenovaných variací CZ+SK = 360 variací, katalog pro budoucí Synthesis Control jako data a PWA soubory připravené lokálně bez nasazení; Jiří 15. 12. 2026 22:00 „Každá kategorie bude mít desítky variací“ a 22:18 schválil pokračovat lokálně třeba až do rána). Verze 0.4–0.11.1 se samostatně nepushovaly. V aplikaci je verze označená v patičce Domů i v části pro rodiče jako lokální. Poslední pushnutá verze v repu je 0.3.1.
 
 Repo projektu: https://github.com/jirisar7-eng/Minihry.git
 
@@ -9,6 +9,9 @@ Repo projektu: https://github.com/jirisar7-eng/Minihry.git
 ```
 samovy-minihry/
 ├── index.html      ← celá aplikace v jednom souboru (HTML + CSS + JS, obrázky vložené uvnitř)
+├── catalog.json    ← katalog kategorií/variací jako data pro budoucí Synthesis Control (generuje se z index.html)
+├── manifest.webmanifest + sw.js + icons/  ← PWA příprava lokálně, zatím nenasazená
+├── scripts/        ← generátor catalog.json (npm run catalog)
 ├── assets/         ← zdrojové kopie obrázků Sama, karet her a omalovánek (aplikace je nepotřebuje)
 ├── nahledy/        ← screenshoty prototypu (můžou zůstat i mimo repo)
 ├── tests/          ← automatizované průchody (jsdom), spouští se přes npm test
@@ -18,7 +21,7 @@ samovy-minihry/
 
 ## Jak prototyp otevřít
 
-Stačí otevřít samotný `index.html` v prohlížeči — na počítači, mobilu i tabletu. Obrázky jsou vložené přímo v souboru, takže žádná instalace, žádný server a funguje offline.
+Stačí otevřít samotný `index.html` v prohlížeči — na počítači, mobilu i tabletu. Obrázky jsou vložené přímo v souboru, takže žádná instalace, žádný server a funguje offline. PWA soubory (`manifest.webmanifest`, `sw.js`, `icons/`) k tomu nejsou potřeba; uplatní se až po budoucím nasazení přes https spolu s `index.html` (service worker se registruje jen přes http/https a jeho selhání aplikaci neblokuje).
 
 Na telefonu: stáhni si `index.html` z GitHubu a otevři ho v prohlížeči. Po zapnutí GitHub Pages půjde prototyp otevřít i přímo z GitHubu.
 
@@ -31,34 +34,196 @@ Každá hra je **kategorie** a pod ní jsou **variace** (témata/sady/úrovně).
 - kategorie: `SYN-MINIHY-GAME-<HRA>` (např. `SYN-MINIHY-GAME-PEXESO`)
 - variace: `SYN-MINIHY-GAME-<HRA>-<VARIACE>` (např. `SYN-MINIHY-GAME-PEXESO-ZVIRATA`)
 
-**Variace ≠ konkrétní zadání.** V prototypu je 57 pojmenovaných variací (4–6 na hru, CZ+SK). Z každé variace generátor/výběr skládá mnoho konkrétních zadání, takže dítě nehraje pořád totéž — desítky zadání na kategorii vznikají kombinací témat a generování, ne ručním kurátorováním desítek sad:
+**Variace ≠ konkrétní zadání.** V prototypu je **360 pojmenovaných variací (10 na každou z 36 kategorií, CZ+SK; 0.10 měla 320)**. Každá variace má vlastní obsahovou sadu nebo generátor a z ní se skládají desítky konkrétních zadání, takže dítě nehraje pořád totéž. Nové variace 0.9 jsou ve výběru tématu pod nadpisem „Další témata“ a označené štítkem „Nové“; původní témata zůstávají první pod „Známá témata“ a jejich katalogová ID se neměnila.
 
 | Kategorie (věk) | Variace | Jak vznikají desítky konkrétních zadání |
 | --- | --- | --- |
-| Ťukni a najdi (2–6) | 6: Zvířata, Barvy, Tvary, Ovoce, Doprava, Příroda | každé téma má vlastní sadu položek; zadání i rušivé obrázky se losují, 5 kol na hru |
-| Pexeso (3–9) | 6: Zvířata, Ovoce a jídlo, Doprava, Příroda, Hračky, Domov | z tématu se losují páry (3/6/8 podle věku) a pokaždé jinak zamíchají |
-| Třídění do košíků (3–7) | 5: Zvířata/Doprava, Ovoce/Zelenina, Příroda/Domov, Oblečení/Hračky, Létá/Jezdí | každá dvojice košíků má vlastní sady; pořadí obrázků se losuje |
-| Skládání obrázku (2–9) | 6 obrázků Sama (na cestě, spí, zpívá, s bubnem, kamínky, snídaně) | 3 obtížnosti mřížky (2×2 / 3×3 / 4×3) × náhodné zamíchání dílků |
-| Počítej obrázky (4–8) | 6: Ovoce, Zvířata, Příroda, Hračky, Doprava, Tvary | počet i obrázek se losují v rozsahu podle věku |
-| První písmena (5–9) | 6: Zvířata, Jídlo, Doprava, Příroda, Domov, Hračky | každé téma má vlastní slova CZ i SK; losuje se slovo i rušivá písmena |
-| Omalovánky (2–9) | 6 předloh (Sam s míčem, Sam u boudy, Sam na procházce, Sam zblízka, Kočička, Motýl) | volné vybarvování — každé vybarvení je jiné; paleta a štětec podle věku |
-| Bludiště (4–9) | 4: Zahrada, Les, Louka, Cesta domů | bludiště se generuje algoritmicky (vždy řešitelné), velikost podle věku |
-| Najdi rozdíl (4–9) | 6 scén: Zahrada, Les, Rybník, Obloha, Farma, Domov | rozdíly (1–3 podle věku) se losují z prvků scény, 4 kola |
-| Vzory a řady (5–9) | 6: Barvy, Tvary, Ovoce, Zvířata, Čísla, Velikosti | šablony vzorů (AB, AAB, ABB, ABC, AABB) × losované prvky; číselné řady generované |
+| Ťukni a najdi (2–6) | 10: Zvířata, Barvy, Tvary, Ovoce, Doprava, Příroda | každé téma má vlastní sadu položek; zadání i rušivé obrázky se losují, 5 kol na hru |
+| Pexeso (3–9) | 10: Zvířata, Ovoce a jídlo, Doprava, Příroda, Hračky, Domov | z tématu se losují páry (3/6/8 podle věku) a pokaždé jinak zamíchají |
+| Třídění do košíků (3–7) | 10: Zvířata/Doprava, Ovoce/Zelenina, Příroda/Domov, Oblečení/Hračky, Létá/Jezdí | každá dvojice košíků má vlastní sady; pořadí obrázků se losuje |
+| Skládání obrázku (2–9) | 10 obrázků Sama (na cestě, spí, zpívá, s bubnem, kamínky, snídaně) | 3 obtížnosti mřížky (2×2 / 3×3 / 4×3) × náhodné zamíchání dílků |
+| Počítej obrázky (4–8) | 10: Ovoce, Zvířata, Příroda, Hračky, Doprava, Tvary | počet i obrázek se losují v rozsahu podle věku |
+| První písmena (5–9) | 10: Zvířata, Jídlo, Doprava, Příroda, Domov, Hračky | každé téma má vlastní slova CZ i SK; losuje se slovo i rušivá písmena |
+| Omalovánky (2–9) | 10 předloh (Sam s míčem, Sam u boudy, Sam na procházce, Sam zblízka, Kočička, Motýl) | volné vybarvování — každé vybarvení je jiné; paleta a štětec podle věku |
+| Bludiště (4–9) | 10: Zahrada, Les, Louka, Cesta domů | bludiště se generuje algoritmicky (vždy řešitelné), velikost podle věku |
+| Najdi rozdíl (4–9) | 10 scén: Zahrada, Les, Rybník, Obloha, Farma, Domov | rozdíly (1–3 podle věku) se losují z prvků scény, 4 kola |
+| Vzory a řady (5–9) | 10: Barvy, Tvary, Ovoce, Zvířata, Čísla, Velikosti | šablony vzorů (AB, AAB, ABB, ABC, AABB) × losované prvky; číselné řady generované |
+| Čí je to stín? (2–9) | 10: Zvířata, Doprava, Příroda, Domov, Hračky, Tvary | sady 7–8 obrázků; cíl i rušivé odpovědi se losují (sady po 8 položkách) |
+| Co k sobě patří? (3–9) | 10: Zvířata, Domov, Jídlo, Příroda, Doprava, Hračky | 7 kurátorovaných dvojic na téma, dvojice se nekříží (70 dvojic) |
+| Kdo sem nepatří? (3–9) | 10: Zvířata, Jídlo, Doprava, Příroda, Domov, Barvy | 6 skupin na téma ve 3 úrovních, z každé 3 výběry dvojice (180 zadání) |
+| Co se stalo? (3–9) | 10: Doma, Příroda, Zvířata, Jídlo, Cesta, Rok a počasí | 4 příběhy na téma (3 i 4 obrázky), zamíchané pořadí (40 příběhů) |
+| Kdepak se schoval? (2–9) | 10 scén: Zahrada, Les, Rybník, Farma, Domov, Obloha | 9 obrázků na scénu, cíl i rozmístění se losují (90 cílů) |
+| Nakresli si svět (2–9) | 10 témat: Zahrada, Les, Obloha, Domov, Zvířátka, Rybník | volné kreslení na čisté plátno — každá kresba je jiná; 3 štětce, barvy podle věku, guma, zpět, nový papír |
+| Vytvoř si obrázek (2–9) | 10 pozadí: Zahrada, Les, Louka, Rybník, Obloha, Farma | 8 nálepek na pozadí (méně objektů: 6), přidání i přesun ťuknutím, odebrání, zpět; každá scéna jiná |
+| Barevná mozaika (3–9) | 10 tvarů: Květina, Slunce, Domeček, Motýl, Ryba, Srdíčko | vyplňování podle vzoru (malý náhled vedle) i volně; špatná barva se jemně odmítne, bez trestu |
+| Počasí a roční období (3–9) | 10: Jaro, Léto, Podzim, Zima, Počasí, Oblečení podle počasí | 6 kurátorovaných otázek na variaci (60 na kategorii), 5 kol, 2–3 odpovědi, vysvětlení po správné odpovědi CZ+SK |
+| Naše zvířátka (3–9) | 10: Na farmě, V lese, U vody, Na louce, Ptáci, Zvířátka doma | 6 kurátorovaných otázek na variaci (60 na kategorii), 5 kol, 2–3 odpovědi, vysvětlení po správné odpovědi CZ+SK |
+| Samův xylofon (2–9) | 10: Volné hraní, Stupnice, písničky Jaro/Déšť/Slunce/Večer | volné hraní bez hodnocení; písničky podle barev a hvězdičky vlastním tempem, přehrání písničky tlačítkem |
+| Zopakuj rytmus (2–9) | 10 dvojic: Buben/zvonek, Dva tóny, Tleskání/buben, Kapky/bublinky, Klavír | vzor 2–5 ťuknutí podle věku/přístupnosti se generuje, 4 kola, tečky ukazují pořadí, čas se nehodnotí |
+| Co slyšíš? (2–9) | 10 témat (Doma, Na zahradě, U vody, Večer, V lese a další) | 5 syntetizovaných zvuků na téma (50 přiřazení), 5 kol, 2–3 odpovědi s obrázkem a popiskem |
+| Poznej nástroj (3–9) | 10 sad nástrojů | 16 nástrojů, stejná krátká melodie v jiném timbru (bicí jako rytmus), 5 kol, 2–3 odpovědi |
+| Hodiny (5–9) | 10: Celé hodiny, Půlhodiny, Celé a půl, Dopoledne, Odpoledne, Velká výzva | analogové hodiny kreslené kódem (ručičky přesně podle času), 48 časů vč. čtvrthodin, rušivé časy blízko/daleko podle úrovně, 5 kol, 2–3 odpovědi, vysvětlení CZ+SK |
+| Skládání slov (5–9) | 10: Zvířata, Jídlo, Domov, Příroda, Doprava, Hračky | 10 slov na téma zvlášť CZ a SK (100+100), slabiky pro mladší, písmena pro 6–9, rušivé dílky, 4 kola |
+| Můj den (3–9) | 10: Ráno, Celý den, Večer, Hraní a učení, Jídlo během dne, Části dne | 40 řazení denního režimu (3–4 kroky) + 40 otázek co kdy děláme, střídají se, 4 kola, vysvětlení CZ+SK |
+| Kam to patří? (3–9) | 10: Třídíme odpad, V kuchyni, V pokojíčku, V koupelně, Na zahradě, Nákup domů | 9 věcí na téma na 3 místa (90 věcí), barevné koše na odpad, 5 kol, 2–3 odpovědi, vysvětlení CZ+SK |
+| Spoj tečky (4–9) | 10 tvarů: Domeček, Hvězda, Srdíčko, Strom, Autíčko, Rybička, Motýl, Slunce, Loďka, Květina | 2 obrázky na hru, rozložení bodů se losuje (zrcadlo/měřítko/posun), čísla i písmena |
+| Klidné bubliny (2–9) | 10: Zvířata, Barvy, Čísla, Ovoce, Tvary, Doprava, Příroda, Hračky, Písmena, Jídlo | cíl i rušivé bubliny se losují ze sad, 5 kol, 3–6 bublin podle věku/přístupnosti |
+| Samův obchůdek (5–9) | 10: Ovoce, Zelenina, Pečivo, Nápoje, Hračky, Škola, Oblečení, Květiny, Knihy, Sport | 6 věcí na téma, cena se losuje v rozsahu věci do 5/10/20, 4 kola |
+| Tajné šifry (6–9) | 10: 5 témat (Zvířata, Jídlo, Příroda, Doprava, Domov) × obrázková a písmenná šifra | slova ze sad Skládání slov CZ i SK, klíč se losuje, 4 kola |
+| Tvarový kouzelník (3–9) | 10 obrázků: Domeček, Strom, Autíčko, Loďka, Květina, Slunce, Rybička, Motýl, Vláček, Raketa | obrázek složený z 5–8 tvarů kódem (SVG obrysy), dílky se ťukají do obrysu stejného tvaru a barvy, 2 obrázky na hru (druhý v jiných barvách) |
+| Co právě dělá? (4–9) | 10 témat: Doma, Venku, Zvířátka, Sport, Hudba, Jídlo, Škola, U vody, Na zahradě, Večer | 6 sloves na téma CZ i SK (60), obrázek → správné slovo, 5 kol, 2–3 odpovědi, vysvětlení po správné odpovědi |
+| Najdi opak (4–9) | 10 dvojic: Velký/malý, Den/noc, Horký/studený, Rychlý/pomalý, Nahoře/dole, Otevřený/zavřený, Plný/prázdný, Světlý/tmavý, Dlouhý/krátký, Mokrý/suchý | 6 obrázkových příkladů na dvojici (3+3 obě strany), zadání vždy říká slovo, odpověď je jeho opak, 5 kol |
+| Velký a malý (3–9) | 10 témat: Zvířátka, Ovoce, Doprava, Domov, Příroda, Hračky, Jídlo, Tvary, Množství, Velikosti | stejný obrázek v jasně odlišné velikosti (poměr ≥ 1,8) nebo počtu (rozdíl ≥ 2), větší/menší/víc/míň, 5 kol, 2–3 odpovědi |
+
+## 0.11.1 (lokální): záloha a obnova dat
+
+Žádné nové hry ani variace (dál 36 kategorií / 360 variací) — jen lokální záloha a obnova v rodičovské části za PINem, karta **Záloha a obnova** (CZ+SK) před Synchronizací. Emoce, bezpečnostní situace i provoz se záměrně nedělaly, žádný mikrofon, volná AI, chat, reklamy ani sběr dat. **Nic není pushnuté ani nasazené.**
+
+- **Export do souboru JSON** (`samovy-minihry-zaloha-RRRR-MM-DD.json`, formát `samovy-minihry-zaloha`, verze formátu 1, verze aplikace a datum exportu v souboru): nastavení (zvuk/předčítání, přístupnost, adaptace, ukládání výtvorů), jazyk, výchozí věk, přepínače všech her, pokrok po hrách i po variacích, poslední hraná variace, záznam kol a rodinné ID a ID zařízení. **Výtvory jsou v záloze jen tehdy, když je ukládání výtvorů zapnuté**; bez zapnutí v souboru vůbec nejsou. Export se skládá z vyjmenovaných polí, ne kopírováním `localStorage`.
+- **PIN se nikdy neexportuje** — ani čitelně, ani hash, ani sůl, ani pauza po špatných PINech, session či jakékoli tajemství. Karta to rodiči říká poctivě: soubor obsahuje pokrok a případně výtvory dítěte, patří jen rodiči, nemá se nikam posílat a má se uložit na bezpečné místo; nic se nikam neposílá samo, soubor vznikne jen po ťuknutí na tlačítko. Texty o výtvorech a soukromí jsou podle toho upravené (výtvory se samy neposílají; do zálohy se dostanou jen se zapnutým ukládáním a ručním uložením zálohy rodičem).
+- **Import/obnova ze souboru** s přísnou validací formátu a verze: cizí formát, novější verze formátu, záloha z novější aplikace, neznámá pole/hry/variace, poškozená data, všechny hry vypnuté, výtvory bez souhlasu v záloze, pole s PINem/tajemstvím i škodlivě upravené výtvory (HTML v barvě, obrázek mimo data URL) soubor odmítnou **celý a nic se nezmění**; moc velký soubor (nad 2 miliony znaků) také. Platná záloha se nejdřív jen načte a ukáže potvrzení s datem zálohy — přepsání nastavení, jazyka, věku, přepínačů, pokroku i výtvorů nastane až po „Ano, obnovit“, zrušení nic nemění. **PIN v zařízení zůstává při obnově stejný.** Záloha bez výtvorů obnoví i prázdnou galerii a vypnuté ukládání.
+- Migrace z 0.11: uložená data se čtou beze změny (žádný nový klíč v `localStorage`), záloha jde uložit i obnovit hned. `catalog.json` přegenerovaný jen kvůli verzi aplikace (0.11.1, dál 36/360), verze cache service workeru 0.11.1.
+
+## 0.11 (lokální): leštění z auditu + čtyři nové kategorie
+
+Čtyři nové bezpečné kategorie, každá rovnou s 10 variacemi CZ+SK. Celkem **36 kategorií a 360 variací** (0.10.1: 32 a 320). Emoce, bezpečnostní situace i provoz se záměrně nedělaly, žádný mikrofon, volná AI, chat, reklamy ani sběr dat. **Nic není pushnuté ani nasazené.**
+
+1. **Tvarový kouzelník** (3–9, SK Tvarový kúzelník) — poskládej obrázek z geometrických tvarů: obrys obrázku (domeček, strom, autíčko, loďka, květina, slunce, rybička, motýl, vláček, raketa) je složený z 5–8 tvarů kreslených kódem (SVG), dítě ťuká na dílky dole a dílek zapadne do obrysu stejného tvaru a barvy; špatný dílek se jemně odmítne. 2 obrázky na hru, druhý v jiných barvách.
+2. **Co právě dělá?** (4–9, SK Čo práve robí?) — slovesa: obrázek → správné slovo z 2–3 možností. 10 témat × 6 sloves CZ i SK, v sadě jsou slovesa navzájem odlišná (právě jedna správná odpověď), 5 kol, vysvětlení po správné odpovědi.
+3. **Najdi opak** (4–9, SK Nájdi opak) — 10 dvojic opačných slov (velký/malý, den/noc, horký/studený, rychlý/pomalý, nahoře/dole, otevřený/zavřený, plný/prázdný, světlý/tmavý, dlouhý/krátký, mokrý/suchý), ke každé 6 obrázkových příkladů obou stran. Zadání vždy říká slovo i s obrázkem, dítě ťukne na jeho opak; rušivé odpovědi jsou totéž slovo a slovo z jiné dvojice. 5 kol.
+4. **Velký a malý** (3–9, SK Veľký a malý) — porovnávání velikostí a množství bez sporné fyziky: porovnává se jen to, co je na obrazovce vidět. Stejný obrázek v jasně odlišné velikosti (poměr aspoň 1,8) nebo v jasně odlišném počtu (rozdíl aspoň 2); úkoly větší/menší/víc/míň, 5 kol, 2–3 odpovědi. Variace Množství je jen o počtu, Velikosti jen o velikosti.
+
+Leštění z auditu 0.10.1:
+
+- **Zdvojené obrázky karet vyměněné.** Kam to patří? už nemá obrázek Kdepak se schoval? a Skládání slov už nemá obrázek Prvních písmen; zároveň se rozlišily i další sdílené karty (Bludiště/Zopakuj rytmus, Spoj tečky/Vzory a řady, Tajné šifry/Co se stalo?). Nové obrázky jsou výřezy z jiných schválených obrázků Sama (`assets/hra-*-0.11.webp`, žádné nové generování), vizuálně zkontrolované na screenshotu Domů; test hlídá, že všech 36 karet má navzájem odlišný obrázek. Karty nových her používají stejným způsobem schválené obrázky Sama (věnec z květin, Sam mává, západ slunce, řada kamínků od malého po velký).
+- **Buňky mozaiky větší.** Vzory mají nejvýš 6 sloupců místo 8 a mřížka má větší plochu (na mobilu je vzor nad mřížkou, ne vedle ní). Naměřeno v prohlížeči: buňka 56×56 px na šířce 390 px a 45×45 px na šířce 320 px (dřív ~35 px).
+- **Omalovánky do galerie výtvorů.** Hotový vybarvený obrázek se po ťuknutí na Hotovo ukládá jako malý náhled do galerie stejně jako kreslení, nálepky a mozaika — jen se souhlasem rodiče (`saveCreation` to vynucuje, výchozí vypnuto), jen v tomto zařízení, galerie jen za PINem. Bez vybarvení se nic neukládá.
+
+Společné: každá nová hra má výběr variace + „Překvap mě“, společné ovládání (reproduktor, opakování, nápověda s vlastní radou, pauza), ✕ Ukončit, Hotovo / Hrát znovu / Domů, adaptaci i záznam kol a přepínač + pokrok v rodičovské části (vypnutá nová hra nespustitelná žádnou cestou). Nastavení z 0.10.1 se migruje beze změny, nové hry jsou výchozí zapnuté. `catalog.json` přegenerovaný na 36 kategorií / 360 variací, verze cache service workeru 0.11.
+
+## 0.9 (lokální): 10 variací v každé kategorii
+
+Žádné nové kategorie — rozšíření obsahu všech 28 kategorií z 162 na **280 variací** (118 nových, každá s vlastním obsahem CZ+SK a stabilním katalogovým ID; ID původních 162 variací se neměnila). Emoce, bezpečnostní situace i provoz se záměrně nedělaly, žádný mikrofon, volná AI, chat, reklamy ani sběr dat.
+
+| Kategorie | 0.8 | 0.9 | Nové variace 0.9 |
+| --- | ---: | ---: | --- |
+| Ťukni a najdi | 6 | 10 | Domov, Hračky, Jídlo, Oblečení (sady po 8) |
+| Pexeso | 6 | 10 | Zelenina, Oblečení, Hudba, Počasí |
+| Třídění do košíků | 5 | 10 | Ptáci/Ryby, Jídlo/Pití, Hudba/Sport, Kuchyně/Koupelna, Červené/Modré (12 položek na dvojici) |
+| Skládání obrázku | 6 | 10 | Sam v zimě, Sam v listí, Sam u květin, Sam s deštníkem |
+| Počítej obrázky | 6 | 10 | Zelenina, Oblečení, Hudba, Počasí |
+| První písmena | 6 | 10 | Oblečení, Hudba, Počasí, Škola (8 slov CZ i SK) |
+| Omalovánky | 6 | 10 | Domeček, Rybička, Autíčko, Slunce a květ (vlastní obrysové předlohy) |
+| Bludiště | 4 | 10 | Rybník, Farma, Obloha, Zima, Podzim, Večer (vlastní paleta i tvar bludiště) |
+| Najdi rozdíl | 6 | 10 | Louka, Zima, Kuchyně, Hřiště (scény po 9) |
+| Vzory a řady | 6 | 10 | Jídlo, Doprava, Počasí, Hudba |
+| Čí je to stín? | 6 | 10 | Jídlo, Oblečení, Hudba, Počasí (sady po 8) |
+| Co k sobě patří? | 6 | 10 | Oblečení, Hudba, Počasí, Škola (7 dvojic) |
+| Kdo sem nepatří? | 6 | 10 | Oblečení, Hudba, Počasí, Sport (6 skupin, 3 úrovně, vysvětlení) |
+| Co se stalo? | 6 | 10 | Zahrada, Voda, Zima, Hudba (4 příběhy) |
+| Kdepak se schoval? | 6 | 10 | Louka, Kuchyně, Zima, Hřiště (scény po 9) |
+| Nakresli si svět | 6 | 10 | Farma, Zima, Večer, Moře (+ nápady na kreslení podle tématu u všech 10) |
+| Vytvoř si obrázek | 6 | 10 | Domov, Zima, Moře, Hřiště (8 nálepek) |
+| Barevná mozaika | 6 | 10 | Strom, Auto, Ptáček, Hvězda |
+| Počasí a roční období | 6 | 10 | Den a noc, Obloha, Voda, Zahrada během roku (6 otázek) |
+| Naše zvířátka | 6 | 10 | V moři, Mláďata, Hmyz, Zvířátka v zimě (6 otázek) |
+| Samův xylofon | 6 | 10 | písničky Ráno, Louka, Voda, Hvězdička (vlastní melodie, tóny jen z 5 kamenů) |
+| Zopakuj rytmus | 5 | 10 | Zvonek/tleskání, Buben/kapka, Klavír/zvonek, Tleskání/bublinka, Dva vyšší tóny |
+| Co slyšíš? | 5 | 10 | Zvířátka, Kuchyně, Zvuky počasí, Ráno, Město (nové syntetizované zvuky: pejsek, kočička, kachna, budík, konvice, listí, sníh) |
+| Poznej nástroj | 5 | 10 | Struny, Dechy a měchy, Rytmické nástroje, Koncert, Nové nástroje (nové timbry: banjo, harfa, akordeon, saxofon, maracas, djembe; celkem 16 nástrojů) |
+| Hodiny | 6 | 10 | Ráno, Poledne, Večer, Čtvrthodiny (čtvrt i tři čtvrtě, vysvětlení CZ+SK) |
+| Skládání slov | 6 | 10 | Oblečení, Hudba, Počasí, Škola (10 slov CZ i SK) |
+| Můj den | 6 | 10 | Odpoledne, Venku, Hygiena, Víkend (4 řazení + 4 otázky) |
+| Kam to patří? | 6 | 10 | Předsíň, Školní taška, Zvířátko doma, Knihovna (9 věcí na 3 místa) |
+| **Celkem** | **162** | **280** | **+118 nových variací** |
+
+Výběr variace zůstává přehledný pro dítě: „Překvap mě“ je velká zvýrazněná karta přes celou šířku nahoře, pod ní „Známá témata“ (původní variace) a „Další témata“ (nové, se štítkem „Nové“), stránka se posouvá dolů a zadání to dítěti říká. Karty mají text 18 px, společné ovládání (reproduktor, opakování, nápověda, pauza, ✕ Ukončit) i max. 3 odpovědi zůstávají. Migrace z 0.8: pokrok, pokrok po variacích, poslední variace, nastavení, jazyk, věk i rodičovské přepínače se čtou beze změny; vypnutá hra není spustitelná ani v nové variaci (otestováno). Při vizuální kontrole screenshotů opravené přetečení širokého bludiště přes okraj mobilu (sloupce se teď vždy vejdou) a tvar hvězdy v mozaice.
+
+
+## Fáze 5c (0.10 lokální): tečky, bubliny, obchůdek, šifry
+
+Čtyři nové kategorie, každá rovnou s 10 variacemi CZ+SK. Celkem **32 kategorií a 320 variací** (0.9: 28 a 280). Emoce, bezpečnostní situace i provoz se záměrně nedělaly, žádný mikrofon, volná AI, chat, reklamy ani sběr dat.
+
+1. **Spoj tečky** (4–9, SK Spoj bodky) — ťukej tečky v pořadí čísel (mladší, se zvýrazněnou další tečkou) nebo písmen (6–9 u poloviny tvarů; druhé kolo způsob přepne), čára se kreslí a obrázek se postupně odhaluje. 10 tvarů po 9–12 bodech, rozložení se losuje (zrcadlo, měřítko, posun), 2 obrázky na hru, špatná tečka jen jemně poradí, bez časového tlaku. „Méně objektů“ přepne písmena na čísla se zvýrazněním.
+2. **Klidné bubliny** (2–9, SK Pokojné bubliny) — pomalé bubliny, ťukni tu se správným obrázkem, barvou, číslem nebo písmenem. Bubliny nikam neutíkají a žádný spěch není; jemné pohupování běží jen při vypnutém klidném režimu a bez omezení pohybu (klidný režim je výchozí zapnutý, takže výchozí stav je klidný). 10 témat, 5 kol, 3 bubliny pro 2–4 a „méně objektů“, 4 pro 4–6, 5–6 pro 6–9; cíl je v kole právě jednou.
+3. **Samův obchůdek** (5–9, SK Samov obchodík) — počítání do 10/20 a zaplacení přesně mincemi na tác. CZ: koruny, mince 1/2/5/10 Kč, ceny do 5 (méně objektů/lehčí), 10 (mladší a polovina témat) nebo 20 (6–9 u druhé poloviny témat a těžší úroveň). SK: eura, jen skutečné mince 1 € a 2 € (5 € mince není), ceny do 10 €. Mince z tácu jde ťuknutím vrátit, všechny najednou také; mladším hra napoví, kolik chybí nebo přebývá, starší si rozdíl spočítají sami. 10 témat × 6 věcí, 4 kola. Žádné skutečné peníze ani nákupy.
+4. **Tajné šifry** (6–9, SK Tajné šifry) — rozlušti slovo podle klíče ťukáním písmen v pořadí. 10 variací: 5 témat × obrázková šifra (znak = obrázek) a písmenná šifra (znak = jiné písmeno, nikdy totéž, které skrývá). Slova jsou ze sad Skládání slov zvlášť CZ a SK (3–6 písmen, „méně objektů“ do 4), klíč je jednoznačný (každý znak patří právě jednomu písmenu), rušivá písmena nejsou ve slově, 4 kola.
+
+Společné: každá nová hra má výběr variace + „Překvap mě“, společné ovládání fáze 2 (reproduktor, opakování, nápověda s vlastní radou, pauza), ✕ Ukončit, Hotovo / Hrát znovu / Domů, adaptaci i záznam kol a přepínač + pokrok v rodičovské části (vypnutá nová hra nespustitelná žádnou cestou). Domů dál řadí hry vhodné pro zvolený věk první pod nadpisy „Hry pro tvůj věk“ / „Další hry“ (32 karet). Nastavení z 0.9 se migruje beze změny, nové hry jsou výchozí zapnuté. Karty nových her používají schválené obrázky Sama převzaté ze záchranáře, vizuálně zkontrolované na screenshotu Domů i ve hrách.
+
+## Fáze 2 (0.4 lokální): společné základy
+
+Žádné nové hry — společné základy pro všech 10 kategorií, podle auditu FÁZE 0 §6–7. Emoce/bezpečnostní situace se záměrně nedělaly (čekají na odborný rámec), žádný mikrofon, volná AI, chat, reklamy ani sběr dat.
+
+1. **Katalog her/variací jako data.** Kategorie a variace jsou sjednocené do jednoho katalogu `CATALOG`: každá kategorie má stabilní ID `SYN-MINIHY-GAME-…`, mechaniku (choice/memory/sorting/puzzle/counting/letters/coloring/maze/difference/pattern), věkový rozsah a variace jako datové záznamy s vlastním ID a profily obtížnosti (easier/base/harder). `GAMES` a `VARIATIONS` jsou z katalogu odvozené pohledy, ne druhý zdroj pravdy. Uložená data z 0.3.1 (jazyk, věk, přepínače her, pokrok, pokrok variací, poslední variace, PIN, sync ID) se čtou beze změny — migrace je otestovaná.
+2. **Lokalizace CZ/SK přes klíče.** Všechny nové texty jdou přes lokalizační slovník; test hlídá, že klíče CZ a SK jsou přesně stejné a že v SK režimu nejsou české zbytky (a naopak) na Domů, ve hře, v rodičovské části ani v novém ovládání. Slovenština dál není ověřená rodilým mluvčím.
+3. **Zvuk a předčítání zadání.** U zadání v každé hře je tlačítko reproduktoru; zadání přečte hlas zařízení přes `speechSynthesis`, česky (`cs-CZ`) nebo slovensky (`sk-SK`) podle jazyka, hlas se vybírá podle jazyka. **Výchozí stav: zvuk zapnutý, automatické čtení vypnuté** — reproduktor funguje hned, ale nic na dítě samo nepromluví; automatické čtení zadání (a pochval/závěru) zapíná rodič za PINem. Když zařízení hlas nebo `speechSynthesis` nemá, hra běží dál jen s textem a bez chyby. Nic se nenahrává, mikrofon se nepoužívá. **Neověřené: skutečný hlas na zařízení Jiřího a slovenský hlas** — ověřené je jen volání přes mock v testech.
+4. **Nápověda / pauza / opakování zadání.** Společné ovládání ve všech hrách vč. výběru variace: 🔁 Zopakovat (zadání znovu textem i hlasem), 💡 Nápověda (jemný hint ke hře, bez trestu), ⏸ Pauza (klidná obrazovka přes hru, Pokračovat/Domů, hlas se zastaví).
+5. **Přístupnost modulárně** (žádný jeden „autistický režim“), přepínače za PINem v rodičovské části hned pod jazykem a věkem: klidný režim (výchozí zapnutý), větší text, omezení pohybu/animací, méně objektů (2 odpovědi, méně karet pexesa, 1 rozdíl, menší bludiště, kratší paleta). `prefers-reduced-motion` zařízení se respektuje vždy, i bez přepínače.
+6. **Jemná adaptivní obtížnost bez trestů.** Výsledky kol se zaznamenávají jen lokálně (`samovy-minihry-kola`), žádný žebříček ani srovnávání. Po opakovaném úspěchu hra na obrazovce Hotovo nabídne „o kousek těžší“, po obtížích nebo opakované nápovědě „o kousek lehčí“ — nikdy potají, dítě/rodič může odmítnout a rodič může adaptaci za PINem vypnout (vypnutá adaptace nic nezaznamenává). Úroveň (−1/0/+1 na hru) mění počet odpovědí (max. 3 vždy), páry pexesa, počet věcí k třídění, mřížku puzzle, rozsah počítání, velikost bludiště, počet rozdílů a šablony vzorů. Omalovánky se nehodnotí (tvoření bez správně/špatně). PIN se nikdy neukládá čitelně ani nesynchronizuje; záznam kol ani nastavení se nesynchronizují.
+
+## Fáze 3 (0.5 lokální): nejvyšší přínos
+
+Pět nových kategorií podle auditu FÁZE 0 §7 a kapitoly 07 (koncepty č. 4, 11, 5, 16 a 1). Celkem **15 kategorií a 87 variací** (0.4: 10 a 57). Emoce a bezpečnostní situace se záměrně nedělaly (odborný rámec), žádný mikrofon, volná AI, chat, reklamy ani sběr dat.
+
+1. **Čí je to stín?** (2–9) — velký černý stín obrázku, dítě ťukne na správný obrázek z 2–3 odpovědí podle věku/adaptace. 6 variací, sady 7–8 položek CZ+SK.
+2. **Co k sobě patří?** (3–9) — sémantické párování (pejsek–kost, zámek–klíč, housenka–motýl). 6 variací × 7 dvojic; v rámci sady se žádné zadání ani odpověď neopakuje, takže jiná dvojice nemůže být druhou správnou odpovědí.
+3. **Kdo sem nepatří?** (3–9) — vždy 3 obrázky: dva sdílejí vlastnost, jeden nepatří (se dvěma by řešení nebylo jednoznačné, proto tu „méně objektů“ počet nesnižuje, jen úroveň). 6 variací × 6 skupin ve 3 úrovních podle věku; po správné odpovědi hra vlastnost vysvětlí česky/slovensky, i hlasem při automatickém čtení.
+4. **Co se stalo?** (3–9) — řazení příběhu ťukáním v pořadí (3 obrázky pro nejmenší, 4 pro 6–9), popisky CZ+SK, očíslované místo pro každý krok. Příběhy jsou příčinné proměny a děje s jasným pořadím (vejce–kuřátko–slepice, klíček–rostlina–květ, ráno–poledne–večer–noc), ne volné řazení bez jediné správné odpovědi. 6 variací × 4 příběhy, v jedné hře se příběh neopakuje.
+5. **Kdepak se schoval?** (2–9) — scénová variace hledání: pojmenovaný obrázek v přehledné scéně 3×3 (pro 2–4 a „méně objektů“ 2×3), 6 scén × 9 obrázků, cíl je ve scéně právě jednou.
+
+Společné: každá nová hra má výběr variace + „Překvap mě“, společné ovládání fáze 2 (reproduktor, opakování, nápověda s vlastní radou, pauza), ✕ Ukončit, klidnou zpětnou vazbu bez trestů, Hotovo / Hrát znovu / Domů, adaptaci i záznam kol a přepínač + pokrok v rodičovské části (vypnutá nová hra nespustitelná žádnou cestou). Domů řadí hry vhodné pro zvolený věk první a nově je odděluje nadpisy „Hry pro tvůj věk“ / „Další hry“, aby 15 karet zůstalo přehledných. Nastavení z 0.4 se migruje beze změny, nové hry jsou výchozí zapnuté. Karty nových her používají schválené obrázky Sama převzaté ze záchranáře (viz tabulka níže), každý vizuálně zkontrolovaný.
+
+## Fáze 4 (0.6 lokální): kreativita a svět
+
+Pět nových kategorií podle auditu FÁZE 0 §7 a kapitoly 07 (koncepty E kreativita a G svět). Celkem **20 kategorií a 117 variací** (0.5: 15 a 87). Emoce, bezpečnostní situace i provoz se záměrně nedělaly (odborný rámec), žádný mikrofon, volná AI, chat, reklamy ani sběr dat.
+
+1. **Nakresli si svět** (2–9) — čisté plátno s tématem (zahrada, les, obloha, domov, zvířátka, rybník), 3 štětce (pro nejmenší silnější), paleta podle věku/přístupnosti, guma, zpět, nový papír. Kreslí se prstem (pointer události), tahy se ukládají jako čáry, ne obrázek.
+2. **Vytvoř si obrázek** (2–9) — pozadí scény + nálepky: ťuknutí na nálepku ji přidá, ťuknutí do scény ji přesune, jde odebrat i vrátit zpět. Max. 24 nálepek.
+3. **Barevná mozaika** (3–9) — vyplňování tvaru barvami podle vzoru (malý náhled vzoru vedle mřížky, špatná barva se jemně odmítne bez trestu) i volně; pro 2–4 výchozí volný režim. Zpět i nový papír.
+4. **Počasí a roční období** (3–9) a **Naše zvířátka** (3–9) — svět kolem nás s jednoduchými správnými fakty: 6 variací × 6 otázek na kategorii (72 otázek celkem), 5 kol bez opakování, 2–3 odpovědi s popisky, po správné odpovědi vysvětlení CZ+SK (i hlasem při automatickém čtení) a klidné tlačítko Další místo časovače.
+
+**Ukládání výtvorů jen se souhlasem rodiče:** přepínač „Ukládat výtvory“ v rodičovské části za PINem, výchozí **vypnuto**. Bez zapnutí se výtvor po odchodu ze hry neukládá (vynucené v logice `saveCreation`, ne jen v UI). Se souhlasem se výtvor z kreslení/nálepek/mozaiky po ťuknutí na Hotovo uloží jen lokálně v tomto zařízení (`samovy-minihry-vytvory`, ID `SYN-MINIHY-CREATION-<uuid>`), nejvýš 12 výtvorů omezené velikosti (nejstarší se nahradí). Galerie s náhledy je jen v rodičovské části za PINem, mazání po jednom i všech s potvrzením, žádný export ani sdílení ven. Vypnutí přepínače ukládání zastaví, už uložené výtvory zůstanou, dokud je rodič nesmaže; reset zapomenutého PINu výtvory maže a ukládání vypne. Text o soukromí v rodičovské části to říká poctivě.
+
+Společné: každá nová hra má výběr variace + „Překvap mě“, společné ovládání fáze 2 (reproduktor, opakování, nápověda s vlastní radou, pauza), ✕ Ukončit, Hotovo / Hrát znovu / Domů a přepínač + pokrok v rodičovské části (vypnutá nová hra nespustitelná žádnou cestou). Tvoření se nehodnotí (žádný záznam kol ani adaptace, stejně jako omalovánky), světové hry adaptaci i záznam kol mají. Domů dál řadí hry vhodné pro zvolený věk první pod nadpisy „Hry pro tvůj věk“ / „Další hry“ (20 karet). Nastavení z 0.5 se migruje beze změny, nové hry jsou výchozí zapnuté a ukládání výtvorů výchozí vypnuté. Karty nových her používají schválené obrázky Sama převzaté ze záchranáře (viz tabulka níže), každý vizuálně zkontrolovaný, žádná nebezpečí.
+
+## Fáze 5a (0.7 lokální): zvukové hry
+
+Čtyři nové kategorie podle auditu FÁZE 0 §3 (skupina I zvukové hry a koncept č. 14 „Kdo takhle dělá?“ ze skupiny C) a kapitoly 07. Celkem **24 kategorií a 138 variací** (0.6: 20 a 117). Emoce, bezpečnostní situace i provoz se záměrně nedělaly (odborný rámec), žádný mikrofon, volná AI, chat, reklamy ani sběr dat.
+
+**Zvuk se syntetizuje lokálně přes WebAudio** — žádné externí zvukové soubory, nic se nestahuje a nic se nenahrává. Hlasitost je klidná: obálka každého tónu má vrchol nejvýš 0,2 a za ní je kompresor, takže nevznikají náhlé hlasité zvuky. Zvuk nikdy nezačne sám od sebe, vždy až po ťuknutí dítěte; pauza, odchod ze hry i obrazovka Hotovo hrající zvuky zastaví. Zvuky zvířat a prostředí jsou **syntetizované napodobeniny** (pípání jako ptáček, šum jako déšť), ne skutečné nahrávky zvířat — aplikace to nikde netvrdí.
+
+1. **Samův xylofon** (2–9) — barevné kameny do–do (pro 2–4 a „méně objektů“ 5 kamenů do–sol). Volné hraní bez hodnocení (žádný záznam kol ani adaptace, jako omalovánky) a písničky/stupnice podle barev: další tón ukazuje hvězdička, dítě ťuká vlastním tempem, špatný kámen jen jemně poradí, písnička jde přehrát tlačítkem i hrát znovu.
+2. **Zopakuj rytmus** (2–9) — krátký vzor ze dvou obrázků (buben/zvonek, dva tóny, tleskání/buben, kapky/bublinky, klavír), délka 2–5 podle věku, „méně objektů“ a adaptace, 4 kola. Přehrání zvýrazní tečky i obrázky; dítě opakuje **pořadí** ťukáním podle teček, přesný čas se nehodnotí a žádný časový tlak není. Špatné ťuknutí vzor neresetuje.
+3. **Co slyšíš?** (2–9) — syntetizované zvuky prostředí a zvířat (zvon, hodiny, kapka, klepání, telefon, ptáček, déšť, vítr, včela, vlny, potok, žabka, cvrček, sova) v 5 tématech po 5 zvucích, 5 kol, 2–3 odpovědi s obrázkem a popiskem, po správné odpovědi vysvětlení CZ+SK a klidné Další.
+4. **Poznej nástroj** (3–9) — 10 nástrojů (klavír, xylofon, buben, zvon, flétna, housle, kytara, trumpeta, tamburína, dřívka) jako syntetizované timbry; hraje stejná krátká melodie v barvě nástroje (bicí jako rytmus), 5 sad od prvních nástrojů po všechny, 5 kol, 2–3 odpovědi.
+
+**Vizuální alternativa ke zvuku vždy:** rodičovský přepínač zvuku platí i pro zvukové hry. Při vypnutém zvuku se AudioContext vůbec nevytvoří, hra ukáže hlášku „Zvuk je vypnutý. Hraj podle obrázků a nápovědy.“ a každá hra zůstává plně hratelná — xylofon podle barev a hvězdičky, rytmus podle teček, Co slyšíš? a Poznej nástroj podle obrázkové nápovědy, která je bez zvuku vidět hned (se zvukem si ji dítě může otevřít tlačítkem). Stejně se hra chová i na zařízení bez WebAudio. Společné: výběr variace + „Překvap mě“, společné ovládání fáze 2 (reproduktor, opakování, nápověda s vlastní radou, pauza), ✕ Ukončit, Hotovo / Hrát znovu / Domů, přepínač + pokrok v rodičovské části (vypnutá nová hra nespustitelná žádnou cestou), adaptace a záznam kol u rytmu/zvuků/nástrojů. Nastavení z 0.6 se migruje beze změny, nové hry jsou výchozí zapnuté a vypnutý zvuk zůstává vypnutý. **Neověřené: skutečný zvuk a jeho hlasitost na mobilu/tabletu Jiřího** — ověřená je syntéza přes mock WebAudio v testech a vizuální stránka screenshoty.
+
+## Fáze 5b (0.8 lokální): čas, slova, den a třídění
+
+Čtyři nové kategorie podle auditu FÁZE 0 a kapitoly 07. Celkem **28 kategorií a 162 variací** (0.7: 24 a 138). Emoce, bezpečnostní situace i provoz se záměrně nedělaly (odborný rámec), žádný mikrofon, volná AI, chat, reklamy ani sběr dat.
+
+1. **Hodiny** (5–9, SK Hodiny) — poznávání celých hodin a půlhodin na analogových hodinách **kreslených přesně kódem** (SVG): malá ručička se u půlhodiny posouvá přesně mezi čísla, velká ukazuje na 12 (celá) nebo 6 (půl), čísla se kreslí až po ručičkách, aby je ručička neschovala. 6 variací podle obtížnosti (celé / půl / celé a půl / dopoledne / odpoledne / velká výzva s blízkými rušivými časy), 24 časů, 5 kol bez opakování, 2–3 odpovědi, po správné odpovědi vysvětlení CZ+SK („Malá ručička ukazuje na 3 a velká na 12. Je 3:00.“) a klidné Další. Pro nejmenší a lehčí úroveň jen celé hodiny.
+2. **Skládání slov** (5–9, SK Skladanie slov) — poskládej slovo z dílků ťukáním v pořadí podle obrázku a popisku. 6 témat × 10 slov, **česká a slovenská slova zvlášť správně** (kočka/mačka, kolo/bicykel, tramvaj/električka; slabiky se v každém jazyce skládají přesně na dané slovo — hlídá test). Mladší skládají slabiky, 6–9 písmena; rušivé dílky nejsou součástí slova, takže jiná správná sestava nevznikne. Špatný dílek jen jemně odmítne, bez trestu; po složení vysvětlení se slabikami CZ+SK.
+3. **Můj den** (3–9, SK Môj deň) — řazení denního režimu a částí dne (ráno–poledne–večer–noc, snídaně–oběd–svačina–večeře, večerní režim) střídavě s otázkami, co děláme ráno/v poledne/večer. 6 variací × 4 řazení (3 kroky pro nejmenší, 4 pro 6–9) a 4 otázky (24 + 24), pořadí je jednoznačné a po složení se ukáže celé; otázky mají vysvětlení CZ+SK.
+4. **Kam to patří?** (3–9, SK Kam to patrí?) — třídění odpadu a věcí na správná místa. Odpad podle barev košů **shodných v CZ i SK** (modrá papír, žlutá plast, zelená sklo) a jen jednoznačné čisté věci (noviny, plastová láhev, sklenice); sporné případy (tetrapak, baterie, rozbité sklo, mastný papír) záměrně nejsou. Další témata: kuchyně, pokojíček, koupelna, zahrada, nákup domů — 9 věcí na 3 místa na téma (54 věcí), 5 kol, 2–3 barevná místa s popisky, vysvětlení CZ+SK. **Pravidla třídění v konkrétní obci se můžou lišit a revize pravidel odborníkem zatím neproběhla.**
+
+Společné: každá nová hra má výběr variace + „Překvap mě“, společné ovládání fáze 2 (reproduktor, opakování, nápověda s vlastní radou, pauza), ✕ Ukončit, Hotovo / Hrát znovu / Domů, adaptaci i záznam kol a přepínač + pokrok v rodičovské části (vypnutá nová hra nespustitelná žádnou cestou). Domů dál řadí hry vhodné pro zvolený věk první pod nadpisy „Hry pro tvůj věk“ / „Další hry“ (28 karet). Nastavení z 0.7 se migruje beze změny, nové hry jsou výchozí zapnuté. Karty nových her používají schválené obrázky Sama převzaté ze záchranáře (viz tabulka níže), každý vizuálně zkontrolovaný.
 
 ## Co prototyp umí
 
-- **Domů** v grafickém stylu Bezpečně se Samem (paleta a karty podle `DESIGN.md` záchranáře): pozdrav Sama, volba věku 2–4 / 4–6 / 6–9 (Sam se mění podle věku), mřížka deseti kategorií s ilustracemi a věkovým rozsahem — hry vhodné pro zvolený věk jsou první, ostatní zůstávají viditelné (žádné zamykání). Patička Bez reklam · Funguje offline · Bezpečně se Samem.
-- **Deset plně hratelných her** (viz tabulka výše). Nové v 0.3:
-  - **Omalovánky** — výběr ze 6 předloh, paleta barev (pro nejmenší méně barev), vybarvování ťuknutím do plochy (flood-fill), malování prstem silným štětcem, guma, zpět, jiný obrázek, Hotovo. Žádné správně/špatně, jen pochvala.
+- **Domů** v grafickém stylu Bezpečně se Samem (paleta a karty podle `DESIGN.md` záchranáře): pozdrav Sama, volba věku 2–4 / 4–6 / 6–9 (Sam se mění podle věku), mřížka 36 kategorií s ilustracemi a věkovým rozsahem — hry vhodné pro zvolený věk jsou první pod nadpisem „Hry pro tvůj věk“, ostatní pod „Další hry“ zůstávají viditelné (žádné zamykání). Patička Bez reklam · Funguje offline · Bezpečně se Samem.
+- **36 plně hratelných her, každá s 10 variacemi** (viz tabulka výše). Nové v 0.11 jsou čtyři kategorie (viz výše), v 0.10 čtyři kategorie fáze 5c (viz výše), v 0.9 je 118 variací napříč všemi kategoriemi (viz výše), v 0.8 čtyři hry fáze 5b (viz výše), v 0.7 čtyři zvukové hry fáze 5a, v 0.6 pět her fáze 4, v 0.5 pět her fáze 3, v 0.3 přibyly:
+  - **Omalovánky** — výběr z 10 předloh, paleta barev (pro nejmenší méně barev), vybarvování ťuknutím do plochy (flood-fill), malování prstem silným štětcem, guma, zpět, jiný obrázek, Hotovo. Žádné správně/špatně, jen pochvala.
   - **Bludiště** — doveď Sama domů ťukáním na sousední políčko nebo šipkami, stopa cesty, žádný čas ani trest za slepou uličku. Pro 2–4 velmi jednoduchá cesta, 4–6 menší, 6–9 větší bludiště.
   - **Najdi rozdíl** — dva obrázky pod sebou (na širší obrazovce vedle sebe), 1–3 rozdíly podle věku, 4 kola, průběh tečkami.
   - **Vzory a řady** — co bude dál, volba ze 3 možností (pro 2–4 ze 2), od jednoduchého střídání po číselné řady pro 6–9.
 - Každá hra má viditelné **✕ Ukončit**, zadání jednou větou, průběh tečkami (kde to dává smysl), klidnou zpětnou vazbu (pochvala / „Zkus to znovu“, žádný trest) a závěrečnou obrazovku **Hotovo** s volbami Hrát znovu (stejná variace, nové zadání) a Domů.
 - Pravidla jako v Samovi: žádné časové limity, blikání, reklamy, chat ani externí odkazy pro děti; velké dotykové plochy (min. 56 px), dětský text min. 17 px, max. 3 odpovědi, jedna věc na obrazovce, respektuje `prefers-reduced-motion`. Uvnitř her jsou emoji jen tam, kde nesou přesnou odpověď (zvířata, počítání, písmena, scény rozdílů).
 - Zvolený věk a jazyk se ukládají jen lokálně v prohlížeči (`localStorage`), žádná data se nikam neposílají. Uložené nastavení z 0.2 dál funguje — nové hry jsou výchozí zapnuté.
-- **Slovenština kompletně:** celé rozhraní, všech deset her i názvy variací slovensky (Samove minihry, Omaľovánky, Bludisko, Nájdi rozdiel, Vzory a rady…), včetně slovenských slov v Prvních písmenech. Přepíná se v rodičovské části, výchozí je čeština.
-- **Rodičovská část za PINem:** při prvním použití si rodič nastaví 4místný PIN (zadává se dvakrát), potom se jím vstupuje. Velká číselná klávesnice, po 3 špatných pokusech krátká pauza. Uvnitř: jazyk CZ/SK, výchozí věk dítěte, zapnutí/vypnutí všech deseti her (vypnutá hra na Domů není, aspoň jedna musí zůstat zapnutá — předzvěst přepínačů ze Synthesis Controlu), přehled pokroku po hrách (datově se ukládá i pokrok po variacích a poslední hraná variace), vynulování pokroku, změna PINu, synchronizace (viz níže) a O aplikaci s odkazem na Bezpečně se Samem (odkaz je jen tady, ne pro děti).
+- **Slovenština kompletně:** celé rozhraní, všech 36 her i názvy variací slovensky (Samove minihry, Omaľovánky, Bludisko, Nájdi rozdiel, Vzory a rady, Čí je to tieň?, Čo k sebe patrí?, Kto sem nepatrí?, Čo sa stalo?, Kde sa schoval?, Nakresli si svet, Vytvor si obrázok, Farebná mozaika, Počasie a ročné obdobia, Naše zvieratká, Samov xylofón, Zopakuj rytmus, Čo počuješ?, Spoznaj nástroj, Hodiny, Skladanie slov, Môj deň, Kam to patrí?, Spoj bodky, Pokojné bubliny, Samov obchodík, Tajné šifry, Tvarový kúzelník, Čo práve robí?, Nájdi opak, Veľký a malý…), včetně slovenských slov v Prvních písmenech a Skládání slov a popisků/vysvětlení nových her. Přepíná se v rodičovské části, výchozí je čeština.
+- **Rodičovská část za PINem:** při prvním použití si rodič nastaví 4místný PIN (zadává se dvakrát), potom se jím vstupuje. Velká číselná klávesnice, po 3 špatných pokusech krátká pauza. Uvnitř: jazyk CZ/SK, výchozí věk dítěte, zvuk a předčítání, přístupnost (klidný režim, větší text, omezení pohybu, méně objektů), adaptace obtížnosti, výtvory (souhlas s ukládáním + galerie + mazání), zapnutí/vypnutí všech 36 her (vypnutá hra na Domů není, aspoň jedna musí zůstat zapnutá — předzvěst přepínačů ze Synthesis Controlu), přehled pokroku po hrách (datově se ukládá i pokrok po variacích a poslední hraná variace), vynulování pokroku, změna PINu, záloha a obnova do souboru JSON (viz 0.11.1 výše; PIN v záloze nikdy není), synchronizace (viz níže) a O aplikaci s odkazem na Bezpečně se Samem (odkaz je jen tady, ne pro děti).
 - **Synchronizace — jen lokální příprava:** serverová synchronizace zatím není připojená a data zůstávají v zařízení. V rodičovské části jde vytvořit rodinné ID (`SYN-MINIHY-FAMILY-<uuid>`) a ID zařízení (`SYN-MINIHY-DEVICE-<uuid>`), uložené lokálně, zobrazené zkráceně s kopírováním celého ID. Párování přes kód/QR a později účet Synthesis ID přijdou se serverovou částí po schválení Jiřího — párovací kód se zatím negeneruje a párování nefunguje.
 - **PIN a soukromí:** PIN se nikdy neukládá v čitelné podobě — v `localStorage` je jen sůl a SHA-256 hash (`crypto.subtle`, záložně vlastní SHA-256 pro prostředí bez něj). PIN se nikdy nesynchronizuje. Zapomenutý PIN nejde zjistit ani obejít: nabídne se jen reset rodičovské části, který smaže PIN, nastavení her i pokrok (rodinné ID a ID zařízení zůstávají).
 
@@ -70,9 +235,34 @@ Každá hra je **kategorie** a pod ní jsou **variace** (témata/sady/úrovně).
 - **N2 přepínač vynucený v logice:** vypnutá hra šla spustit adresou `index.html?hra=pexeso`, protože `startGame` nekontroloval rodičovský přepínač. Teď `startGame` vypnutou (i neznámou) hru nespustí žádnou cestou — ani adresou, ani s parametrem variace, ani tlačítkem Hrát znovu — a klidně vrátí dítě na Domů. Platí i pro výběr variace vypnuté hry.
 - **N3 testy v repu:** viz níže.
 
+## 0.10.1 (lokální): kvalitativní audit a příprava vydání
+
+Nezávislý audit kódu a obsahu 0.10 (bezpečnost, přístupnost, CZ/SK, jednoznačnost zadání vzorkem, výkon, mrtvý kód, konzistence katalogu/ID/verze) a příprava vydání. Žádné nové hry ani variace; emoce, bezpečnostní situace i provoz se záměrně nedělaly, žádný mikrofon, volná AI, chat, reklamy ani sběr dat. **Nic není pushnuté ani nasazené.**
+
+Opravené nálezy (malé a bezpečné):
+
+- `<title>` pořád říkal 0.9 — verze je teď konzistentně 0.10.1 v title, patičce, rodičovské části, `package.json`, `catalog.json` i názvu cache service workeru (hlídá test).
+- Pauza po 3 špatných PINech šla obejít znovuotevřením aplikace (stav byl jen v paměti) — počet chyb a konec pauzy se teď ukládají lokálně a pauza drží i po reloadu (samotný PIN se dál ukládá jen jako sůl + SHA-256 hash a nikdy se nesynchronizuje).
+- Dva texty 13 px (popisek věku, štítek karty) zvětšené na 15 px — v CSS už není žádný text pod 15 px.
+- Hlášky PINu a rodičovské části byly korálové na bílé (kontrast 3,4 : 1) — teď červená `--danger` (5,2 : 1).
+- Tabulka kategorií v tomto README měla u několika her zastaralé počty variací z doby před 0.9 (6/5 místo 10) — opraveno podle katalogu.
+
+Ověřené bez nálezu: žádný `fetch`/XHR/WebSocket/mikrofon/kamera, jediný externí odkaz je v rodičovské části za PINem (Bezpečně se Samem); vypnutá hra není spustitelná žádnou cestou (`startGame`); výtvory se ukládají jen se souhlasem rodiče (vynucené v `saveCreation`, výchozí vypnuto, galerie jen za PINem); CZ/SK parita 325 klíčů vč. zástupných značek, SK texty bez českých ř/ě/ů; 352 katalogových ID jedinečných; dotykové plochy ovládání ≥ 48 px, viditelný focus, klidný režim výchozí zapnutý, omezení pohybu respektované, zvuk syntetizovaný s vrcholem ≤ 0,2 a kompresorem; `index.html` 2,14 MB (gzip ~1,43 MB). Mrtvý kód: žádná funkce definovaná a nikdy nepoužitá, žádné TODO/console.
+
+Zaznamenané, záměrně neopravené (rozhodnutí/větší zásah):
+
+- Karty her Kam to patří? a Kdepak se schoval? používají tentýž obrázek, stejně První písmena a Skládání slov (identické soubory v `assets/`) — nová grafika až po schválení Jiřího.
+- Buňky mozaiky můžou být na úzkém telefonu ~35 px (mřížka vedle vzoru) — menší než doporučených 48 px; úprava rozložení je návrh, ne tichá změna.
+- „Zapomněl jsem PIN“ resetuje rodičovskou část včetně pokroku a výtvorů (vědomý kompromis bez účtu/serveru, text to říká předem).
+- 4místný PIN se solí a jedním SHA-256 je dětská brána na vlastním zařízení, ne ochrana proti dospělému s přístupem k úložišti prohlížeče.
+
+Katalog pro budoucí Synthesis Control jako data: `catalog.json` (32 kategorií, 320 variací; ID, věk, mechanika, názvy a popisy CZ+SK) se generuje ze stejného zdroje pravdy v aplikaci příkazem `npm run catalog` (`scripts/generate-catalog.js`) a test ověřuje, že sedí s aplikací položku po položce. Aplikace `catalog.json` za běhu nečte a žádný server není připojený.
+
+PWA příprava lokálně: `manifest.webmanifest` (název Samovy minihry, krátký název „Samovy hry“ — zatím nepotvrzený Jiřím), ikony ze Sama v `icons/` (192, 512, maskable 512, apple-touch 180) a `sw.js` (offline cache vlastních souborů, verze cache = verze aplikace, staré cache se mažou, externí požadavky se ignorují). `index.html` na manifest a ikony odkazuje relativně a service worker registruje jen přes http/https s tichým selháním — samotný soubor bez PWA souborů funguje dál stejně. Nic není nasazené; instalace na plochu a offline po nasazení nejsou ověřené.
+
 ## Testy
 
-Automatizované průchody v `tests/run-tests.js` (jsdom) ovládají hry přes DOM jako dítě — ťukají na karty, variace a odpovědi. Kryjí: katalog (10 her, 57 variací, jedinečná ID), dohrání všech 10 her do Hotovo vč. uložení pokroku, variace a „Překvap mě“, řešitelnost 60 generovaných bludišť, PIN (nastavení, špatný i správný, uložení jen soli a hashe), přepínače her vč. regresních testů N2 (vypnutá hra adresou `?hra=…`), migraci nastavení z 0.2, slovenštinu a synchronizační ID. Celkem **52 kontrol**.
+Automatizované průchody v `tests/run-tests.js` (jsdom) ovládají hry přes DOM jako dítě — ťukají na karty, variace a odpovědi. Kryjí: katalog (36 her, 360 variací, jedinečná ID, mechanika/věk/profily obtížnosti), dohrání všech 36 her do Hotovo vč. uložení pokroku, variace a „Překvap mě“, řešitelnost 60 generovaných bludišť, PIN (nastavení, špatný i správný, uložení jen soli a hashe), přepínače her vč. regresních testů N2 (vypnutá hra adresou `?hra=…`, i se zapnutým zvukem/adaptací), migraci nastavení z 0.2 i z 0.3.1, slovenštinu vč. parity lokalizačních klíčů a kontroly českých zbytků v SK režimu (a naopak), synchronizační ID a fázi 2: zvuk zap/vyp, automatické čtení, SK hlas přes mock `speechSynthesis`, chování bez `speechSynthesis`, nápovědu/pauzu/opakování ve všech hrách, přístupnostní přepínače vč. méně objektů a adaptaci (nabídka těžší/lehčí, odmítnutí, vypnutá adaptace, záznam kol) a fázi 3: názvy CZ+SK, jednoznačnost generátorů (60 zadání na variaci u stínu/párování, všechny úrovně u nepatří, délky příběhů, cíl ve scéně právě jednou), věkové úrovně nových her, nápovědu/pauzu/✕ v nových hrách, vypnutou novou hru nespustitelnou adresou a migraci nastavení z 0.4 (nové hry výchozí zapnuté) a fázi 4: názvy CZ+SK, 72 světových otázek (právě jedna správná, vysvětlení CZ+SK, 40 generovaných kol na variaci), kreslení tahem/gumou/zpět, nálepky přidání/přesun/odebrání, mozaiku podle vzoru i volně vč. odmítnutí špatné barvy, vysvětlení + Další ve světě, ukládání výtvorů jen se souhlasem (bez souhlasu nic, limit 12, galerie jen za PINem, mazání jednoho i všech s potvrzením, přepínač), vypnutou novou hru nespustitelnou adresou a migraci nastavení z 0.5 a fázi 5a: názvy CZ+SK, data (tóny/písničky, vzory rytmu, 5×5 zvuků prostředí, 10 nástrojů, právě jedno řešení), syntézu přes mock WebAudio (tón xylofonu, vrcholy hlasitosti ≤ 0,2, přehrání rytmu/zvuku/nástroje, pauza zvuky zastaví), vypnutý zvuk jako vizuální alternativu (žádný AudioContext, dohrání všech 4 her podle obrázků/teček/nápovědy), chování bez WebAudio, SK, nápovědu/pauzu/✕ v nových hrách, vypnutou novou hru nespustitelnou adresou a migraci nastavení z 0.6 a fázi 5b: názvy CZ+SK, přesnost ručiček hodin vč. koncových bodů v DOM, generovaná zadání hodin všech 10 variací s právě jednou správnou odpovědí, slabiky skládající přesně slovo CZ i SK (10×10 slov), jednoznačnost řazení dne a otázek (40+40), třídění (90 věcí, právě jedno místo, barvy košů CZ+SK), věkové úrovně, SK dohrání, nápovědu/pauzu/✕, vypnutou hru nespustitelnou adresou, migraci nastavení z 0.7 a 0.9: přesně 10 variací v každé kategorii, 118 nových a 162 původních, názvy všech 280 variací CZ i SK, seskupený výběr variace se zvýrazněným „Překvap mě“ a štítky Nové (CZ i SK), vzorek nové variace z každé z 28 mechanik dohraný do Hotovo (max. 3 odpovědi), nápady na kreslení, čtvrthodiny vč. vysvětlení, přehrání nových zvuků a timbrů přes mock WebAudio a migraci z 0.8 (pokrok, pokrok variací, nastavení, vypnutá hra i v nové variaci) a fázi 5c: názvy CZ+SK, tečky (10 tvarů, body od sebe, čísla/písmena, méně objektů), bubliny (všech 10 variací, cíl právě jednou, počty podle věku), obchůdek (10×6 věcí, ceny do 5/10/20, CZ mince Kč a SK jen 1 €/2 €, přesná platba vždy existuje, vrácení mincí), šifry (všech 10 variací CZ i SK, jednoznačný klíč, dekódování sedí), vzorek všech 10 variací každé nové hry dohraný do Hotovo (40 her), nápovědu/pauzu/✕, vypnuté nové hry nespustitelné adresou a migraci z 0.9 a 0.11: názvy CZ+SK, tvarový (10 obrázků, dílky, 2. kolo jiné barvy), slovesa (10×6, právě jedna správná), opaky (10 dvojic, odpověď je opak), porovnávání (hodnoty jasně odlišné, právě jedna správná), všech 10 variací každé nové hry dohraných do Hotovo CZ i vzorek SK, odlišné obrázky všech 36 karet, mozaika nejvýš 6 sloupců, omalovánky do galerie jen se souhlasem a náhled za PINem, migraci z 0.10.1 a 0.11.1 zálohu a obnovu: karta za PINem s poctivým vysvětlením, export (formát/verze, nastavení/jazyk/věk/přepínače/pokrok i variace/ID, výtvory jen se zapnutým ukládáním, nikdy PIN/hash/sůl/session), export tlačítkem do souboru s datem v názvu, import round-trip přes UI vč. potvrzení a zrušení, PIN při obnově beze změny, 12 poškozených/cizích/škodlivých souborů odmítnutých bez ztráty dat, záloha bez výtvorů, SK karta i odmítnutí a migraci z 0.11. Celkem **518 kontrol** (0.11 měla 490, 0.10.1 měla 452, 0.10 měla 426, 0.9 měla 337, 0.8 měla 298, 0.7 měla 253, 0.6 měla 202, 0.5 měla 138, 0.4 měla 97, 0.3.1 měla 52).
 
 Spuštění jedním příkazem (po prvním `npm install`), v Termuxu na telefonu stejně jako na počítači:
 
@@ -82,7 +272,27 @@ npm install && npm test
 
 Stav ověření 0.3.1 (15. 12. 2026): `node --check` extrahovaného JS OK; testovací sada **52/52 OK** z čistého spuštění; regresní důkaz — stejná sada proti staré verzi 0.3 padá přesně na 10 kontrolách (6× N1, 2× N2, 2× verze) a zbytek prochází, takže testy opravy skutečně hlídají a chování her se nezměnilo. Screenshot Domů po opravách vizuálně zkontrolovaný, design beze změny.
 
-Neověřené dál: skutečný telefon/tablet Jiřího, slovenština rodilým mluvčím, kopírování ID do schránky na zařízení, jiné prohlížeče, pauza/reset/změna PINu v automatizaci, výkon canvasu omalovánek na zařízení.
+Stav ověření 0.11.1 lokální (15. 12. 2026 pozdě večer, Europe/Prague): `node --check` extrahovaného JS, `sw.js` i testů OK; testovací sada **518/518 OK** (0.11: 490/490; +28 kontrol zálohy a obnovy); `npm run catalog` přegeneroval `catalog.json` na verzi aplikace 0.11.1 (dál 36 kategorií / 360 variací); screenshot rodičovské části se zálohou headless Chromium mobil 390×844 (`nahledy/rodice-zaloha-0.11.1-mobil.png`, vstup přes PIN jako rodič) vizuálně zkontrolovaný. Skutečný mobil/tablet Jiřího (vč. skutečného uložení a výběru souboru zálohy na Androidu), slovenština rodilým mluvčím, instalace PWA a offline po nasazení ověřené nejsou. **0.11.1 není pushnutá ani nasazená; poslední pushnutá verze dál 0.3.1.**
+
+Stav ověření 0.11 lokální (15. 12. 2026 pozdě večer, Europe/Prague): `node --check` extrahovaného JS i `sw.js` OK; testovací sada **490/490 OK** (0.10.1: 452/452; +38 kontrol 0.11); `npm run catalog` přegeneroval `catalog.json` na 36 kategorií / 360 variací; screenshoty headless Chromium mobil 390×844 vizuálně zkontrolované — Domů vč. celého výpisu karet (`nahledy/domov-0.11-mobil.png`), výběr témat (`variace-tvarovy-0.11-mobil.png`) a každá nová hra i mozaika a omalovánky (`hra-tvarovy-0.11-mobil.png`, `hra-codela-0.11-mobil.png`, `hra-opak-0.11-mobil.png`, `hra-velkymaly-0.11-mobil.png`, `hra-mozaika-0.11-mobil.png`, `hra-mozaika-0.11-uzky.png` 320 px, `hra-omalovanky-0.11-mobil.png`); v prohlížeči přes CDP naměřená buňka mozaiky 56×56 px (390 px) a 45×45 px (320 px) a ověřené uložení vybarvené omalovánky do galerie se souhlasem (náhled ~26,5 tis. znaků) i to, že bez souhlasu se neuloží nic. Skutečný mobil/tablet Jiřího, slovenština rodilým mluvčím, instalace PWA a offline po nasazení ověřené nejsou. **0.11 není pushnutá ani nasazená; poslední pushnutá verze dál 0.3.1.**
+
+Stav ověření 0.10.1 lokální (15. 12. 2026 23:26 Europe/Prague): `node --check` extrahovaného JS i `sw.js` OK; testovací sada **452/452 OK** (0.10: 426/426; +26 auditních kontrol: catalog.json proti aplikaci, manifest/ikony/SW staticky, žádný síťový/mikrofonní kód, PIN pauza po reloadu, min. velikost textu, kontrastní oprava, CZ/SK parita vč. značek, konzistence verze, velikost souboru); screenshoty headless Chromium mobil 390×844 vizuálně zkontrolované — Domů (`nahledy/domov-0.10.1-mobil.png`), PIN (`nahledy/pin-0.10.1-mobil.png`) a rodičovská část (`nahledy/rodice-0.10.1-mobil.png`). Skutečný mobil/tablet Jiřího, slovenština rodilým mluvčím, instalace PWA a offline po nasazení ověřené nejsou. **0.10.1 není pushnutá ani nasazená; poslední pushnutá verze dál 0.3.1.**
+
+Stav ověření 0.10 lokální (15. 12. 2026 večer, Europe/Prague): `node --check` extrahovaného JS OK; testovací sada **426/426 OK** (0.9: 337/337); screenshoty headless Chromium mobil 390×844 vizuálně zkontrolované Sofií — Domů (`nahledy/domov-0.10-mobil.png`), výběr variací (`variace-tecky-0.10-mobil.png`) a každá nová hra (`hra-tecky-0.10-mobil.png`, `hra-bubliny-0.10-mobil.png`, `hra-obchudek-0.10-mobil.png`, `hra-sifry-0.10-mobil.png`, vč. SK bublin a obchůdku v eurech); při kontrole opravené oříznutí horní tečky a zkompaktněný obchůdek, aby mince byly vidět bez scrollování. Skutečný mobil/tablet Jiřího a slovenština rodilým mluvčím ověřené nejsou. **0.10 není pushnutá ani nasazená.**
+
+Stav ověření 0.9 lokální (15. 12. 2026 večer, Europe/Prague): `node --check` extrahovaného JS OK; testovací sada **337/337 OK** (0.8: 298/298); screenshoty headless Chromium mobil 390×844 vizuálně zkontrolované Sofií — výběr variací s 10 kartami a seskupením (`nahledy/variace-0.9-mobil.png`, `variace-omalovanky-0.9-mobil.png`) a vzorek nových variací (`hra-hodiny-ctvrt-0.9-mobil.png`, `hra-kresleni-0.9-mobil.png`, `hra-omalovanky-0.9-mobil.png`, `hra-mozaika-0.9-mobil.png`, `hra-puzzle-0.9-mobil.png`, `hra-bludiste-0.9-mobil.png`); při kontrole opravené přetečení širokého bludiště a tvar hvězdy v mozaice. Skutečný mobil/tablet Jiřího, skutečný zvuk nových zvuků/timbrů a slovenština rodilým mluvčím ověřené nejsou. **0.9 není pushnutá ani nasazená.**
+
+Stav ověření 0.8 lokální (15. 12. 2026 večer, Europe/Prague): `node --check` extrahovaného JS OK; testovací sada **298/298 OK** (před fází 5b: 253/253); screenshoty headless Chromium mobil 412×915 vizuálně zkontrolované Sofií — Domů (`nahledy/domov-0.8-mobil.png`, vč. kontroly karet nových her v celém výpisu) a každá nová hra (`nahledy/hra-hodiny-0.8-mobil.png`, `hra-slova-0.8-mobil.png`, `hra-mujden-0.8-mobil.png`, `hra-kamtopatri-0.8-mobil.png`); při kontrole opravené schovávání čísla 6 ručičkou u půlhodiny a vyměněná skleněná láhev (emoji šampaňského) za skleněný pohár. **0.8 není pushnutá ani nasazená.**
+
+Stav ověření 0.7 lokální (15. 12. 2026 večer, Europe/Prague): `node --check` extrahovaného JS OK; testovací sada **253/253 OK** (před fází 5a: 202/202); screenshoty headless Chromium mobil 412×915 vizuálně zkontrolované Sofií — Domů (`nahledy/domov-0.7-mobil.png`, vč. kontroly karet nových her v celém výpisu) a každá nová hra (`nahledy/hra-xylofon-0.7-mobil.png`, `hra-rytmus-0.7-mobil.png`, `hra-slysim-0.7-mobil.png`, `hra-nastroj-0.7-mobil.png`); při kontrole opravené zdvojené „Písnička Písnička“ v zadání xylofonu. Skutečný zvuk na zařízení Jiřího ověřený není. **0.7 není pushnutá ani nasazená.**
+
+Stav ověření 0.6 lokální (15. 12. 2026 večer, Europe/Prague): `node --check` extrahovaného JS OK; testovací sada **202/202 OK** (před fází 4: 138/138); screenshoty headless Chromium mobil 412×915 vizuálně zkontrolované Sofií — Domů (`nahledy/domov-0.6-mobil.png`, vč. kontroly karet nových her v celém výpisu) a každá nová hra (`nahledy/hra-kresleni-0.6-mobil.png`, `hra-nalepky-0.6-mobil.png`, `hra-mozaika-0.6-mobil.png`, `hra-pocasi-0.6-mobil.png`, `hra-zviratka-0.6-mobil.png`); při kontrole opravené rozložení mozaiky (vzor vedle mřížky, paleta i Hotovo bez scrollu) a zkompaktněná paleta/nástroje, aby Hotovo bylo vidět i u kreslení a nálepek. **0.6 není pushnutá ani nasazená.**
+
+Stav ověření 0.5 lokální (15. 12. 2026 večer, Europe/Prague): `node --check` extrahovaného JS OK; testovací sada **138/138 OK** (před fází 3: 97/97); screenshoty headless Chromium mobil 412×915 vizuálně zkontrolované Sofií — Domů s 15 kartami a skupinami podle věku (`nahledy/domov-0.5-mobil.png`) a každá nová hra (`nahledy/hra-stin-0.5-mobil.png`, `hra-patri-0.5-mobil.png`, `hra-nepatri-0.5-mobil.png`, `hra-pribeh-0.5-mobil.png`, `hra-schoval-0.5-mobil.png`); při kontrole opravený výřez obrázku karty Co se stalo? (Sam byl oříznutý). **0.5 není pushnutá ani nasazená.**
+
+Stav ověření 0.4 lokální (15. 12. 2026 večer, Europe/Prague): `node --check` extrahovaného JS OK; testovací sada **97/97 OK** (před fází 2: 52/52); screenshoty headless Chromium mobil 412×915 vizuálně zkontrolované Sofií — Domů (`nahledy/domov-0.4-mobil.png`), hra s reproduktorem/nápovědou (`nahledy/hra-zvuk-napoveda-0.4-mobil.png`), pauza (`nahledy/pauza-0.4-mobil.png`), rodičovské nastavení zvuku a přístupnosti (`nahledy/rodice-pristupnost-0.4-mobil.png`); při kontrole opravené zalomení ovládacího řádku (Pauza padala na druhý řádek). **0.4 není pushnutá ani nasazená.**
+
+Neověřené dál: skutečný telefon/tablet Jiřího (vč. skutečného českého a slovenského hlasu `speechSynthesis` a skutečného zvuku zvukových her a jeho hlasitosti na jeho zařízeních), slovenština rodilým mluvčím, kopírování ID do schránky na zařízení, jiné prohlížeče, pauza/reset/změna PINu v automatizaci, výkon canvasu omalovánek a kreslení na zařízení, ťukací přesun nálepek a malé políčko mozaiky na skutečném dotykovém displeji, správnost světových faktů odbornou revizí (obsah je záměrně jednoduchý a bez revizního rizika, ale revize neproběhla), pravidla třídění odpadu v konkrétních obcích CZ/SK (hra používá jen shodné barvy košů a jednoznačné věci, revize neproběhla), přístupnost s reálnými dětmi.
 
 ## Převzaté obrázky (zdroj: Bezpečně se Samem)
 
@@ -113,19 +323,40 @@ Všechny obrázky v `assets/` jsou schválené ilustrace převzaté z `maly-zach
 | `assets/omalovanka-sam-hlava.png` | `public/omalovanky/sam-hlava.png` | předloha Sam zblízka |
 | `assets/omalovanka-kocka.png` | `public/omalovanky/kocka.png` | předloha Kočička |
 | `assets/omalovanka-motyl.png` | `public/omalovanky/motyl.png` | předloha Motýl |
+| `assets/hra-stin.webp` | `public/learning-images/cd-vecer.webp` | karta Čí je to stín? (Sam při západu slunce) |
+| `assets/hra-patri.webp` | `public/learning-images/ro-dest.webp` | karta Co k sobě patří? (Sam s deštníkem v dešti) |
+| `assets/hra-nepatri.webp` | `public/learning-images/cd-den-po-pondeli.webp` | karta Kdo sem nepatří? (Sam u kalendáře) |
+| `assets/hra-pribeh.webp` | `public/learning-images/cd-poradi-rana.webp` | karta Co se stalo? (Samovo ráno) |
+| `assets/hra-schoval.webp` | `public/learning-images/ro-listi.webp` | karta Kdepak se schoval? (Sam v podzimním listí) |
+| `assets/hra-kresleni.webp` | `public/learning-images/pt-ctverec-strany.webp` | karta Nakresli si svět (Sam u žlutého tvaru) |
+| `assets/hra-nalepky.webp` | `public/learning-images/cd-poledne.webp` | karta Vytvoř si obrázek (Sam na louce v poledne) |
+| `assets/hra-mozaika.webp` | `public/learning-images/pt-kruh.webp` | karta Barevná mozaika (Sam ve věnci z květin; kopie zmenšená na šířku 640 px) |
+| `assets/hra-pocasi.webp` | `public/learning-images/ro-snih.webp` | karta Počasí a roční období (Sam ve sněhu) |
+| `assets/hra-zviratka.webp` | `public/images/sam-cesta.webp` | karta Naše zvířátka (Sam mává) |
+| `assets/hra-slysim.webp` | `public/learning-images/eh-zklidneni.webp` | karta Co slyšíš? (Sam se zavřenýma očima poslouchá v lese; kopie zmenšená na šířku 480 px) |
+| `assets/hra-nastroj.webp` | `public/images/songs/klidne-misto.webp` | karta Poznej nástroj (Sam večer pod stromem, noty; kopie zmenšená na šířku 640 px) |
+| (karta Samův xylofon) | `public/images/songs/hymna.webp` | už v souboru jako `IMG.hymna` (Sam zpívá, noty) |
+| (karta Zopakuj rytmus) | `public/images/songs/pochod.webp` | už v souboru jako `IMG.pochod` (Sam s bubnem) |
+| `assets/hra-hodiny.webp` | `public/learning-images/cd-hodiny-tri.webp` | karta Hodiny (Sam a troje nástěnné hodiny) |
+| `assets/hra-slova.webp` | `public/learning-images/eh-tajemstvi.webp` | dřívější karta Skládání slov (stejný obrázek jako První písmena; od 0.11 nahrazená výřezem `hra-slova-0.11.webp`) |
+| `assets/hra-mujden.webp` | `public/learning-images/pv-zaver.webp` | karta Můj den (Sam na louce pod sluncem) |
+| `assets/hra-kamtopatri.webp` | `public/learning-images/ro-listi.webp` | dřívější karta Kam to patří? (stejný obrázek jako Kdepak se schoval?; od 0.11 nahrazená výřezem `hra-kamtopatri-0.11.webp`) |
+| `assets/hra-*-0.11.webp` | výřezy ze schválených obrázků výše | od 0.11: karty Kam to patří? (stůl z Třídění), Skládání slov (tabulka z Kdo sem nepatří?), Bludiště (Sam v listí), Spoj tečky (barevné tečky), Tajné šifry (Sam s batohem), Tvarový kouzelník (věnec z květin), Co právě dělá? (Sam mává), Najdi opak (západ slunce), Velký a malý (kamínky od malého po velký); všechny vizuálně zkontrolované, žádné nové generování |
 
 ## Co je záměrně jen zástupné
 
 - **Profily dětí a účty** — zatím nejsou; přijdou se Synthesis ID (společný rodičovský účet). Pokrok se ukládá jen lokálně v zařízení.
 - **Synchronizace** — jen lokální rodinné ID a ID zařízení, žádná serverová část ani párování.
 - **Bezpečně se Samem** v patičce — jen text, žádný odkaz pro děti; skutečný odkaz je jen v rodičovské části za PINem.
-- **Zvuk a předčítání** — zatím žádné; zadání je jen textem.
 - **Odměny** — hvězdičky na obrazovce Hotovo jsou jen pochvala, nic se za ně neodemyká.
+- **Výtvory** — galerie je jen v rodičovské části; ven se dostanou jen v záloze, kterou rodič za PINem sám uloží do souboru, a jen se zapnutým ukládáním výtvorů (0.11.1). Jiné sdílení ven záměrně není. Do galerie se ukládá kreslení, nálepky, mozaika a od 0.11 i omalovánky, vždy jen se souhlasem rodiče.
+- **Hlas zařízení** — předčítání používá systémový hlas; kvalita a dostupnost českého/slovenského hlasu závisí na zařízení a není ověřená na telefonu/tabletu Jiřího.
+- **Zvuky her** — syntetizované napodobeniny přes WebAudio, ne nahrávky; jak zní a jak jsou hlasité na telefonu/tabletu Jiřího, ověřené není. Písničky xylofonu jsou vlastní jednoduché melodie Sama, ne lidové písně.
 
 ## Další kroky
 
-1. Jiří prototyp 0.3.1 vyzkouší na mobilu a tabletu (nové hry, variace, synchronizační ID), připomínky ke hrám a grafice.
-2. Push do repa https://github.com/jirisar7-eng/Minihry.git (po schválení).
+1. Jiří lokální 0.11.1 vyzkouší na mobilu a tabletu (hlavně zálohu a obnovu ze souboru, nové hry 0.11, větší buňky mozaiky, omalovánky v galerii, skutečný zvuk a hlas předčítání CZ i SK), připomínky ke hrám a grafice.
+2. Push 0.11.1 do repa https://github.com/jirisar7-eng/Minihry.git až po schválení Jiřího (zatím jen lokálně; 0.4–0.11 se samostatně nepushovaly).
 3. Rozhodnout technologii hotové aplikace (jedna platforma web/PWA/APK jako u Sama).
 4. Připojení na Synthesis Control (projekt, přepínače her a variací podle katalogových ID) a Synthesis ID (nejdřív párování přes ID/kód/QR, později společný rodičovský účet, profily dětí, synchronizace pokroku jen se souhlasem; PIN se nikdy nesynchronizuje).
-5. Zvuk a předčítání zadání, další variace a hry (kvízy, zvuky zvířat…).
+5. Další fáze podle auditu (další variace a hry, např. mapa pokladu; výběr schvaluje Jiří). Emoce/sociální a bezpečnostní situace až po odborném rámci.

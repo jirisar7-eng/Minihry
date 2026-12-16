@@ -1,0 +1,4008 @@
+{
+  "schema": "synthesis-minihy-catalog/1",
+  "project": "samovy-minihry",
+  "projectCatalogId": "SYN-MINIHY",
+  "appVersion": "0.11.1",
+  "generatedFrom": "index.html (CATEGORY_RECORDS -> CATALOG)",
+  "note": "Jen data pro budoucí Synthesis Control. Aplikace catalog.json za běhu nečte, žádný server není připojený. ID jsou stabilní a nerecyklují se.",
+  "categoryCount": 36,
+  "variationCount": 360,
+  "categories": [
+    {
+      "id": "tukni",
+      "catalogId": "SYN-MINIHY-GAME-TUKNI",
+      "mechanic": "choice",
+      "minAge": 2,
+      "maxAge": 6,
+      "name": {
+        "cs": "Ťukni a najdi",
+        "sk": "Ťukni a nájdi"
+      },
+      "description": {
+        "cs": "Zvířata, barvy a tvary",
+        "sk": "Zvieratá, farby a tvary"
+      },
+      "ageLabel": {
+        "cs": "2–6 let",
+        "sk": "2–6 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": false
+        },
+        {
+          "id": "BARVY",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-BARVY",
+          "name": {
+            "cs": "Barvy",
+            "sk": "Farby"
+          },
+          "isNew": false
+        },
+        {
+          "id": "TVARY",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-TVARY",
+          "name": {
+            "cs": "Tvary",
+            "sk": "Tvary"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OVOCE",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-OVOCE",
+          "name": {
+            "cs": "Ovoce",
+            "sk": "Ovocie"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HRACKY",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-HRACKY",
+          "name": {
+            "cs": "Hračky",
+            "sk": "Hračky"
+          },
+          "isNew": true
+        },
+        {
+          "id": "JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "OBLECENI",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-OBLECENI",
+          "name": {
+            "cs": "Oblečení",
+            "sk": "Oblečenie"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "pexeso",
+      "catalogId": "SYN-MINIHY-GAME-PEXESO",
+      "mechanic": "memory",
+      "minAge": 3,
+      "maxAge": 9,
+      "name": {
+        "cs": "Pexeso",
+        "sk": "Pexeso"
+      },
+      "description": {
+        "cs": "Najdi stejné obrázky",
+        "sk": "Nájdi rovnaké obrázky"
+      },
+      "ageLabel": {
+        "cs": "3–9 let",
+        "sk": "3–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OVOCE",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-OVOCE",
+          "name": {
+            "cs": "Ovoce a jídlo",
+            "sk": "Ovocie a jedlo"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": false
+        },
+        {
+          "id": "HRACKY",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-HRACKY",
+          "name": {
+            "cs": "Hračky",
+            "sk": "Hračky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-ZELENINA",
+          "name": {
+            "cs": "Zelenina",
+            "sk": "Zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "OBLECENI",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-OBLECENI",
+          "name": {
+            "cs": "Oblečení",
+            "sk": "Oblečenie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HUDBA",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-HUDBA",
+          "name": {
+            "cs": "Hudba",
+            "sk": "Hudba"
+          },
+          "isNew": true
+        },
+        {
+          "id": "POCASI",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-POCASI",
+          "name": {
+            "cs": "Počasí",
+            "sk": "Počasie"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "trideni",
+      "catalogId": "SYN-MINIHY-GAME-TRIDENI",
+      "mechanic": "sorting",
+      "minAge": 3,
+      "maxAge": 7,
+      "name": {
+        "cs": "Třídění do košíků",
+        "sk": "Triedenie do košíkov"
+      },
+      "description": {
+        "cs": "Kam co patří?",
+        "sk": "Kam čo patrí?"
+      },
+      "ageLabel": {
+        "cs": "3–7 let",
+        "sk": "3–7 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZVIRATA-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-ZVIRATA-DOPRAVA",
+          "name": {
+            "cs": "Zvířata a doprava",
+            "sk": "Zvieratá a doprava"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina",
+            "sk": "Ovocie a zelenina"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PRIRODA-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-PRIRODA-DOMOV",
+          "name": {
+            "cs": "Příroda a domov",
+            "sk": "Príroda a domov"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OBLECENI-HRACKY",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-OBLECENI-HRACKY",
+          "name": {
+            "cs": "Oblečení a hračky",
+            "sk": "Oblečenie a hračky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LETA-JEZDI",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-LETA-JEZDI",
+          "name": {
+            "cs": "Létá a jezdí",
+            "sk": "Lieta a jazdí"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PTACI-RYBY",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-PTACI-RYBY",
+          "name": {
+            "cs": "Ptáci a ryby",
+            "sk": "Vtáky a ryby"
+          },
+          "isNew": true
+        },
+        {
+          "id": "JIDLO-PITI",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-JIDLO-PITI",
+          "name": {
+            "cs": "Jídlo a pití",
+            "sk": "Jedlo a pitie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HUDBA-SPORT",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-HUDBA-SPORT",
+          "name": {
+            "cs": "Hudba a sport",
+            "sk": "Hudba a šport"
+          },
+          "isNew": true
+        },
+        {
+          "id": "KUCHYN-KOUPELNA",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-KUCHYN-KOUPELNA",
+          "name": {
+            "cs": "Kuchyně a koupelna",
+            "sk": "Kuchyňa a kúpeľňa"
+          },
+          "isNew": true
+        },
+        {
+          "id": "CERVENE-MODRE",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-CERVENE-MODRE",
+          "name": {
+            "cs": "Červené a modré",
+            "sk": "Červené a modré"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "puzzle",
+      "catalogId": "SYN-MINIHY-GAME-PUZZLE",
+      "mechanic": "puzzle",
+      "minAge": 2,
+      "maxAge": 9,
+      "name": {
+        "cs": "Skládání obrázku",
+        "sk": "Skladanie obrázka"
+      },
+      "description": {
+        "cs": "Puzzle podle věku",
+        "sk": "Puzzle podľa veku"
+      },
+      "ageLabel": {
+        "cs": "2–9 let",
+        "sk": "2–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "SAM-NA-CESTE",
+          "catalogId": "SYN-MINIHY-GAME-PUZZLE-SAM-NA-CESTE",
+          "name": {
+            "cs": "Sam na cestě",
+            "sk": "Sam na ceste"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SAM-SPI",
+          "catalogId": "SYN-MINIHY-GAME-PUZZLE-SAM-SPI",
+          "name": {
+            "cs": "Sam spí",
+            "sk": "Sam spí"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SAM-ZPIVA",
+          "catalogId": "SYN-MINIHY-GAME-PUZZLE-SAM-ZPIVA",
+          "name": {
+            "cs": "Sam zpívá",
+            "sk": "Sam spieva"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SAM-S-BUBNEM",
+          "catalogId": "SYN-MINIHY-GAME-PUZZLE-SAM-S-BUBNEM",
+          "name": {
+            "cs": "Sam s bubnem",
+            "sk": "Sam s bubnom"
+          },
+          "isNew": false
+        },
+        {
+          "id": "KAMINKY",
+          "catalogId": "SYN-MINIHY-GAME-PUZZLE-KAMINKY",
+          "name": {
+            "cs": "Kamínky u Sama",
+            "sk": "Kamienky pri Samovi"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SAMOVA-SNIDANE",
+          "catalogId": "SYN-MINIHY-GAME-PUZZLE-SAMOVA-SNIDANE",
+          "name": {
+            "cs": "Samova snídaně",
+            "sk": "Samove raňajky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SAM-V-ZIME",
+          "catalogId": "SYN-MINIHY-GAME-PUZZLE-SAM-V-ZIME",
+          "name": {
+            "cs": "Sam v zimě",
+            "sk": "Sam v zime"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SAM-V-LISTI",
+          "catalogId": "SYN-MINIHY-GAME-PUZZLE-SAM-V-LISTI",
+          "name": {
+            "cs": "Sam v listí",
+            "sk": "Sam v lístí"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SAM-U-KVETIN",
+          "catalogId": "SYN-MINIHY-GAME-PUZZLE-SAM-U-KVETIN",
+          "name": {
+            "cs": "Sam u květin",
+            "sk": "Sam pri kvetoch"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SAM-S-DESNIKEM",
+          "catalogId": "SYN-MINIHY-GAME-PUZZLE-SAM-S-DESNIKEM",
+          "name": {
+            "cs": "Sam s deštníkem",
+            "sk": "Sam s dáždnikom"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "pocitej",
+      "catalogId": "SYN-MINIHY-GAME-POCITEJ",
+      "mechanic": "counting",
+      "minAge": 4,
+      "maxAge": 8,
+      "name": {
+        "cs": "Počítej obrázky",
+        "sk": "Počítaj obrázky"
+      },
+      "description": {
+        "cs": "Kolik toho je?",
+        "sk": "Koľko ich je?"
+      },
+      "ageLabel": {
+        "cs": "4–8 let",
+        "sk": "4–8 rokov"
+      },
+      "variations": [
+        {
+          "id": "OVOCE",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-OVOCE",
+          "name": {
+            "cs": "Ovoce",
+            "sk": "Ovocie"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": false
+        },
+        {
+          "id": "HRACKY",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-HRACKY",
+          "name": {
+            "cs": "Hračky",
+            "sk": "Hračky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": false
+        },
+        {
+          "id": "TVARY",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-TVARY",
+          "name": {
+            "cs": "Hvězdy a srdíčka",
+            "sk": "Hviezdy a srdiečka"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-ZELENINA",
+          "name": {
+            "cs": "Zelenina",
+            "sk": "Zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "OBLECENI",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-OBLECENI",
+          "name": {
+            "cs": "Oblečení",
+            "sk": "Oblečenie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HUDBA",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-HUDBA",
+          "name": {
+            "cs": "Hudba",
+            "sk": "Hudba"
+          },
+          "isNew": true
+        },
+        {
+          "id": "POCASI",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-POCASI",
+          "name": {
+            "cs": "Počasí",
+            "sk": "Počasie"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "pismena",
+      "catalogId": "SYN-MINIHY-GAME-PISMENA",
+      "mechanic": "letters",
+      "minAge": 5,
+      "maxAge": 9,
+      "name": {
+        "cs": "První písmena",
+        "sk": "Prvé písmená"
+      },
+      "description": {
+        "cs": "Co začíná na A?",
+        "sk": "Čo sa začína na A?"
+      },
+      "ageLabel": {
+        "cs": "5–9 let",
+        "sk": "5–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": false
+        },
+        {
+          "id": "JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": false
+        },
+        {
+          "id": "HRACKY",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-HRACKY",
+          "name": {
+            "cs": "Hračky a sport",
+            "sk": "Hračky a šport"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OBLECENI",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-OBLECENI",
+          "name": {
+            "cs": "Oblečení",
+            "sk": "Oblečenie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HUDBA",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-HUDBA",
+          "name": {
+            "cs": "Hudba",
+            "sk": "Hudba"
+          },
+          "isNew": true
+        },
+        {
+          "id": "POCASI",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-POCASI",
+          "name": {
+            "cs": "Počasí",
+            "sk": "Počasie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SKOLA",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-SKOLA",
+          "name": {
+            "cs": "Škola",
+            "sk": "Škola"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "omalovanky",
+      "catalogId": "SYN-MINIHY-GAME-OMALOVANKY",
+      "mechanic": "coloring",
+      "minAge": 2,
+      "maxAge": 9,
+      "name": {
+        "cs": "Omalovánky",
+        "sk": "Omaľovánky"
+      },
+      "description": {
+        "cs": "Vybarvi Sama a kamarády",
+        "sk": "Vyfarbi Sama a kamarátov"
+      },
+      "ageLabel": {
+        "cs": "2–9 let",
+        "sk": "2–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "SAM-MICEK",
+          "catalogId": "SYN-MINIHY-GAME-OMALOVANKY-SAM-MICEK",
+          "name": {
+            "cs": "Sam s míčkem",
+            "sk": "Sam s loptou"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SAM-BOUDA",
+          "catalogId": "SYN-MINIHY-GAME-OMALOVANKY-SAM-BOUDA",
+          "name": {
+            "cs": "Sam u boudy",
+            "sk": "Sam pri búde"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SAM-PROCHAZKA",
+          "catalogId": "SYN-MINIHY-GAME-OMALOVANKY-SAM-PROCHAZKA",
+          "name": {
+            "cs": "Sam na procházce",
+            "sk": "Sam na prechádzke"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SAM-HLAVA",
+          "catalogId": "SYN-MINIHY-GAME-OMALOVANKY-SAM-HLAVA",
+          "name": {
+            "cs": "Sam zblízka",
+            "sk": "Sam zblízka"
+          },
+          "isNew": false
+        },
+        {
+          "id": "KOCKA",
+          "catalogId": "SYN-MINIHY-GAME-OMALOVANKY-KOCKA",
+          "name": {
+            "cs": "Kočička",
+            "sk": "Mačička"
+          },
+          "isNew": false
+        },
+        {
+          "id": "MOTYL",
+          "catalogId": "SYN-MINIHY-GAME-OMALOVANKY-MOTYL",
+          "name": {
+            "cs": "Motýl a květiny",
+            "sk": "Motýľ a kvety"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMECEK",
+          "catalogId": "SYN-MINIHY-GAME-OMALOVANKY-DOMECEK",
+          "name": {
+            "cs": "Domeček",
+            "sk": "Domček"
+          },
+          "isNew": true
+        },
+        {
+          "id": "RYBICKA",
+          "catalogId": "SYN-MINIHY-GAME-OMALOVANKY-RYBICKA",
+          "name": {
+            "cs": "Rybička",
+            "sk": "Rybička"
+          },
+          "isNew": true
+        },
+        {
+          "id": "AUTICKO",
+          "catalogId": "SYN-MINIHY-GAME-OMALOVANKY-AUTICKO",
+          "name": {
+            "cs": "Autíčko",
+            "sk": "Autíčko"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SLUNCE-KVET",
+          "catalogId": "SYN-MINIHY-GAME-OMALOVANKY-SLUNCE-KVET",
+          "name": {
+            "cs": "Slunce a květina",
+            "sk": "Slnko a kvet"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "bludiste",
+      "catalogId": "SYN-MINIHY-GAME-BLUDISTE",
+      "mechanic": "maze",
+      "minAge": 4,
+      "maxAge": 9,
+      "name": {
+        "cs": "Bludiště",
+        "sk": "Bludisko"
+      },
+      "description": {
+        "cs": "Doveď Sama domů",
+        "sk": "Doveď Sama domov"
+      },
+      "ageLabel": {
+        "cs": "4–9 let",
+        "sk": "4–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZAHRADA",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-ZAHRADA",
+          "name": {
+            "cs": "Zahrada",
+            "sk": "Záhrada"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LES",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-LES",
+          "name": {
+            "cs": "Les",
+            "sk": "Les"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LOUKA",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-LOUKA",
+          "name": {
+            "cs": "Louka",
+            "sk": "Lúka"
+          },
+          "isNew": false
+        },
+        {
+          "id": "CESTA-DOMU",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-CESTA-DOMU",
+          "name": {
+            "cs": "Cesta domů",
+            "sk": "Cesta domov"
+          },
+          "isNew": false
+        },
+        {
+          "id": "RYBNIK",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-RYBNIK",
+          "name": {
+            "cs": "U rybníka",
+            "sk": "Pri rybníku"
+          },
+          "isNew": true
+        },
+        {
+          "id": "FARMA",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
+          },
+          "isNew": true
+        },
+        {
+          "id": "OBLOHA",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-OBLOHA",
+          "name": {
+            "cs": "Pod oblohou",
+            "sk": "Pod oblohou"
+          },
+          "isNew": true
+        },
+        {
+          "id": "ZIMA",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-ZIMA",
+          "name": {
+            "cs": "Zimní cesta",
+            "sk": "Zimná cesta"
+          },
+          "isNew": true
+        },
+        {
+          "id": "PODZIM",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-PODZIM",
+          "name": {
+            "cs": "Podzimní cesta",
+            "sk": "Jesenná cesta"
+          },
+          "isNew": true
+        },
+        {
+          "id": "VECER",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-VECER",
+          "name": {
+            "cs": "Večerní cesta",
+            "sk": "Večerná cesta"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "rozdil",
+      "catalogId": "SYN-MINIHY-GAME-ROZDIL",
+      "mechanic": "difference",
+      "minAge": 4,
+      "maxAge": 9,
+      "name": {
+        "cs": "Najdi rozdíl",
+        "sk": "Nájdi rozdiel"
+      },
+      "description": {
+        "cs": "Co je na obrázku jinak?",
+        "sk": "Čo je na obrázku inak?"
+      },
+      "ageLabel": {
+        "cs": "4–9 let",
+        "sk": "4–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZAHRADA",
+          "catalogId": "SYN-MINIHY-GAME-ROZDIL-ZAHRADA",
+          "name": {
+            "cs": "Zahrada",
+            "sk": "Záhrada"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LES",
+          "catalogId": "SYN-MINIHY-GAME-ROZDIL-LES",
+          "name": {
+            "cs": "Les",
+            "sk": "Les"
+          },
+          "isNew": false
+        },
+        {
+          "id": "RYBNIK",
+          "catalogId": "SYN-MINIHY-GAME-ROZDIL-RYBNIK",
+          "name": {
+            "cs": "Rybník",
+            "sk": "Rybník"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OBLOHA",
+          "catalogId": "SYN-MINIHY-GAME-ROZDIL-OBLOHA",
+          "name": {
+            "cs": "Obloha",
+            "sk": "Obloha"
+          },
+          "isNew": false
+        },
+        {
+          "id": "FARMA",
+          "catalogId": "SYN-MINIHY-GAME-ROZDIL-FARMA",
+          "name": {
+            "cs": "Farma",
+            "sk": "Farma"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-ROZDIL-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LOUKA",
+          "catalogId": "SYN-MINIHY-GAME-ROZDIL-LOUKA",
+          "name": {
+            "cs": "Louka",
+            "sk": "Lúka"
+          },
+          "isNew": true
+        },
+        {
+          "id": "ZIMA",
+          "catalogId": "SYN-MINIHY-GAME-ROZDIL-ZIMA",
+          "name": {
+            "cs": "Zima",
+            "sk": "Zima"
+          },
+          "isNew": true
+        },
+        {
+          "id": "KUCHYN",
+          "catalogId": "SYN-MINIHY-GAME-ROZDIL-KUCHYN",
+          "name": {
+            "cs": "Kuchyně",
+            "sk": "Kuchyňa"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HRISTE",
+          "catalogId": "SYN-MINIHY-GAME-ROZDIL-HRISTE",
+          "name": {
+            "cs": "Hřiště",
+            "sk": "Ihrisko"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "vzory",
+      "catalogId": "SYN-MINIHY-GAME-VZORY",
+      "mechanic": "pattern",
+      "minAge": 5,
+      "maxAge": 9,
+      "name": {
+        "cs": "Vzory a řady",
+        "sk": "Vzory a rady"
+      },
+      "description": {
+        "cs": "Co bude dál?",
+        "sk": "Čo bude ďalej?"
+      },
+      "ageLabel": {
+        "cs": "5–9 let",
+        "sk": "5–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "BARVY",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BARVY",
+          "name": {
+            "cs": "Barvy",
+            "sk": "Farby"
+          },
+          "isNew": false
+        },
+        {
+          "id": "TVARY",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-TVARY",
+          "name": {
+            "cs": "Tvary",
+            "sk": "Tvary"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OVOCE",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-OVOCE",
+          "name": {
+            "cs": "Ovoce",
+            "sk": "Ovocie"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": false
+        },
+        {
+          "id": "CISLA",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-CISLA",
+          "name": {
+            "cs": "Čísla",
+            "sk": "Čísla"
+          },
+          "isNew": false
+        },
+        {
+          "id": "VELIKOSTI",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-VELIKOSTI",
+          "name": {
+            "cs": "Velikosti",
+            "sk": "Veľkosti"
+          },
+          "isNew": false
+        },
+        {
+          "id": "JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": true
+        },
+        {
+          "id": "POCASI",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-POCASI",
+          "name": {
+            "cs": "Počasí",
+            "sk": "Počasie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HUDBA",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-HUDBA",
+          "name": {
+            "cs": "Hudba",
+            "sk": "Hudba"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "stin",
+      "catalogId": "SYN-MINIHY-GAME-STIN",
+      "mechanic": "shadow",
+      "minAge": 2,
+      "maxAge": 9,
+      "name": {
+        "cs": "Čí je to stín?",
+        "sk": "Čí je to tieň?"
+      },
+      "description": {
+        "cs": "Poznej obrázek podle stínu",
+        "sk": "Spoznaj obrázok podľa tieňa"
+      },
+      "ageLabel": {
+        "cs": "2–9 let",
+        "sk": "2–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-STIN-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-STIN-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-STIN-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-STIN-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": false
+        },
+        {
+          "id": "HRACKY",
+          "catalogId": "SYN-MINIHY-GAME-STIN-HRACKY",
+          "name": {
+            "cs": "Hračky",
+            "sk": "Hračky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "TVARY",
+          "catalogId": "SYN-MINIHY-GAME-STIN-TVARY",
+          "name": {
+            "cs": "Tvary",
+            "sk": "Tvary"
+          },
+          "isNew": false
+        },
+        {
+          "id": "JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-STIN-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "OBLECENI",
+          "catalogId": "SYN-MINIHY-GAME-STIN-OBLECENI",
+          "name": {
+            "cs": "Oblečení",
+            "sk": "Oblečenie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HUDBA",
+          "catalogId": "SYN-MINIHY-GAME-STIN-HUDBA",
+          "name": {
+            "cs": "Hudba",
+            "sk": "Hudba"
+          },
+          "isNew": true
+        },
+        {
+          "id": "POCASI",
+          "catalogId": "SYN-MINIHY-GAME-STIN-POCASI",
+          "name": {
+            "cs": "Počasí",
+            "sk": "Počasie"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "patri",
+      "catalogId": "SYN-MINIHY-GAME-PATRI",
+      "mechanic": "pairing",
+      "minAge": 3,
+      "maxAge": 9,
+      "name": {
+        "cs": "Co k sobě patří?",
+        "sk": "Čo k sebe patrí?"
+      },
+      "description": {
+        "cs": "Najdi správnou dvojici",
+        "sk": "Nájdi správnu dvojicu"
+      },
+      "ageLabel": {
+        "cs": "3–9 let",
+        "sk": "3–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-PATRI-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-PATRI-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": false
+        },
+        {
+          "id": "JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-PATRI-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-PATRI-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-PATRI-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": false
+        },
+        {
+          "id": "HRACKY",
+          "catalogId": "SYN-MINIHY-GAME-PATRI-HRACKY",
+          "name": {
+            "cs": "Hračky",
+            "sk": "Hračky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OBLECENI",
+          "catalogId": "SYN-MINIHY-GAME-PATRI-OBLECENI",
+          "name": {
+            "cs": "Oblečení",
+            "sk": "Oblečenie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HUDBA",
+          "catalogId": "SYN-MINIHY-GAME-PATRI-HUDBA",
+          "name": {
+            "cs": "Hudba",
+            "sk": "Hudba"
+          },
+          "isNew": true
+        },
+        {
+          "id": "POCASI",
+          "catalogId": "SYN-MINIHY-GAME-PATRI-POCASI",
+          "name": {
+            "cs": "Počasí",
+            "sk": "Počasie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SKOLA",
+          "catalogId": "SYN-MINIHY-GAME-PATRI-SKOLA",
+          "name": {
+            "cs": "Škola",
+            "sk": "Škola"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "nepatri",
+      "catalogId": "SYN-MINIHY-GAME-NEPATRI",
+      "mechanic": "odd-one-out",
+      "minAge": 3,
+      "maxAge": 9,
+      "name": {
+        "cs": "Kdo sem nepatří?",
+        "sk": "Kto sem nepatrí?"
+      },
+      "description": {
+        "cs": "Který obrázek je jiný?",
+        "sk": "Ktorý obrázok je iný?"
+      },
+      "ageLabel": {
+        "cs": "3–9 let",
+        "sk": "3–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": false
+        },
+        {
+          "id": "JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": false
+        },
+        {
+          "id": "BARVY",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-BARVY",
+          "name": {
+            "cs": "Barvy",
+            "sk": "Farby"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OBLECENI",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-OBLECENI",
+          "name": {
+            "cs": "Oblečení",
+            "sk": "Oblečenie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HUDBA",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-HUDBA",
+          "name": {
+            "cs": "Hudba",
+            "sk": "Hudba"
+          },
+          "isNew": true
+        },
+        {
+          "id": "POCASI",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-POCASI",
+          "name": {
+            "cs": "Počasí",
+            "sk": "Počasie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SPORT",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-SPORT",
+          "name": {
+            "cs": "Sport",
+            "sk": "Šport"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "pribeh",
+      "catalogId": "SYN-MINIHY-GAME-PRIBEH",
+      "mechanic": "sequencing",
+      "minAge": 3,
+      "maxAge": 9,
+      "name": {
+        "cs": "Co se stalo?",
+        "sk": "Čo sa stalo?"
+      },
+      "description": {
+        "cs": "Seřaď příběh od začátku",
+        "sk": "Zoraď príbeh od začiatku"
+      },
+      "ageLabel": {
+        "cs": "3–9 let",
+        "sk": "3–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-PRIBEH-DOMOV",
+          "name": {
+            "cs": "Doma",
+            "sk": "Doma"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-PRIBEH-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-PRIBEH-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": false
+        },
+        {
+          "id": "JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-PRIBEH-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": false
+        },
+        {
+          "id": "CESTA",
+          "catalogId": "SYN-MINIHY-GAME-PRIBEH-CESTA",
+          "name": {
+            "cs": "Cesta",
+            "sk": "Cesta"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ROK",
+          "catalogId": "SYN-MINIHY-GAME-PRIBEH-ROK",
+          "name": {
+            "cs": "Rok a počasí",
+            "sk": "Rok a počasie"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZAHRADA",
+          "catalogId": "SYN-MINIHY-GAME-PRIBEH-ZAHRADA",
+          "name": {
+            "cs": "Na zahradě",
+            "sk": "V záhrade"
+          },
+          "isNew": true
+        },
+        {
+          "id": "VODA",
+          "catalogId": "SYN-MINIHY-GAME-PRIBEH-VODA",
+          "name": {
+            "cs": "U vody",
+            "sk": "Pri vode"
+          },
+          "isNew": true
+        },
+        {
+          "id": "ZIMA",
+          "catalogId": "SYN-MINIHY-GAME-PRIBEH-ZIMA",
+          "name": {
+            "cs": "V zimě",
+            "sk": "V zime"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HUDBA",
+          "catalogId": "SYN-MINIHY-GAME-PRIBEH-HUDBA",
+          "name": {
+            "cs": "Hudba",
+            "sk": "Hudba"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "schoval",
+      "catalogId": "SYN-MINIHY-GAME-SCHOVAL",
+      "mechanic": "scene-search",
+      "minAge": 2,
+      "maxAge": 9,
+      "name": {
+        "cs": "Kdepak se schoval?",
+        "sk": "Kde sa schoval?"
+      },
+      "description": {
+        "cs": "Hledej obrázek ve scéně",
+        "sk": "Hľadaj obrázok v scéne"
+      },
+      "ageLabel": {
+        "cs": "2–9 let",
+        "sk": "2–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZAHRADA",
+          "catalogId": "SYN-MINIHY-GAME-SCHOVAL-ZAHRADA",
+          "name": {
+            "cs": "Zahrada",
+            "sk": "Záhrada"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LES",
+          "catalogId": "SYN-MINIHY-GAME-SCHOVAL-LES",
+          "name": {
+            "cs": "Les",
+            "sk": "Les"
+          },
+          "isNew": false
+        },
+        {
+          "id": "RYBNIK",
+          "catalogId": "SYN-MINIHY-GAME-SCHOVAL-RYBNIK",
+          "name": {
+            "cs": "Rybník",
+            "sk": "Rybník"
+          },
+          "isNew": false
+        },
+        {
+          "id": "FARMA",
+          "catalogId": "SYN-MINIHY-GAME-SCHOVAL-FARMA",
+          "name": {
+            "cs": "Farma",
+            "sk": "Farma"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-SCHOVAL-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OBLOHA",
+          "catalogId": "SYN-MINIHY-GAME-SCHOVAL-OBLOHA",
+          "name": {
+            "cs": "Obloha",
+            "sk": "Obloha"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LOUKA",
+          "catalogId": "SYN-MINIHY-GAME-SCHOVAL-LOUKA",
+          "name": {
+            "cs": "Louka",
+            "sk": "Lúka"
+          },
+          "isNew": true
+        },
+        {
+          "id": "KUCHYN",
+          "catalogId": "SYN-MINIHY-GAME-SCHOVAL-KUCHYN",
+          "name": {
+            "cs": "Kuchyně",
+            "sk": "Kuchyňa"
+          },
+          "isNew": true
+        },
+        {
+          "id": "ZIMA",
+          "catalogId": "SYN-MINIHY-GAME-SCHOVAL-ZIMA",
+          "name": {
+            "cs": "Zima",
+            "sk": "Zima"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HRISTE",
+          "catalogId": "SYN-MINIHY-GAME-SCHOVAL-HRISTE",
+          "name": {
+            "cs": "Hřiště",
+            "sk": "Ihrisko"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "kresleni",
+      "catalogId": "SYN-MINIHY-GAME-KRESLENI",
+      "mechanic": "drawing",
+      "minAge": 2,
+      "maxAge": 9,
+      "name": {
+        "cs": "Nakresli si svět",
+        "sk": "Nakresli si svet"
+      },
+      "description": {
+        "cs": "Štětce, barvy a guma",
+        "sk": "Štetce, farby a guma"
+      },
+      "ageLabel": {
+        "cs": "2–9 let",
+        "sk": "2–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZAHRADA",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-ZAHRADA",
+          "name": {
+            "cs": "Zahrada",
+            "sk": "Záhrada"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LES",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-LES",
+          "name": {
+            "cs": "Les",
+            "sk": "Les"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OBLOHA",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-OBLOHA",
+          "name": {
+            "cs": "Obloha",
+            "sk": "Obloha"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-ZVIRATA",
+          "name": {
+            "cs": "Zvířátka",
+            "sk": "Zvieratká"
+          },
+          "isNew": false
+        },
+        {
+          "id": "RYBNIK",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-RYBNIK",
+          "name": {
+            "cs": "Rybník",
+            "sk": "Rybník"
+          },
+          "isNew": false
+        },
+        {
+          "id": "FARMA",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-FARMA",
+          "name": {
+            "cs": "Farma",
+            "sk": "Farma"
+          },
+          "isNew": true
+        },
+        {
+          "id": "ZIMA",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-ZIMA",
+          "name": {
+            "cs": "Zima",
+            "sk": "Zima"
+          },
+          "isNew": true
+        },
+        {
+          "id": "VECER",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-VECER",
+          "name": {
+            "cs": "Večer",
+            "sk": "Večer"
+          },
+          "isNew": true
+        },
+        {
+          "id": "MORE",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-MORE",
+          "name": {
+            "cs": "U moře",
+            "sk": "Pri mori"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "nalepky",
+      "catalogId": "SYN-MINIHY-GAME-NALEPKY",
+      "mechanic": "stickers",
+      "minAge": 2,
+      "maxAge": 9,
+      "name": {
+        "cs": "Vytvoř si obrázek",
+        "sk": "Vytvor si obrázok"
+      },
+      "description": {
+        "cs": "Nálepky na pozadí",
+        "sk": "Nálepky na pozadie"
+      },
+      "ageLabel": {
+        "cs": "2–9 let",
+        "sk": "2–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZAHRADA",
+          "catalogId": "SYN-MINIHY-GAME-NALEPKY-ZAHRADA",
+          "name": {
+            "cs": "Zahrada",
+            "sk": "Záhrada"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LES",
+          "catalogId": "SYN-MINIHY-GAME-NALEPKY-LES",
+          "name": {
+            "cs": "Les",
+            "sk": "Les"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LOUKA",
+          "catalogId": "SYN-MINIHY-GAME-NALEPKY-LOUKA",
+          "name": {
+            "cs": "Louka",
+            "sk": "Lúka"
+          },
+          "isNew": false
+        },
+        {
+          "id": "RYBNIK",
+          "catalogId": "SYN-MINIHY-GAME-NALEPKY-RYBNIK",
+          "name": {
+            "cs": "Rybník",
+            "sk": "Rybník"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OBLOHA",
+          "catalogId": "SYN-MINIHY-GAME-NALEPKY-OBLOHA",
+          "name": {
+            "cs": "Obloha",
+            "sk": "Obloha"
+          },
+          "isNew": false
+        },
+        {
+          "id": "FARMA",
+          "catalogId": "SYN-MINIHY-GAME-NALEPKY-FARMA",
+          "name": {
+            "cs": "Farma",
+            "sk": "Farma"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-NALEPKY-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": true
+        },
+        {
+          "id": "ZIMA",
+          "catalogId": "SYN-MINIHY-GAME-NALEPKY-ZIMA",
+          "name": {
+            "cs": "Zima",
+            "sk": "Zima"
+          },
+          "isNew": true
+        },
+        {
+          "id": "MORE",
+          "catalogId": "SYN-MINIHY-GAME-NALEPKY-MORE",
+          "name": {
+            "cs": "U moře",
+            "sk": "Pri mori"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HRISTE",
+          "catalogId": "SYN-MINIHY-GAME-NALEPKY-HRISTE",
+          "name": {
+            "cs": "Hřiště",
+            "sk": "Ihrisko"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "mozaika",
+      "catalogId": "SYN-MINIHY-GAME-MOZAIKA",
+      "mechanic": "mosaic",
+      "minAge": 3,
+      "maxAge": 9,
+      "name": {
+        "cs": "Barevná mozaika",
+        "sk": "Farebná mozaika"
+      },
+      "description": {
+        "cs": "Vyplň tvar barvami",
+        "sk": "Vyplň tvar farbami"
+      },
+      "ageLabel": {
+        "cs": "3–9 let",
+        "sk": "3–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "KVET",
+          "catalogId": "SYN-MINIHY-GAME-MOZAIKA-KVET",
+          "name": {
+            "cs": "Květina",
+            "sk": "Kvet"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SLUNCE",
+          "catalogId": "SYN-MINIHY-GAME-MOZAIKA-SLUNCE",
+          "name": {
+            "cs": "Slunce",
+            "sk": "Slnko"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMECEK",
+          "catalogId": "SYN-MINIHY-GAME-MOZAIKA-DOMECEK",
+          "name": {
+            "cs": "Domeček",
+            "sk": "Domček"
+          },
+          "isNew": false
+        },
+        {
+          "id": "MOTYL",
+          "catalogId": "SYN-MINIHY-GAME-MOZAIKA-MOTYL",
+          "name": {
+            "cs": "Motýl",
+            "sk": "Motýľ"
+          },
+          "isNew": false
+        },
+        {
+          "id": "RYBA",
+          "catalogId": "SYN-MINIHY-GAME-MOZAIKA-RYBA",
+          "name": {
+            "cs": "Ryba",
+            "sk": "Ryba"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SRDCE",
+          "catalogId": "SYN-MINIHY-GAME-MOZAIKA-SRDCE",
+          "name": {
+            "cs": "Srdíčko",
+            "sk": "Srdiečko"
+          },
+          "isNew": false
+        },
+        {
+          "id": "STROM",
+          "catalogId": "SYN-MINIHY-GAME-MOZAIKA-STROM",
+          "name": {
+            "cs": "Strom",
+            "sk": "Strom"
+          },
+          "isNew": true
+        },
+        {
+          "id": "AUTO",
+          "catalogId": "SYN-MINIHY-GAME-MOZAIKA-AUTO",
+          "name": {
+            "cs": "Autíčko",
+            "sk": "Autíčko"
+          },
+          "isNew": true
+        },
+        {
+          "id": "PTACEK",
+          "catalogId": "SYN-MINIHY-GAME-MOZAIKA-PTACEK",
+          "name": {
+            "cs": "Ptáček",
+            "sk": "Vtáčik"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HVEZDA",
+          "catalogId": "SYN-MINIHY-GAME-MOZAIKA-HVEZDA",
+          "name": {
+            "cs": "Hvězda",
+            "sk": "Hviezda"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "pocasi",
+      "catalogId": "SYN-MINIHY-GAME-POCASI",
+      "mechanic": "world-choice",
+      "minAge": 3,
+      "maxAge": 9,
+      "name": {
+        "cs": "Počasí a roční období",
+        "sk": "Počasie a ročné obdobia"
+      },
+      "description": {
+        "cs": "Jaro, léto, podzim, zima",
+        "sk": "Jar, leto, jeseň, zima"
+      },
+      "ageLabel": {
+        "cs": "3–9 let",
+        "sk": "3–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "JARO",
+          "catalogId": "SYN-MINIHY-GAME-POCASI-JARO",
+          "name": {
+            "cs": "Jaro",
+            "sk": "Jar"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LETO",
+          "catalogId": "SYN-MINIHY-GAME-POCASI-LETO",
+          "name": {
+            "cs": "Léto",
+            "sk": "Leto"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PODZIM",
+          "catalogId": "SYN-MINIHY-GAME-POCASI-PODZIM",
+          "name": {
+            "cs": "Podzim",
+            "sk": "Jeseň"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZIMA",
+          "catalogId": "SYN-MINIHY-GAME-POCASI-ZIMA",
+          "name": {
+            "cs": "Zima",
+            "sk": "Zima"
+          },
+          "isNew": false
+        },
+        {
+          "id": "POCASI",
+          "catalogId": "SYN-MINIHY-GAME-POCASI-POCASI",
+          "name": {
+            "cs": "Počasí",
+            "sk": "Počasie"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OBLECENI",
+          "catalogId": "SYN-MINIHY-GAME-POCASI-OBLECENI",
+          "name": {
+            "cs": "Oblečení podle počasí",
+            "sk": "Oblečenie podľa počasia"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DEN-NOC",
+          "catalogId": "SYN-MINIHY-GAME-POCASI-DEN-NOC",
+          "name": {
+            "cs": "Den a noc",
+            "sk": "Deň a noc"
+          },
+          "isNew": true
+        },
+        {
+          "id": "OBLOHA",
+          "catalogId": "SYN-MINIHY-GAME-POCASI-OBLOHA",
+          "name": {
+            "cs": "Obloha",
+            "sk": "Obloha"
+          },
+          "isNew": true
+        },
+        {
+          "id": "VODA",
+          "catalogId": "SYN-MINIHY-GAME-POCASI-VODA",
+          "name": {
+            "cs": "Voda v přírodě",
+            "sk": "Voda v prírode"
+          },
+          "isNew": true
+        },
+        {
+          "id": "ZAHRADA-ROK",
+          "catalogId": "SYN-MINIHY-GAME-POCASI-ZAHRADA-ROK",
+          "name": {
+            "cs": "Rok na zahradě",
+            "sk": "Rok v záhrade"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "zviratka",
+      "catalogId": "SYN-MINIHY-GAME-ZVIRATKA",
+      "mechanic": "world-choice",
+      "minAge": 3,
+      "maxAge": 9,
+      "name": {
+        "cs": "Naše zvířátka",
+        "sk": "Naše zvieratká"
+      },
+      "description": {
+        "cs": "Kde zvířátka žijí?",
+        "sk": "Kde zvieratká žijú?"
+      },
+      "ageLabel": {
+        "cs": "3–9 let",
+        "sk": "3–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "FARMA",
+          "catalogId": "SYN-MINIHY-GAME-ZVIRATKA-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LES",
+          "catalogId": "SYN-MINIHY-GAME-ZVIRATKA-LES",
+          "name": {
+            "cs": "V lese",
+            "sk": "V lese"
+          },
+          "isNew": false
+        },
+        {
+          "id": "VODA",
+          "catalogId": "SYN-MINIHY-GAME-ZVIRATKA-VODA",
+          "name": {
+            "cs": "U vody",
+            "sk": "Pri vode"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LOUKA",
+          "catalogId": "SYN-MINIHY-GAME-ZVIRATKA-LOUKA",
+          "name": {
+            "cs": "Na louce",
+            "sk": "Na lúke"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PTACI",
+          "catalogId": "SYN-MINIHY-GAME-ZVIRATKA-PTACI",
+          "name": {
+            "cs": "Ptáci",
+            "sk": "Vtáky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMA",
+          "catalogId": "SYN-MINIHY-GAME-ZVIRATKA-DOMA",
+          "name": {
+            "cs": "Zvířátka doma",
+            "sk": "Zvieratká doma"
+          },
+          "isNew": false
+        },
+        {
+          "id": "MORE",
+          "catalogId": "SYN-MINIHY-GAME-ZVIRATKA-MORE",
+          "name": {
+            "cs": "V moři",
+            "sk": "V mori"
+          },
+          "isNew": true
+        },
+        {
+          "id": "MLADATA",
+          "catalogId": "SYN-MINIHY-GAME-ZVIRATKA-MLADATA",
+          "name": {
+            "cs": "Mláďata",
+            "sk": "Mláďatá"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HMYZ",
+          "catalogId": "SYN-MINIHY-GAME-ZVIRATKA-HMYZ",
+          "name": {
+            "cs": "Hmyz",
+            "sk": "Hmyz"
+          },
+          "isNew": true
+        },
+        {
+          "id": "ZIMA",
+          "catalogId": "SYN-MINIHY-GAME-ZVIRATKA-ZIMA",
+          "name": {
+            "cs": "Zvířátka v zimě",
+            "sk": "Zvieratká v zime"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "xylofon",
+      "catalogId": "SYN-MINIHY-GAME-XYLOFON",
+      "mechanic": "music-freeplay",
+      "minAge": 2,
+      "maxAge": 9,
+      "name": {
+        "cs": "Samův xylofon",
+        "sk": "Samov xylofón"
+      },
+      "description": {
+        "cs": "Barevné kameny a písničky",
+        "sk": "Farebné kamene a pesničky"
+      },
+      "ageLabel": {
+        "cs": "2–9 let",
+        "sk": "2–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "VOLNE",
+          "catalogId": "SYN-MINIHY-GAME-XYLOFON-VOLNE",
+          "name": {
+            "cs": "Volné hraní",
+            "sk": "Voľné hranie"
+          },
+          "isNew": false
+        },
+        {
+          "id": "STUPNICE",
+          "catalogId": "SYN-MINIHY-GAME-XYLOFON-STUPNICE",
+          "name": {
+            "cs": "Stupnice",
+            "sk": "Stupnica"
+          },
+          "isNew": false
+        },
+        {
+          "id": "JARO",
+          "catalogId": "SYN-MINIHY-GAME-XYLOFON-JARO",
+          "name": {
+            "cs": "Písnička Jaro",
+            "sk": "Pesnička Jar"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DEST",
+          "catalogId": "SYN-MINIHY-GAME-XYLOFON-DEST",
+          "name": {
+            "cs": "Písnička Déšť",
+            "sk": "Pesnička Dážď"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SLUNCE",
+          "catalogId": "SYN-MINIHY-GAME-XYLOFON-SLUNCE",
+          "name": {
+            "cs": "Písnička Slunce",
+            "sk": "Pesnička Slnko"
+          },
+          "isNew": false
+        },
+        {
+          "id": "VECER",
+          "catalogId": "SYN-MINIHY-GAME-XYLOFON-VECER",
+          "name": {
+            "cs": "Písnička Večer",
+            "sk": "Pesnička Večer"
+          },
+          "isNew": false
+        },
+        {
+          "id": "RANO",
+          "catalogId": "SYN-MINIHY-GAME-XYLOFON-RANO",
+          "name": {
+            "cs": "Písnička Ráno",
+            "sk": "Pesnička Ráno"
+          },
+          "isNew": true
+        },
+        {
+          "id": "LOUKA",
+          "catalogId": "SYN-MINIHY-GAME-XYLOFON-LOUKA",
+          "name": {
+            "cs": "Písnička Louka",
+            "sk": "Pesnička Lúka"
+          },
+          "isNew": true
+        },
+        {
+          "id": "VODA",
+          "catalogId": "SYN-MINIHY-GAME-XYLOFON-VODA",
+          "name": {
+            "cs": "Písnička Voda",
+            "sk": "Pesnička Voda"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HVEZDICKA",
+          "catalogId": "SYN-MINIHY-GAME-XYLOFON-HVEZDICKA",
+          "name": {
+            "cs": "Písnička Hvězdička",
+            "sk": "Pesnička Hviezdička"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "rytmus",
+      "catalogId": "SYN-MINIHY-GAME-RYTMUS",
+      "mechanic": "rhythm-repeat",
+      "minAge": 2,
+      "maxAge": 9,
+      "name": {
+        "cs": "Zopakuj rytmus",
+        "sk": "Zopakuj rytmus"
+      },
+      "description": {
+        "cs": "Ťukej podle teček",
+        "sk": "Ťukaj podľa bodiek"
+      },
+      "ageLabel": {
+        "cs": "2–9 let",
+        "sk": "2–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "BUBEN-ZVONEK",
+          "catalogId": "SYN-MINIHY-GAME-RYTMUS-BUBEN-ZVONEK",
+          "name": {
+            "cs": "Buben a zvonek",
+            "sk": "Bubon a zvonček"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DVA-TONY",
+          "catalogId": "SYN-MINIHY-GAME-RYTMUS-DVA-TONY",
+          "name": {
+            "cs": "Dva tóny",
+            "sk": "Dva tóny"
+          },
+          "isNew": false
+        },
+        {
+          "id": "TLESK-BUBEN",
+          "catalogId": "SYN-MINIHY-GAME-RYTMUS-TLESK-BUBEN",
+          "name": {
+            "cs": "Tleskání a buben",
+            "sk": "Tleskanie a bubon"
+          },
+          "isNew": false
+        },
+        {
+          "id": "KAPKY",
+          "catalogId": "SYN-MINIHY-GAME-RYTMUS-KAPKY",
+          "name": {
+            "cs": "Kapky a bublinky",
+            "sk": "Kvapky a bublinky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "KLAVIR",
+          "catalogId": "SYN-MINIHY-GAME-RYTMUS-KLAVIR",
+          "name": {
+            "cs": "Klavír",
+            "sk": "Klavír"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZVONEK-TLESK",
+          "catalogId": "SYN-MINIHY-GAME-RYTMUS-ZVONEK-TLESK",
+          "name": {
+            "cs": "Zvonek a tleskání",
+            "sk": "Zvonček a tleskanie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BUBEN-KAPKA",
+          "catalogId": "SYN-MINIHY-GAME-RYTMUS-BUBEN-KAPKA",
+          "name": {
+            "cs": "Buben a kapka",
+            "sk": "Bubon a kvapka"
+          },
+          "isNew": true
+        },
+        {
+          "id": "KLAVIR-ZVONEK",
+          "catalogId": "SYN-MINIHY-GAME-RYTMUS-KLAVIR-ZVONEK",
+          "name": {
+            "cs": "Klavír a zvonek",
+            "sk": "Klavír a zvonček"
+          },
+          "isNew": true
+        },
+        {
+          "id": "TLESK-KAPKA",
+          "catalogId": "SYN-MINIHY-GAME-RYTMUS-TLESK-KAPKA",
+          "name": {
+            "cs": "Tleskání a kapka",
+            "sk": "Tleskanie a kvapka"
+          },
+          "isNew": true
+        },
+        {
+          "id": "DVA-TONY-VYS",
+          "catalogId": "SYN-MINIHY-GAME-RYTMUS-DVA-TONY-VYS",
+          "name": {
+            "cs": "Dva vyšší tóny",
+            "sk": "Dva vyššie tóny"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "slysim",
+      "catalogId": "SYN-MINIHY-GAME-SLYSIM",
+      "mechanic": "sound-choice",
+      "minAge": 2,
+      "maxAge": 9,
+      "name": {
+        "cs": "Co slyšíš?",
+        "sk": "Čo počuješ?"
+      },
+      "description": {
+        "cs": "Poznej zvuk podle obrázku",
+        "sk": "Spoznaj zvuk podľa obrázka"
+      },
+      "ageLabel": {
+        "cs": "2–9 let",
+        "sk": "2–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "DOMA",
+          "catalogId": "SYN-MINIHY-GAME-SLYSIM-DOMA",
+          "name": {
+            "cs": "Doma",
+            "sk": "Doma"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZAHRADA",
+          "catalogId": "SYN-MINIHY-GAME-SLYSIM-ZAHRADA",
+          "name": {
+            "cs": "Na zahradě",
+            "sk": "V záhrade"
+          },
+          "isNew": false
+        },
+        {
+          "id": "VODA",
+          "catalogId": "SYN-MINIHY-GAME-SLYSIM-VODA",
+          "name": {
+            "cs": "U vody",
+            "sk": "Pri vode"
+          },
+          "isNew": false
+        },
+        {
+          "id": "VECER",
+          "catalogId": "SYN-MINIHY-GAME-SLYSIM-VECER",
+          "name": {
+            "cs": "Večer",
+            "sk": "Večer"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LES",
+          "catalogId": "SYN-MINIHY-GAME-SLYSIM-LES",
+          "name": {
+            "cs": "V lese",
+            "sk": "V lese"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-SLYSIM-ZVIRATA",
+          "name": {
+            "cs": "Zvířátka",
+            "sk": "Zvieratká"
+          },
+          "isNew": true
+        },
+        {
+          "id": "KUCHYN",
+          "catalogId": "SYN-MINIHY-GAME-SLYSIM-KUCHYN",
+          "name": {
+            "cs": "V kuchyni",
+            "sk": "V kuchyni"
+          },
+          "isNew": true
+        },
+        {
+          "id": "POCASI-ZVUKY",
+          "catalogId": "SYN-MINIHY-GAME-SLYSIM-POCASI-ZVUKY",
+          "name": {
+            "cs": "Zvuky počasí",
+            "sk": "Zvuky počasia"
+          },
+          "isNew": true
+        },
+        {
+          "id": "RANO",
+          "catalogId": "SYN-MINIHY-GAME-SLYSIM-RANO",
+          "name": {
+            "cs": "Ráno doma",
+            "sk": "Ráno doma"
+          },
+          "isNew": true
+        },
+        {
+          "id": "MESTO",
+          "catalogId": "SYN-MINIHY-GAME-SLYSIM-MESTO",
+          "name": {
+            "cs": "Ve městě",
+            "sk": "V meste"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "nastroj",
+      "catalogId": "SYN-MINIHY-GAME-NASTROJ",
+      "mechanic": "instrument-choice",
+      "minAge": 3,
+      "maxAge": 9,
+      "name": {
+        "cs": "Poznej nástroj",
+        "sk": "Spoznaj nástroj"
+      },
+      "description": {
+        "cs": "Klavír, buben, zvon…",
+        "sk": "Klavír, bubon, zvon…"
+      },
+      "ageLabel": {
+        "cs": "3–9 let",
+        "sk": "3–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZACATEK",
+          "catalogId": "SYN-MINIHY-GAME-NASTROJ-ZACATEK",
+          "name": {
+            "cs": "První nástroje",
+            "sk": "Prvé nástroje"
+          },
+          "isNew": false
+        },
+        {
+          "id": "KLAVESY",
+          "catalogId": "SYN-MINIHY-GAME-NASTROJ-KLAVESY",
+          "name": {
+            "cs": "Klávesy a struny",
+            "sk": "Klávesy a struny"
+          },
+          "isNew": false
+        },
+        {
+          "id": "BICI",
+          "catalogId": "SYN-MINIHY-GAME-NASTROJ-BICI",
+          "name": {
+            "cs": "Bicí nástroje",
+            "sk": "Bicie nástroje"
+          },
+          "isNew": false
+        },
+        {
+          "id": "MELODIE",
+          "catalogId": "SYN-MINIHY-GAME-NASTROJ-MELODIE",
+          "name": {
+            "cs": "Melodické nástroje",
+            "sk": "Melodické nástroje"
+          },
+          "isNew": false
+        },
+        {
+          "id": "VSECHNY",
+          "catalogId": "SYN-MINIHY-GAME-NASTROJ-VSECHNY",
+          "name": {
+            "cs": "Všechny nástroje",
+            "sk": "Všetky nástroje"
+          },
+          "isNew": false
+        },
+        {
+          "id": "STRUNY",
+          "catalogId": "SYN-MINIHY-GAME-NASTROJ-STRUNY",
+          "name": {
+            "cs": "Strunné nástroje",
+            "sk": "Strunové nástroje"
+          },
+          "isNew": true
+        },
+        {
+          "id": "DECHY",
+          "catalogId": "SYN-MINIHY-GAME-NASTROJ-DECHY",
+          "name": {
+            "cs": "Dechové nástroje",
+            "sk": "Dychové nástroje"
+          },
+          "isNew": true
+        },
+        {
+          "id": "RYTMUS-NASTROJE",
+          "catalogId": "SYN-MINIHY-GAME-NASTROJ-RYTMUS-NASTROJE",
+          "name": {
+            "cs": "Rytmické nástroje",
+            "sk": "Rytmické nástroje"
+          },
+          "isNew": true
+        },
+        {
+          "id": "KONCERT",
+          "catalogId": "SYN-MINIHY-GAME-NASTROJ-KONCERT",
+          "name": {
+            "cs": "Na koncertě",
+            "sk": "Na koncerte"
+          },
+          "isNew": true
+        },
+        {
+          "id": "NOVE-NASTROJE",
+          "catalogId": "SYN-MINIHY-GAME-NASTROJ-NOVE-NASTROJE",
+          "name": {
+            "cs": "Nové nástroje",
+            "sk": "Nové nástroje"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "hodiny",
+      "catalogId": "SYN-MINIHY-GAME-HODINY",
+      "mechanic": "clock-choice",
+      "minAge": 5,
+      "maxAge": 9,
+      "name": {
+        "cs": "Hodiny",
+        "sk": "Hodiny"
+      },
+      "description": {
+        "cs": "Kolik je hodin?",
+        "sk": "Koľko je hodín?"
+      },
+      "ageLabel": {
+        "cs": "5–9 let",
+        "sk": "5–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "CELE",
+          "catalogId": "SYN-MINIHY-GAME-HODINY-CELE",
+          "name": {
+            "cs": "Celé hodiny",
+            "sk": "Celé hodiny"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PUL",
+          "catalogId": "SYN-MINIHY-GAME-HODINY-PUL",
+          "name": {
+            "cs": "Půlhodiny",
+            "sk": "Polhodiny"
+          },
+          "isNew": false
+        },
+        {
+          "id": "CELE-PUL",
+          "catalogId": "SYN-MINIHY-GAME-HODINY-CELE-PUL",
+          "name": {
+            "cs": "Celé a půl",
+            "sk": "Celé a pol"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOPOLEDNE",
+          "catalogId": "SYN-MINIHY-GAME-HODINY-DOPOLEDNE",
+          "name": {
+            "cs": "Dopoledne",
+            "sk": "Dopoludnie"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ODPOLEDNE",
+          "catalogId": "SYN-MINIHY-GAME-HODINY-ODPOLEDNE",
+          "name": {
+            "cs": "Odpoledne",
+            "sk": "Popoludnie"
+          },
+          "isNew": false
+        },
+        {
+          "id": "VYZVA",
+          "catalogId": "SYN-MINIHY-GAME-HODINY-VYZVA",
+          "name": {
+            "cs": "Velká výzva",
+            "sk": "Veľká výzva"
+          },
+          "isNew": false
+        },
+        {
+          "id": "RANO",
+          "catalogId": "SYN-MINIHY-GAME-HODINY-RANO",
+          "name": {
+            "cs": "Ranní hodiny",
+            "sk": "Ranné hodiny"
+          },
+          "isNew": true
+        },
+        {
+          "id": "POLEDNE",
+          "catalogId": "SYN-MINIHY-GAME-HODINY-POLEDNE",
+          "name": {
+            "cs": "Kolem poledne",
+            "sk": "Okolo poludnia"
+          },
+          "isNew": true
+        },
+        {
+          "id": "VECER",
+          "catalogId": "SYN-MINIHY-GAME-HODINY-VECER",
+          "name": {
+            "cs": "Večerní hodiny",
+            "sk": "Večerné hodiny"
+          },
+          "isNew": true
+        },
+        {
+          "id": "CTVRTHODINY",
+          "catalogId": "SYN-MINIHY-GAME-HODINY-CTVRTHODINY",
+          "name": {
+            "cs": "Čtvrthodiny",
+            "sk": "Štvrťhodiny"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "slova",
+      "catalogId": "SYN-MINIHY-GAME-SLOVA",
+      "mechanic": "word-build",
+      "minAge": 5,
+      "maxAge": 9,
+      "name": {
+        "cs": "Skládání slov",
+        "sk": "Skladanie slov"
+      },
+      "description": {
+        "cs": "Poskládej slovo z dílků",
+        "sk": "Poskladaj slovo z dielikov"
+      },
+      "ageLabel": {
+        "cs": "5–9 let",
+        "sk": "5–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-SLOVA-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": false
+        },
+        {
+          "id": "JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-SLOVA-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-SLOVA-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-SLOVA-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-SLOVA-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": false
+        },
+        {
+          "id": "HRACKY",
+          "catalogId": "SYN-MINIHY-GAME-SLOVA-HRACKY",
+          "name": {
+            "cs": "Hračky",
+            "sk": "Hračky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OBLECENI",
+          "catalogId": "SYN-MINIHY-GAME-SLOVA-OBLECENI",
+          "name": {
+            "cs": "Oblečení",
+            "sk": "Oblečenie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HUDBA",
+          "catalogId": "SYN-MINIHY-GAME-SLOVA-HUDBA",
+          "name": {
+            "cs": "Hudba",
+            "sk": "Hudba"
+          },
+          "isNew": true
+        },
+        {
+          "id": "POCASI",
+          "catalogId": "SYN-MINIHY-GAME-SLOVA-POCASI",
+          "name": {
+            "cs": "Počasí",
+            "sk": "Počasie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SKOLA",
+          "catalogId": "SYN-MINIHY-GAME-SLOVA-SKOLA",
+          "name": {
+            "cs": "Škola",
+            "sk": "Škola"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "mujden",
+      "catalogId": "SYN-MINIHY-GAME-MUJDEN",
+      "mechanic": "day-sequence",
+      "minAge": 3,
+      "maxAge": 9,
+      "name": {
+        "cs": "Můj den",
+        "sk": "Môj deň"
+      },
+      "description": {
+        "cs": "Ráno, poledne, večer",
+        "sk": "Ráno, poludnie, večer"
+      },
+      "ageLabel": {
+        "cs": "3–9 let",
+        "sk": "3–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "RANO",
+          "catalogId": "SYN-MINIHY-GAME-MUJDEN-RANO",
+          "name": {
+            "cs": "Ráno",
+            "sk": "Ráno"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DEN",
+          "catalogId": "SYN-MINIHY-GAME-MUJDEN-DEN",
+          "name": {
+            "cs": "Celý den",
+            "sk": "Celý deň"
+          },
+          "isNew": false
+        },
+        {
+          "id": "VECER",
+          "catalogId": "SYN-MINIHY-GAME-MUJDEN-VECER",
+          "name": {
+            "cs": "Večer",
+            "sk": "Večer"
+          },
+          "isNew": false
+        },
+        {
+          "id": "HRANI",
+          "catalogId": "SYN-MINIHY-GAME-MUJDEN-HRANI",
+          "name": {
+            "cs": "Hraní a učení",
+            "sk": "Hranie a učenie"
+          },
+          "isNew": false
+        },
+        {
+          "id": "JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-MUJDEN-JIDLO",
+          "name": {
+            "cs": "Jídlo během dne",
+            "sk": "Jedlo počas dňa"
+          },
+          "isNew": false
+        },
+        {
+          "id": "CASTI",
+          "catalogId": "SYN-MINIHY-GAME-MUJDEN-CASTI",
+          "name": {
+            "cs": "Části dne",
+            "sk": "Časti dňa"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ODPOLEDNE",
+          "catalogId": "SYN-MINIHY-GAME-MUJDEN-ODPOLEDNE",
+          "name": {
+            "cs": "Odpoledne",
+            "sk": "Popoludnie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "VENKU",
+          "catalogId": "SYN-MINIHY-GAME-MUJDEN-VENKU",
+          "name": {
+            "cs": "Venku",
+            "sk": "Vonku"
+          },
+          "isNew": true
+        },
+        {
+          "id": "HYGIENA",
+          "catalogId": "SYN-MINIHY-GAME-MUJDEN-HYGIENA",
+          "name": {
+            "cs": "Mytí a čištění",
+            "sk": "Umývanie a čistenie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "VIKEND",
+          "catalogId": "SYN-MINIHY-GAME-MUJDEN-VIKEND",
+          "name": {
+            "cs": "Víkend doma",
+            "sk": "Víkend doma"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "kamtopatri",
+      "catalogId": "SYN-MINIHY-GAME-KAMTOPATRI",
+      "mechanic": "sorting-places",
+      "minAge": 3,
+      "maxAge": 9,
+      "name": {
+        "cs": "Kam to patří?",
+        "sk": "Kam to patrí?"
+      },
+      "description": {
+        "cs": "Odpad a věci na své místo",
+        "sk": "Odpad a veci na svoje miesto"
+      },
+      "ageLabel": {
+        "cs": "3–9 let",
+        "sk": "3–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ODPAD",
+          "catalogId": "SYN-MINIHY-GAME-KAMTOPATRI-ODPAD",
+          "name": {
+            "cs": "Třídíme odpad",
+            "sk": "Triedime odpad"
+          },
+          "isNew": false
+        },
+        {
+          "id": "KUCHYN",
+          "catalogId": "SYN-MINIHY-GAME-KAMTOPATRI-KUCHYN",
+          "name": {
+            "cs": "V kuchyni",
+            "sk": "V kuchyni"
+          },
+          "isNew": false
+        },
+        {
+          "id": "POKOJ",
+          "catalogId": "SYN-MINIHY-GAME-KAMTOPATRI-POKOJ",
+          "name": {
+            "cs": "V pokojíčku",
+            "sk": "V izbičke"
+          },
+          "isNew": false
+        },
+        {
+          "id": "KOUPELNA",
+          "catalogId": "SYN-MINIHY-GAME-KAMTOPATRI-KOUPELNA",
+          "name": {
+            "cs": "V koupelně",
+            "sk": "V kúpeľni"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZAHRADA",
+          "catalogId": "SYN-MINIHY-GAME-KAMTOPATRI-ZAHRADA",
+          "name": {
+            "cs": "Na zahradě",
+            "sk": "V záhrade"
+          },
+          "isNew": false
+        },
+        {
+          "id": "NAKUP",
+          "catalogId": "SYN-MINIHY-GAME-KAMTOPATRI-NAKUP",
+          "name": {
+            "cs": "Nákup domů",
+            "sk": "Nákup domov"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PREDSIN",
+          "catalogId": "SYN-MINIHY-GAME-KAMTOPATRI-PREDSIN",
+          "name": {
+            "cs": "V předsíni",
+            "sk": "V predsieni"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SKOLNI-TASKA",
+          "catalogId": "SYN-MINIHY-GAME-KAMTOPATRI-SKOLNI-TASKA",
+          "name": {
+            "cs": "Školní taška",
+            "sk": "Školská taška"
+          },
+          "isNew": true
+        },
+        {
+          "id": "ZVIRATKO-DOMA",
+          "catalogId": "SYN-MINIHY-GAME-KAMTOPATRI-ZVIRATKO-DOMA",
+          "name": {
+            "cs": "Zvířátko doma",
+            "sk": "Zvieratko doma"
+          },
+          "isNew": true
+        },
+        {
+          "id": "KNIHOVNA",
+          "catalogId": "SYN-MINIHY-GAME-KAMTOPATRI-KNIHOVNA",
+          "name": {
+            "cs": "Knihovna a stůl",
+            "sk": "Knižnica a stôl"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "tecky",
+      "catalogId": "SYN-MINIHY-GAME-TECKY",
+      "mechanic": "dot-connect",
+      "minAge": 4,
+      "maxAge": 9,
+      "name": {
+        "cs": "Spoj tečky",
+        "sk": "Spoj bodky"
+      },
+      "description": {
+        "cs": "Spoj čísla a písmena",
+        "sk": "Spoj čísla a písmená"
+      },
+      "ageLabel": {
+        "cs": "4–9 let",
+        "sk": "4–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "DOMECEK",
+          "catalogId": "SYN-MINIHY-GAME-TECKY-DOMECEK",
+          "name": {
+            "cs": "Domeček",
+            "sk": "Domček"
+          },
+          "isNew": false
+        },
+        {
+          "id": "HVEZDA",
+          "catalogId": "SYN-MINIHY-GAME-TECKY-HVEZDA",
+          "name": {
+            "cs": "Hvězda",
+            "sk": "Hviezda"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SRDICKO",
+          "catalogId": "SYN-MINIHY-GAME-TECKY-SRDICKO",
+          "name": {
+            "cs": "Srdíčko",
+            "sk": "Srdiečko"
+          },
+          "isNew": false
+        },
+        {
+          "id": "STROM",
+          "catalogId": "SYN-MINIHY-GAME-TECKY-STROM",
+          "name": {
+            "cs": "Strom",
+            "sk": "Strom"
+          },
+          "isNew": false
+        },
+        {
+          "id": "AUTICKO",
+          "catalogId": "SYN-MINIHY-GAME-TECKY-AUTICKO",
+          "name": {
+            "cs": "Autíčko",
+            "sk": "Autíčko"
+          },
+          "isNew": false
+        },
+        {
+          "id": "RYBICKA",
+          "catalogId": "SYN-MINIHY-GAME-TECKY-RYBICKA",
+          "name": {
+            "cs": "Rybička",
+            "sk": "Rybička"
+          },
+          "isNew": false
+        },
+        {
+          "id": "MOTYL",
+          "catalogId": "SYN-MINIHY-GAME-TECKY-MOTYL",
+          "name": {
+            "cs": "Motýl",
+            "sk": "Motýľ"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SLUNCE",
+          "catalogId": "SYN-MINIHY-GAME-TECKY-SLUNCE",
+          "name": {
+            "cs": "Slunce",
+            "sk": "Slnko"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LODKA",
+          "catalogId": "SYN-MINIHY-GAME-TECKY-LODKA",
+          "name": {
+            "cs": "Loďka",
+            "sk": "Loďka"
+          },
+          "isNew": false
+        },
+        {
+          "id": "KVETINA",
+          "catalogId": "SYN-MINIHY-GAME-TECKY-KVETINA",
+          "name": {
+            "cs": "Květina",
+            "sk": "Kvet"
+          },
+          "isNew": false
+        }
+      ]
+    },
+    {
+      "id": "bubliny",
+      "catalogId": "SYN-MINIHY-GAME-BUBLINY",
+      "mechanic": "bubble-choice",
+      "minAge": 2,
+      "maxAge": 9,
+      "name": {
+        "cs": "Klidné bubliny",
+        "sk": "Pokojné bubliny"
+      },
+      "description": {
+        "cs": "Najdi správnou bublinu",
+        "sk": "Nájdi správnu bublinu"
+      },
+      "ageLabel": {
+        "cs": "2–9 let",
+        "sk": "2–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-BUBLINY-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": false
+        },
+        {
+          "id": "BARVY",
+          "catalogId": "SYN-MINIHY-GAME-BUBLINY-BARVY",
+          "name": {
+            "cs": "Barvy",
+            "sk": "Farby"
+          },
+          "isNew": false
+        },
+        {
+          "id": "CISLA",
+          "catalogId": "SYN-MINIHY-GAME-BUBLINY-CISLA",
+          "name": {
+            "cs": "Čísla",
+            "sk": "Čísla"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OVOCE",
+          "catalogId": "SYN-MINIHY-GAME-BUBLINY-OVOCE",
+          "name": {
+            "cs": "Ovoce",
+            "sk": "Ovocie"
+          },
+          "isNew": false
+        },
+        {
+          "id": "TVARY",
+          "catalogId": "SYN-MINIHY-GAME-BUBLINY-TVARY",
+          "name": {
+            "cs": "Tvary",
+            "sk": "Tvary"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-BUBLINY-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-BUBLINY-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": false
+        },
+        {
+          "id": "HRACKY",
+          "catalogId": "SYN-MINIHY-GAME-BUBLINY-HRACKY",
+          "name": {
+            "cs": "Hračky",
+            "sk": "Hračky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PISMENA",
+          "catalogId": "SYN-MINIHY-GAME-BUBLINY-PISMENA",
+          "name": {
+            "cs": "Písmena",
+            "sk": "Písmená"
+          },
+          "isNew": false
+        },
+        {
+          "id": "JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-BUBLINY-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": false
+        }
+      ]
+    },
+    {
+      "id": "obchudek",
+      "catalogId": "SYN-MINIHY-GAME-OBCHUDEK",
+      "mechanic": "shop-counting",
+      "minAge": 5,
+      "maxAge": 9,
+      "name": {
+        "cs": "Samův obchůdek",
+        "sk": "Samov obchodík"
+      },
+      "description": {
+        "cs": "Zaplať přesně mincemi",
+        "sk": "Zaplať presne mincami"
+      },
+      "ageLabel": {
+        "cs": "5–9 let",
+        "sk": "5–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "OVOCE",
+          "catalogId": "SYN-MINIHY-GAME-OBCHUDEK-OVOCE",
+          "name": {
+            "cs": "Ovoce",
+            "sk": "Ovocie"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-OBCHUDEK-ZELENINA",
+          "name": {
+            "cs": "Zelenina",
+            "sk": "Zelenina"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PECIVO",
+          "catalogId": "SYN-MINIHY-GAME-OBCHUDEK-PECIVO",
+          "name": {
+            "cs": "Pečivo",
+            "sk": "Pečivo"
+          },
+          "isNew": false
+        },
+        {
+          "id": "NAPOJE",
+          "catalogId": "SYN-MINIHY-GAME-OBCHUDEK-NAPOJE",
+          "name": {
+            "cs": "Nápoje",
+            "sk": "Nápoje"
+          },
+          "isNew": false
+        },
+        {
+          "id": "HRACKY",
+          "catalogId": "SYN-MINIHY-GAME-OBCHUDEK-HRACKY",
+          "name": {
+            "cs": "Hračky",
+            "sk": "Hračky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SKOLA",
+          "catalogId": "SYN-MINIHY-GAME-OBCHUDEK-SKOLA",
+          "name": {
+            "cs": "Škola",
+            "sk": "Škola"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OBLECENI",
+          "catalogId": "SYN-MINIHY-GAME-OBCHUDEK-OBLECENI",
+          "name": {
+            "cs": "Oblečení",
+            "sk": "Oblečenie"
+          },
+          "isNew": false
+        },
+        {
+          "id": "KVETINY",
+          "catalogId": "SYN-MINIHY-GAME-OBCHUDEK-KVETINY",
+          "name": {
+            "cs": "Květiny",
+            "sk": "Kvety"
+          },
+          "isNew": false
+        },
+        {
+          "id": "KNIHY",
+          "catalogId": "SYN-MINIHY-GAME-OBCHUDEK-KNIHY",
+          "name": {
+            "cs": "Knihy",
+            "sk": "Knihy"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SPORT",
+          "catalogId": "SYN-MINIHY-GAME-OBCHUDEK-SPORT",
+          "name": {
+            "cs": "Sport",
+            "sk": "Šport"
+          },
+          "isNew": false
+        }
+      ]
+    },
+    {
+      "id": "sifry",
+      "catalogId": "SYN-MINIHY-GAME-SIFRY",
+      "mechanic": "cipher-word",
+      "minAge": 6,
+      "maxAge": 9,
+      "name": {
+        "cs": "Tajné šifry",
+        "sk": "Tajné šifry"
+      },
+      "description": {
+        "cs": "Rozlušti tajné slovo",
+        "sk": "Rozlúšti tajné slovo"
+      },
+      "ageLabel": {
+        "cs": "6–9 let",
+        "sk": "6–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZVIRATA-OBRAZKY",
+          "catalogId": "SYN-MINIHY-GAME-SIFRY-ZVIRATA-OBRAZKY",
+          "name": {
+            "cs": "Zvířata – obrázky",
+            "sk": "Zvieratá – obrázky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZVIRATA-PISMENA",
+          "catalogId": "SYN-MINIHY-GAME-SIFRY-ZVIRATA-PISMENA",
+          "name": {
+            "cs": "Zvířata – písmena",
+            "sk": "Zvieratá – písmená"
+          },
+          "isNew": false
+        },
+        {
+          "id": "JIDLO-OBRAZKY",
+          "catalogId": "SYN-MINIHY-GAME-SIFRY-JIDLO-OBRAZKY",
+          "name": {
+            "cs": "Jídlo – obrázky",
+            "sk": "Jedlo – obrázky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "JIDLO-PISMENA",
+          "catalogId": "SYN-MINIHY-GAME-SIFRY-JIDLO-PISMENA",
+          "name": {
+            "cs": "Jídlo – písmena",
+            "sk": "Jedlo – písmená"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PRIRODA-OBRAZKY",
+          "catalogId": "SYN-MINIHY-GAME-SIFRY-PRIRODA-OBRAZKY",
+          "name": {
+            "cs": "Příroda – obrázky",
+            "sk": "Príroda – obrázky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PRIRODA-PISMENA",
+          "catalogId": "SYN-MINIHY-GAME-SIFRY-PRIRODA-PISMENA",
+          "name": {
+            "cs": "Příroda – písmena",
+            "sk": "Príroda – písmená"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOPRAVA-OBRAZKY",
+          "catalogId": "SYN-MINIHY-GAME-SIFRY-DOPRAVA-OBRAZKY",
+          "name": {
+            "cs": "Doprava – obrázky",
+            "sk": "Doprava – obrázky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOPRAVA-PISMENA",
+          "catalogId": "SYN-MINIHY-GAME-SIFRY-DOPRAVA-PISMENA",
+          "name": {
+            "cs": "Doprava – písmena",
+            "sk": "Doprava – písmená"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMOV-OBRAZKY",
+          "catalogId": "SYN-MINIHY-GAME-SIFRY-DOMOV-OBRAZKY",
+          "name": {
+            "cs": "Domov – obrázky",
+            "sk": "Domov – obrázky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMOV-PISMENA",
+          "catalogId": "SYN-MINIHY-GAME-SIFRY-DOMOV-PISMENA",
+          "name": {
+            "cs": "Domov – písmena",
+            "sk": "Domov – písmená"
+          },
+          "isNew": false
+        }
+      ]
+    },
+    {
+      "id": "tvarovy",
+      "catalogId": "SYN-MINIHY-GAME-TVAROVY",
+      "mechanic": "shape-build",
+      "minAge": 3,
+      "maxAge": 9,
+      "name": {
+        "cs": "Tvarový kouzelník",
+        "sk": "Tvarový kúzelník"
+      },
+      "description": {
+        "cs": "Poskládej obrázek z tvarů",
+        "sk": "Poskladaj obrázok z tvarov"
+      },
+      "ageLabel": {
+        "cs": "3–9 let",
+        "sk": "3–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "DOMECEK",
+          "catalogId": "SYN-MINIHY-GAME-TVAROVY-DOMECEK",
+          "name": {
+            "cs": "Domeček",
+            "sk": "Domček"
+          },
+          "isNew": false
+        },
+        {
+          "id": "STROM",
+          "catalogId": "SYN-MINIHY-GAME-TVAROVY-STROM",
+          "name": {
+            "cs": "Strom",
+            "sk": "Strom"
+          },
+          "isNew": false
+        },
+        {
+          "id": "AUTICKO",
+          "catalogId": "SYN-MINIHY-GAME-TVAROVY-AUTICKO",
+          "name": {
+            "cs": "Autíčko",
+            "sk": "Autíčko"
+          },
+          "isNew": false
+        },
+        {
+          "id": "LODKA",
+          "catalogId": "SYN-MINIHY-GAME-TVAROVY-LODKA",
+          "name": {
+            "cs": "Loďka",
+            "sk": "Loďka"
+          },
+          "isNew": false
+        },
+        {
+          "id": "KVETINA",
+          "catalogId": "SYN-MINIHY-GAME-TVAROVY-KVETINA",
+          "name": {
+            "cs": "Květina",
+            "sk": "Kvet"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SLUNCE",
+          "catalogId": "SYN-MINIHY-GAME-TVAROVY-SLUNCE",
+          "name": {
+            "cs": "Slunce",
+            "sk": "Slnko"
+          },
+          "isNew": false
+        },
+        {
+          "id": "RYBICKA",
+          "catalogId": "SYN-MINIHY-GAME-TVAROVY-RYBICKA",
+          "name": {
+            "cs": "Rybička",
+            "sk": "Rybička"
+          },
+          "isNew": false
+        },
+        {
+          "id": "MOTYL",
+          "catalogId": "SYN-MINIHY-GAME-TVAROVY-MOTYL",
+          "name": {
+            "cs": "Motýl",
+            "sk": "Motýľ"
+          },
+          "isNew": false
+        },
+        {
+          "id": "VLACEK",
+          "catalogId": "SYN-MINIHY-GAME-TVAROVY-VLACEK",
+          "name": {
+            "cs": "Vláček",
+            "sk": "Vláčik"
+          },
+          "isNew": false
+        },
+        {
+          "id": "RAKETA",
+          "catalogId": "SYN-MINIHY-GAME-TVAROVY-RAKETA",
+          "name": {
+            "cs": "Raketa",
+            "sk": "Raketa"
+          },
+          "isNew": false
+        }
+      ]
+    },
+    {
+      "id": "codela",
+      "catalogId": "SYN-MINIHY-GAME-CODELA",
+      "mechanic": "verb-choice",
+      "minAge": 4,
+      "maxAge": 9,
+      "name": {
+        "cs": "Co právě dělá?",
+        "sk": "Čo práve robí?"
+      },
+      "description": {
+        "cs": "Obrázek a správné slovo",
+        "sk": "Obrázok a správne slovo"
+      },
+      "ageLabel": {
+        "cs": "4–9 let",
+        "sk": "4–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "DOMA",
+          "catalogId": "SYN-MINIHY-GAME-CODELA-DOMA",
+          "name": {
+            "cs": "Doma",
+            "sk": "Doma"
+          },
+          "isNew": false
+        },
+        {
+          "id": "VENKU",
+          "catalogId": "SYN-MINIHY-GAME-CODELA-VENKU",
+          "name": {
+            "cs": "Venku",
+            "sk": "Vonku"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZVIRATKA",
+          "catalogId": "SYN-MINIHY-GAME-CODELA-ZVIRATKA",
+          "name": {
+            "cs": "Zvířátka",
+            "sk": "Zvieratká"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SPORT",
+          "catalogId": "SYN-MINIHY-GAME-CODELA-SPORT",
+          "name": {
+            "cs": "Sport",
+            "sk": "Šport"
+          },
+          "isNew": false
+        },
+        {
+          "id": "HUDBA",
+          "catalogId": "SYN-MINIHY-GAME-CODELA-HUDBA",
+          "name": {
+            "cs": "Hudba",
+            "sk": "Hudba"
+          },
+          "isNew": false
+        },
+        {
+          "id": "JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-CODELA-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SKOLA",
+          "catalogId": "SYN-MINIHY-GAME-CODELA-SKOLA",
+          "name": {
+            "cs": "Škola",
+            "sk": "Škola"
+          },
+          "isNew": false
+        },
+        {
+          "id": "VODA",
+          "catalogId": "SYN-MINIHY-GAME-CODELA-VODA",
+          "name": {
+            "cs": "U vody",
+            "sk": "Pri vode"
+          },
+          "isNew": false
+        },
+        {
+          "id": "ZAHRADA",
+          "catalogId": "SYN-MINIHY-GAME-CODELA-ZAHRADA",
+          "name": {
+            "cs": "Na zahradě",
+            "sk": "V záhrade"
+          },
+          "isNew": false
+        },
+        {
+          "id": "VECER",
+          "catalogId": "SYN-MINIHY-GAME-CODELA-VECER",
+          "name": {
+            "cs": "Večer",
+            "sk": "Večer"
+          },
+          "isNew": false
+        }
+      ]
+    },
+    {
+      "id": "opak",
+      "catalogId": "SYN-MINIHY-GAME-OPAK",
+      "mechanic": "opposite-choice",
+      "minAge": 4,
+      "maxAge": 9,
+      "name": {
+        "cs": "Najdi opak",
+        "sk": "Nájdi opak"
+      },
+      "description": {
+        "cs": "Velký–malý, den–noc…",
+        "sk": "Veľký–malý, deň–noc…"
+      },
+      "ageLabel": {
+        "cs": "4–9 let",
+        "sk": "4–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "VELKY-MALY",
+          "catalogId": "SYN-MINIHY-GAME-OPAK-VELKY-MALY",
+          "name": {
+            "cs": "Velký a malý",
+            "sk": "Veľký a malý"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DEN-NOC",
+          "catalogId": "SYN-MINIHY-GAME-OPAK-DEN-NOC",
+          "name": {
+            "cs": "Den a noc",
+            "sk": "Deň a noc"
+          },
+          "isNew": false
+        },
+        {
+          "id": "HORKY-STUDENY",
+          "catalogId": "SYN-MINIHY-GAME-OPAK-HORKY-STUDENY",
+          "name": {
+            "cs": "Horký a studený",
+            "sk": "Horúci a studený"
+          },
+          "isNew": false
+        },
+        {
+          "id": "RYCHLY-POMALY",
+          "catalogId": "SYN-MINIHY-GAME-OPAK-RYCHLY-POMALY",
+          "name": {
+            "cs": "Rychlý a pomalý",
+            "sk": "Rýchly a pomalý"
+          },
+          "isNew": false
+        },
+        {
+          "id": "NAHORE-DOLE",
+          "catalogId": "SYN-MINIHY-GAME-OPAK-NAHORE-DOLE",
+          "name": {
+            "cs": "Nahoře a dole",
+            "sk": "Hore a dole"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OTEVRENY-ZAVRENY",
+          "catalogId": "SYN-MINIHY-GAME-OPAK-OTEVRENY-ZAVRENY",
+          "name": {
+            "cs": "Otevřený a zavřený",
+            "sk": "Otvorený a zatvorený"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PLNY-PRAZDNY",
+          "catalogId": "SYN-MINIHY-GAME-OPAK-PLNY-PRAZDNY",
+          "name": {
+            "cs": "Plný a prázdný",
+            "sk": "Plný a prázdny"
+          },
+          "isNew": false
+        },
+        {
+          "id": "SVETLY-TMAVY",
+          "catalogId": "SYN-MINIHY-GAME-OPAK-SVETLY-TMAVY",
+          "name": {
+            "cs": "Světlý a tmavý",
+            "sk": "Svetlý a tmavý"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DLOUHY-KRATKY",
+          "catalogId": "SYN-MINIHY-GAME-OPAK-DLOUHY-KRATKY",
+          "name": {
+            "cs": "Dlouhý a krátký",
+            "sk": "Dlhý a krátky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "MOKRY-SUCHY",
+          "catalogId": "SYN-MINIHY-GAME-OPAK-MOKRY-SUCHY",
+          "name": {
+            "cs": "Mokrý a suchý",
+            "sk": "Mokrý a suchý"
+          },
+          "isNew": false
+        }
+      ]
+    },
+    {
+      "id": "velkymaly",
+      "catalogId": "SYN-MINIHY-GAME-VELKYMALY",
+      "mechanic": "compare-size",
+      "minAge": 3,
+      "maxAge": 9,
+      "name": {
+        "cs": "Velký a malý",
+        "sk": "Veľký a malý"
+      },
+      "description": {
+        "cs": "Porovnávej velikost a množství",
+        "sk": "Porovnávaj veľkosť a množstvo"
+      },
+      "ageLabel": {
+        "cs": "3–9 let",
+        "sk": "3–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "ZVIRATKA",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-ZVIRATKA",
+          "name": {
+            "cs": "Zvířátka",
+            "sk": "Zvieratká"
+          },
+          "isNew": false
+        },
+        {
+          "id": "OVOCE",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-OVOCE",
+          "name": {
+            "cs": "Ovoce",
+            "sk": "Ovocie"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": false
+        },
+        {
+          "id": "DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": false
+        },
+        {
+          "id": "PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": false
+        },
+        {
+          "id": "HRACKY",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-HRACKY",
+          "name": {
+            "cs": "Hračky",
+            "sk": "Hračky"
+          },
+          "isNew": false
+        },
+        {
+          "id": "JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": false
+        },
+        {
+          "id": "TVARY",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-TVARY",
+          "name": {
+            "cs": "Tvary",
+            "sk": "Tvary"
+          },
+          "isNew": false
+        },
+        {
+          "id": "MNOZSTVI",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-MNOZSTVI",
+          "name": {
+            "cs": "Množství",
+            "sk": "Množstvo"
+          },
+          "isNew": false
+        },
+        {
+          "id": "VELIKOSTI",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-VELIKOSTI",
+          "name": {
+            "cs": "Velikosti",
+            "sk": "Veľkosti"
+          },
+          "isNew": false
+        }
+      ]
+    }
+  ]
+}
