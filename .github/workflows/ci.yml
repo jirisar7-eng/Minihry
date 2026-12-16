@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Instalace závislostí (čistý checkout)
+        run: npm ci
+      - name: Build do dist/
+        run: npm run build
+      - name: Testy
+        run: npm test
+      - name: Etapové testy (katalog, záloha/PIN, lokalizace)
+        run: npm run test:etapa
