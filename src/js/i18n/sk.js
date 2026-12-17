@@ -1,6 +1,6 @@
 /* Samovy minihry 0.16.1 — slovenské texty (modul, skládá scripts/build.js). */
 STR.sk = {
-  title:"Samove minihry — 0.19.1, kandidát na alfu (lokálna verzia)", brand:"Samove minihry", brandSub:"Pokojné hry pre deti",
+  title:"Samove minihry — 0.19.2, kandidát na alfu (lokálna verzia)", brand:"Samove minihry", brandSub:"Pokojné hry pre deti",
   parentBtn:"Pre rodičov", heroTitle:"Ahoj! Ja som Sam.",
   heroText:"Čo si spolu zahráme? Žiadny zhon, žiadny čas.",
   heroAlt:"Sam, šteniatko v modrej veste, máva labkou",

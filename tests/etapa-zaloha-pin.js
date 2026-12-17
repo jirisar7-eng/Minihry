@@ -183,7 +183,7 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
   const empty = w.SAMOVY_MINIHY.backup.make();
   check("A2-Z01", "export prázdného profilu",
     empty.format === "samovy-minihry-zaloha" && empty.formatVersion === 1 &&
-    empty.app === "samovy-minihry" && empty.appVersion === "0.19.1" &&
+    empty.app === "samovy-minihry" && empty.appVersion === "0.19.2" &&
     !isNaN(Date.parse(empty.exportedAt)) &&
     empty.data.lang === "cs" && empty.data.age === "4-6" &&
     Object.keys(empty.data.enabledGames).length === 39 &&
@@ -509,7 +509,7 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
     ["formatVersion 0", J(mut(c => c.formatVersion = 0))],
     ["formatVersion řetězec", J(mut(c => c.formatVersion = "1"))],
     ["formatVersion chybí", J(mut(c => delete c.formatVersion))],
-    ["appVersion novější 0.19.2", J(mut(c => c.appVersion = "0.19.2"))],
+    ["appVersion novější 0.19.3", J(mut(c => c.appVersion = "0.19.3"))],
     ["appVersion novější 0.20.0", J(mut(c => c.appVersion = "0.20.0"))],
     ["appVersion novější 1.0.0", J(mut(c => c.appVersion = "1.0.0"))],
     ["appVersion neplatná", J(mut(c => c.appVersion = "0.11.1<script>"))],

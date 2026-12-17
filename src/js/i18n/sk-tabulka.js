@@ -1,4 +1,4 @@
-/* Samovy minihry 0.19.1 — texty týždennej tabuľky SK (modul). */
+/* Samovy minihry 0.19.2 — texty týždennej tabuľky SK (modul). */
 Object.assign(STR.sk, {
   boardTitle:"Tabuľka týždňa",
   boardIntro:"Body za dohrané hry tento týždeň. Bez mena — len prezývka.",

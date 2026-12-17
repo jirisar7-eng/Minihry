@@ -15,7 +15,7 @@ const { JSDOM, VirtualConsole } = require("jsdom");
 
 const ROOT = path.join(__dirname, "..");
 const HTML = fs.readFileSync(path.join(ROOT, "dist", "index.html"), "utf8");
-const EXPECTED_VERSION = "0.19.1";
+const EXPECTED_VERSION = "0.19.2";
 const QUICK = process.env.ETAPA_QUICK === "1"; /* jen pro vývoj skriptu */
 
 const results = [];
@@ -591,7 +591,7 @@ const catalog = hook.catalog;
   /* externí URL jen odkaz pro rodiče (+ xmlns SVG) */
   const ext = (HTML.replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, "")
     .match(/https?:\/\/[^\s"']+/g) || []);
-  /* 0.19.1: navíc jen placeholder adresy serveru a text o localhostu
+  /* 0.19.2: navíc jen placeholder adresy serveru a text o localhostu
      v rodičích za PINem; žádná jiná externí URL. */
   const allowedExt = ext.filter(u =>
     u.startsWith("https://zachranar.tatovacesta.cz/") ||

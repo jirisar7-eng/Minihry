@@ -1,5 +1,5 @@
 "use strict";
-/* Testy serverové části Samových miniher 0.19.1.
+/* Testy serverové části Samových miniher 0.19.2.
    Spuštění: node tests/server-0-18.js
    Vlastní dočasná data, MINIHY_ACTIVE=1 jen uvnitř testovacích
    instancí, žádný zásah do produkce ani do existujících dat. */
@@ -128,8 +128,8 @@ async function main() {
     servers.push(inactive.server);
     let r = await req(inactive.base, "GET", "/healthz");
     check(
-      "inactive: healthz ok, active=false, verze 0.19.1",
-      r.status === 200 && r.json.ok === true && r.json.active === false && r.json.version === "0.19.1",
+      "inactive: healthz ok, active=false, verze 0.19.2",
+      r.status === 200 && r.json.ok === true && r.json.active === false && r.json.version === "0.19.2",
       JSON.stringify(r.json)
     );
     r = await req(inactive.base, "GET", "/v1/control");

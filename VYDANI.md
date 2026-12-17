@@ -3,9 +3,9 @@
 **Rozhodnutí Jiřího 16. 12. 2026:** první vydání ponese veřejné
 označení **alfa 0.1.0**, které odpovídá vnitřní verzi **0.20.10**.
 Do dosažení vnitřní 0.20.10 se nic nevydává ani nenasazuje.
-Aktuálně je lokálně **0.19.1 — kandidát na alfu** (39 kategorií,
-582 variací CZ+SK); poslední pushnutá verze je 0.18.0 (CI #17
-zelené). Server a Synthesis Control jsou připravené, výchozí
+Aktuálně je lokálně **0.19.2 — kandidát na alfu** (39 kategorií,
+582 variací CZ+SK); v repu je 0.19.1 s červeným CI #21 a
+0.19.2 je oprava k dokončení zeleného CI. Server a Synthesis Control jsou připravené, výchozí
 neaktivní; karta Miniher v rozcestníku Controlu je skrytá
 „Připravujeme“.
 

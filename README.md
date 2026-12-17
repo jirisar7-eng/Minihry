@@ -1,6 +1,6 @@
-# Samovy minihry — 0.19.1 kandidát na alfu (LOKÁLNÍ, nepushnutá)
+# Samovy minihry — 0.19.2 kandidát na alfu (LOKÁLNÍ, nepushnutá)
 
-Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026. Tohle je verze **0.19.1 — kandidát na alfu 0.1.0, lokální, zatím nepushnutá na GitHub a nikde nenasazená** (0.19 kandidát + týdenní tabulka soupeření, Jiří 17. 12. 2026 12:40 Europe/Prague). Celkem **39 kategorií, 582 pojmenovaných variací CZ+SK**; server a Synthesis Control jsou připravené, ale neaktivované. Poslední pushnutá verze v repu je 0.18.0 (push 0.17.0+0.18.0 kompletní, CI #17 zelené). **Obsah zatím není odborně ani právně ověřený; revize proběhne, pokud se najde někdo, kdo s ní pomůže, a alfu neblokuje (Jiří 17. 12. 2026). Rozhodnutí Jiřího 16. 12. 2026: první vydání ponese veřejné označení alfa 0.1.0, které odpovídá vnitřní verzi 0.20.10; do té doby se nic nevydává ani nenasazuje.**
+Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026. Tohle je verze **0.19.2 — kandidát na alfu 0.1.0, lokální, zatím nepushnutá na GitHub a nikde nenasazená** (oprava CI #21 po 0.19.0+0.19.1; týdenní tabulka soupeření podle Jiřího 17. 12. 2026 12:40 Europe/Prague). Celkem **39 kategorií, 582 pojmenovaných variací CZ+SK**; server a Synthesis Control jsou připravené, ale neaktivované. V repu je pushnutá 0.19.1 (commit d9948dc8), ale CI #21 pro ni selhalo v etapových testech; 0.19.2 je lokální oprava k dokončení zeleného CI v rámci Jiřího schválení pushe 0.19.0+0.19.1. **Obsah zatím není odborně ani právně ověřený; revize proběhne, pokud se najde někdo, kdo s ní pomůže, a alfu neblokuje (Jiří 17. 12. 2026). Rozhodnutí Jiřího 16. 12. 2026: první vydání ponese veřejné označení alfa 0.1.0, které odpovídá vnitřní verzi 0.20.10; do té doby se nic nevydává ani nenasazuje.**
 
 Repo projektu: https://github.com/jirisar7-eng/Minihry.git
 
@@ -1025,4 +1025,23 @@ do hlavní aplikace bez duplicitních kategorií:
   bez adresy serveru se nic neposílá a body se počítají
   lokálně. CZ+SK.
 - Nic pushnuté, nenasazené, neaktivované ani nevydané.
+  Alfa 0.1.0 = vnitřní 0.20.10 platí.
+
+## 0.19.2 (lokální): oprava CI #21
+
+- Příčina pádu A3-L12: zadání „Ťukni na žabku.“ (stejně
+  „sovu“) má v češtině i slovenštině shodnou šablonu i tvar,
+  takže po restartu hry v SK mohlo zůstat doslova stejné a
+  test mylně vyžadoval odlišný text. Regresní případ je nyní
+  deterministický (konstantní náhoda, žabka před i po) a
+  jednotný slovenský jazyk dokazuje titul, ukončení a
+  popisky odpovědí.
+- Současně opravena skutečná lokalizační vada tabulky
+  z 0.19.1: náhodná přezdívka se generovala jen česky a
+  při `?lang=sk` vznikla ještě před použitím jazyka z adresy,
+  takže SK Domů mohlo ukázat české tvary (A3-L07). Přezdívky
+  mají české i slovenské sady na klientu i serveru, jazyk
+  z adresy platí od prvního vykreslení a server přijímá
+  volitelné `lang: "cs"|"sk"` při joinu bez přezdívky.
+- Nic nenasazené, neaktivované ani nevydané.
   Alfa 0.1.0 = vnitřní 0.20.10 platí.

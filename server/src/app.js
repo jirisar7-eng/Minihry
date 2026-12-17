@@ -496,7 +496,7 @@ function createApp(options) {
         return;
       }
       if (req.method === "POST") {
-        onlyKeys(body, ["profileKey", "age", "nickname"]);
+        onlyKeys(body, ["profileKey", "age", "nickname", "lang"]);
         const out = tabulka.joinBoard(store.data, body, catalog, nowMs);
         store.save();
         sendJson(req, res, out.created ? 201 : 200, out);

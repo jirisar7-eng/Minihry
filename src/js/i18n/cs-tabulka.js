@@ -1,4 +1,4 @@
-/* Samovy minihry 0.19.1 — texty týdenní tabulky CS (modul). */
+/* Samovy minihry 0.19.2 — texty týdenní tabulky CS (modul). */
 Object.assign(STR.cs, {
   boardTitle:"Tabulka týdne",
   boardIntro:"Body za dohrané hry tento týden. Bez jména — jen přezdívka.",

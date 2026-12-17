@@ -1,7 +1,7 @@
 /* Samovy minihry 0.16.1 — české texty (modul, skládá scripts/build.js). */
 var STR = {
 cs:{
-  title:"Samovy minihry — 0.19.1, kandidát na alfu (lokální)", brand:"Samovy minihry", brandSub:"Klidné hry pro děti",
+  title:"Samovy minihry — 0.19.2, kandidát na alfu (lokální)", brand:"Samovy minihry", brandSub:"Klidné hry pro děti",
   parentBtn:"Pro rodiče", heroTitle:"Ahoj! Já jsem Sam.",
   heroText:"Co si spolu zahrajeme? Žádný spěch, žádný čas.",
   heroAlt:"Sam, štěně v modré vestě, mává tlapkou",

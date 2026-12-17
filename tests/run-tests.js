@@ -437,7 +437,7 @@ async function enterPin(w, pin) {
     check(`N1: ${f} definovaná právě jednou`, n === 1);
   }
   /* xmlns v generovaných SVG předlohách není síťová závislost. */
-  check("žádná externí závislost kromě odkazu v rodičích a validace adresy serveru (0.19.1)",
+  check("žádná externí závislost kromě odkazu v rodičích a validace adresy serveru (0.19.2)",
     (HTML.replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, "")
       .match(/https?:\/\//g) || []).length <= 6 &&
     HTML.includes("https://zachranar.tatovacesta.cz/") &&
@@ -445,7 +445,7 @@ async function enterPin(w, pin) {
 
   let w = loadApp("");
   const hook = w.SAMOVY_MINIHY;
-  check("verze aplikace 0.19.1", hook && hook.version === "0.19.1");
+  check("verze aplikace 0.19.2", hook && hook.version === "0.19.2");
   check("39 kategorií her", hook.games.length === 39);
   const varCounts = hook.games.map(g => (hook.variations[g.id] || []).length);
   check("582 variací celkem", varCounts.reduce((a, b) => a + b, 0) === 582);
@@ -512,7 +512,7 @@ async function enterPin(w, pin) {
     pinRec && pinRec.salt && pinRec.hash && pinRec.hash !== "1234" &&
     !JSON.stringify(pinRec).includes('"1234"'));
   check("rodičovská část ukazuje verzi 0.17.0",
-    ($(w, "p-version") || {}).textContent?.includes("0.19.1"));
+    ($(w, "p-version") || {}).textContent?.includes("0.19.2"));
   check("přepínače pro všech 39 her", $$(w, "#parent-games .toggle").length === 39);
   check("pokrok v rodičovské části pro všech 36 her",
     $$(w, "#parent-progress .progress-row").length === 39);
@@ -607,8 +607,8 @@ async function enterPin(w, pin) {
   check("katalog: GAMES/VARIATIONS jsou pohledy na katalog",
     w.SAMOVY_MINIHY.games === cat &&
     w.SAMOVY_MINIHY.variations.tukni === cat[0].variations);
-  check("aplikace označená jako kandidát na alfu 0.19.1",
-    $(w, "foot-version").textContent.includes("0.19.1") &&
+  check("aplikace označená jako kandidát na alfu 0.19.2",
+    $(w, "foot-version").textContent.includes("0.19.2") &&
     $(w, "foot-version").textContent.includes("kandidát na alfu"));
 
   /* ---------- fáze 2: lokalizace přes klíče ---------- */
@@ -2262,7 +2262,7 @@ async function enterPin(w, pin) {
     HTML.includes('.catch(function(){})'));
 
   console.log("Audit 0.10.1 — bezpečnost a soukromí:");
-  check("fetch jen na server rodiče za PINem, žádný XHR/WebSocket/mikrofon/kamera (0.19.1)",
+  check("fetch jen na server rodiče za PINem, žádný XHR/WebSocket/mikrofon/kamera (0.19.2)",
     (HTML.match(/fetch\s*\(/g) || []).length === 1 &&
     HTML.includes("syncFetch") &&
     !/XMLHttpRequest|WebSocket|getUserMedia|sendBeacon/.test(HTML));
@@ -2305,7 +2305,7 @@ async function enterPin(w, pin) {
     HTML.includes("body.reduce-motion") && HTML.includes("body.calm"));
   const auditCsKeys = Object.keys(hookA.strings.cs).sort();
   const auditSkKeys = Object.keys(hookA.strings.sk).sort();
-  check("CZ/SK parita: stejné klíče textů (608 vč. tabulky 0.19.1)",
+  check("CZ/SK parita: stejné klíče textů (608 vč. tabulky 0.19.2)",
     auditCsKeys.length === 608 && JSON.stringify(auditCsKeys) === JSON.stringify(auditSkKeys));
   check("CZ/SK parita: žádné prázdné texty",
     auditCsKeys.every(k => String(hookA.strings.cs[k]).trim().length > 0) &&
@@ -2317,13 +2317,13 @@ async function enterPin(w, pin) {
     }));
   check("SK texty bez českých písmen ř/ě/ů",
     !/[řěůŘĚŮ]/.test(JSON.stringify(hookA.strings.sk)));
-  check("verze 0.19.1 konzistentní: title, patička, package.json i package-lock",
-    HTML.includes("<title>Samovy minihry — 0.19.1") &&
-    $(w, "foot-version").textContent.includes("0.19.1") &&
+  check("verze 0.19.2 konzistentní: title, patička, package.json i package-lock",
+    HTML.includes("<title>Samovy minihry — 0.19.2") &&
+    $(w, "foot-version").textContent.includes("0.19.2") &&
     JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package.json"),
-      "utf8")).version === "0.19.1" &&
+      "utf8")).version === "0.19.2" &&
     JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package-lock.json"),
-      "utf8")).version === "0.19.1");
+      "utf8")).version === "0.19.2");
   check("0.15.2 safe-area + tmavší šedý stavový řádek (theme-color)",
     HTML.includes("viewport-fit=cover") &&
     HTML.includes('name="theme-color" content="#3F454A"') &&
@@ -2573,7 +2573,7 @@ async function enterPin(w, pin) {
   const backupTextA = JSON.stringify(backupA);
   check("export: formát, verze formátu i aplikace, datum",
     backupA.format === "samovy-minihry-zaloha" &&
-    backupA.formatVersion === 1 && backupA.appVersion === "0.19.1" &&
+    backupA.formatVersion === 1 && backupA.appVersion === "0.19.2" &&
     !isNaN(Date.parse(backupA.exportedAt)));
   check("export: nastavení, jazyk, věk, přepínače, pokrok i variace, ID",
     backupA.data.lang === "cs" && backupA.data.age === "6-9" &&
@@ -3180,7 +3180,7 @@ async function enterPin(w, pin) {
   const catalogJson = JSON.parse(fs.readFileSync(
     path.join(__dirname, "..", "catalog.json"), "utf8"));
   check("0.14.0 catalog.json nese registraci Controlu a přepínače",
-    catalogJson.appVersion === "0.19.1" &&
+    catalogJson.appVersion === "0.19.2" &&
     catalogJson.control.serverConnected === false &&
     catalogJson.control.switches.join() === "game,variation,ageCategory" &&
     catalogJson.control.pinSync === "never");
@@ -3393,7 +3393,7 @@ async function enterPin(w, pin) {
     a161Text.includes("3") && !a161Text.includes("1234"));
   check("0.16.1 rodiče: offline stav a changelog",
     $(w, "p-offline").textContent.length > 10 &&
-    $(w, "p-changelog").textContent.includes("0.19.1"));
+    $(w, "p-changelog").textContent.includes("0.19.2"));
 
 
   /* 0.16.2 — noční audit: bezpečnost, obsah, nové funkce rodičů. */
@@ -4171,7 +4171,7 @@ async function enterPin(w, pin) {
     ...consent165,
     "samovy-minihry-vytvory-profily": { schema: 1, byProfile: {
       [profId(1)]: [cr165(901), cr165(902)] } } });
-  check("0.16.5 dítěti se přehled ani čas na Domů neukazuje (tabulka týdne ano, 0.19.1)",
+  check("0.16.5 dítěti se přehled ani čas na Domů neukazuje (tabulka týdne ano, 0.19.2)",
     !$(w, "screen-home").textContent.includes("Přehled") &&
     !$(w, "screen-home").textContent.includes("min ·"));
   $(w, "parent-btn").click();
@@ -4263,7 +4263,7 @@ async function enterPin(w, pin) {
   const keys166 = [];
   for (let i = 0; i < w.localStorage.length; i++)
     keys166.push(w.localStorage.key(i));
-  check("0.16.6 smazání dat: zůstane jen jazyk (+ čerstvá náhodná přezdívka tabulky 0.19.1), PIN/profily/výtvory/ID pryč",
+  check("0.16.6 smazání dat: zůstane jen jazyk (+ čerstvá náhodná přezdívka tabulky 0.19.2), PIN/profily/výtvory/ID pryč",
     keys166.every(k => k === "samovy-minihry-lang" || k === "samovy-minihry-tabulka") &&
     w.SAMOVY_MINIHY.profiles.state().profiles.length === 1 &&
     w.SAMOVY_MINIHY.getSettings().saveCreations === false &&

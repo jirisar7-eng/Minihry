@@ -276,7 +276,7 @@ function staticOffline() {
   const netHits = netApis.filter(p =>
     new RegExp(p).test(HTML_NODATA));
   const fetchCount = (HTML_NODATA.match(/fetch\s*\(/g) || []).length;
-  check("A3-O02", "dist/index.html: fetch jen jednou v syncFetch na server rodiče (0.19.1), žádný XHR/WebSocket/SSE/beacon",
+  check("A3-O02", "dist/index.html: fetch jen jednou v syncFetch na server rodiče (0.19.2), žádný XHR/WebSocket/SSE/beacon",
     netHits.length === 0 && fetchCount === 1 &&
     HTML_NODATA.includes("function syncFetch"),
     netHits.join(", ") || "fetch=" + fetchCount);
@@ -309,7 +309,7 @@ function staticOffline() {
   const lsKeys = [...new Set(
     HTML_NODATA.match(/samovy-minihry-(?:lang|vek|hry|pokrok-variace|pokrok|posledni-variace|nastaveni|kola|vytvory|pin-lock|pin|family-id|device-id)/g) || [])].sort();
   check("A3-O06",
-    "PIN nikam neodchází; síť jen sync za PINem se souhlasem (0.19.1)",
+    "PIN nikam neodchází; síť jen sync za PINem se souhlasem (0.19.2)",
     netHits.length === 0 && fetchCount === 1 &&
     HTML_NODATA.includes("tombstones:[]") &&
       /new Blob\(\[text\]/.test(HTML_NODATA) &&
@@ -683,7 +683,13 @@ async function parentAndLangSwitch(S) {
       parentNoteAfterSwitch + "“");
   /* Programatické přepnutí uprostřed rozehrané hry: přes UI se do
      rodičů bez ukončení hry nedostaneš, ale applyLang hru nepřekreslí. */
-  const w2 = loadApp("?hra=tukni&variace=ZVIRATA");
+  /* Regrese CI #21 (0.19.2): konstantní náhoda vybere před i po
+     restartu žabku. Tvar „žabku“ i šablona „Ťukni na …“ jsou v CS
+     a SK shodné, takže zadání smí zůstat doslova stejné; jednotný
+     slovenský jazyk dokazují titul, ukončení a popisky odpovědí. */
+  const w2 = loadApp("?hra=tukni&variace=ZVIRATA", null, win => {
+    win.Math.random = () => 0.4;
+  });
   const beforeTask = $(w2, "task-text").textContent;
   const beforeTitle = $(w2, "game-title").textContent;
   const beforeChoices = $$ (w2, "#game-body .choice")
@@ -693,16 +699,22 @@ async function parentAndLangSwitch(S) {
   w2.setLang("sk");
   const afterTask = $(w2, "task-text").textContent;
   const afterExit = $(w2, "exit-btn").textContent;
+  const afterChoices = $$ (w2, "#game-body .choice")
+    .map(c => c.getAttribute("aria-label"));
   check("A3-L12",
     "přepnutí jazyka uprostřed hry nechá jednotný jazyk celé obrazovky",
-    afterTask !== beforeTask &&
+    beforeTask === "Ťukni na žabku." &&
+      afterTask === beforeTask &&
       markerHits(afterTask, CS_MARKERS).length === 0 &&
+      !/[řěů]/.test(afterTask + " " + afterChoices.join(" ")) &&
+      afterChoices.includes("Psík") &&
+      afterExit === "✕ Ukončiť" &&
       $(w2, "game-title").textContent === tukni.name.sk,
-    "zadání zůstalo „" + afterTask + "“, titul „" + beforeTitle +
-      "“, odpovědi " + beforeChoices.join("/") +
-      ", ale ukončení už „" + afterExit +
-      "“ (přes UI nedosažitelné bez ukončení hry — skrytá rodičovská " +
-      "obrazovka; latentní smíšený jazyk)");
+    "zadání před/po „" + beforeTask + "“/„" + afterTask +
+      "“, titul „" + beforeTitle + "“→„" +
+      $(w2, "game-title").textContent + "“, odpovědi " +
+      beforeChoices.join("/") + "→" + afterChoices.join("/") +
+      ", ukončení „" + afterExit + "“");
   notTested("A3-L13", "slovenština rodilým mluvčím",
     "automatika hlídá zbytky češtiny a diakritiku, ne přirozenost SK");
   return { w, pinBefore, blobText };

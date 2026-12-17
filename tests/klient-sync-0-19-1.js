@@ -1,4 +1,4 @@
-/* Samovy minihry 0.19.1 — klient synchronizace (jsdom proti dist/).
+/* Samovy minihry 0.19.2 — klient synchronizace (jsdom proti dist/).
    Spuštění: node scripts/build.js && node tests/klient-sync-0-18.js */
 "use strict";
 const fs = require("fs");
@@ -30,7 +30,7 @@ const dom = new JSDOM(HTML, {
   }
 });
 const w = dom.window, d = w.document, api = w.SAMOVY_MINIHY;
-check("verze 0.19.1", api.version === "0.19.1");
+check("verze 0.19.2", api.version === "0.19.2");
 check("39 kategorií / 582 variací",
   api.catalog.length === 39 &&
   api.catalog.reduce((n, g) => n + g.variations.length, 0) === 582);

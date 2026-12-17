@@ -1,5 +1,5 @@
 "use strict";
-/* Tabulka 0.19.1: náhodná přezdívka bez svolení rodiče (Jiří
+/* Tabulka 0.19.2: náhodná přezdívka bez svolení rodiče (Jiří
    17. 12. 2026), jen přezdívka+věk+body, anti-cheat stropy. */
 const fs=require("fs"),os=require("os"),path=require("path"),crypto=require("crypto");
 const {createServer}=require("../server/src/app");
@@ -16,6 +16,10 @@ async function req(base,method,p,body,token){
 }
 async function main(){
   check("náhodná přezdívka má tvar slov+číslo",/^\S+ \S+ \d{2}$/.test(tabulka.randomNickname()));
+  check("regrese CI #21: slovenská náhodná přezdívka bez českých tvarů",
+    tabulka.randomNickname(()=>0.75,"sk")==="Statočná vlna 77" &&
+    !/[řěů]/.test(tabulka.randomNickname(()=>0.55,"sk")),
+    tabulka.randomNickname(()=>0.75,"sk"));
   check("přezdívka: dlouhé číslo odmítnuto",(()=>{try{tabulka.cleanNickname("Dite 123456");return false}catch(e){return true}})());
   check("přezdívka: zakázané slovo odmítnuto",(()=>{try{tabulka.cleanNickname("admin x");return false}catch(e){return true}})());
   check("týden: 17.12.2026 je 2026-W51",tabulka.weekKey(Date.parse("2026-12-17T12:00:00Z"))==="2026-W51",tabulka.weekKey(Date.parse("2026-12-17T12:00:00Z")));
@@ -39,6 +43,11 @@ async function main(){
   check("join bez přezdívky: náhodná přezdívka + token",r.status===201&&/^\S+ \S+ \d{2}$/.test(r.json.entry.nickname)&&!!r.json.token,JSON.stringify(r.json));
   const token=r.json.token;
   check("join: jen přezdívka+věk+body",JSON.stringify(Object.keys(r.json.entry).sort())===JSON.stringify(["age","nickname","points"]));
+  r=await req(base,"POST","/v1/leaderboard",{profileKey:pk(),age:"4-6",lang:"sk"});
+  check("join SK bez přezdívky: slovenská náhodná přezdívka",
+    r.status===201&&!/[řěů]/.test(r.json.entry.nickname),JSON.stringify(r.json));
+  r=await req(base,"POST","/v1/leaderboard",{profileKey:pk(),age:"4-6",lang:"de"});
+  check("join: nepodporovaný jazyk odmítnut",r.status>=400);
   r=await req(base,"POST","/v1/leaderboard",{profileKey:pk(),age:"4-6",name:"Jirka"});
   check("join: jméno jako pole odmítnuto",r.status>=400);
   r=await req(base,"POST","/v1/leaderboard/points",{profileKey:me,gameId:"tukni"},token);

@@ -1,4 +1,4 @@
-/* Samovy minihry 0.19.1 — týdenní tabulka soupeření (modul).
+/* Samovy minihry 0.19.2 — týdenní tabulka soupeření (modul).
    Rozhodnutí Jiřího 17. 12. 2026: bez svolení rodiče se doplní
    náhodná přezdívka. Dítě je v tabulce jen pod náhodnou
    přezdívkou; ukládá se jen přezdívka + věková kategorie + body
@@ -8,11 +8,20 @@
    neposílá; body se počítají lokálně a čekají na odeslání.
    Stav per profil v klíči samovy-minihry-tabulka, není v záloze. */
 var BOARD_KEY = "samovy-minihry-tabulka";
-var BOARD_FIRST = ["Veselá","Rychlá","Tichá","Zlatá","Modrá","Zelená","Hravá","Statečná","Klidná","Jasná"];
-var BOARD_SECOND = ["liška","sova","veverka","želva","kometa","hvězda","duha","vlna","bříza","ještěrka"];
+var BOARD_NICKNAMES = {
+  cs: {
+    first: ["Veselá","Rychlá","Tichá","Zlatá","Modrá","Zelená","Hravá","Statečná","Klidná","Jasná"],
+    second: ["liška","sova","veverka","želva","kometa","hvězda","duha","vlna","bříza","ještěrka"]
+  },
+  sk: {
+    first: ["Veselá","Rýchla","Tichá","Zlatá","Modrá","Zelená","Hravá","Statočná","Pokojná","Jasná"],
+    second: ["líška","sova","veverička","korytnačka","kométa","hviezda","dúha","vlna","breza","jašterica"]
+  }
+};
 function boardRandomNickname() {
-  return BOARD_FIRST[Math.floor(Math.random() * BOARD_FIRST.length)] + " " +
-    BOARD_SECOND[Math.floor(Math.random() * BOARD_SECOND.length)] + " " +
+  var words = BOARD_NICKNAMES[lang === "sk" ? "sk" : "cs"];
+  return words.first[Math.floor(Math.random() * words.first.length)] + " " +
+    words.second[Math.floor(Math.random() * words.second.length)] + " " +
     (10 + Math.floor(Math.random() * 90));
 }
 function boardWeekKey(ms) {
@@ -71,7 +80,7 @@ function boardJoin(e) {
   var p = activeProfile();
   return boardFetch("/v1/leaderboard", { method: "POST",
     body: JSON.stringify({ profileKey: e.profileKey,
-      age: p ? p.age : age, nickname: e.nickname }) })
+      age: p ? p.age : age, nickname: e.nickname, lang: lang }) })
     .then(function (r) {
       if (r && r.token) { e.token = r.token; boardSave(e); }
       return e;

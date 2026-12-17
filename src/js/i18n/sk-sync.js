@@ -1,4 +1,4 @@
-/* Samovy minihry 0.19.1 — texty servera a synchronizácie SK (modul). */
+/* Samovy minihry 0.19.2 — texty servera a synchronizácie SK (modul). */
 Object.assign(STR.sk, {
   pSyncText:"Synchronizácia je pripravená, ale server zatiaľ nie je aktivovaný. Bez adresy servera a tvojho súhlasu sa nič nikam neposiela a všetky údaje zostávajú len v tomto zariadení. Po aktivácii sa synchronizuje len pokrok, jazyk, predvolený vek a zapnuté hry. PIN, heslá ani tokeny sa nikdy nesynchronizujú.",
   pControlText:"Projekt Samove minihry je pripravený na registráciu v Synthesis Controle (stav prepared, verejne neaktívny). Prepínače hier, variácií a vekových kategórií sú vynútené v aplikácii aj na serveri. Súhlasy nižšie platia zvlášť pre synchronizáciu a zvlášť pre anonymné štatistiky a dajú sa kedykoľvek odvolať; odvolanie synchronizácie zmaže údaje zo servera.",
@@ -26,5 +26,5 @@ Object.assign(STR.sk, {
   pServerDeleted:"Údaje zo servera sú zmazané a zariadenie odpojené. Lokálne údaje zostávajú.",
   pServerDeleteConfirm:"Naozaj zmazať všetky údaje rodiny zo servera? Lokálny pokrok v tomto zariadení zostane.",
   pServerControlDone:"Prepínače z Controlu sú načítané a platia v aplikácii.",
-  pChangelog:"Čo je nové: týždenná tabuľka súperenia pod náhodnou prezývkou (rodič môže zmeniť, vypnúť a zmazať), kandidát na alfu 0.1.0 — 39 kategórií a 582 tém CZ+SK, server neaktivovaný; obsah zatiaľ nie je odborne overený (0.19.1)."
+  pChangelog:"Čo je nové: oprava slovenskej náhodnej prezývky tabuľky a stabilný test prepnutia jazyka; týždenná tabuľka súperenia pod náhodnou prezývkou, kandidát na alfu 0.1.0 — 39 kategórií a 582 tém CZ+SK, server neaktivovaný; obsah zatiaľ nie je odborne overený (0.19.2)."
 });

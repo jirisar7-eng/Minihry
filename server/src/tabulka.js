@@ -1,5 +1,5 @@
 "use strict";
-/* Týdenní tabulka soupeření 0.19.1 (bezpečná verze, Jiří 17. 12. 2026).
+/* Týdenní tabulka soupeření 0.19.2 (bezpečná verze, Jiří 17. 12. 2026).
    Bez svolení rodiče se dítě objeví pod náhodnou přezdívkou;
    rodič za PINem může přezdívku změnit, tabulku vypnout a data
    smazat. Server ukládá jen: náhodnou/změněnou přezdívku, věkovou
@@ -13,8 +13,16 @@ const POINTS_PER_GAME = 10;
 const MAX_COMPLETIONS_PER_DAY = 20;
 const MAX_POINTS_PER_WEEK = 1000;
 const MIN_SECONDS_BETWEEN = 20;
-const FIRST = ["Veselá","Rychlá","Tichá","Zlatá","Modrá","Zelená","Hravá","Statečná","Klidná","Jasná"];
-const SECOND = ["liška","sova","veverka","želva","kometa","hvězda","duha","vlna","bříza","ještěrka"];
+const NICKNAMES = {
+  cs: {
+    first: ["Veselá","Rychlá","Tichá","Zlatá","Modrá","Zelená","Hravá","Statečná","Klidná","Jasná"],
+    second: ["liška","sova","veverka","želva","kometa","hvězda","duha","vlna","bříza","ještěrka"],
+  },
+  sk: {
+    first: ["Veselá","Rýchla","Tichá","Zlatá","Modrá","Zelená","Hravá","Statočná","Pokojná","Jasná"],
+    second: ["líška","sova","veverička","korytnačka","kométa","hviezda","dúha","vlna","breza","jašterica"],
+  },
+};
 const BLOCKED = ["admin","samovy","tatovacesta","http","www","@","kurva","pica","kokot","debil","idiot","hovno","sracka","fuck","shit","bitch"];
 function weekKey(ms) {
   const d = new Date(ms);
@@ -26,10 +34,11 @@ function weekKey(ms) {
   return date.getUTCFullYear() + "-W" + String(week).padStart(2, "0");
 }
 function dayKey(ms) { return new Date(ms).toISOString().slice(0, 10); }
-function randomNickname(rand) {
-  const r = rand || Math.random;
-  return FIRST[Math.floor(r() * FIRST.length)] + " " +
-    SECOND[Math.floor(r() * SECOND.length)] + " " +
+function randomNickname(rand, lang) {
+  const r = typeof rand === "function" ? rand : Math.random;
+  const words = NICKNAMES[lang === "sk" ? "sk" : "cs"];
+  return words.first[Math.floor(r() * words.first.length)] + " " +
+    words.second[Math.floor(r() * words.second.length)] + " " +
     (10 + Math.floor(r() * 90));
 }
 function cleanNickname(v) {
@@ -82,6 +91,8 @@ function boardView(data, age, week, ownId) {
 function joinBoard(data, body, catalog, nowMs) {
   const profileKey = requireProfileKey(body.profileKey);
   if (!catalog.ageIds.includes(body.age)) throw bad("age musí být věková kategorie");
+  if (body.lang !== undefined && body.lang !== "cs" && body.lang !== "sk")
+    throw bad("lang musí být cs nebo sk");
   const board = ensureBoard(data);
   const id = entryId(profileKey);
   let e = board.entries[id];
@@ -93,7 +104,7 @@ function joinBoard(data, body, catalog, nowMs) {
   }
   const token = crypto.randomBytes(32).toString("base64url");
   e = { id, tokenHash: hash(token),
-    nickname: body.nickname !== undefined ? cleanNickname(body.nickname) : randomNickname(),
+    nickname: body.nickname !== undefined ? cleanNickname(body.nickname) : randomNickname(null, body.lang),
     age: body.age, pointsByWeek: {}, completionsByDay: {},
     lastPointsAt: 0, createdAt: new Date(nowMs).toISOString(),
     updatedAt: new Date(nowMs).toISOString() };

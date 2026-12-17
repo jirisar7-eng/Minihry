@@ -15,5 +15,5 @@
     "test:server": "node tests/server-0-19-1.js && node tests/server-tabulka-0-19-1.js",
     "test:klient-sync": "node scripts/build.js && node tests/klient-sync-0-19-1.js && node tests/tabulka-0-19-1.js"
   },
-  "version": "0.19.1"
+  "version": "0.19.2"
 }

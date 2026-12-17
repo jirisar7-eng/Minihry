@@ -1,4 +1,4 @@
-/* Samovy minihry 0.19.1 — auditní sada serveru a Controlu (lokálně).
+/* Samovy minihry 0.19.2 — auditní sada serveru a Controlu (lokálně).
    Rodičovský průvodce, výkonnostní rozpočet, offline SW simulace,
    migrace dat 0.11/0.13/0.15, záloha tam/zpět, i18n placeholdery,
    klávesnicový průchod všech her, kontrast a dotykové cíle z CSS,
@@ -109,8 +109,8 @@ async function enterPin(w, pin) {
     skText.includes("Súkromie, bezpečie a offline") &&
     !/[řěůŘĚŮ]/.test(skText) &&
     $(w, "p-guide-title").textContent === "Sprievodca pre rodičov");
-  check("A9 changelog 0.19.1 CZ+SK",
-    $(w, "p-changelog").textContent.includes("0.19.1"));
+  check("A9 changelog 0.19.2 CZ+SK",
+    $(w, "p-changelog").textContent.includes("0.19.2"));
 
   /* ---------- B: výkonnostní rozpočet ---------- */
   console.log("B výkonnostní rozpočet:");
@@ -281,7 +281,7 @@ async function enterPin(w, pin) {
   console.log("AH nová témata 0.16.28:");
   newTopics1628Tests();
 
-  console.log("AI finální ověření 0.19.1:");
+  console.log("AI finální ověření 0.19.2:");
   final1629Tests();
   balikTests();
 
@@ -518,8 +518,8 @@ async function backupTests(pinSeed) {
     "samovy-minihry-nastaveni": { bigText: true, sound: false }
   });
   const backup = w.SAMOVY_MINIHY.backup.make();
-  check("E1 export 0.19.1: verze, profily, bez PINu/tajemství",
-    backup.appVersion === "0.19.1" && !!backup.data.profiles &&
+  check("E1 export 0.19.2: verze, profily, bez PINu/tajemství",
+    backup.appVersion === "0.19.2" && !!backup.data.profiles &&
     !/pin|hash|salt|token/i.test(JSON.stringify(Object.keys(backup.data))));
 
   /* Obnova do čerstvé aplikace (jiné zařízení, jiný PIN). */
@@ -556,8 +556,8 @@ async function backupTests(pinSeed) {
   }
   /* Novější záloha se odmítne (dopředná nekompatibilita poctivě). */
   const future = JSON.parse(JSON.stringify(backup));
-  future.appVersion = "0.19.2";
-  check("E6 záloha z novější verze 0.19.2 odmítnutá",
+  future.appVersion = "0.19.3";
+  check("E6 záloha z novější verze 0.19.3 odmítnutá",
     !w2.SAMOVY_MINIHY.backup.validate(future));
   /* Zpětně: export po obnově staré zálohy je znovu importovatelný. */
   const again = w2.SAMOVY_MINIHY.backup.make();
@@ -1702,9 +1702,9 @@ function final1629Tests() {
         path.join(__dirname, "..", "assets", name))).digest("hex") === hash));
   const readme = fs.readFileSync(
     path.join(__dirname, "..", "README.md"), "utf8");
-  check("AI2 README aktuální (582 variací, sekce do 0.19.1)",
+  check("AI2 README aktuální (582 variací, sekce do 0.19.2)",
     readme.includes("582 pojmenovaných variací") &&
-    readme.includes("## 0.19.1 (lokální)") &&
+    readme.includes("## 0.19.2 (lokální)") &&
     !readme.includes("400 pojmenovaných variací"));
 }
 
