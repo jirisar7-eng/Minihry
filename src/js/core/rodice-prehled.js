@@ -67,6 +67,44 @@ function renderParentOverview() {
         : t("pOverviewNoFavorites")));
     det.appendChild(overviewRow(t("pCreations"),
       tf("pOverviewCreations", { n: st.creations })));
+    /* Sdílení pokroku jen tady za PINem (0.17.0): klidný text
+       bez jména dítěte a bez srovnávání, nic se neposílá samo. */
+    var shareBtn = document.createElement("button");
+    shareBtn.type = "button";
+    shareBtn.className = "choice balik-tool";
+    shareBtn.textContent = t("pShareResult");
+    shareBtn.dataset.shareProfile = p.id;
+    var shareStatus = document.createElement("p");
+    shareStatus.className = "muted";
+    shareStatus.setAttribute("role", "status");
+    shareBtn.addEventListener("click", function () {
+      if (!requireParent()) return;
+      var text = tf("pShareText",
+        { x: st.finished, y: st.variations });
+      function copied() {
+        shareStatus.textContent = t("pShareCopied");
+      }
+      function failed() {
+        shareStatus.textContent = t("pShareFailed");
+      }
+      try {
+        if (navigator.share) {
+          navigator.share({ title: t("brand"), text: text })
+            .then(function () {}, function () {
+              if (navigator.clipboard &&
+                  navigator.clipboard.writeText)
+                navigator.clipboard.writeText(text)
+                  .then(copied, failed);
+              else failed();
+            });
+        } else if (navigator.clipboard &&
+            navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(copied, failed);
+        } else failed();
+      } catch (e) { failed(); }
+    });
+    det.appendChild(shareBtn);
+    det.appendChild(shareStatus);
     /* Rozepsané jen hrané kategorie, aby přehled nebyl zeď
        nul; stažený text má všechny kategorie. */
     var played = GAMES.filter(function (game) {

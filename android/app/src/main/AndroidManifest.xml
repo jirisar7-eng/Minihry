@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cz.tatovacesta.samovyminihry">
-    <!-- Vnitřní testovací APK: žádná oprávnění, obsah je offline v assets. -->
+    <!-- Vnitřní testovací APK: obsah offline v assets; INTERNET jen
+         pro synchronizaci za PINem se souhlasem rodiče (0.18.0),
+         bez adresy serveru se nic neposílá. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"

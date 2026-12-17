@@ -50,8 +50,8 @@ for (const kind of ["css", "html", "js"]) {
 const katalogHry = fs.readdirSync(path.join(SRC, "js", "katalog"))
   .filter(f => f.endsWith(".js") && f !== "zaklad.js" && f !== "sestaveni.js")
   .map(f => f.slice(0, -3)).sort();
-if (katalogHry.length !== 36)
-  fail("katalogových souborů her je " + katalogHry.length + ", čekám 36");
+if (katalogHry.length !== 37)
+  fail("katalogových souborů her je " + katalogHry.length + ", čekám 37 (36 her + balík 150)");
 for (const id of katalogHry) {
   if (!fs.existsSync(path.join(SRC, "js", "games", id + ".js")))
     fail("chybí soubor hry src/js/games/" + id + ".js");

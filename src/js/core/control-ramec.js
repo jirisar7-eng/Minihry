@@ -11,7 +11,7 @@ var CONTROL_PROJECT = {
   catalogId: "SYN-MINIHY",
   name: { cs: "Samovy minihry", sk: "Samove minihry" },
   registrationSchema: "synthesis-control-project/1",
-  serverConnected: false
+  serverConnected: false, /* aktivace až po schválení */
 };
 var CONTROL_KEY = "samovy-minihry-control-nahled";
 var PAIRING_KEY = "samovy-minihry-parovani";
@@ -132,6 +132,16 @@ function bindControl() {
       cfg[pair[1]] = !cfg[pair[1]];
       saveControlConfig(cfg);
       renderControl();
+      var srv = syncServerState();
+      if (srv.url && srv.token) {
+        syncFetch("/v1/consent", {
+          method: "POST",
+          body: JSON.stringify({
+            consentSync: cfg.consentSync,
+            consentStats: cfg.consentStats
+          })
+        }).catch(function () { parentNote(t("pServerFail")); });
+      }
     });
   });
   $("pairing-create").addEventListener("click", function () {
@@ -139,6 +149,20 @@ function bindControl() {
     var fam = storeGet("samovy-minihry-family-id", null);
     if (!validSyncId(fam, "SYN-MINIHY-FAMILY-")) {
       parentNote(t("pPairingNeedId"));
+      return;
+    }
+    var srv = syncServerState();
+    if (srv.url && srv.token) {
+      parentNote(t("pServerBusy"), true);
+      syncFetch("/v1/pairing-codes", { method: "POST", body: "{}" })
+        .then(function (r) {
+          var st2 = pairingState();
+          st2.code = r.code;
+          st2.expiresAt = r.expiresAt || (Date.now() + 10 * 60 * 1000);
+          storeSet(PAIRING_KEY, st2);
+          parentNote(t("pPairingCreated"), true);
+          renderControl();
+        }).catch(function () { parentNote(t("pServerFail")); });
       return;
     }
     var now = Date.now();
@@ -154,6 +178,26 @@ function bindControl() {
     var code = $("pairing-input").value;
     if (!validPairingCode(code)) {
       parentNote(t("pPairingInvalid"));
+      return;
+    }
+    var srv2 = syncServerState();
+    if (srv2.url && !srv2.token) {
+      parentNote(t("pServerBusy"), true);
+      syncFetch("/v1/pair", {
+        method: "POST",
+        body: JSON.stringify({ code: code, deviceId: ensureSyncIds() })
+      }).then(function (r) {
+        srv2.token = r.deviceToken;
+        srv2.familyId = r.familyId;
+        saveSyncServerState(srv2);
+        storeSet("samovy-minihry-family-id", r.familyId);
+        var st3 = pairingState();
+        st3.pairedLocalAt = Date.now();
+        storeSet(PAIRING_KEY, st3);
+        $("pairing-input").value = "";
+        parentNote(t("pPairingOk"), true);
+        renderControl(); renderSyncServer(); renderSyncIds();
+      }).catch(function () { parentNote(t("pPairingInvalid")); });
       return;
     }
     var st = pairingState();

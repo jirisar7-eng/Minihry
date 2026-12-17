@@ -61,7 +61,14 @@ function applyLang(){
   $("sync-copy-family").textContent = t("pSyncCopyFamily");
   $("sync-copy-device").textContent = t("pSyncCopyDevice");
   $("p-sync-note").textContent = t("pSyncNote");
+  $("server-url-label").textContent = t("pServerUrl");
+  $("server-url").setAttribute("aria-label", t("pServerUrl"));
+  $("server-save").textContent = t("pServerSave");
+  $("server-sync").textContent = t("pServerConnect");
+  $("server-export").textContent = t("pServerExport");
+  $("server-delete").textContent = t("pServerDelete");
   renderSyncIds();
+  renderSyncServer();
   $("p-control-title").textContent = t("pControl");
   $("p-control-text").textContent = t("pControlText");
   $("control-project-label").textContent = t("pControlProject");

@@ -194,6 +194,16 @@
         <button class="btn secondary hidden" type="button" id="sync-copy-device"></button>
       </div>
       <p class="muted" id="p-sync-note"></p>
+      <div class="parent-actions">
+        <label class="pairing-label" for="server-url" id="server-url-label">Adresa serveru</label><input id="server-url" type="url" autocomplete="off" autocapitalize="none" placeholder="https://…" aria-label="Adresa serveru">
+        <button class="btn secondary" type="button" id="server-save"></button>
+      </div>
+      <p class="muted" id="server-state"></p>
+      <div class="parent-actions">
+        <button class="btn secondary" type="button" id="server-sync"></button>
+        <button class="btn secondary" type="button" id="server-export"></button>
+        <button class="btn danger" type="button" id="server-delete"></button>
+      </div>
     </section>
 
     <section class="parent-card" aria-labelledby="p-control-title">

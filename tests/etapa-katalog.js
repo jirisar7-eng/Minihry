@@ -15,7 +15,7 @@ const { JSDOM, VirtualConsole } = require("jsdom");
 
 const ROOT = path.join(__dirname, "..");
 const HTML = fs.readFileSync(path.join(ROOT, "dist", "index.html"), "utf8");
-const EXPECTED_VERSION = "0.16.30";
+const EXPECTED_VERSION = "0.18.0";
 const QUICK = process.env.ETAPA_QUICK === "1"; /* jen pro vývoj skriptu */
 
 const results = [];
@@ -288,6 +288,63 @@ function solveTvarovy(w) {
   }
   return done(w);
 }
+
+function solveBalikMaze(w) {
+  const N = 6;
+  for (let guard = 0; guard < 60 && !done(w); guard++) {
+    const cells = $$(w, ".balik-cell");
+    const pos = cells.findIndex(c =>
+      (c.getAttribute("aria-label") || "").includes("Sam"));
+    const goal = N * N - 1;
+    const prev = { [pos]: -1 }, queue = [pos];
+    while (queue.length) {
+      const cur = queue.shift();
+      if (cur === goal) break;
+      const r = Math.floor(cur / N), c = cur % N;
+      [[r-1,c],[r+1,c],[r,c-1],[r,c+1]].forEach(([rr, cc]) => {
+        if (rr < 0 || cc < 0 || rr >= N || cc >= N) return;
+        const k = rr * N + cc;
+        if (!(k in prev) &&
+            !cells[k].classList.contains("balik-wall")) {
+          prev[k] = cur; queue.push(k);
+        }
+      });
+    }
+    if (!(goal in prev)) return false;
+    let step = goal;
+    while (prev[step] !== pos) step = prev[step];
+    cells[step].click();
+  }
+  return done(w);
+}
+function solveBalik(w, gid, vid) {
+  const engine = w.SAMOVY_MINIHY.balik.engine(gid, vid);
+  if (engine === "memory") {
+    const byFace = {};
+    $$(w, ".balik-card").forEach(c => {
+      (byFace[c.dataset.face] = byFace[c.dataset.face] || []).push(c);
+    });
+    Object.values(byFace).forEach(pair => {
+      click(w, pair[0]); click(w, pair[1]);
+    });
+    return done(w);
+  }
+  if (engine === "simon") {
+    const pads = $$(w, ".balik-pad");
+    w.SAMOVY_MINIHY.balik.simonSeq().forEach(i => click(w, pads[i]));
+    return done(w);
+  }
+  if (engine === "maze") {
+    return solveBalikMaze(w);
+  }
+  if (engine === "draw") {
+    const btn = $$(w, ".balik-tool").find(b =>
+      b.textContent === "Hotovo");
+    if (btn) click(w, btn);
+    return done(w);
+  }
+  return solveChoices(w);
+}
 const SOLVERS = {
   tukni: solveChoices, pexeso: solvePexeso, trideni: solveTrideni,
   puzzle: solvePuzzle, pocitej: solveChoices, pismena: solveChoices,
@@ -304,7 +361,9 @@ const SOLVERS = {
   tecky: solveTecky, bubliny: solveBubliny,
   obchudek: solveObchudek, sifry: w => solveTiles(w, ".cipher-tile"),
   tvarovy: solveTvarovy, codela: solveWorld,
-  opak: solveWorld, velkymaly: solveWorld
+  opak: solveWorld, velkymaly: solveWorld,
+  pocitani: solveChoices, pravda: solveChoices,
+  poradi: w => solveBalik(w, "poradi", "BALIK-ZVIRATA")
 };
 /* Hry bez pojmu „špatná odpověď“ (tvoření / volná hra / prohazování). */
 const NO_WRONG = new Set(["omalovanky", "kresleni", "nalepky", "xylofon", "puzzle", "tvarovy"]);
@@ -366,15 +425,15 @@ const catalog = hook.catalog;
 (function catalogCounts() {
   const varTotal = catalog.reduce((n, g) => n + g.variations.length, 0);
   const each10 = catalog.every(g =>
-    g.variations.length === 10 || g.variations.length === 12) &&
-    catalog.filter(g => g.variations.length === 12).length === 36;
+    [10, 12, 22, 32].includes(g.variations.length)) &&
+    catalog.filter(g => g.variations.length === 12).length === 25;
   const fieldsOk = catalog.every(g =>
     g.mechanic && typeof g.minAge === "number" && g.minAge < g.maxAge &&
     g.name.cs && g.name.sk && g.desc.cs && g.desc.sk && g.age.cs && g.age.sk &&
     g.variations.every(v => v.id && v.name.cs && v.name.sk &&
       Array.isArray(v.difficultyProfiles) && v.difficultyProfiles.length === 3));
-  check("A1-02", "36 kategorií / 432 variací spočítané z dat, každá 10–12, pole vyplněná",
-    catalog.length === 36 && varTotal === 432 && each10 && fieldsOk,
+  check("A1-02", "39 kategorií / 582 variací spočítané z dat, pole vyplněná",
+    catalog.length === 39 && varTotal === 582 && each10 && fieldsOk,
     "kategorií=" + catalog.length + " variací=" + varTotal +
     " každá10=" + each10 + " pole=" + fieldsOk +
     " mechanik=" + new Set(catalog.map(g => g.mechanic)).size);
@@ -397,11 +456,11 @@ const catalog = hook.catalog;
   const derivedOk = catalog.every(g =>
     g.catalogId === hook.gameCatalogId(g.id) &&
     g.variations.every(v => v.catalogId === hook.variationCatalogId(g.id, v.id)));
-  check("A1-03", "jedinečnost ID her, variací v kategorii a katalogových ID (468)",
-    new Set(gameIds).size === 36 && varDupInGame === 0 &&
-    new Set(catIds).size === 468 && formatOk && derivedOk,
-    "her=" + new Set(gameIds).size + "/36 katalogových=" +
-    new Set(catIds).size + "/468 duplicit variací v kategorii=" + varDupInGame);
+  check("A1-03", "jedinečnost ID her, variací v kategorii a katalogových ID (621)",
+    new Set(gameIds).size === 39 && varDupInGame === 0 &&
+    new Set(catIds).size === 621 && formatOk && derivedOk,
+    "her=" + new Set(gameIds).size + "/39 katalogových=" +
+    new Set(catIds).size + "/621 duplicit variací v kategorii=" + varDupInGame);
 })();
 
 (function catalogJsonMatches() {
@@ -441,7 +500,7 @@ const catalog = hook.catalog;
         diffs.push(g.id + "/" + av.id);
     });
   });
-  check("A1-04", "catalog.json shodný s aplikací pole po poli (36 kategorií, 432 variací)",
+  check("A1-04", "catalog.json shodný s aplikací pole po poli (39 kategorií, 582 variací)",
     diffs.length === 0,
     diffs.length ? "rozdíly: " + diffs.slice(0, 10).join("; ") : "0 rozdílů");
 })();
@@ -466,7 +525,7 @@ const catalog = hook.catalog;
     "game" + g.id.charAt(0).toUpperCase() + g.id.slice(1));
   /* gameWorld/gameSoundChoice jsou sdílené motory, ne kategorie. */
   const missing = gameFns.filter(fn => counts[fn] !== 1 &&
-    !["gamePocasi", "gameZviratka"].includes(fn));
+    !["gamePocasi", "gameZviratka", "gamePocitani", "gamePoradi", "gamePravda"].includes(fn));
   const dispatch = HTML.match(/\(\{tukni:gameTukni[\s\S]*?\}\)\[id\]\(\)/);
   const dispatchCount = dispatch ?
     (dispatch[0].match(/[a-z]+:game[A-Z][A-Za-z]+/g) || []).length : 0;
@@ -493,9 +552,9 @@ const catalog = hook.catalog;
   });
   if (badData) problems.push("neplatných data URI: " + badData);
   const dataTypes = [...new Set(dataUris.map(m => m[1]))];
-  /* obrázky karet na Domů: 36, navzájem odlišné, soubory v assets/ */
+  /* obrázky karet na Domů: 39, navzájem odlišné, soubory v assets/ */
   const cardImgs = $$(w0, ".game-card img").map(i => i.getAttribute("src") || "");
-  if (cardImgs.length !== 36) problems.push("karet s obrázkem: " + cardImgs.length);
+  if (cardImgs.length !== 39) problems.push("karet s obrázkem: " + cardImgs.length);
   if (new Set(cardImgs).size !== cardImgs.length)
     problems.push("duplicitní obrázky karet: " +
       (cardImgs.length - new Set(cardImgs).size));
@@ -532,7 +591,12 @@ const catalog = hook.catalog;
   /* externí URL jen odkaz pro rodiče (+ xmlns SVG) */
   const ext = (HTML.replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, "")
     .match(/https?:\/\/[^\s"']+/g) || []);
-  if (!(ext.length === 1 && ext[0].startsWith("https://zachranar.tatovacesta.cz/")))
+  /* 0.18.0: navíc jen placeholder adresy serveru a text o localhostu
+     v rodičích za PINem; žádná jiná externí URL. */
+  const allowedExt = ext.filter(u =>
+    u.startsWith("https://zachranar.tatovacesta.cz/") ||
+    u === "https://…" || u.startsWith("http://localhost"));
+  if (allowedExt.length !== ext.length || ext.length > 4)
     problems.push("externí URL: " + ext.join(", "));
   /* assets/: zdrojové obrázky; dist/index.html je odkazuje jménem.
      Evidujeme, kolik jich není odkazováno z dist/index.html/README. */
@@ -571,7 +635,7 @@ function hasCard(w, gameId) {
   });
   const s = w.SAMOVY_MINIHY.getSettings();
   check("A1-07", "migrace z 0.2: vypnuté Pexeso drží, nové hry zapnuté, pokrok a výchozí nastavení",
-    homeCards(w) === 35 && !hasCard(w, "pexeso") && hasCard(w, "sifry") &&
+    homeCards(w) === 38 && !hasCard(w, "pexeso") && hasCard(w, "sifry") &&
     store(w, "samovy-minihry-pokrok").tukni === 3 &&
     s.sound === true && s.calm === true && s.saveCreations === false,
     "karet=" + homeCards(w) + " pokrok.tukni=" +
@@ -594,7 +658,7 @@ function hasCard(w, gameId) {
   const started = startVariation(w, "tukni", "ZVIRATA");
   const finished = started.ok && SOLVERS.tukni(w);
   check("A1-08", "migrace z 0.3.1: SK, věk, vypnutá hra, pokrok; hra dohraná a pokrok přičten",
-    homeCards(w) === 35 && skHome && s.sound === true && s.calm === true &&
+    homeCards(w) === 38 && skHome && s.sound === true && s.calm === true &&
     finished && store(w, "samovy-minihry-pokrok").tukni === 8 &&
     store(w, "samovy-minihry-pokrok").bludiste === 2,
     "karet=" + homeCards(w) + " SK=" + skHome + " dohráno=" + finished +
@@ -627,7 +691,7 @@ function hasCard(w, gameId) {
   const nestedWritten = !!(after.tukni &&
     after.tukni["SYN-MINIHY-GAME-TUKNI-OBLECENI"] === 1);
   check("A1-09", "migrace z 0.8: 28 her, vypnutá drží, nastavení/pokrok drží, nová variace hratelná",
-    homeCards(w) === 35 && !hasCard(w, "slysim") && hasCard(w, "tvarovy") &&
+    homeCards(w) === 38 && !hasCard(w, "slysim") && hasCard(w, "tvarovy") &&
     w.SAMOVY_MINIHY.getSettings().sound === false && finished &&
     store(w, "samovy-minihry-pokrok").tukni === 6 && nestedWritten,
     "karet=" + homeCards(w) + " dohráno=" + finished +
@@ -679,7 +743,7 @@ function hasCard(w, gameId) {
   const started = startVariation(w, "opak", "DEN-NOC");
   const finished = started.ok && SOLVERS.opak(w);
   check("A1-10", "migrace z 0.10: 32 her, nové 4 zapnuté, nastavení/kola/výtvory/ID drží, nová hra dohraná SK",
-    homeCards(w) === 35 && newGamesOn && !hasCard(w, "slysim") &&
+    homeCards(w) === 38 && newGamesOn && !hasCard(w, "slysim") &&
     s.bigText === true && s.saveCreations === true && s.sound === false &&
     store(w, "samovy-minihry-kola").tukni.correct === 9 &&
     store(w, "samovy-minihry-vytvory").length === 1 &&
@@ -713,7 +777,7 @@ function hasCard(w, gameId) {
     "samovy-minihry-posledni-variace", "samovy-minihry-kola"]
     .every(k => w2.localStorage.getItem(k) === snapshot[k]);
   check("A1-11", "reload: nastavení, jazyk, věk, vypnutá hra, pokrok i kola konzistentní",
-    finished && homeCards(w2) === 35 && !hasCard(w2, "pexeso") &&
+    finished && homeCards(w2) === 38 && !hasCard(w2, "pexeso") &&
     $(w2, "screen-home").textContent.includes("Samove minihry") &&
     s2.sound === false && s2.bigText === true && s2.fewerObjects === true &&
     store(w2, "samovy-minihry-pokrok").pocitej === 1 &&
@@ -732,8 +796,8 @@ function hasCard(w, gameId) {
     const st = startVariation(w3, "tukni", "ZVIRATA");
     playable = st.ok && SOLVERS.tukni(w3);
   } catch (e) { playable = false; }
-  check("A1-11b", "rozbité JSON / neznámý jazyk a věk: aplikace naběhne, 36 karet, hra dohraná",
-    homeCards(w3) === 36 && playable,
+  check("A1-11b", "rozbité JSON / neznámý jazyk a věk: aplikace naběhne, 39 karet, hra dohraná",
+    homeCards(w3) === 39 && playable,
     "karet=" + homeCards(w3) + " dohráno=" + playable);
   /* Platné JSON špatného typu (číslo/text/null místo objektu). */
   const typeCases = [
@@ -748,7 +812,7 @@ function hasCard(w, gameId) {
       " -> karet " + homeCards(w);
   });
   const typeOk = typeCases.every(([key, value]) =>
-    homeCards(loadApp("", { [key]: value })) === 36);
+    homeCards(loadApp("", { [key]: value })) === 39);
   check("A1-11c", "platné JSON špatného typu v localStorage neshodí aplikaci",
     typeOk, typeResults.join("; "));
 })();
@@ -816,7 +880,8 @@ function runCatalog(lang) {
         st = startVariation(w, g.id, v.id);
         if (!st.ok) problems.push("druhý start selhal");
         stats = { clicks: 0, wrong: 0 };
-        const finished = SOLVERS[g.id](w);
+        const finished = v.id.startsWith("BALIK-")
+          ? solveBalik(w, g.id, v.id) : SOLVERS[g.id](w);
         out.clicks += stats.clicks;
         out.wrongClicks += stats.wrong;
         out.wrongByGame[g.id] += stats.wrong;
@@ -852,12 +917,12 @@ for (const lang of ["cs", "sk"]) {
   const r = runCatalog(lang);
   catalogRun[lang] = r;
   check(lang === "cs" ? "A1-12" : "A1-13",
-    "katalog " + lang.toUpperCase() + ": všech 432 variací start/zadání/ovládání/" +
+    "katalog " + lang.toUpperCase() + ": všech 582 variací start/zadání/ovládání/" +
     "ukončení/dohrání do Hotovo/pokrok",
-    r.total === 432 && r.completed === 432 && r.failures.length === 0,
+    r.total === 582 && r.completed === 582 && r.failures.length === 0,
     "dohráno " + r.completed + "/" + r.total + ", ťuknutí při dohrávání=" +
     r.clicks + ", špatných odpovědí cestou=" + r.wrongClicks +
-    ", popisků variací sedí=" + r.pickerOk + "/432, čas=" +
+    ", popisků variací sedí=" + r.pickerOk + "/582, čas=" +
     Math.round((Date.now() - t0) / 1000) + " s" +
     (r.failures.length ? " CHYBY: " + r.failures.slice(0, 8).join(" | ") : ""));
 }
@@ -925,7 +990,7 @@ for (const lang of ["cs", "sk"]) {
     perGame.push(g.id + "=" + wrongTotal);
     /* Hry, kde řešitel hraje optimálně (podle dat v DOM), kryjí sondy níže. */
     const PROBED = new Set(["pexeso", "bludiste", "rozdil", "mozaika",
-      "rytmus", "tecky", "obchudek"]);
+      "rytmus", "tecky", "obchudek", "poradi"]);
     if (wrongTotal === 0 && !PROBED.has(g.id))
       problems.push(g.id + ": během katalogu žádná špatná odpověď neproběhla");
   }
@@ -1012,6 +1077,17 @@ for (const lang of ["cs", "sk"]) {
       $(w, "feedback").textContent === "Zkus to znovu.",
       "hláška=" + $(w, "feedback").textContent);
     probe("rozdíl po chybě dohratelný", SOLVERS.rozdil(w), "");
+    goHome(w);
+    startVariation(w, "poradi", "BALIK-ZVIRATA");
+    const seq0 = w.SAMOVY_MINIHY.balik.simonSeq()[0];
+    const wrongPadB = $$(w, ".balik-pad")
+      .find((p, i) => i !== seq0);
+    click(w, wrongPadB);
+    probe("pořadí špatný obrázek nezablokuje",
+      !done(w) && visible(w, "screen-game"),
+      "hláška=" + $(w, "feedback").textContent);
+    probe("pořadí po chybě dohratelné",
+      solveBalik(w, "poradi", "BALIK-ZVIRATA"), "");
     goHome(w);
   } catch (e) {
     probes.push(["výjimka v sondách", false, e.message]);

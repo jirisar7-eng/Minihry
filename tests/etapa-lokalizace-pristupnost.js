@@ -261,7 +261,8 @@ function staticOffline() {
   const urls = HTML_NODATA.match(/https?:\/\/[^\s"'<>)]+/g) || [];
   const external = urls.filter(u =>
     u !== "https://zachranar.tatovacesta.cz/" &&
-    u !== "http://www.w3.org/2000/svg");
+    u !== "http://www.w3.org/2000/svg" &&
+    u !== "https://…" && u !== "http://localhost");
   check("A3-O01",
     "externí URL jen odkaz v rodičích (+ xmlns SVG, není síť)",
     external.length === 0 &&
@@ -270,12 +271,15 @@ function staticOffline() {
       /id="p-sam-link"[^>]*target="_blank"[^>]*rel="noopener"/
         .test(HTML_NODATA),
     "URL v dist/index.html: " + [...new Set(urls)].join(", "));
-  const netApis = ["fetch\\s*\\(", "XMLHttpRequest", "WebSocket",
+  const netApis = ["XMLHttpRequest", "WebSocket",
     "EventSource", "sendBeacon", "new\\s+RTCPeerConnection"];
   const netHits = netApis.filter(p =>
     new RegExp(p).test(HTML_NODATA));
-  check("A3-O02", "dist/index.html: žádný fetch/XHR/WebSocket/SSE/beacon",
-    netHits.length === 0, netHits.join(", ") || "0 výskytů");
+  const fetchCount = (HTML_NODATA.match(/fetch\s*\(/g) || []).length;
+  check("A3-O02", "dist/index.html: fetch jen jednou v syncFetch na server rodiče (0.18.0), žádný XHR/WebSocket/SSE/beacon",
+    netHits.length === 0 && fetchCount === 1 &&
+    HTML_NODATA.includes("function syncFetch"),
+    netHits.join(", ") || "fetch=" + fetchCount);
   const sensorApis = ["getUserMedia", "mediaDevices", "geolocation",
     "google-analytics", "adsbygoogle", "\\bgtag\\b", "<iframe",
     "<script[^>]+src\\s*=", "@import"];
@@ -305,8 +309,9 @@ function staticOffline() {
   const lsKeys = [...new Set(
     HTML_NODATA.match(/samovy-minihry-(?:lang|vek|hry|pokrok-variace|pokrok|posledni-variace|nastaveni|kola|vytvory|pin-lock|pin|family-id|device-id)/g) || [])].sort();
   check("A3-O06",
-    "data/PIN nikam neodcházejí: jen localStorage + ruční záloha/schánka",
-    netHits.length === 0 &&
+    "PIN nikam neodchází; síť jen sync za PINem se souhlasem (0.18.0)",
+    netHits.length === 0 && fetchCount === 1 &&
+    HTML_NODATA.includes("tombstones:[]") &&
       /new Blob\(\[text\]/.test(HTML_NODATA) &&
       (HTML_NODATA.match(/clipboard\.writeText/g) || []).length >= 1,
     "localStorage klíče: " + lsKeys.join(", ") +
@@ -436,7 +441,10 @@ function traverse(w, lang) {
           nextBtn.click(); tried.clear(); continue;
         }
         const choices = $$(w, "#game-body .choice");
-        data.maxChoice = Math.max(data.maxChoice, choices.length);
+        if (choices.length > data.maxChoice) {
+          data.maxChoice = choices.length;
+          data.maxChoiceGame = game.id;
+        }
         data.texts.push([game.id + "/round",
           $(w, "task-text").textContent + " | " +
           choices.map(c => c.getAttribute("aria-label")).join(", ")]);
@@ -509,8 +517,8 @@ async function localization() {
         if (!v.name[lang] || !v.name[lang].trim())
           nameBad.push(g.id + "/" + v.id + "." + lang);
   }
-  check("A3-L03a", "názvy/popisy/věk 36 her a 432 variací v obou jazycích",
-    hook.games.length === 36 && varTotal === 432 && nameBad.length === 0,
+  check("A3-L03a", "názvy/popisy/věk 39 her a 582 variací v obou jazycích",
+    hook.games.length === 39 && varTotal === 582 && nameBad.length === 0,
     "her=" + hook.games.length + " variací=" + varTotal + " " +
       nameBad.join("; "));
   const phBad = [];
@@ -568,7 +576,7 @@ async function localization() {
     trav[lang] = traverse(w, lang);
     trav[lang].window = w;
   }
-  check("A3-L03b", "výběr tématu vykreslí všech 432 názvů v obou jazycích",
+  check("A3-L03b", "výběr tématu vykreslí všech 582 názvů v obou jazycích",
     trav.cs.pickerMissing.length === 0 &&
       trav.sk.pickerMissing.length === 0,
     "chybí cs: " + trav.cs.pickerMissing.join("; ") +
@@ -599,7 +607,9 @@ async function localization() {
       trav.sk.feedbacks.includes(S.sk.tryAgain) &&
       trav.cs.feedbacks.some(f => S.cs.praise.includes(f)) &&
       trav.sk.feedbacks.some(f => S.sk.praise.includes(f)),
-    "dohráno cs=" + trav.cs.choiceSolved.length +
+    "nedohráno cs=" + trav.cs.choiceFailed.join(",") + " sk=" + trav.sk.choiceFailed.join(",") + " zpětné vazby cs=" + [...new Set(trav.cs.feedbacks)].join("/") +
+      " sk=" + [...new Set(trav.sk.feedbacks)].join("/") +
+      " dohráno cs=" + trav.cs.choiceSolved.length +
       " sk=" + trav.sk.choiceSolved.length +
       " placeholdery cs:" + trav.cs.placeholderWhere.join(",") +
       " sk:" + trav.sk.placeholderWhere.join(","));
@@ -705,7 +715,7 @@ function accessibilityDom(trav, S) {
     "výběrové odpovědi nejvýš 3 (věk 6–9, cs i sk)",
     trav.cs.maxChoice <= 3 && trav.sk.maxChoice <= 3 &&
       trav.cs.maxChoice === 3,
-    "max .choice cs=" + trav.cs.maxChoice + " sk=" + trav.sk.maxChoice +
+    "max .choice cs=" + trav.cs.maxChoice + " (" + trav.cs.maxChoiceGame + ") sk=" + trav.sk.maxChoice + " (" + trav.sk.maxChoiceGame + ")" +
       "; hledací scény (pexeso/bubliny/schoval) nejsou výběr z odpovědí");
   const wYoung = loadApp("?vek=2-4&hra=tukni&variace=ZVIRATA");
   const wFewer = loadApp("?vek=6-9&hra=tukni&variace=ZVIRATA",
@@ -808,7 +818,7 @@ function accessibilityDom(trav, S) {
   $(wTap, "exit-btn").click();
   check("A3-P11",
     "alternativa k tažení: žádný drag&drop, mechaniky ťukací",
-    pointerMove === 2 && dragHits === 0 && sorted && swapped &&
+    pointerMove === 3 && dragHits === 0 && sorted && swapped &&
       stickerPlaced && arrows.length === 4,
     "pointermove jen " + pointerMove +
       "× (omalovánky/kreslení plátno), drag výskytů " + dragHits +
@@ -1041,8 +1051,8 @@ async function stress(parentCtx) {
   }
   const cycleMs = Date.now() - t0;
   check("A3-S01",
-    "opakované spuštění/ukončení všech 36 her × 3 kola (různé variace)",
-    cycles === 108 && cycleBad.length === 0,
+    "opakované spuštění/ukončení všech 39 her × 3 kola (různé variace)",
+    cycles === 117 && cycleBad.length === 0,
     cycles + " cyklů za " + cycleMs + " ms (jsdom), chyby: " +
       cycleBad.join("; "));
   /* Přepínání jazyka/věku/přepínačů dokola. */
@@ -1058,7 +1068,7 @@ async function stress(parentCtx) {
   const switchMs = Date.now() - t1;
   check("A3-S02", "přepínání jazyka 20× a věku 30× bez rozbití Domů",
     visible(w, "screen-home") &&
-      new Set($$ (w, ".game-card").map(c => c.dataset.catalog)).size === 36 &&
+      new Set($$ (w, ".game-card").map(c => c.dataset.catalog)).size === 39 &&
       w.document.documentElement.lang === "cs",
     "za " + switchMs + " ms (jsdom), karet=" +
       $$ (w, ".game-card").length);
@@ -1200,7 +1210,7 @@ async function stress(parentCtx) {
       throw e;
     };
   });
-  let quotaOk = $$ (wQuota, ".game-card").length === 36;
+  let quotaOk = $$ (wQuota, ".game-card").length === 39;
   if (quotaOk) {
     startViaHome(wQuota,
       wQuota.SAMOVY_MINIHY.games.find(g => g.id === "tukni"));
@@ -1221,8 +1231,8 @@ async function stress(parentCtx) {
     win.localStorage.removeItem = () => { throw new Error("denied"); };
   });
   check("A3-S07", "nedostupné localStorage (getter i metody házejí)",
-    $$ (wNoLs, ".game-card").length === 36 &&
-      $$ (wThrowLs, ".game-card").length === 36,
+    $$ (wNoLs, ".game-card").length === 39 &&
+      $$ (wThrowLs, ".game-card").length === 39,
     "karet bez LS=" + $$ (wNoLs, ".game-card").length +
       ", s házejícími metodami=" +
       $$ (wThrowLs, ".game-card").length);
@@ -1233,7 +1243,7 @@ async function stress(parentCtx) {
    "samovy-minihry-kola"].forEach(k => { corruptSeed[k] = "{broken"; });
   const wCorrupt = loadApp("", corruptSeed);
   check("A3-S08", "poškozený JSON ve všech klíčích: výchozí stav, 36 karet",
-    $$ (wCorrupt, ".game-card").length === 36 &&
+    $$ (wCorrupt, ".game-card").length === 39 &&
       wCorrupt.SAMOVY_MINIHY.getSettings().sound === true,
     "karet=" + $$ (wCorrupt, ".game-card").length);
   const wrongTypeCases = [
@@ -1249,7 +1259,7 @@ async function stress(parentCtx) {
   });
   check("A3-S09",
     "platný JSON špatného typu v úložišti aplikaci neshodí",
-    wrongResults.every(r => r.includes("karet=36")),
+    wrongResults.every(r => r.includes("karet=39")),
     wrongResults.join("; "));
   check("A3-S10",
     "orientační čas průchodu (jsdom, ne zařízení): bez zjevného zpomalování",

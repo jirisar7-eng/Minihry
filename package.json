@@ -11,7 +11,9 @@
     "test": "node scripts/build.js && node tests/run-tests.js",
     "test:etapa": "node scripts/build.js && node tests/etapa-katalog.js && node tests/etapa-zaloha-pin.js && node tests/etapa-lokalizace-pristupnost.js",
     "verify:release": "node scripts/overeni-vydani.js",
-    "test:audit": "node scripts/build.js && node tests/audit-0-16-29.js"
+    "test:audit": "node scripts/build.js && node tests/audit-0-18-0.js",
+    "test:server": "node tests/server-0-18.js",
+    "test:klient-sync": "node scripts/build.js && node tests/klient-sync-0-18.js"
   },
-  "version": "0.16.30"
+  "version": "0.18.0"
 }

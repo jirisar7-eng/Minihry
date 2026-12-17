@@ -1,0 +1,552 @@
+{
+  "schema": "synthesis-control-project/1",
+  "project": "samovy-minihry",
+  "projectId": "samovy-minihry",
+  "catalogId": "SYN-MINIHY",
+  "name": {
+    "cs": "Samovy minihry",
+    "sk": "Samove minihry"
+  },
+  "status": "prepared",
+  "active": false,
+  "serverVersion": "0.18.0",
+  "appVersion": "0.18.0",
+  "categoryCount": 39,
+  "variationCount": 582,
+  "switchCount": 44,
+  "switches": [
+    {
+      "key": "game.tukni",
+      "type": "game",
+      "gameId": "tukni",
+      "catalogId": "SYN-MINIHY-GAME-TUKNI",
+      "label": {
+        "cs": "Ťukni a najdi",
+        "sk": "Ťukni a nájdi"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.pexeso",
+      "type": "game",
+      "gameId": "pexeso",
+      "catalogId": "SYN-MINIHY-GAME-PEXESO",
+      "label": {
+        "cs": "Pexeso",
+        "sk": "Pexeso"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.trideni",
+      "type": "game",
+      "gameId": "trideni",
+      "catalogId": "SYN-MINIHY-GAME-TRIDENI",
+      "label": {
+        "cs": "Třídění do košíků",
+        "sk": "Triedenie do košíkov"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.puzzle",
+      "type": "game",
+      "gameId": "puzzle",
+      "catalogId": "SYN-MINIHY-GAME-PUZZLE",
+      "label": {
+        "cs": "Skládání obrázku",
+        "sk": "Skladanie obrázka"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.pocitej",
+      "type": "game",
+      "gameId": "pocitej",
+      "catalogId": "SYN-MINIHY-GAME-POCITEJ",
+      "label": {
+        "cs": "Počítej obrázky",
+        "sk": "Počítaj obrázky"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.pismena",
+      "type": "game",
+      "gameId": "pismena",
+      "catalogId": "SYN-MINIHY-GAME-PISMENA",
+      "label": {
+        "cs": "První písmena",
+        "sk": "Prvé písmená"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.omalovanky",
+      "type": "game",
+      "gameId": "omalovanky",
+      "catalogId": "SYN-MINIHY-GAME-OMALOVANKY",
+      "label": {
+        "cs": "Omalovánky",
+        "sk": "Omaľovánky"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.bludiste",
+      "type": "game",
+      "gameId": "bludiste",
+      "catalogId": "SYN-MINIHY-GAME-BLUDISTE",
+      "label": {
+        "cs": "Bludiště",
+        "sk": "Bludisko"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.rozdil",
+      "type": "game",
+      "gameId": "rozdil",
+      "catalogId": "SYN-MINIHY-GAME-ROZDIL",
+      "label": {
+        "cs": "Najdi rozdíl",
+        "sk": "Nájdi rozdiel"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.vzory",
+      "type": "game",
+      "gameId": "vzory",
+      "catalogId": "SYN-MINIHY-GAME-VZORY",
+      "label": {
+        "cs": "Vzory a řady",
+        "sk": "Vzory a rady"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.stin",
+      "type": "game",
+      "gameId": "stin",
+      "catalogId": "SYN-MINIHY-GAME-STIN",
+      "label": {
+        "cs": "Čí je to stín?",
+        "sk": "Čí je to tieň?"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.patri",
+      "type": "game",
+      "gameId": "patri",
+      "catalogId": "SYN-MINIHY-GAME-PATRI",
+      "label": {
+        "cs": "Co k sobě patří?",
+        "sk": "Čo k sebe patrí?"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.nepatri",
+      "type": "game",
+      "gameId": "nepatri",
+      "catalogId": "SYN-MINIHY-GAME-NEPATRI",
+      "label": {
+        "cs": "Kdo sem nepatří?",
+        "sk": "Kto sem nepatrí?"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.pribeh",
+      "type": "game",
+      "gameId": "pribeh",
+      "catalogId": "SYN-MINIHY-GAME-PRIBEH",
+      "label": {
+        "cs": "Co se stalo?",
+        "sk": "Čo sa stalo?"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.schoval",
+      "type": "game",
+      "gameId": "schoval",
+      "catalogId": "SYN-MINIHY-GAME-SCHOVAL",
+      "label": {
+        "cs": "Kdepak se schoval?",
+        "sk": "Kde sa schoval?"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.kresleni",
+      "type": "game",
+      "gameId": "kresleni",
+      "catalogId": "SYN-MINIHY-GAME-KRESLENI",
+      "label": {
+        "cs": "Nakresli si svět",
+        "sk": "Nakresli si svet"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.nalepky",
+      "type": "game",
+      "gameId": "nalepky",
+      "catalogId": "SYN-MINIHY-GAME-NALEPKY",
+      "label": {
+        "cs": "Vytvoř si obrázek",
+        "sk": "Vytvor si obrázok"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.mozaika",
+      "type": "game",
+      "gameId": "mozaika",
+      "catalogId": "SYN-MINIHY-GAME-MOZAIKA",
+      "label": {
+        "cs": "Barevná mozaika",
+        "sk": "Farebná mozaika"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.pocasi",
+      "type": "game",
+      "gameId": "pocasi",
+      "catalogId": "SYN-MINIHY-GAME-POCASI",
+      "label": {
+        "cs": "Počasí a roční období",
+        "sk": "Počasie a ročné obdobia"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.zviratka",
+      "type": "game",
+      "gameId": "zviratka",
+      "catalogId": "SYN-MINIHY-GAME-ZVIRATKA",
+      "label": {
+        "cs": "Naše zvířátka",
+        "sk": "Naše zvieratká"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.xylofon",
+      "type": "game",
+      "gameId": "xylofon",
+      "catalogId": "SYN-MINIHY-GAME-XYLOFON",
+      "label": {
+        "cs": "Samův xylofon",
+        "sk": "Samov xylofón"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.rytmus",
+      "type": "game",
+      "gameId": "rytmus",
+      "catalogId": "SYN-MINIHY-GAME-RYTMUS",
+      "label": {
+        "cs": "Zopakuj rytmus",
+        "sk": "Zopakuj rytmus"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.slysim",
+      "type": "game",
+      "gameId": "slysim",
+      "catalogId": "SYN-MINIHY-GAME-SLYSIM",
+      "label": {
+        "cs": "Co slyšíš?",
+        "sk": "Čo počuješ?"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.nastroj",
+      "type": "game",
+      "gameId": "nastroj",
+      "catalogId": "SYN-MINIHY-GAME-NASTROJ",
+      "label": {
+        "cs": "Poznej nástroj",
+        "sk": "Spoznaj nástroj"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.hodiny",
+      "type": "game",
+      "gameId": "hodiny",
+      "catalogId": "SYN-MINIHY-GAME-HODINY",
+      "label": {
+        "cs": "Hodiny",
+        "sk": "Hodiny"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.slova",
+      "type": "game",
+      "gameId": "slova",
+      "catalogId": "SYN-MINIHY-GAME-SLOVA",
+      "label": {
+        "cs": "Skládání slov",
+        "sk": "Skladanie slov"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.mujden",
+      "type": "game",
+      "gameId": "mujden",
+      "catalogId": "SYN-MINIHY-GAME-MUJDEN",
+      "label": {
+        "cs": "Můj den",
+        "sk": "Môj deň"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.kamtopatri",
+      "type": "game",
+      "gameId": "kamtopatri",
+      "catalogId": "SYN-MINIHY-GAME-KAMTOPATRI",
+      "label": {
+        "cs": "Kam to patří?",
+        "sk": "Kam to patrí?"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.tecky",
+      "type": "game",
+      "gameId": "tecky",
+      "catalogId": "SYN-MINIHY-GAME-TECKY",
+      "label": {
+        "cs": "Spoj tečky",
+        "sk": "Spoj bodky"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.bubliny",
+      "type": "game",
+      "gameId": "bubliny",
+      "catalogId": "SYN-MINIHY-GAME-BUBLINY",
+      "label": {
+        "cs": "Klidné bubliny",
+        "sk": "Pokojné bubliny"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.obchudek",
+      "type": "game",
+      "gameId": "obchudek",
+      "catalogId": "SYN-MINIHY-GAME-OBCHUDEK",
+      "label": {
+        "cs": "Samův obchůdek",
+        "sk": "Samov obchodík"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.sifry",
+      "type": "game",
+      "gameId": "sifry",
+      "catalogId": "SYN-MINIHY-GAME-SIFRY",
+      "label": {
+        "cs": "Tajné šifry",
+        "sk": "Tajné šifry"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.tvarovy",
+      "type": "game",
+      "gameId": "tvarovy",
+      "catalogId": "SYN-MINIHY-GAME-TVAROVY",
+      "label": {
+        "cs": "Tvarový kouzelník",
+        "sk": "Tvarový kúzelník"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.codela",
+      "type": "game",
+      "gameId": "codela",
+      "catalogId": "SYN-MINIHY-GAME-CODELA",
+      "label": {
+        "cs": "Co právě dělá?",
+        "sk": "Čo práve robí?"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.opak",
+      "type": "game",
+      "gameId": "opak",
+      "catalogId": "SYN-MINIHY-GAME-OPAK",
+      "label": {
+        "cs": "Najdi opak",
+        "sk": "Nájdi opak"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.velkymaly",
+      "type": "game",
+      "gameId": "velkymaly",
+      "catalogId": "SYN-MINIHY-GAME-VELKYMALY",
+      "label": {
+        "cs": "Velký a malý",
+        "sk": "Veľký a malý"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.pocitani",
+      "type": "game",
+      "gameId": "pocitani",
+      "catalogId": "SYN-MINIHY-GAME-POCITANI",
+      "label": {
+        "cs": "Počítání do deseti",
+        "sk": "Počítanie do desať"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.poradi",
+      "type": "game",
+      "gameId": "poradi",
+      "catalogId": "SYN-MINIHY-GAME-PORADI",
+      "label": {
+        "cs": "Zapamatuj si pořadí",
+        "sk": "Zapamätaj si poradie"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "game.pravda",
+      "type": "game",
+      "gameId": "pravda",
+      "catalogId": "SYN-MINIHY-GAME-PRAVDA",
+      "label": {
+        "cs": "Pravda, nebo ne?",
+        "sk": "Pravda, alebo nie?"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "age.2-4",
+      "type": "age",
+      "age": "2-4",
+      "catalogId": "SYN-MINIHY-AGE-2-4",
+      "label": {
+        "cs": "2–4 roky",
+        "sk": "2–4 roky"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "age.4-6",
+      "type": "age",
+      "age": "4-6",
+      "catalogId": "SYN-MINIHY-AGE-4-6",
+      "label": {
+        "cs": "4–6 let",
+        "sk": "4–6 rokov"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "age.6-9",
+      "type": "age",
+      "age": "6-9",
+      "catalogId": "SYN-MINIHY-AGE-6-9",
+      "label": {
+        "cs": "6–9 let",
+        "sk": "6–9 rokov"
+      },
+      "defaultEnabled": true,
+      "enabled": true
+    },
+    {
+      "key": "sync",
+      "type": "feature",
+      "catalogId": "SYN-MINIHY-SYNC",
+      "label": {
+        "cs": "Synchronizace mezi zařízeními",
+        "sk": "Synchronizácia medzi zariadeniami"
+      },
+      "defaultEnabled": false,
+      "enabled": false
+    },
+    {
+      "key": "stats",
+      "type": "feature",
+      "catalogId": "SYN-MINIHY-STATS",
+      "label": {
+        "cs": "Anonymní statistiky",
+        "sk": "Anonymné štatistiky"
+      },
+      "defaultEnabled": false,
+      "enabled": false
+    }
+  ],
+  "variationSwitches": "Variace se vypínají v server/control.json klíčem variations podle catalogId variace; výchozí zapnuté, nejsou součástí 44 přepínačů.",
+  "consents": [
+    "sync",
+    "anonymousStats"
+  ],
+  "pairing": "family pairing code XXXX-XXXX-C, 10 min validity, one-time, hash only",
+  "pinSync": "never"
+}

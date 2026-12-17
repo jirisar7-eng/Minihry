@@ -81,8 +81,12 @@ window.SAMOVY_MINIHY={
     applyImport:applyProfileImport,
     weekMinutes:profileWeekMinutes,
     summaryText:progressSummaryText},
+  balik:{themes:BALIK_THEMES,makeRound:makeBalikRound,
+    engine:balikEngine,simonSeq:function(){ return BALIK_SIMON_SEQ.slice(); }},
   control:{project:CONTROL_PROJECT,config:controlConfig,
     sanitize:sanitizeControl,allowsGame:controlAllowsGame,
     allowsVariation:controlAllowsVariation,allowsAge:controlAllowsAge,
-    makePairingCode:makePairingCode,validPairingCode:validPairingCode}
+    makePairingCode:makePairingCode,validPairingCode:validPairingCode},
+  sync:{document:syncDocument,apply:applySyncDocument,
+    validUrl:validServerUrl,state:syncServerState}
 };

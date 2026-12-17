@@ -183,10 +183,10 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
   const empty = w.SAMOVY_MINIHY.backup.make();
   check("A2-Z01", "export prázdného profilu",
     empty.format === "samovy-minihry-zaloha" && empty.formatVersion === 1 &&
-    empty.app === "samovy-minihry" && empty.appVersion === "0.16.30" &&
+    empty.app === "samovy-minihry" && empty.appVersion === "0.18.0" &&
     !isNaN(Date.parse(empty.exportedAt)) &&
     empty.data.lang === "cs" && empty.data.age === "4-6" &&
-    Object.keys(empty.data.enabledGames).length === 36 &&
+    Object.keys(empty.data.enabledGames).length === 39 &&
     Object.values(empty.data.enabledGames).every(v => v === true) &&
     Object.values(empty.data.progress).every(v => v === 0) &&
     empty.data.settings.saveCreations === false &&
@@ -365,8 +365,8 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
     lsObj(w, "samovy-minihry-device-id") === d.deviceId;
   check("A2-Z10", "platný import: úplná obnova všech polí",
     restoredOk && $(w, "parent-note").textContent.includes("obnovená") &&
-    $$(w, ".game-card").length === 34,
-    "jazyk/věk/nastavení/hry/pokrok/variace/kola/výtvory/ID shodné se zálohou, Domů 34 karet (2 vypnuté)");
+    $$(w, ".game-card").length === 37,
+    "jazyk/věk/nastavení/hry/pokrok/variace/kola/výtvory/ID shodné se zálohou, Domů 37 karet (2 vypnuté)");
   check("A2-Z11", "PIN a pauza PINu po obnově nezměněné",
     w.localStorage.getItem("samovy-minihry-pin") === pinBefore &&
     w.localStorage.getItem("samovy-minihry-pin-lock") === lockBefore,
@@ -509,8 +509,8 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
     ["formatVersion 0", J(mut(c => c.formatVersion = 0))],
     ["formatVersion řetězec", J(mut(c => c.formatVersion = "1"))],
     ["formatVersion chybí", J(mut(c => delete c.formatVersion))],
-    ["appVersion novější 0.16.31", J(mut(c => c.appVersion = "0.16.31"))],
-    ["appVersion novější 0.17.0", J(mut(c => c.appVersion = "0.17.0"))],
+    ["appVersion novější 0.18.1", J(mut(c => c.appVersion = "0.18.1"))],
+    ["appVersion novější 0.19.0", J(mut(c => c.appVersion = "0.19.0"))],
     ["appVersion novější 1.0.0", J(mut(c => c.appVersion = "1.0.0"))],
     ["appVersion neplatná", J(mut(c => c.appVersion = "0.11.1<script>"))],
     ["appVersion číslo", J(mut(c => c.appVersion = 11))],
@@ -926,7 +926,7 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
     cancelOk && /smaže se PIN|zmaže sa PIN/.test(resetText) &&
     goneKeys.every(k => w.localStorage.getItem(k) === null) &&
     settingsAfter.saveCreations === false &&
-    visible(w, "screen-home") && $$(w, ".game-card").length === 36,
+    visible(w, "screen-home") && $$(w, ".game-card").length === 39,
     "smazáno: PIN, pauza, hry, pokrok, variace, kola, výtvory; ukládání výtvorů vypnuto; Domů 36");
   info("A2-P09", "reset PINu nechává jazyk, věk, ostatní nastavení a family/device ID",
     "lang=" + w.localStorage.getItem("samovy-minihry-lang") +
@@ -1124,7 +1124,7 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
   $$(w, "#parent-games .toggle")[pexIdx].click();
   const savedOff = (lsObj(w, "samovy-minihry-hry") || {}).pexeso === false;
   $(w, "parent-back").click();
-  const homeWithout = $$(w, ".game-card").length === 35 &&
+  const homeWithout = $$(w, ".game-card").length === 38 &&
     !w.document.querySelector('[data-catalog="SYN-MINIHY-GAME-PEXESO"]');
   const seedOff = {};
   for (let i = 0; i < w.localStorage.length; i++) {
@@ -1133,8 +1133,8 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
   const wOffReload = loadApp("", seedOff);
   check("A2-V01", "vypnutí hry: zmizí z Domů, uloží se, drží po reloadu",
     savedOff && homeWithout &&
-    $$(wOffReload, ".game-card").length === 35,
-    "35 karet, Pexeso chybí i po reloadu");
+    $$(wOffReload, ".game-card").length === 38,
+    "38 karet, Pexeso chybí i po reloadu");
   const varPexeso = w.SAMOVY_MINIHY.variations.pexeso[0].id;
   const tukniVarIds = w.SAMOVY_MINIHY.variations.tukni.map(v => v.id);
   const varForeign = w.SAMOVY_MINIHY.variations.pexeso
@@ -1149,9 +1149,9 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
     visible(urlOff2, "screen-home") && !visible(urlOff2, "screen-game") &&
     visible(urlOn, "screen-game") &&
     visible(urlBadVar, "screen-game") &&
-    $$(urlBadVar, ".var-card[data-variation]").length === 12 &&
-    $$(urlOtherVar, ".var-card[data-variation]").length === 12,
-    "?hra=pexeso i s variací → Domů; zapnutá hra s variací běží; neplatná/cizí variace → výběr 12 variací");
+    $$(urlBadVar, ".var-card[data-variation]").length === 22 &&
+    $$(urlOtherVar, ".var-card[data-variation]").length === 22,
+    "?hra=pexeso i s variací → Domů; zapnutá hra s variací běží; neplatná/cizí variace → výběr 22 variací");
   check("A2-V03", "výběr variací vypnuté hry z Domů nedostupný",
     !$$(wOffReload, ".game-card").some(c =>
       c.dataset.catalog === "SYN-MINIHY-GAME-PEXESO"),

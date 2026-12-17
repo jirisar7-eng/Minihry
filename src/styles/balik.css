@@ -1,0 +1,28 @@
+/* Samovy minihry 0.17.0 — balík 150 her (styly). */
+.balik-prompt .emoji{font-size:96px;line-height:1.2}
+.balik-prompt .balik-word{font-size:40px;font-weight:800}
+.balik-prompt .balik-math{font-size:56px;font-weight:800}
+.balik-prompt .balik-count{font-size:52px;line-height:1.35;letter-spacing:6px}
+.balik-prompt .balik-seq{font-size:64px;line-height:1.3}
+.balik-shadow{filter:brightness(0);opacity:.75}
+.balik-num{font-size:48px;font-weight:800}
+.choice .balik-count{font-size:40px;line-height:1.4;letter-spacing:4px}
+.balik-memory{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px;margin:0 auto}
+.balik-card{min-height:96px;font-size:56px;background:#fff;border:2px solid var(--line,#cfe0d7);border-radius:18px;cursor:pointer;font-family:inherit}
+.balik-simon{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:440px;margin:0 auto}
+.balik-pad{min-height:140px;font-size:84px;transition:transform .15s,background .15s;background:#fff;border:2px solid var(--line,#cfe0d7);border-radius:20px;cursor:pointer;font-family:inherit}
+.balik-pad.balik-lit{background:var(--blue-soft);transform:scale(1.05)}
+.balik-maze{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:520px;margin:0 auto}
+.balik-cell{min-height:64px;font-size:40px;border:2px solid var(--line,#cfe0d7);border-radius:14px;background:#fff;cursor:pointer}
+.balik-cell.balik-wall{background:#e7f2ea}
+.balik-cell.balik-goal{background:var(--blue-soft)}
+.balik-canvas{width:100%;max-width:640px;height:auto;background:#fff;border:2px solid var(--line,#cfe0d7);border-radius:18px;touch-action:none;display:block;margin:0 auto}
+.balik-tools{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px;align-items:center}
+.balik-color{width:52px;height:52px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line,#cfe0d7);cursor:pointer}
+.balik-tool{min-height:52px;padding:10px 22px;font-size:19px;font-weight:700;background:#fff;border:2px solid var(--line,#cfe0d7);border-radius:16px;cursor:pointer;font-family:inherit;color:inherit}
+@media (max-width:480px){
+  .balik-prompt .emoji{font-size:76px}
+  .balik-card{min-height:76px;font-size:44px}
+  .balik-pad{min-height:112px;font-size:64px}
+  .balik-cell{min-height:52px;font-size:32px}
+}

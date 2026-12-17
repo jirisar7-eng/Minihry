@@ -2,9 +2,9 @@
   "schema": "synthesis-minihy-catalog/1",
   "project": "samovy-minihry",
   "projectCatalogId": "SYN-MINIHY",
-  "appVersion": "0.16.30",
+  "appVersion": "0.18.0",
   "generatedFrom": "src/js/katalog/*.js (build -> dist/index.html, CATALOG)",
-  "note": "Jen data pro budoucí Synthesis Control. Aplikace catalog.json za běhu nečte, žádný server není připojený. ID jsou stabilní a nerecyklují se.",
+  "note": "Data pro Synthesis Control a server Miniher (server/ čte catalog.json). Server je připravený lokálně, produkčně neaktivní (prepared). ID jsou stabilní a nerecyklují se.",
   "control": {
     "registrationSchema": "synthesis-control-project/1",
     "serverConnected": false,
@@ -13,16 +13,17 @@
       "variation",
       "ageCategory"
     ],
-    "switchEnforcement": "client (server enforcement comes with the server part)",
+    "switchEnforcement": "client+server (server prepared locally, inactive in production)",
+    "status": "prepared",
     "consents": [
       "sync",
       "anonymousStats"
     ],
-    "pairing": "family-id code, 10 min validity, local preparation only",
+    "pairing": "family-id one-time code, 10 min validity, server prepared locally",
     "pinSync": "never"
   },
-  "categoryCount": 36,
-  "variationCount": 432,
+  "categoryCount": 39,
+  "variationCount": 582,
   "categories": [
     {
       "id": "tukni",
@@ -148,6 +149,96 @@
           "name": {
             "cs": "Sport",
             "sk": "Šport"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-BALIK-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-FARMA",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-BALIK-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-LES",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-BALIK-LES",
+          "name": {
+            "cs": "V lese",
+            "sk": "V lese"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-MORE",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-BALIK-MORE",
+          "name": {
+            "cs": "U moře",
+            "sk": "Pri mori"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-BALIK-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-BALIK-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-BALIK-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina",
+            "sk": "Ovocie a zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-BALIK-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-BALIK-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VESMIR",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-BALIK-VESMIR",
+          "name": {
+            "cs": "Ve vesmíru",
+            "sk": "Vo vesmíre"
           },
           "isNew": true
         }
@@ -279,6 +370,96 @@
             "sk": "Tvary"
           },
           "isNew": true
+        },
+        {
+          "id": "BALIK-ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-BALIK-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-FARMA",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-BALIK-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-LES",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-BALIK-LES",
+          "name": {
+            "cs": "V lese",
+            "sk": "V lese"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-MORE",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-BALIK-MORE",
+          "name": {
+            "cs": "U moře",
+            "sk": "Pri mori"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-BALIK-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-BALIK-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-BALIK-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina",
+            "sk": "Ovocie a zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-BALIK-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-BALIK-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VESMIR",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-BALIK-VESMIR",
+          "name": {
+            "cs": "Ve vesmíru",
+            "sk": "Vo vesmíre"
+          },
+          "isNew": true
         }
       ]
     },
@@ -406,6 +587,96 @@
           "name": {
             "cs": "Škola a hřiště",
             "sk": "Škola a ihrisko"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-BALIK-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-FARMA",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-BALIK-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-LES",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-BALIK-LES",
+          "name": {
+            "cs": "V lese",
+            "sk": "V lese"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-MORE",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-BALIK-MORE",
+          "name": {
+            "cs": "U moře",
+            "sk": "Pri mori"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-BALIK-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-BALIK-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-BALIK-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina",
+            "sk": "Ovocie a zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-BALIK-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-BALIK-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VESMIR",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-BALIK-VESMIR",
+          "name": {
+            "cs": "Ve vesmíru",
+            "sk": "Vo vesmíre"
           },
           "isNew": true
         }
@@ -666,6 +937,96 @@
             "sk": "Domov"
           },
           "isNew": true
+        },
+        {
+          "id": "BALIK-ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-BALIK-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-FARMA",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-BALIK-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-LES",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-BALIK-LES",
+          "name": {
+            "cs": "V lese",
+            "sk": "V lese"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-MORE",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-BALIK-MORE",
+          "name": {
+            "cs": "U moře",
+            "sk": "Pri mori"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-BALIK-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-BALIK-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-BALIK-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina",
+            "sk": "Ovocie a zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-BALIK-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-BALIK-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VESMIR",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-BALIK-VESMIR",
+          "name": {
+            "cs": "Ve vesmíru",
+            "sk": "Vo vesmíre"
+          },
+          "isNew": true
         }
       ]
     },
@@ -793,6 +1154,96 @@
           "name": {
             "cs": "Sport",
             "sk": "Šport"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-BALIK-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-FARMA",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-BALIK-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-LES",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-BALIK-LES",
+          "name": {
+            "cs": "V lese",
+            "sk": "V lese"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-MORE",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-BALIK-MORE",
+          "name": {
+            "cs": "U moře",
+            "sk": "Pri mori"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-BALIK-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-BALIK-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-BALIK-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina",
+            "sk": "Ovocie a zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-BALIK-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-BALIK-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VESMIR",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-BALIK-VESMIR",
+          "name": {
+            "cs": "Ve vesmíru",
+            "sk": "Vo vesmíre"
           },
           "isNew": true
         }
@@ -1053,6 +1504,96 @@
             "sk": "K moru"
           },
           "isNew": true
+        },
+        {
+          "id": "BALIK-ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-BALIK-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-FARMA",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-BALIK-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-LES",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-BALIK-LES",
+          "name": {
+            "cs": "V lese",
+            "sk": "V lese"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-MORE",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-BALIK-MORE",
+          "name": {
+            "cs": "U moře",
+            "sk": "Pri mori"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-BALIK-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-BALIK-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-BALIK-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina",
+            "sk": "Ovocie a zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-BALIK-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-BALIK-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VESMIR",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-BALIK-VESMIR",
+          "name": {
+            "cs": "Ve vesmíru",
+            "sk": "Vo vesmíre"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1311,6 +1852,186 @@
             "sk": "Šport"
           },
           "isNew": true
+        },
+        {
+          "id": "BALIK-VZOR-ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-VZOR-ZVIRATA",
+          "name": {
+            "cs": "Zvířata – vzor",
+            "sk": "Zvieratá – vzor"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VZOR-FARMA",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-VZOR-FARMA",
+          "name": {
+            "cs": "Na farmě – vzor",
+            "sk": "Na farme – vzor"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VZOR-LES",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-VZOR-LES",
+          "name": {
+            "cs": "V lese – vzor",
+            "sk": "V lese – vzor"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VZOR-MORE",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-VZOR-MORE",
+          "name": {
+            "cs": "U moře – vzor",
+            "sk": "Pri mori – vzor"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VZOR-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-VZOR-DOPRAVA",
+          "name": {
+            "cs": "Doprava – vzor",
+            "sk": "Doprava – vzor"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VZOR-JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-VZOR-JIDLO",
+          "name": {
+            "cs": "Jídlo – vzor",
+            "sk": "Jedlo – vzor"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VZOR-OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-VZOR-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina – vzor",
+            "sk": "Ovocie a zelenina – vzor"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VZOR-PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-VZOR-PRIRODA",
+          "name": {
+            "cs": "Příroda – vzor",
+            "sk": "Príroda – vzor"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VZOR-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-VZOR-DOMOV",
+          "name": {
+            "cs": "Domov – vzor",
+            "sk": "Domov – vzor"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VZOR-VESMIR",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-VZOR-VESMIR",
+          "name": {
+            "cs": "Ve vesmíru – vzor",
+            "sk": "Vo vesmíre – vzor"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-RADA-ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-RADA-ZVIRATA",
+          "name": {
+            "cs": "Zvířata – řada",
+            "sk": "Zvieratá – rad"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-RADA-FARMA",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-RADA-FARMA",
+          "name": {
+            "cs": "Na farmě – řada",
+            "sk": "Na farme – rad"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-RADA-LES",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-RADA-LES",
+          "name": {
+            "cs": "V lese – řada",
+            "sk": "V lese – rad"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-RADA-MORE",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-RADA-MORE",
+          "name": {
+            "cs": "U moře – řada",
+            "sk": "Pri mori – rad"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-RADA-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-RADA-DOPRAVA",
+          "name": {
+            "cs": "Doprava – řada",
+            "sk": "Doprava – rad"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-RADA-JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-RADA-JIDLO",
+          "name": {
+            "cs": "Jídlo – řada",
+            "sk": "Jedlo – rad"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-RADA-OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-RADA-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina – řada",
+            "sk": "Ovocie a zelenina – rad"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-RADA-PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-RADA-PRIRODA",
+          "name": {
+            "cs": "Příroda – řada",
+            "sk": "Príroda – rad"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-RADA-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-RADA-DOMOV",
+          "name": {
+            "cs": "Domov – řada",
+            "sk": "Domov – rad"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-RADA-VESMIR",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-BALIK-RADA-VESMIR",
+          "name": {
+            "cs": "Ve vesmíru – řada",
+            "sk": "Vo vesmíre – rad"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1438,6 +2159,96 @@
           "name": {
             "cs": "Sport",
             "sk": "Šport"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-STIN-BALIK-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-FARMA",
+          "catalogId": "SYN-MINIHY-GAME-STIN-BALIK-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-LES",
+          "catalogId": "SYN-MINIHY-GAME-STIN-BALIK-LES",
+          "name": {
+            "cs": "V lese",
+            "sk": "V lese"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-MORE",
+          "catalogId": "SYN-MINIHY-GAME-STIN-BALIK-MORE",
+          "name": {
+            "cs": "U moře",
+            "sk": "Pri mori"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-STIN-BALIK-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-STIN-BALIK-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-STIN-BALIK-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina",
+            "sk": "Ovocie a zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-STIN-BALIK-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-STIN-BALIK-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VESMIR",
+          "catalogId": "SYN-MINIHY-GAME-STIN-BALIK-VESMIR",
+          "name": {
+            "cs": "Ve vesmíru",
+            "sk": "Vo vesmíre"
           },
           "isNew": true
         }
@@ -1696,6 +2507,96 @@
           "name": {
             "cs": "Škola",
             "sk": "Škola"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-BALIK-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-FARMA",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-BALIK-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-LES",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-BALIK-LES",
+          "name": {
+            "cs": "V lese",
+            "sk": "V lese"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-MORE",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-BALIK-MORE",
+          "name": {
+            "cs": "U moře",
+            "sk": "Pri mori"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-BALIK-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-BALIK-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-BALIK-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina",
+            "sk": "Ovocie a zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-BALIK-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-BALIK-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VESMIR",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-BALIK-VESMIR",
+          "name": {
+            "cs": "Ve vesmíru",
+            "sk": "Vo vesmíre"
           },
           "isNew": true
         }
@@ -2083,6 +2984,96 @@
           "name": {
             "cs": "Kuchyně",
             "sk": "Kuchyňa"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-BALIK-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-FARMA",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-BALIK-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-LES",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-BALIK-LES",
+          "name": {
+            "cs": "V lese",
+            "sk": "V lese"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-MORE",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-BALIK-MORE",
+          "name": {
+            "cs": "U moře",
+            "sk": "Pri mori"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-BALIK-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-BALIK-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-BALIK-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina",
+            "sk": "Ovocie a zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-BALIK-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-BALIK-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VESMIR",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-BALIK-VESMIR",
+          "name": {
+            "cs": "Ve vesmíru",
+            "sk": "Vo vesmíre"
           },
           "isNew": true
         }
@@ -4663,6 +5654,429 @@
           "name": {
             "cs": "Sport",
             "sk": "Šport"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-BALIK-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-FARMA",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-BALIK-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-LES",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-BALIK-LES",
+          "name": {
+            "cs": "V lese",
+            "sk": "V lese"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-MORE",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-BALIK-MORE",
+          "name": {
+            "cs": "U moře",
+            "sk": "Pri mori"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-BALIK-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-BALIK-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-BALIK-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina",
+            "sk": "Ovocie a zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-BALIK-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-BALIK-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VESMIR",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-BALIK-VESMIR",
+          "name": {
+            "cs": "Ve vesmíru",
+            "sk": "Vo vesmíre"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "pocitani",
+      "catalogId": "SYN-MINIHY-GAME-POCITANI",
+      "mechanic": "math-choice",
+      "minAge": 6,
+      "maxAge": 9,
+      "name": {
+        "cs": "Počítání do deseti",
+        "sk": "Počítanie do desať"
+      },
+      "description": {
+        "cs": "Sčítání a odčítání s obrázky",
+        "sk": "Sčítanie a odčítanie s obrázkami"
+      },
+      "ageLabel": {
+        "cs": "6–9 let",
+        "sk": "6–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "BALIK-ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-POCITANI-BALIK-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-FARMA",
+          "catalogId": "SYN-MINIHY-GAME-POCITANI-BALIK-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-LES",
+          "catalogId": "SYN-MINIHY-GAME-POCITANI-BALIK-LES",
+          "name": {
+            "cs": "V lese",
+            "sk": "V lese"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-MORE",
+          "catalogId": "SYN-MINIHY-GAME-POCITANI-BALIK-MORE",
+          "name": {
+            "cs": "U moře",
+            "sk": "Pri mori"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-POCITANI-BALIK-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-POCITANI-BALIK-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-POCITANI-BALIK-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina",
+            "sk": "Ovocie a zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-POCITANI-BALIK-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-POCITANI-BALIK-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VESMIR",
+          "catalogId": "SYN-MINIHY-GAME-POCITANI-BALIK-VESMIR",
+          "name": {
+            "cs": "Ve vesmíru",
+            "sk": "Vo vesmíre"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "poradi",
+      "catalogId": "SYN-MINIHY-GAME-PORADI",
+      "mechanic": "memory-sequence",
+      "minAge": 6,
+      "maxAge": 9,
+      "name": {
+        "cs": "Zapamatuj si pořadí",
+        "sk": "Zapamätaj si poradie"
+      },
+      "description": {
+        "cs": "Obrázky bliknou, ty je zopakuj",
+        "sk": "Obrázky bliknú, ty ich zopakuj"
+      },
+      "ageLabel": {
+        "cs": "6–9 let",
+        "sk": "6–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "BALIK-ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-PORADI-BALIK-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-FARMA",
+          "catalogId": "SYN-MINIHY-GAME-PORADI-BALIK-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-LES",
+          "catalogId": "SYN-MINIHY-GAME-PORADI-BALIK-LES",
+          "name": {
+            "cs": "V lese",
+            "sk": "V lese"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-MORE",
+          "catalogId": "SYN-MINIHY-GAME-PORADI-BALIK-MORE",
+          "name": {
+            "cs": "U moře",
+            "sk": "Pri mori"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-PORADI-BALIK-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-PORADI-BALIK-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-PORADI-BALIK-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina",
+            "sk": "Ovocie a zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-PORADI-BALIK-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-PORADI-BALIK-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VESMIR",
+          "catalogId": "SYN-MINIHY-GAME-PORADI-BALIK-VESMIR",
+          "name": {
+            "cs": "Ve vesmíru",
+            "sk": "Vo vesmíre"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "id": "pravda",
+      "catalogId": "SYN-MINIHY-GAME-PRAVDA",
+      "mechanic": "true-false",
+      "minAge": 6,
+      "maxAge": 9,
+      "name": {
+        "cs": "Pravda, nebo ne?",
+        "sk": "Pravda, alebo nie?"
+      },
+      "description": {
+        "cs": "Je to pravda? Rozhodni klidně",
+        "sk": "Je to pravda? Rozhodni pokojne"
+      },
+      "ageLabel": {
+        "cs": "6–9 let",
+        "sk": "6–9 rokov"
+      },
+      "variations": [
+        {
+          "id": "BALIK-ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-PRAVDA-BALIK-ZVIRATA",
+          "name": {
+            "cs": "Zvířata",
+            "sk": "Zvieratá"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-FARMA",
+          "catalogId": "SYN-MINIHY-GAME-PRAVDA-BALIK-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-LES",
+          "catalogId": "SYN-MINIHY-GAME-PRAVDA-BALIK-LES",
+          "name": {
+            "cs": "V lese",
+            "sk": "V lese"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-MORE",
+          "catalogId": "SYN-MINIHY-GAME-PRAVDA-BALIK-MORE",
+          "name": {
+            "cs": "U moře",
+            "sk": "Pri mori"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOPRAVA",
+          "catalogId": "SYN-MINIHY-GAME-PRAVDA-BALIK-DOPRAVA",
+          "name": {
+            "cs": "Doprava",
+            "sk": "Doprava"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-PRAVDA-BALIK-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-OVOCE-ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-PRAVDA-BALIK-OVOCE-ZELENINA",
+          "name": {
+            "cs": "Ovoce a zelenina",
+            "sk": "Ovocie a zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-PRIRODA",
+          "catalogId": "SYN-MINIHY-GAME-PRAVDA-BALIK-PRIRODA",
+          "name": {
+            "cs": "Příroda",
+            "sk": "Príroda"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-PRAVDA-BALIK-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
+          },
+          "isNew": true
+        },
+        {
+          "id": "BALIK-VESMIR",
+          "catalogId": "SYN-MINIHY-GAME-PRAVDA-BALIK-VESMIR",
+          "name": {
+            "cs": "Ve vesmíru",
+            "sk": "Vo vesmíre"
           },
           "isNew": true
         }

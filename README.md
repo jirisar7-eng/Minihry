@@ -1,6 +1,6 @@
-# Samovy minihry — prototyp 0.16.30 (LOKÁLNÍ, nepushnutá)
+# Samovy minihry — prototyp 0.18.0 (LOKÁLNÍ, nepushnutá)
 
-Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026 („Další hry teď“, „Každá kategorie bude mít desítky variací.“). Tohle je hratelný prototyp verze **0.16.30 — lokální, zatím nepushnutá na GitHub a nikde nenasazená** (finální noční ověření 17. 12. 2026: opravené horní slivery na 16 obrázcích položek a siluet a opravená dokumentace; předtím všech 36 kategorií po 12 tématech, export/import jednoho profilu, přístupnost per profil, minifikace buildu a další přístupnost; 36 kategorií, 432 pojmenovaných variací CZ+SK — každá kategorie má 12 témat). V aplikaci je verze označená v patičce Domů i v části pro rodiče jako lokální. Poslední pushnutá verze v repu je 0.15.0 (0.15.1, 0.15.2 a 0.16.0–0.16.30 jsou lokální). **Rozhodnutí Jiřího 16. 12. 2026: první vydání ponese veřejné označení alfa 0.1.0, které odpovídá vnitřní verzi 0.20.10; do té doby se nic nevydává ani nenasazuje.**
+Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026. Tohle je hratelný prototyp verze **0.18.0 — lokální, zatím nepushnutá na GitHub a nikde nenasazená** (etapa 0.18 podle schváleného plánu k alfě, Jiří zvolil pokračovat 17. 12. 2026: serverová část a Synthesis Control připravené lokálně, produkčně neaktivní; celkem **39 kategorií, 582 pojmenovaných variací CZ+SK**). Poslední pushnutá verze v repu je 0.16.30 (push 0.15.1–0.16.30 kompletní, CI #13 zelené). **Rozhodnutí Jiřího 16. 12. 2026: první vydání ponese veřejné označení alfa 0.1.0, které odpovídá vnitřní verzi 0.20.10; do té doby se nic nevydává ani nenasazuje.**
 
 Repo projektu: https://github.com/jirisar7-eng/Minihry.git
 
@@ -19,7 +19,7 @@ samovy-minihry/
 │   │                    záloha, galerie, zvuk, přístupnost, navigace…)
 │   ├── js/i18n/       ← texty cs.js a sk.js
 │   ├── js/katalog/    ← jeden soubor na hru (variace + kategorie)
-│   ├── js/games/      ← jeden soubor na každou z 36 her (+ data/společné)
+│   ├── js/games/      ← jeden soubor na každou hru (+ data/společné)
 │   ├── js/data/       ← obrázky karet a omalovánek (cesty do assets/)
 │   ├── pwa/           ← manifest a service worker (zdroj pro build)
 │   └── poradi.json    ← pořadí modulů pro build (= původní pořadí kódu)
@@ -938,3 +938,53 @@ her nesloučený, server nestavěný. Alfa 0.1.0 = vnitřní 0.20.10.
 - Obrazovka Hotovo: hvězdy malé (44 px) v řadě vedle sebe (dřív dědily 170px z obrázku Sama a byly obří pod sebou), Sam v kulatém ořezu bez čtvercového pozadí, tlačítka Hrát znovu/Domů viditelná bez scrollu.
 - Vytvoř si obrázek: nálepky výrazně menší (44 px), umístění uvnitř scény bez ořezu na okraji, limit 16, vybraná nálepka s malým obrysem.
 - Pro rodiče: rozcestník témat, každé téma/nastavení na vlastní stránce (jedno téma na stránku), průvodce má vlastní rozcestník témat; CZ+SK, PIN pravidla beze změny.
+
+## 0.17.0 (lokální): balík 150 her sloučený
+
+Etapa 0.17 podle schváleného plánu k alfě; Jiří 17. 12. 2026
+09:04 Europe/Prague zvolil „Pokračuj 0.17 — balík 150 her“.
+Balík (`samovy-minihry-150/`, 15 motorů × 10 témat) je sloučený
+do hlavní aplikace bez duplicitních kategorií:
+
+- 12 motorů balíku (vyber správně, počítej, pexeso, třídění,
+  vzor, řada, nepatří, písmenka, porovnávání, stín, bludiště,
+  kreslení) je novými tématy pod existujícími kategoriemi
+  (variace `BALIK-*`, Vzory a řady mají obě sady), 3 motory
+  jsou nové kategorie: **Počítání do deseti**,
+  **Zapamatuj si pořadí** a **Pravda, nebo ne?** (6–9 let).
+- Celkem **39 kategorií a 582 pojmenovaných variací CZ+SK**
+  (bylo 36/432, přibylo přesně 150 variací).
+- Vadné generátory balíku opravené: třídění do dvou témat,
+  nepatří z jiného tématu, řada ABCABC, bludiště vždy
+  řešitelné (BFS), stín jako silueta obrázku položky.
+- Obrázky položek ve stylu Sama: 85 emoji balíku už obrázek
+  mělo, 8 chybějících dogenerováno (taxi, korál, kometa,
+  budík, dalekohled, družice, astronaut, planeta) a 3 nové
+  karty her se Samem.
+- Profily, pokrok po variacích, přepínače her i témat
+  (Control rámec) a PIN pravidla platí i pro balík; vypnutá
+  hra ani téma nejdou spustit žádnou cestou. Žebříček je jen
+  klidný rodičovský přehled per profil za PINem bez
+  srovnávání, sdílení pokroku jen za PINem a bez jména dítěte.
+- Rozpočet velikosti indexu zvýšený na 640 KiB kvůli obsahu
+  balíku. Nic pushnuté ani nasazené; alfa 0.1.0 = 0.20.10 platí.
+
+## 0.18.0 (lokální): server a Synthesis Control připravené
+
+- Nová modulární serverová část `server/` (Node bez závislostí):
+  registrace projektu pro Synthesis Control
+  (`server/control-registration.json`, stav prepared, 44 přepínačů),
+  přepínače her/variací/věků vynucené na serveru (vypnutá hra
+  nejde spustit ani přímým požadavkem), párování přes rodinné ID
+  jednorázovým kódem, synchronizace jen se souhlasem rodiče
+  (pokrok, jazyk, výchozí věk, zapnuté hry; nikdy PIN, session,
+  hesla ani tokeny), anonymní souhrnné statistiky, export a výmaz
+  po odvolání souhlasu. Výchozí stav neaktivní: bez aktivace
+  veřejné API kromě healthz vrací 404.
+- Klient v rodičovské části za PINem CZ+SK: adresa serveru
+  (výchozí prázdná, nic se neposílá), připojení, synchronizace,
+  export a smazání dat ze serveru, párování přes server.
+- Testy: `npm run test:server`, `npm run test:klient-sync`.
+  Nasazovací balíček a runbook: `server/RUNBOOK.md`.
+- Nic pushnuté, nenasazené ani aktivované; produkční Control
+  se neměnil. Alfa 0.1.0 = 0.20.10 platí.

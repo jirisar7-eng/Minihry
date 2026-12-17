@@ -16,7 +16,8 @@
     "styles/rodice-pruvodce.css",
     "styles/profily.css",
     "styles/vytvory-prehled.css",
-    "styles/rodice-rozcestnik.css"
+    "styles/rodice-rozcestnik.css",
+    "styles/balik.css"
   ],
   "html": [
     "html/hlava.html",
@@ -35,6 +36,8 @@
     "js/i18n/sk-pruvodce.js",
     "js/i18n/cs-profily.js",
     "js/i18n/sk-profily.js",
+    "js/i18n/cs-sync.js",
+    "js/i18n/sk-sync.js",
     "js/data/obrazky.js",
     "js/data/polozky-mapa-1.js",
     "js/data/polozky-mapa-2.js",
@@ -77,6 +80,7 @@
     "js/katalog/codela.js",
     "js/katalog/opak.js",
     "js/katalog/velkymaly.js",
+    "js/katalog/balik.js",
     "js/katalog/sestaveni.js",
     "js/core/uloziste.js",
     "js/core/texty-pomucky.js",
@@ -102,6 +106,7 @@
     "js/core/pin-ui.js",
     "js/core/rodice-sync.js",
     "js/core/control-ramec.js",
+    "js/core/sync-klient.js",
     "js/core/pwa-instalace.js",
     "js/core/zaloha-validace.js",
     "js/core/zaloha-export-obnova.js",
@@ -167,6 +172,10 @@
     "js/games/codela.js",
     "js/games/opak.js",
     "js/games/velkymaly.js",
+    "js/games/balik-data-1.js",
+    "js/games/balik-data-2.js",
+    "js/games/balik.js",
+    "js/games/balik-special.js",
     "js/core/testovaci-hacky.js",
     "js/core/start.js"
   ]

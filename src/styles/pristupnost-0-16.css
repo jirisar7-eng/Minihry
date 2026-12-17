@@ -38,7 +38,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,
 .canvas-keys-hint{font-size:15px;font-weight:700;color:var(--muted);
   text-align:center;margin:8px 4px 2px}
 .pairing-label{font-weight:800;font-size:17px;align-self:center}
-#pairing-input{min-height:56px;min-width:0;flex:1 1 160px;font-size:20px;
+#pairing-input,#server-url{min-height:56px;min-width:0;flex:1 1 160px;font-size:20px;
   font-weight:800;letter-spacing:1px;padding:10px 14px;border-radius:14px;
   border:2px solid var(--border);background:var(--surface);color:var(--ink)}
 #p-sam-link{display:inline-flex;align-items:center;min-height:52px;
@@ -86,7 +86,7 @@ body.big-text .toggle{font-size:18px}
 body.big-text .tool-btn,body.big-text .idea-label,
 body.big-text .idea-chip{font-size:20px}
 body.big-text .game-title{font-size:26px}
-body.big-text #pairing-input{font-size:22px}
+body.big-text #pairing-input,body.big-text #server-url,#server-url{font-size:22px}
 body.big-text #p-sam-link{font-size:20px}
 @media (max-width:560px){
   body.big-text .help-btn{font-size:19px;padding:4px 1px}

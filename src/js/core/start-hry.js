@@ -29,6 +29,9 @@ function startGame(id,varId){
   noteRecentGame(id);
   lastVariation[id]=variationCatalogId(id,varId);
   storeSet("samovy-minihry-posledni-variace",lastVariation);
+  /* 0.17.0 balík 150: témata BALIK-* a nové kategorie běží
+     na motorech balíku, přepínače výše platí stejně. */
+  if(varId.indexOf("BALIK-")===0){ gameBalik(); return; }
   ({tukni:gameTukni,pexeso:gamePexeso,trideni:gameTrideni,
     puzzle:gamePuzzle,pocitej:gamePocitej,pismena:gamePismena,
     omalovanky:gameOmalovanky,bludiste:gameBludiste,

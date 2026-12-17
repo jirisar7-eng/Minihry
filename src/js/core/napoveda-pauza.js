@@ -15,7 +15,9 @@ var HINT_KEYS = {
   tecky:"hintTecky", bubliny:"hintBubliny",
   obchudek:"hintObchudek", sifry:"hintSifry",
   tvarovy:"hintTvarovy", codela:"hintCodela",
-  opak:"hintOpak", velkymaly:"hintVelky"
+  opak:"hintOpak", velkymaly:"hintVelky",
+  pocitani:"hintPocitani", poradi:"hintPoradi",
+  pravda:"hintPravda"
 };
 function showHint(){
   sessionHints++;

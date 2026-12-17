@@ -37,14 +37,15 @@ const catalog = {
   projectCatalogId: "SYN-MINIHY",
   appVersion: app.version,
   generatedFrom: "src/js/katalog/*.js (build -> dist/index.html, CATALOG)",
-  note: "Jen data pro budoucí Synthesis Control. Aplikace catalog.json za běhu nečte, žádný server není připojený. ID jsou stabilní a nerecyklují se.",
+  note: "Data pro Synthesis Control a server Miniher (server/ čte catalog.json). Server je připravený lokálně, produkčně neaktivní (prepared). ID jsou stabilní a nerecyklují se.",
   control: {
     registrationSchema: app.control.project.registrationSchema,
     serverConnected: app.control.project.serverConnected,
     switches: ["game", "variation", "ageCategory"],
-    switchEnforcement: "client (server enforcement comes with the server part)",
+    switchEnforcement: "client+server (server prepared locally, inactive in production)",
+    status: "prepared",
     consents: ["sync", "anonymousStats"],
-    pairing: "family-id code, 10 min validity, local preparation only",
+    pairing: "family-id one-time code, 10 min validity, server prepared locally",
     pinSync: "never"
   },
   categoryCount: app.catalog.length,
