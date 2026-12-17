@@ -18,7 +18,11 @@ var STICKER_LABELS={
   "⛄":["Sněhulák","Snehuliak"],"❄️":["Vločka","Vločka"],"🧣":["Šála","Šál"],
   "🧤":["Rukavice","Rukavice"],"🌊":["Vlny","Vlny"],"🐚":["Mušle","Mušľa"],
   "🦀":["Krab","Krab"],"🏖️":["Pláž","Pláž"],"⚽":["Míč","Lopta"],
-  "🛝":["Skluzavka","Šmykľavka"],"🚲":["Kolo","Bicykel"]
+  "🛝":["Skluzavka","Šmykľavka"],"🚲":["Kolo","Bicykel"],
+  "🍂":["Listí","Lístie"],"🎃":["Dýně","Tekvica"],"🍎":["Jablko","Jablko"],
+  "🌰":["Žalud","Žaluď"],"🍞":["Chléb","Chlieb"],"🧀":["Sýr","Syr"],
+  "🥛":["Mléko","Mlieko"],"🍽️":["Talíř","Tanier"],"☕":["Hrnek","Hrnček"],
+  "🍳":["Pánev","Panvica"]
 };
 var STICKER_SCENES={
   ZAHRADA:{bg:"linear-gradient(#DFF2EC,#F6EFD8)",stickers:["🌻","🌷","🦋","🐶","🐰","🌳","☀️","🍄"]},
@@ -30,7 +34,9 @@ var STICKER_SCENES={
   DOMOV:{bg:"linear-gradient(#FDEBE6,#FFF8EE)",stickers:["🏠","🛋️","🪴","📚","🕰️","🧸","💡","🐶"]},
   ZIMA:{bg:"linear-gradient(#EAF4FB,#FFFFFF)",stickers:["⛄","🌲","❄️","🧣","🧤","⭐","🏠","🌙"]},
   MORE:{bg:"linear-gradient(#D9EEF9,#EAF7F1)",stickers:["🌊","🐟","⛵","☀️","🐚","🦀","🏖️","🦆"]},
-  HRISTE:{bg:"linear-gradient(#DFF2EC,#FFF6DE)",stickers:["⚽","🛝","🎈","🚲","🌳","🌻","🦋","🧸"]}
+  HRISTE:{bg:"linear-gradient(#DFF2EC,#FFF6DE)",stickers:["⚽","🛝","🎈","🚲","🌳","🌻","🦋","🧸"]},
+  PODZIM:{bg:"linear-gradient(#FFF3D6,#FDEBE6)",stickers:["🍂","🍄","🎃","🦔","🌰","🍎","🐿️","🌳"]},
+  KUCHYN:{bg:"linear-gradient(#FFF3E2,#FDEBE6)",stickers:["🍎","🍞","🧀","🥛","🍽️","☕","🍳","🪴"]}
 };
 function gameNalepky(){
   var scene=STICKER_SCENES[currentVariation]||STICKER_SCENES.ZAHRADA;
@@ -42,7 +48,9 @@ function gameNalepky(){
   var body=$("game-body"); body.innerHTML="";
   var stage=document.createElement("div");
   stage.className="sticker-scene"; stage.style.background=scene.bg;
-  stage.setAttribute("role","img");
+  /* Scéna obsahuje interaktivní nálepky: role group, ne img,
+     jinak by odečítač schoval tlačítka uvnitř. */
+  stage.setAttribute("role","group");
   stage.setAttribute("aria-label",t("nalepkyScene"));
   stage.dataset.count="0";
   body.appendChild(stage);
@@ -51,12 +59,17 @@ function gameNalepky(){
     if(history.length>24) history.shift();
   }
   function render(){
+    return withFocusRestore(function(){ renderInner(); });
+  }
+  function renderInner(){
     stage.dataset.count=String(stickers.length);
     stage.innerHTML="";
     stickers.forEach(function(st,i){
       var b=document.createElement("button");
       b.type="button";
       b.className="sticker"+(i===selected?" selected":"");
+      b.dataset.focusKey="sticker:"+i;
+      b.setAttribute("aria-pressed",i===selected?"true":"false");
       b.textContent=st.e;
       b.style.left=st.x+"%"; b.style.top=st.y+"%";
       var lab=STICKER_LABELS[st.e];
@@ -75,18 +88,18 @@ function gameNalepky(){
     var x=r.width?Math.round((ev.clientX-r.left)/r.width*100):50;
     var y=r.height?Math.round((ev.clientY-r.top)/r.height*100):50;
     snapshot();
-    stickers[selected].x=Math.max(6,Math.min(94,x));
-    stickers[selected].y=Math.max(8,Math.min(92,y));
+    stickers[selected].x=Math.max(12,Math.min(88,x));
+    stickers[selected].y=Math.max(15,Math.min(85,y));
     render(); feedback(t("nalepkyMoved"),true);
   });
-  var trayEl=document.createElement("div"); trayEl.className="sticker-tray";
+  var trayEl=document.createElement("div"); trayEl.className="sticker-tray pocet-"+tray.length;
   tray.forEach(function(e){
     var b=document.createElement("button");
     b.type="button"; b.className="sticker-btn"; b.textContent=e;
     var lab=STICKER_LABELS[e];
     b.setAttribute("aria-label",lab?lab[lang==="sk"?1:0]:e);
     b.addEventListener("click",function(){
-      if(stickers.length>=24){ feedback(t("nalepkyFull"),false); return; }
+      if(stickers.length>=16){ feedback(t("nalepkyFull"),false); return; }
       snapshot();
       var spot=spots[stickers.length%spots.length];
       stickers.push({e:e,x:spot[0],y:spot[1]});

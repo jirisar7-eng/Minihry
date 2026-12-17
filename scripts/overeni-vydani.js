@@ -42,8 +42,8 @@ const catalog = JSON.parse(fs.readFileSync(
 const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 check("catalog.json verze = package.json (" + pkg.version + ")",
   catalog.appVersion === pkg.version);
-check("catalog.json: 36 kategorií / 360 variací + Control registrace",
-  catalog.categoryCount === 36 && catalog.variationCount === 360 &&
+check("catalog.json: 36 kategorií / 432 variací + Control registrace",
+  catalog.categoryCount === 36 && catalog.variationCount === 432 &&
   !!catalog.control && catalog.control.pinSync === "never");
 const offline = fs.readFileSync(
   path.join(dist, "samovy-minihry-offline.html"), "utf8");

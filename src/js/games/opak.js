@@ -23,7 +23,11 @@ var OPAK_SETS={
   "DLOUHY-KRATKY":{words:{cs:["dlouhý","krátký"],sk:["dlhý","krátky"]},
     examples:[["🐍",0],["🫆",0],["🛤️",0],["🫅",1],["🧤",1],["🐛",1]]},
   "MOKRY-SUCHY":{words:{cs:["mokrý","suchý"],sk:["mokrý","suchý"]},
-    examples:[["💧",0],["☔",0],["🌊",0],["☀️",1],["🏜️",1],["🍂",1]]}
+    examples:[["💧",0],["☔",0],["🌊",0],["☀️",1],["🏜️",1],["🍂",1]]},
+  "TEZKY-LEHKY":{words:{cs:["těžký","lehký"],sk:["ťažký","ľahký"]},
+    examples:[["🪨",0],["🐘",0],["🧱",0],["🪶",1],["🎈",1],["🍂",1]]},
+  "VYSOKY-NIZKY":{words:{cs:["vysoký","nízký"],sk:["vysoký","nízky"]},
+    examples:[["🦒",0],["🌲",0],["🏠",0],["🐜",1],["🍄",1],["🐢",1]]}
 };
 function makeOpakRound(varId,example,count){
   var set=OPAK_SETS[varId]||OPAK_SETS["VELKY-MALY"];
@@ -66,11 +70,8 @@ function gameOpak(){
         if(opt.correct){
           lock=true; b.classList.add("correct"); recordResult(true);
           feedback(pick(t("praise")),true);
-          var why=document.createElement("div");
-          why.className="world-why";
-          why.textContent=tf("opakWhy",{x:r.prompt.word[lang],
-            y:r.correct.word[lang]});
-          body.appendChild(why);
+          var why=showWhy(body,tf("opakWhy",{x:r.prompt.word[lang],
+            y:r.correct.word[lang]}));
           if(settings.autoRead) speak(why.textContent);
           var tools=toolRow(body);
           var nextBtn=addToolBtn(tools,t("worldNext"),function(){

@@ -9,7 +9,9 @@ VARIATION_RECORDS.bubliny = [
     V("PRIRODA","🌻","Příroda","Príroda"),
     V("HRACKY","🧸","Hračky","Hračky"),
     V("PISMENA","🔤","Písmena","Písmená"),
-    V("JIDLO","🍞","Jídlo","Jedlo")
+    V("JIDLO","🍞","Jídlo","Jedlo"),
+    V("ZELENINA","🥕","Zelenina","Zelenina",true),
+    V("POCASI","🌈","Počasí","Počasie",true)
 ];
 CATEGORY_RECORDS.push({id:"bubliny",mechanic:"bubble-choice",variations:VARIATION_RECORDS.bubliny,minAge:2,maxAge:9, img:IMG.klidne, pos:"50% 35%", chip:"c-lilac",
    name:{cs:"Klidné bubliny",sk:"Pokojné bubliny"},

@@ -54,5 +54,7 @@ var ENV_POOLS={
   KUCHYN:["kapka","konvice","hodiny","telefon","zvon"],
   "POCASI-ZVUKY":["dest","vitr","kapka","listi","snih"],
   RANO:["budik","ptacek","kapka","konvice","zvon"],
-  MESTO:["telefon","klepani","zvon","hodiny","pes"]
+  MESTO:["telefon","klepani","zvon","hodiny","pes"],
+  PODZIM:["listi","vitr","dest","sova","kapka"],
+  FARMA:["pes","kachna","zabka","ptacek","zvon"]
 };

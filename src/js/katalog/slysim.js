@@ -9,7 +9,9 @@ VARIATION_RECORDS.slysim = [
     V("KUCHYN","🍽️","V kuchyni","V kuchyni",true),
     V("POCASI-ZVUKY","🌧️","Zvuky počasí","Zvuky počasia",true),
     V("RANO","🌅","Ráno doma","Ráno doma",true),
-    V("MESTO","🏙️","Ve městě","V meste",true)
+    V("MESTO","🏙️","Ve městě","V meste",true),
+    V("PODZIM","🍂","Na podzim","Na jeseň",true),
+    V("FARMA","🐮","Na farmě","Na farme",true)
 ];
 CATEGORY_RECORDS.push({id:"slysim",mechanic:"sound-choice",variations:VARIATION_RECORDS.slysim,minAge:2,maxAge:9, img:IMG.slysim, pos:"50% 30%", chip:"c-sky",
    name:{cs:"Co slyšíš?",sk:"Čo počuješ?"},

@@ -75,7 +75,7 @@ function gameSlova(){
       b.addEventListener("click",function(){
         if(lock||b.disabled) return;
         if(part===r.parts[placed]){
-          b.disabled=true; b.classList.add("used");
+          b.disabled=true; focusAfterDisable(b); b.classList.add("used");
           slotEls[placed].textContent=part.toUpperCase();
           slotEls[placed].classList.add("filled");
           placed++; recordResult(true);

@@ -12,7 +12,7 @@
 .pin-dot.full{background:var(--blue)}
 .pin-msg{min-height:28px;font-weight:700;color:var(--danger);margin:8px 0 4px}
 .pin-msg.ok{color:var(--blue-dark)}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:340px;margin:14px auto 6px}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:340px;margin:14px auto 6px}
 .key{
   min-height:68px;border-radius:18px;border:2px solid var(--border);
   background:var(--surface-soft);font-size:28px;font-weight:800;box-shadow:var(--shadow);
@@ -36,7 +36,7 @@
 .parent-card h3{margin:0 0 10px;font-size:19px}
 .parent-card p{margin:0 0 8px;font-size:16px;color:var(--ink)}
 .parent-card .muted{color:var(--muted);font-size:15px}
-.seg{display:flex;gap:10px}
+.seg{display:flex;gap:12px}
 .seg button{
   flex:1;min-height:52px;border-radius:14px;border:2px solid var(--border);
   background:var(--surface);font-weight:800;font-size:17px;

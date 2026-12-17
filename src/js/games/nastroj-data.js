@@ -44,5 +44,7 @@ var INSTRUMENT_POOLS={
   DECHY:["fletna","trumpeta","saxofon"],
   "RYTMUS-NASTROJE":["buben","tamburina","drivko","maracas","djembe"],
   KONCERT:["klavir","housle","harfa","saxofon","akordeon"],
-  "NOVE-NASTROJE":["banjo","akordeon","saxofon","maracas","djembe"]
+  "NOVE-NASTROJE":["banjo","akordeon","saxofon","maracas","djembe"],
+  "MALY-KONCERT":["klavir","fletna","housle","zvon"],
+  OBLIBENE:["klavir","kytara","buben","trumpeta","xylofon"]
 };

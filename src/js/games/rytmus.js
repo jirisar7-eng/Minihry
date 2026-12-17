@@ -30,7 +30,14 @@ var RHYTHM_PADS={
     {kind:"kapka",emoji:"🫧",color:"#1F7A68",freq:1180,name:{cs:"Bublinka",sk:"Bublinka"}}],
   "DVA-TONY-VYS":[
     {kind:"xylofon",emoji:"🟡",color:"#E9A820",freq:329.63,name:{cs:"Nižší tón",sk:"Nižší tón"}},
-    {kind:"xylofon",emoji:"🟣",color:"#7A6FC2",freq:440.00,name:{cs:"Vyšší tón",sk:"Vyšší tón"}}]
+    {kind:"xylofon",emoji:"🟣",color:"#7A6FC2",freq:440.00,name:{cs:"Vyšší tón",sk:"Vyšší tón"}}],
+  /* Nové dvojice 0.16.9: bicí nástroje, zvuky už syntetizované. */
+  "DRIVKA-TAMBURINA":[
+    {kind:"drivka",emoji:"🥢",color:"#B7791F",name:{cs:"Dřívka",sk:"Drievka"}},
+    {kind:"tamburina",emoji:"⭕",color:"#C2517D",name:{cs:"Tamburína",sk:"Tamburína"}}],
+  "MARACAS-DJEMBE":[
+    {kind:"maracas",emoji:"🪇",color:"#1F7A68",name:{cs:"Maracas",sk:"Maracas"}},
+    {kind:"djembe",emoji:"🪘",color:"#D96A4E",name:{cs:"Bubínek djembe",sk:"Bubienok djembe"}}]
 };
 function rhythmLength(){
   var n=age==="2-4"?2:(age==="6-9"?4:3);
@@ -63,18 +70,23 @@ function gameRytmus(){
     var body=$("game-body"); body.innerHTML="";
     soundOffNote(body);
     var dots=document.createElement("div"); dots.className="rhythm-dots";
-    dots.setAttribute("aria-label",t("rytmusDots"));
+    dots.setAttribute("role","img");
+    dots.setAttribute("aria-label",t("rytmusDots")+": "+
+      pattern.map(function(p){return pads[p].name[lang];}).join(", "));
     var dotEls=pattern.map(function(p){
       var d=document.createElement("span");
       d.className="rhythm-dot"; d.dataset.pad=String(p);
       d.style.borderColor=pads[p].color;
       d.textContent=pads[p].emoji;
+      d.setAttribute("aria-hidden","true");
       dots.appendChild(d);
       return d;
     });
     body.appendChild(dots);
     var status=document.createElement("div");
     status.className="rhythm-status"; status.textContent=t("rytmusListen");
+    status.setAttribute("role","status");
+    status.setAttribute("aria-live","polite");
     body.appendChild(status);
     var padWrap=document.createElement("div"); padWrap.className="rhythm-pads";
     var padEls=pads.map(function(pad,i){
@@ -96,7 +108,7 @@ function gameRytmus(){
           pos++; wrongHere=false;
           if(pos>=pattern.length){
             lock=true; recordResult(true); praise();
-            setTimeout(function(){ lock=false; round++; next(); },850);
+            setTimeout(function(){ lock=false; round++; next(); },roundDelay(850,$("feedback").textContent));
           }else{
             status.textContent=t("rytmusYourTurn");
           }

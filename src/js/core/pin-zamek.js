@@ -4,12 +4,14 @@
    PBKDF2-HMAC-SHA256 hash (crypto.subtle, záložně vlastní
    implementace; starý SHA-256 záznam se migruje, viz pin-hash.js).
    PIN se nikdy nesynchronizuje. */
-var pinMode = "enter"; /* setup | confirm | enter | change | changeConfirm */
+var pinMode = "enter"; /* setup | confirm | enter | change | changeConfirm | profileSwitch */
+var pendingProfileSwitchId = null; /* cíl přepnutí profilu za PINem (0.16.7) */
 var pinBuffer = "";
 var pinFirst = "";
 var pinFails = 0;
 var pinLockedUntil = 0;
 var pinLockTimer = null;
+var pinBusy = false; /* ověřování/ukládání běží: další klávesy ne */
 /* Pauza po špatných PINech přežije i znovuotevření aplikace:
    počet chyb a konec pauzy se ukládají lokálně (samotný PIN ne). */
 (function(){

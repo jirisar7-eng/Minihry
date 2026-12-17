@@ -42,7 +42,20 @@ function gameTukni(){
       ["👕","tričko","Tričko","tričko","Tričko"],["👖","kalhoty","Kalhoty","nohavice","Nohavice"],
       ["🧦","ponožky","Ponožky","ponožky","Ponožky"],["🧢","čepici","Čepice","čiapku","Čiapka"],
       ["🧣","šálu","Šála","šál","Šál"],["🧤","rukavice","Rukavice","rukavice","Rukavice"],
-      ["👟","boty","Boty","topánky","Topánky"],["👗","šaty","Šaty","šaty","Šaty"]]
+      ["👟","boty","Boty","topánky","Topánky"],["👗","šaty","Šaty","šaty","Šaty"]],
+    ZELENINA:[
+      ["🥕","mrkev","Mrkev","mrkvu","Mrkva"],["🍅","rajče","Rajče","paradajku","Paradajka"],
+      ["🥒","okurku","Okurka","uhorku","Uhorka"],["🌽","kukuřici","Kukuřice","kukuricu","Kukurica"],
+      ["🥦","brokolici","Brokolice","brokolicu","Brokolica"],["🧅","cibuli","Cibule","cibuľu","Cibuľa"],
+      ["🥔","bramboru","Brambora","zemiak","Zemiak"],["🫑","papriku","Paprika","papriku","Paprika"]],
+    SPORT:[
+      ["⚽","fotbalový míč","Fotbalový míč","futbalovú loptu","Futbalová lopta"],
+      ["🏀","basketbalový míč","Basketbalový míč","basketbalovú loptu","Basketbalová lopta"],
+      ["🎾","tenisový míč","Tenisový míč","tenisovú loptičku","Tenisová loptička"],
+      ["🏓","pálku na stolní tenis","Stolní tenis","raketu na stolný tenis","Stolný tenis"],
+      ["🏸","badmintonovou raketu","Badminton","bedmintonovú raketu","Bedminton"],
+      ["🛹","skateboard","Skateboard","skateboard","Skateboard"],
+      ["🚲","kolo","Kolo","bicykel","Bicykel"],["🏊","plavce","Plavec","plavca","Plavec"]]
   };
   var COLORS = [
     {c:"#D96A4E",cs:["červenou","Červená"],sk:["červenú","Červená"]},

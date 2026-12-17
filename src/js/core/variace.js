@@ -15,10 +15,31 @@ function renderVariationPicker(game){
   var surprise=document.createElement("button");
   surprise.type="button"; surprise.className="var-card surprise";
   surprise.innerHTML='<span class="var-emoji">🎲</span><span>'+t("surprise")+"</span>";
+  var allowedNow=controlAllowedVariations(game.id);
+  if(!allowedNow.length){
+    surprise.disabled=true;
+    surprise.setAttribute("aria-disabled","true");
+  }
   surprise.addEventListener("click",function(){
-    startGame(game.id, pick(controlAllowedVariations(game.id)).id);
+    var allowed=controlAllowedVariations(game.id);
+    if(allowed.length) startGame(game.id, pick(allowed).id);
   });
   top.appendChild(surprise);
+  var fav=document.createElement("button");
+  fav.type="button"; fav.className="var-card favorite-toggle";
+  function paintFav(){
+    var on=isFavorite(game.id);
+    fav.setAttribute("aria-pressed",on?"true":"false");
+    fav.setAttribute("aria-label",t("favoriteOn")+": "+
+      t(on?"favoriteRemove":"favoriteAdd"));
+    fav.innerHTML='<span class="var-emoji" aria-hidden="true">'+
+      (on?"⭐":"☆")+'</span><span>'+t("favoriteOn")+"</span>";
+  }
+  paintFav();
+  fav.addEventListener("click",function(){
+    toggleFavorite(game.id); paintFav(); renderHome();
+  });
+  top.appendChild(fav);
   body.appendChild(top);
   function heading(text){
     var h=document.createElement("h3"); h.className="var-heading";
@@ -33,7 +54,7 @@ function renderVariationPicker(game){
       b.setAttribute("aria-label",v.name[lang]);
       if(game.id==="omalovanky"){
         var tpl=OMALOVANKY.filter(function(o){return o.id===v.id;})[0];
-        b.innerHTML='<img src="'+(tpl?tpl.img:"")+'" alt=""><span>'+v.name[lang]+"</span>";
+        b.innerHTML='<img loading="lazy" decoding="async" src="'+(tpl?tpl.img:"")+'" alt=""><span>'+v.name[lang]+"</span>";
       }else{
         b.innerHTML='<span class="var-emoji">'+v.emoji+"</span><span>"+v.name[lang]+"</span>";
       }
@@ -48,12 +69,19 @@ function renderVariationPicker(game){
     body.appendChild(grid);
   }
   var allowed=controlAllowedVariations(game.id);
+  if(!allowed.length){
+    var none=document.createElement("p");
+    none.className="muted"; none.setAttribute("role","status");
+    none.textContent=t("varNone");
+    body.appendChild(none);
+    return;
+  }
   var known=allowed.filter(function(v){ return !v.isNew; });
   var more=allowed.filter(function(v){ return v.isNew; });
   if(more.length&&known.length){
     heading(t("varKnown")); gridFor(known);
     heading(t("varMore")); gridFor(more);
   }else{
-    gridFor(allowed);
+    heading(t("varThemes")); gridFor(allowed);
   }
 }

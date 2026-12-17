@@ -9,7 +9,9 @@ VARIATION_RECORDS.tecky = [
     V("MOTYL","🦋","Motýl","Motýľ"),
     V("SLUNCE","☀️","Slunce","Slnko"),
     V("LODKA","⛵","Loďka","Loďka"),
-    V("KVETINA","🌻","Květina","Kvet")
+    V("KVETINA","🌻","Květina","Kvet"),
+    V("RAKETA","🚀","Raketa","Raketa",true),
+    V("JABLKO","🍎","Jablko","Jablko",true)
 ];
 CATEGORY_RECORDS.push({id:"tecky",mechanic:"dot-connect",variations:VARIATION_RECORDS.tecky,minAge:4,maxAge:9, img:IMG.tecky, pos:"50% 50%", chip:"c-sky",
    name:{cs:"Spoj tečky",sk:"Spoj bodky"},

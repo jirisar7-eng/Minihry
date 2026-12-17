@@ -156,7 +156,17 @@ async function enterPin(w, pin) {
     const key = $$(w, "#keypad .key").find(k => k.textContent === d);
     if (key) key.click();
   }
-  await sleep(250); /* PBKDF2 hash PINu je asynchronní */
+  for (let i = 0; i < 40; i++) {
+    await sleep(50);
+    const par = w.document.getElementById("screen-parent");
+    const msg = w.document.getElementById("pin-msg");
+    const live = w.document.getElementById("pin-live");
+    if (par && !par.classList.contains("hidden")) return;
+    if (msg && msg.textContent.length > 0) return;
+    if (live && /0/.test(live.textContent) &&
+        w.document.getElementById("pin-title").textContent !== "Zadej PIN")
+      return;
+  }
 }
 function visibleText(w, root) {
   const out = [];
@@ -499,8 +509,8 @@ async function localization() {
         if (!v.name[lang] || !v.name[lang].trim())
           nameBad.push(g.id + "/" + v.id + "." + lang);
   }
-  check("A3-L03a", "názvy/popisy/věk 36 her a 360 variací v obou jazycích",
-    hook.games.length === 36 && varTotal === 360 && nameBad.length === 0,
+  check("A3-L03a", "názvy/popisy/věk 36 her a 432 variací v obou jazycích",
+    hook.games.length === 36 && varTotal === 432 && nameBad.length === 0,
     "her=" + hook.games.length + " variací=" + varTotal + " " +
       nameBad.join("; "));
   const phBad = [];
@@ -558,7 +568,7 @@ async function localization() {
     trav[lang] = traverse(w, lang);
     trav[lang].window = w;
   }
-  check("A3-L03b", "výběr tématu vykreslí všech 360 názvů v obou jazycích",
+  check("A3-L03b", "výběr tématu vykreslí všech 432 názvů v obou jazycích",
     trav.cs.pickerMissing.length === 0 &&
       trav.sk.pickerMissing.length === 0,
     "chybí cs: " + trav.cs.pickerMissing.join("; ") +
@@ -1048,7 +1058,7 @@ async function stress(parentCtx) {
   const switchMs = Date.now() - t1;
   check("A3-S02", "přepínání jazyka 20× a věku 30× bez rozbití Domů",
     visible(w, "screen-home") &&
-      $$ (w, ".game-card").length === 36 &&
+      new Set($$ (w, ".game-card").map(c => c.dataset.catalog)).size === 36 &&
       w.document.documentElement.lang === "cs",
     "za " + switchMs + " ms (jsdom), karet=" +
       $$ (w, ".game-card").length);
@@ -1085,15 +1095,15 @@ async function stress(parentCtx) {
   let savedCount = 0;
   for (let i = 0; i < 20; i++)
     if (phase4.saveCreation("kresleni", "ZAHRADA",
-        { bg: "#fff", strokes: [{ color: "#000", width: 10,
+        { bg: "#FFFFFF", strokes: [{ color: "#000000", width: 10,
           points: [[i / 100, 0.5]] }] })) savedCount++;
   const creations = phase4.getCreations();
   const oversize = phase4.saveCreation("kresleni", "ZAHRADA",
-    { bg: "#fff", strokes: "x".repeat(70000) });
+    { bg: "#FFFFFF", strokes: "x".repeat(70000) });
   $$ (wp, "#screen-parent [data-setting]")
     .find(b => b.dataset.setting === "saveCreations").click();
   const noConsent = phase4.saveCreation("kresleni", "ZAHRADA",
-    { bg: "#fff", strokes: [] });
+    { bg: "#FFFFFF", strokes: [] });
   /* Překreslení rodičů přes přepnutí jazyka tam a zpět. */
   wp.document.querySelector('#lang-seg button[data-lang="sk"]').click();
   wp.document.querySelector('#lang-seg button[data-lang="cs"]').click();
@@ -1110,6 +1120,12 @@ async function stress(parentCtx) {
   /* Export/import opakovaně přes UI: idempotentní, PIN se nemění. */
   const backupObj = JSON.parse(parentCtx.blobText);
   backupObj.data.progress.tukni = 7;
+  /* 0.16.4: horní pole musí sedět s aktivním profilem. */
+  if (backupObj.data.profiles)
+    backupObj.data.profiles.profiles.forEach(p => {
+      if (p.id === backupObj.data.profiles.activeId)
+        p.data.progress.tukni = 7;
+    });
   backupObj.data.lang = "cs";
   const backupText = JSON.stringify(backupObj);
   async function importFile(win, text) {

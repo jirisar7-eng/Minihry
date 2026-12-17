@@ -94,7 +94,25 @@ var STORY_SETS = {
     ST([["🤫","Ticho","Ticho"],["🎻","Housle","Husle"],
         ["🎶","Melodie","Melódia"],["👏","Potlesk","Potlesk"]]),
     ST([["🥁","Buben","Bubon"],["🎸","Kytara","Gitara"],
-        ["🎤","Zpěv","Spev"],["👏","Potlesk","Potlesk"]])]
+        ["🎤","Zpěv","Spev"],["👏","Potlesk","Potlesk"]])],
+  SKOLA:[
+    ST([["🎒","Batoh","Ruksak"],["🏫","Škola","Škola"],
+        ["📚","Kniha","Kniha"]]),
+    ST([["✏️","Tužka","Ceruzka"],["📓","Sešit","Zošit"],
+        ["🖼️","Obrázek","Obrázok"]]),
+    ST([["🌱","Semínko","Semienko"],["💧","Zalévání","Polievanie"],
+        ["🌻","Slunečnice","Slnečnica"],["🧺","Košík","Košík"]]),
+    ST([["🎨","Barvy","Farby"],["🖌️","Štětec","Štetec"],
+        ["🖼️","Obrázek","Obrázok"],["👏","Potlesk","Potlesk"]])],
+  SPORT:[
+    ST([["⚽","Míč","Lopta"],["🥅","Brána","Brána"],
+        ["🏆","Pohár","Pohár"]]),
+    ST([["🚲","Kolo","Bicykel"],["🛣️","Cesta","Cesta"],
+        ["🏁","Cíl","Cieľ"]]),
+    ST([["🏊","Plavání","Plávanie"],["🌊","Voda","Voda"],
+        ["🏖️","Pláž","Pláž"],["☀️","Slunce","Slnko"]]),
+    ST([["🎾","Tenis","Tenis"],["🏃","Běh","Beh"],
+        ["🏅","Medailie","Medaila"],["👏","Potlesk","Potlesk"]])]
 };
 function makeStoryRound(varId,steps){
   var pool=STORY_SETS[varId]||STORY_SETS.DOMOV;
@@ -148,13 +166,13 @@ function gamePribeh(){
       b.addEventListener("click",function(){
         if(lock||b.classList.contains("placed")) return;
         if(stepIdx===placed){
-          b.classList.add("placed"); b.disabled=true;
+          b.classList.add("placed"); b.disabled=true; focusAfterDisable(b);
           slots[placed].textContent=step[0];
           slots[placed].classList.add("filled");
           placed++; recordResult(true);
           if(placed>=steps.length){
             lock=true; praise(); round++;
-            setTimeout(function(){ lock=false; next(); },1300);
+            setTimeout(function(){ lock=false; next(); },roundDelay(1300,$("feedback").textContent));
           }else{
             feedback(t("pribehNext"),true);
           }

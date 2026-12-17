@@ -10,16 +10,25 @@ function optionCount(){
   return age==="2-4" ? 2 : 3;
 }
 
+var parentDirty=true;
 function show(screen){
   ["home","game","done","pin","parent"].forEach(function(s){
     $("screen-"+s).classList.toggle("hidden", s!==screen);
   });
   document.body.dataset.screen=screen;
+  /* Odložené vykreslení rodičů: těžká část (36 přepínačů, galerie)
+     se staví až při otevření, ne při startu aplikace. */
+  if(screen==="parent" && parentDirty &&
+     typeof renderParent==="function") renderParent();
   /* Odchod z rodičů Domů/do hry rodičovskou relaci zamkne:
      další vstup i skrytá tlačítka znovu vyžadují PIN. */
   if(screen==="home"||screen==="game"||screen==="done")
     clearParentAuth();
   window.scrollTo(0,0);
+  /* Fokus na nadpis obrazovky (tabindex=-1, není live region,
+     takže odečítač neoznamuje dvakrát). */
+  focusEl($({home:"hero-title",game:"game-title",done:"done-title",
+             pin:"pin-title",parent:"parent-title"}[screen]));
 }
 function screenVisible(screen){
   var el=$("screen-"+screen);
@@ -28,6 +37,14 @@ function screenVisible(screen){
 function setTask(text){
   currentTaskText=text;
   $("task-text").textContent = text;
+  /* Nové kolo: fokus na zadání, ale jen když by jinak zmizel
+     (kliknutá odpověď se překreslila) nebo už na zadání/nadpisu byl.
+     Fokus na nápovědě/pauze se nekrade. */
+  var ae=document.activeElement;
+  if(screenVisible("game") && (!ae || ae===document.body ||
+     ae.id==="task-text" || ae.id==="game-title" ||
+     !document.contains(ae)))
+    focusEl($("task-text"));
   $("hint-box").classList.add("hidden");
   /* Automatické čtení jen když ho rodič zapnul a zadání se změnilo,
      ať hlas nezahlcuje opakováním téhož v každém kole. */
@@ -38,9 +55,14 @@ function setTask(text){
 }
 function setDots(done,total){
   var d=$("dots"); d.innerHTML="";
+  var frag=document.createDocumentFragment();
   for(var i=0;i<total;i++){
     var s=document.createElement("span");
     s.className="dot"+(i<done?" done":"");
-    d.appendChild(s);
+    frag.appendChild(s);
   }
+  d.appendChild(frag);
+  var pt=$("progress-text");
+  if(pt) pt.textContent=total>0 ?
+    tf("progressText",{x:Math.min(done,total),y:total}) : "";
 }

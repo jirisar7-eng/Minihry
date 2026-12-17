@@ -9,7 +9,9 @@ VARIATION_RECORDS.trideni = [
     V("JIDLO-PITI","🍞","Jídlo a pití","Jedlo a pitie",true),
     V("HUDBA-SPORT","🎵","Hudba a sport","Hudba a šport",true),
     V("KUCHYN-KOUPELNA","🍽️","Kuchyně a koupelna","Kuchyňa a kúpeľňa",true),
-    V("CERVENE-MODRE","🔴","Červené a modré","Červené a modré",true)
+    V("CERVENE-MODRE","🔴","Červené a modré","Červené a modré",true),
+    V("ZIMA-LETO","❄️","Zima a léto","Zima a leto",true),
+    V("SKOLA-HRISTE","🎒","Škola a hřiště","Škola a ihrisko",true)
 ];
 CATEGORY_RECORDS.push({id:"trideni",mechanic:"sorting",variations:VARIATION_RECORDS.trideni,minAge:3,maxAge:7, img:"assets/hra-trideni.webp", pos:"50% 50%", chip:"c-coral",
    name:{cs:"Třídění do košíků",sk:"Triedenie do košíkov"},

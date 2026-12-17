@@ -2,7 +2,7 @@
 /* ================= Rodičovská část ================= */
 function parentNote(msg,ok){
   var n=$("parent-note");
-  n.textContent=msg||"";
+  liveSet(n,msg||"");
   n.className="parent-note"+(ok?" ok":"");
 }
 /* Synchronizace: jen lokální příprava ID, žádná serverová část */

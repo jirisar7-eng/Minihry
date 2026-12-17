@@ -1,0 +1,819 @@
+/* Samovy minihry 0.16.4 — auditní sada kandidáta alfy (lokálně).
+   Rodičovský průvodce, výkonnostní rozpočet, offline SW simulace,
+   migrace dat 0.11/0.13/0.15, záloha tam/zpět, i18n placeholdery,
+   klávesnicový průchod všech her, kontrast a dotykové cíle z CSS,
+   simulované průchody všech 360 variací × 3 seedy a profily.
+   Spuštění: npm run test:audit (build + tahle sada). */
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const { JSDOM, VirtualConsole } = require("jsdom");
+
+const ROOT = path.join(__dirname, "..");
+const HTML = fs.readFileSync(path.join(ROOT, "dist", "index.html"), "utf8");
+let checks = 0, failures = 0;
+function check(name, cond, extra) {
+  checks++;
+  if (cond) console.log("  OK   " + name + (extra ? " (" + extra + ")" : ""));
+  else { failures++; console.log("  FAIL " + name + (extra ? " (" + extra + ")" : "")); }
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function loadApp(search, seed) {
+  const vc = new VirtualConsole();
+  const dom = new JSDOM(HTML, {
+    url: "https://example.test/index.html" + (search || ""),
+    runScripts: "dangerously", pretendToBeVisual: true, virtualConsole: vc,
+    beforeParse(window) {
+      window.setTimeout = fn => { fn(); return 1; };
+      window.clearTimeout = () => {};
+      window.scrollTo = () => {};
+      Object.defineProperty(window, "crypto",
+        { value: require("crypto").webcrypto, configurable: true });
+      if (seed) for (const [k, v] of Object.entries(seed))
+        window.localStorage.setItem(k,
+          typeof v === "string" ? v : JSON.stringify(v));
+    }
+  });
+  return dom.window;
+}
+const $ = (w, id) => w.document.getElementById(id);
+const $$ = (w, sel) => [...w.document.querySelectorAll(sel)];
+const visible = (w, id) => !$(w, id).classList.contains("hidden");
+
+/* PIN záznam pro 1234 stejným postupem jako run-tests.js. */
+async function pinRecord() {
+  const w = loadApp("");
+  const salt = "0123456789abcdef0123456789abcdef";
+  /* hashPinPbkdf2 není v háčcích; záznam vyrobíme přes UI nastavení PINu
+     v prázdné aplikaci (první vstup do rodičů PIN zakládá). */
+  $(w, "parent-btn").click();
+  for (const d of "1234")
+    $$(w, "#keypad .key").find(k => k.textContent === d).click();
+  await sleep(300);
+  for (const d of "1234")
+    $$(w, "#keypad .key").find(k => k.textContent === d).click();
+  await sleep(300);
+  const rec = w.localStorage.getItem("samovy-minihry-pin");
+  if (!rec) throw new Error("PIN záznam se nepodařilo vyrobit");
+  return JSON.parse(rec);
+}
+async function enterPin(w, pin) {
+  for (const d of pin)
+    $$(w, "#keypad .key").find(k => k.textContent === d).click();
+  await sleep(300);
+}
+
+(async () => {
+  const pinRec = await pinRecord();
+  const pinSeed = { "samovy-minihry-pin": pinRec };
+
+  /* ---------- A: rodičovský průvodce ---------- */
+  console.log("A průvodce pro rodiče:");
+  let w = loadApp("", pinSeed);
+  check("A1 před PINem je průvodce prázdný a rodiče skrytí",
+    $(w, "parent-guide").children.length === 0 &&
+    !visible(w, "screen-parent"));
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  const secs = $$(w, "#parent-guide details.guide-sec");
+  check("A2 po PINu 10 sekcí průvodce vč. profilů", visible(w, "screen-parent") &&
+    secs.length === 10, secs.length + " sekcí");
+  const guideText = $(w, "parent-guide").textContent;
+  check("A3 sekce: jak hrát/věk/přístupnost/PIN/oblíbené/čas/tisk/záloha/soukromí",
+    ["Jak se hraje", "Věk dítěte", "Dětské profily", "Přístupnost a zvuk",
+     "PIN a rodičovská část", "Oblíbené, nedávné a hledání",
+     "Čas hraní", "Omalovánky k tisku", "Záloha a obnova",
+     "Soukromí, bezpečí a offline"]
+      .every(t => guideText.includes(t)));
+  check("A4 soukromí poctivě: žádná data ven, bez reklam/chatu/AI/mikrofonu",
+    guideText.includes("Žádná data se nikam neposílají") &&
+    guideText.includes("nemá reklamy, chat") &&
+    guideText.includes("nepoužívá mikrofon") &&
+    guideText.includes("bez připojení k internetu"));
+  check("A5 označeno jako návrh k revizi, ne právní tvrzení",
+    $(w, "p-guide-draft").textContent.includes("návrh k odborné a právní revizi"));
+  check("A6 první sekce otevřená, ostatní sbalené, summary ovladatelné",
+    secs[0].open && secs.slice(1).every(s => !s.open) &&
+    secs.every(s => s.querySelector("summary")));
+  secs[9].querySelector("summary").click();
+  check("A7 sekci jde rozbalit ťuknutím/klávesnicí (summary)",
+    secs[9].open === true);
+  /* Přepnutí jazyka v rodičích překreslí průvodce slovensky. */
+  $$(w, "#lang-seg button").find(b => b.dataset.lang === "sk").click();
+  const skText = $(w, "parent-guide").textContent;
+  check("A8 průvodce SK po přepnutí jazyka, bez českých zbytků",
+    skText.includes("Sprievodca") === false &&
+    skText.includes("Ako sa hrá") &&
+    skText.includes("Súkromie, bezpečie a offline") &&
+    !/[řěůŘĚŮ]/.test(skText) &&
+    $(w, "p-guide-title").textContent === "Sprievodca pre rodičov");
+  check("A9 changelog 0.16.4 CZ+SK",
+    $(w, "p-changelog").textContent.includes("0.16.4"));
+
+  /* ---------- B: výkonnostní rozpočet ---------- */
+  console.log("B výkonnostní rozpočet:");
+  const dist = path.join(ROOT, "dist");
+  const size = f => fs.statSync(path.join(dist, f)).size;
+  const indexBytes = size("index.html");
+  check("B1 dist/index.html ≤ 640 KiB", indexBytes <= 640 * 1024,
+    indexBytes + " B");
+  const assetFiles = fs.readdirSync(path.join(dist, "assets"));
+  const iconFiles = fs.readdirSync(path.join(dist, "icons"));
+  const assetsBytes = assetFiles.reduce((s, f) => s + size("assets/" + f), 0);
+  const iconsBytes = iconFiles.reduce((s, f) => s + size("icons/" + f), 0);
+  check("B2 assety ≤ 510 souborů a ≤ 19 MiB",
+    assetFiles.length <= 510 && assetsBytes <= 19 * 1024 * 1024,
+    assetFiles.length + " souborů, " + assetsBytes + " B");
+  const largest = assetFiles.map(f => [f, size("assets/" + f)])
+    .sort((a, b) => b[1] - a[1])[0];
+  check("B3 největší asset ≤ 256 KiB", largest[1] <= 256 * 1024,
+    largest[0] + " " + largest[1] + " B");
+  const swText = fs.readFileSync(path.join(dist, "sw.js"), "utf8");
+  const precache = JSON.parse(swText.match(/var APP_SHELL = (\[[\s\S]*?\]);/)[1]);
+  check("B4 precache = assety+ikony+3 a ≤ 520 položek",
+    precache.length === assetFiles.length + iconFiles.length + 3 &&
+    precache.length <= 520, precache.length + " položek");
+  const precacheBytes = precache.reduce((s, u) => {
+    const p = path.join(dist, u.replace(/^\.\//, "") || "index.html");
+    return s + (fs.existsSync(p) && fs.statSync(p).isFile()
+      ? fs.statSync(p).size : 0);
+  }, 0);
+  check("B5 precache celkem ≤ 20 MiB", precacheBytes <= 20 * 1024 * 1024,
+    precacheBytes + " B");
+  check("B6 offline jedno-soubor ≤ 11,5 MiB",
+    size("samovy-minihry-offline.html") <= 11.5 * 1024 * 1024,
+    size("samovy-minihry-offline.html") + " B");
+  const distBytes = ["index.html", "sw.js", "manifest.webmanifest",
+    "catalog.json", "samovy-minihry-offline.html"]
+    .reduce((s, f) => s + size(f), 0) + assetsBytes + iconsBytes;
+  check("B7 celý dist ≤ 32 MiB", distBytes <= 32 * 1024 * 1024,
+    distBytes + " B");
+  w = loadApp("");
+  const cardImgs = $$(w, ".game-card img");
+  const eager = cardImgs.filter(i => i.getAttribute("loading") === "eager");
+  const lazy = cardImgs.filter(i => i.getAttribute("loading") === "lazy");
+  check("B8 Domů: nejvýš 6 eager karet, zbytek lazy",
+    cardImgs.length > 6 && eager.length <= 6 && lazy.length > 0,
+    "eager " + eager.length + ", lazy " + lazy.length +
+    " z " + cardImgs.length);
+  w = loadApp("?hra=omalovanky");
+  const varImgs = $$(w, ".var-card img");
+  check("B9 obrázky témat lazy + async decoding",
+    varImgs.length > 0 &&
+    varImgs.every(i => i.getAttribute("loading") === "lazy" &&
+      i.getAttribute("decoding") === "async"), varImgs.length + " témat");
+  /* APK assety: stejný rozpočet jako dist assety + index. */
+  const apkAssets = path.join(ROOT, "android/app/src/main/assets/app");
+  if (fs.existsSync(apkAssets)) {
+    let apkBytes = 0, apkCount = 0;
+    (function walk(d) {
+      for (const f of fs.readdirSync(d)) {
+        const p = path.join(d, f);
+        if (fs.statSync(p).isDirectory()) walk(p);
+        else { apkBytes += fs.statSync(p).size; apkCount++; }
+      }
+    })(apkAssets);
+    check("B10 APK assety ≤ 20 MiB (index + obrázky)",
+      apkBytes <= 20 * 1024 * 1024, apkCount + " souborů, " + apkBytes + " B");
+  } else check("B10 APK assety existují", false, "chybí android assets");
+
+  /* ---------- C: offline SW simulace ---------- */
+  console.log("C service worker simulace:");
+  await swSimulation(swText, precache);
+
+  /* ---------- D: migrace dat ze starších verzí ---------- */
+  console.log("D migrace dat 0.11/0.13/0.15:");
+  await migrationTests(pinSeed);
+
+  /* ---------- E: záloha tam/zpět ---------- */
+  console.log("E záloha kompatibilita:");
+  await backupTests(pinSeed);
+
+  /* ---------- F: i18n placeholdery a parita ---------- */
+  console.log("F i18n:");
+  i18nTests();
+
+  /* ---------- G: klávesnicový průchod všech her ---------- */
+  console.log("G klávesnice — všechny hry:");
+  await keyboardTests();
+
+  /* ---------- H: kontrast a dotykové cíle z CSS ---------- */
+  console.log("H kontrast a dotykové cíle:");
+  cssTests();
+
+  console.log("I 360 variací × 3 seedy:");
+  variationSeedTests();
+
+  console.log("J profily klávesnice/kontrast/cíle:");
+  await profileAuditTests(pinSeed);
+
+  console.log("\n" + (checks - failures) + "/" + checks + " kontrol OK" +
+    (failures ? ", " + failures + " FAIL" : ""));
+  process.exit(failures ? 1 : 0);
+})().catch(err => { console.error(err); process.exit(1); });
+
+/* ---------- C: SW simulace v Node vm ---------- */
+async function swSimulation(swText, precache) {
+  const handlers = {};
+  const stores = new Map(); /* cacheName -> Map(url -> response) */
+  let fetchMode = "online"; /* online | notfound | offline */
+  let fetchCalls = [];
+  let inflight = 0, maxInflight = 0;
+  function makeResponse(url, ok) {
+    return { url, ok, status: ok ? 200 : 404,
+      clone() { return makeResponse(url, ok); } };
+  }
+  async function mockFetch(req) {
+    const url = typeof req === "string" ? req : req.url;
+    fetchCalls.push(url);
+    inflight++; maxInflight = Math.max(maxInflight, inflight);
+    await sleep(1);
+    inflight--;
+    if (fetchMode === "offline") throw new Error("offline");
+    return makeResponse(url, fetchMode !== "notfound");
+  }
+  function cacheApi(name) {
+    if (!stores.has(name)) stores.set(name, new Map());
+    const store = stores.get(name);
+    return {
+      match: async req => store.get(typeof req === "string" ? req : req.url),
+      put: async (req, res) => { store.set(
+        typeof req === "string" ? req : req.url, res); },
+      add: async url => {
+        const res = await mockFetch(url);
+        if (!res.ok) throw new Error("add " + url);
+        store.set(url, res);
+      }
+    };
+  }
+  const sandbox = {
+    console, URL, Promise,
+    fetch: mockFetch,
+    caches: {
+      open: async name => cacheApi(name),
+      keys: async () => [...stores.keys()],
+      delete: async name => stores.delete(name),
+      match: async req => {
+        for (const store of stores.values()) {
+          const hit = store.get(typeof req === "string" ? req : req.url);
+          if (hit) return hit;
+        }
+        return undefined;
+      }
+    },
+    self: null
+  };
+  sandbox.self = {
+    addEventListener: (type, fn) => { handlers[type] = fn; },
+    location: { origin: "https://example.test" },
+    skipWaiting: async () => { sandbox.__skipped = true; },
+    clients: { claim: async () => { sandbox.__claimed = true; } }
+  };
+  sandbox.globalThis = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(swText, sandbox);
+  check("C1 SW registruje install/activate/fetch",
+    !!(handlers.install && handlers.activate && handlers.fetch));
+
+  let waited = null;
+  handlers.install({ waitUntil: p => { waited = p; } });
+  await waited;
+  const names = [...stores.keys()];
+  const totalCached = [...stores.values()]
+    .reduce((s, m) => s + m.size, 0);
+  check("C2 install: 2 cache (text + assety), precache kompletní",
+    names.length === 2 && totalCached === precache.length &&
+    sandbox.__skipped === true,
+    names.join(", ") + "; " + totalCached + "/" + precache.length);
+  check("C3 precache souběžnost ≤ 5 (×2 cache ≤ 10)",
+    maxInflight <= 10, "max " + maxInflight);
+
+  stores.set("samovy-minihry-0.15.0", new Map([["./index.html", {}]]));
+  handlers.activate({ waitUntil: p => { waited = p; } });
+  await waited;
+  check("C4 activate smaže starou cache, současné nechá, claim",
+    !stores.has("samovy-minihry-0.15.0") && stores.size === 2 &&
+    sandbox.__claimed === true);
+
+  async function fireFetch(request) {
+    let responded = null;
+    handlers.fetch({ request, respondWith: p => { responded = p; } });
+    return responded ? await responded : null;
+  }
+  const nav = url => ({ method: "GET", mode: "navigate", url });
+  fetchMode = "online";
+  let res = await fireFetch(nav("https://example.test/"));
+  check("C5 navigace online: síťová odpověď + uložení indexu",
+    res && res.ok && [...stores.values()]
+      .some(m => m.has("./index.html")));
+  const textCache = [...stores.entries()]
+    .find(([n]) => !n.includes("assets"))[1];
+  const before404 = textCache.get("./index.html");
+  fetchMode = "notfound";
+  res = await fireFetch(nav("https://example.test/neexistuje"));
+  check("C6 navigace 404: odpověď se vrátí, cache index se nepřepíše",
+    res && res.status === 404 &&
+    textCache.get("./index.html") === before404);
+  fetchMode = "offline";
+  res = await fireFetch(nav("https://example.test/"));
+  check("C7 navigace offline: fallback na cachovaný index",
+    res === before404);
+  fetchMode = "online"; fetchCalls = [];
+  const assetUrl = "https://example.test/assets/hra-tukni.webp";
+  textCache.set(assetUrl, makeResponse(assetUrl, true));
+  const assetCache = [...stores.entries()]
+    .find(([n]) => n.includes("assets"))[1];
+  assetCache.set(assetUrl, makeResponse(assetUrl, true));
+  res = await fireFetch({ method: "GET", mode: "cors", url: assetUrl });
+  check("C8 asset z cache bez sítě (cache-first)",
+    res && res.ok && fetchCalls.length === 0);
+  const missUrl = "https://example.test/assets/novy.webp";
+  res = await fireFetch({ method: "GET", mode: "cors", url: missUrl });
+  check("C9 asset mimo cache: síť + docachování",
+    res && res.ok && assetCache.has(missUrl));
+  fetchMode = "offline";
+  res = await fireFetch({ method: "GET", mode: "cors", url: missUrl });
+  check("C10 asset offline z docachované kopie", res && res.ok);
+  let responded = "unset";
+  handlers.fetch({ request: { method: "GET", mode: "cors",
+    url: "https://jiny.example/x.js" },
+    respondWith: () => { responded = "yes"; } });
+  check("C11 cizí origin: SW nezasahuje", responded === "unset");
+  responded = "unset";
+  handlers.fetch({ request: { method: "POST", mode: "cors",
+    url: "https://example.test/api" },
+    respondWith: () => { responded = "yes"; } });
+  check("C12 POST: SW nezasahuje", responded === "unset");
+}
+
+/* ---------- D: migrace dat ---------- */
+async function migrationTests(pinSeed) {
+  /* 0.11: bez oblíbených/nedávných/času/Controlu; nastavení částečné. */
+  let w = loadApp("", { ...pinSeed,
+    "samovy-minihry-lang": '"sk"',
+    "samovy-minihry-vek": "2-4",
+    "samovy-minihry-hry": { pexeso: false },
+    "samovy-minihry-pokrok": { tukni: 7, pexeso: 3 },
+    "samovy-minihry-pokrok-variace":
+      { tukni: { "SYN-MINIHY-GAME-TUKNI-ZVIRATKA": 2 } },
+    "samovy-minihry-posledni-variace":
+      { tukni: "SYN-MINIHY-GAME-TUKNI-ZVIRATKA" },
+    "samovy-minihry-nastaveni": { sound: false, calm: true },
+    "samovy-minihry-kola": { tukni: { level: 1, last: [true, true] } }
+  });
+  check("D1 data 0.11: Domů naběhne SK, věk 2–4, karty vidět",
+    visible(w, "screen-home") &&
+    w.document.documentElement.lang === "sk" &&
+    $$(w, ".game-card").length > 0);
+  check("D2 data 0.11: vypnuté pexeso na Domů není, pokrok drží",
+    !$$(w, ".game-card").some(c => c.dataset.game === "pexeso") &&
+    w.SAMOVY_MINIHY.backup.make().data.progress.tukni === 7);
+  check("D3 data 0.11: chybějící nastavení doplněná výchozími",
+    w.SAMOVY_MINIHY.getSettings().sound === false &&
+    w.SAMOVY_MINIHY.getSettings().saveCreations === false &&
+    w.SAMOVY_MINIHY.getSettings().adapt === true);
+
+  /* 0.13: ID + výtvory + PIN; bez oblíbených/času. */
+  const creation = { id: "SYN-MINIHY-CREATION-test1", game: "mozaika",
+    variation: null, at: Date.now(),
+    data: { cols: 2, fills: ["#FF0000", null, null, "#00FF00"] } };
+  w = loadApp("", { ...pinSeed,
+    "samovy-minihry-family-id":
+      '"SYN-MINIHY-FAMILY-123e4567-e89b-12d3-a456-426614174000"',
+    "samovy-minihry-device-id":
+      '"SYN-MINIHY-DEVICE-123e4567-e89b-12d3-a456-426614174001"', 
+    "samovy-minihry-nastaveni": { saveCreations: true },
+    "samovy-minihry-vytvory": [creation],
+    "samovy-minihry-pokrok": { mozaika: 1 }
+  });
+  check("D4 data 0.13: výtvor přežije, ID v záloze, PIN funguje",
+    w.SAMOVY_MINIHY.phase4.getCreations().length === 1 &&
+    w.SAMOVY_MINIHY.backup.make().data.familyId
+      .startsWith("SYN-MINIHY-FAMILY-"));
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  check("D5 data 0.13: vstup do rodičů + průvodce",
+    visible(w, "screen-parent") &&
+    $$(w, "#parent-guide details").length === 10);
+
+  /* 0.15: oblíbené/nedávné/čas/Control náhled. */
+  const today = new Date();
+  const day = today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+  w = loadApp("", { ...pinSeed,
+    "samovy-minihry-oblibene": ["tukni", "neexistuje", "tukni"],
+    "samovy-minihry-nedavne": ["pexeso", "tukni"],
+    "samovy-minihry-cas": { day, sec: 900 },
+    "samovy-minihry-control-nahled": { games: { sifry: false } },
+    "samovy-minihry-pokrok": { tukni: 2 }
+  });
+  check("D6 data 0.15: oblíbené očištěné (duplicita/neznámá pryč)",
+    JSON.stringify(w.SAMOVY_MINIHY.backup.make().data.favoriteGames) ===
+      '["tukni"]');
+  check("D7 data 0.15: Control vypnutá hra na Domů není",
+    !$$(w, ".game-card").some(c => c.dataset.game === "sifry"));
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  check("D8 data 0.15: čas hraní 15 min v rodičích",
+    $(w, "p-play-today").textContent.includes("15"));
+
+  /* Poškozené typy napříč verzemi nesmí shodit start. */
+  w = loadApp("", {
+    "samovy-minihry-lang": 42, "samovy-minihry-vek": "99",
+    "samovy-minihry-hry": [1, 2], "samovy-minihry-pokrok": "x",
+    "samovy-minihry-nastaveni": null, "samovy-minihry-oblibene": {},
+    "samovy-minihry-cas": { day: 1, sec: "moc" }
+  });
+  check("D9 poškozená data: bezpečný výchozí stav, Domů naběhne",
+    visible(w, "screen-home") && $$(w, ".game-card").length > 0);
+}
+
+/* ---------- E: záloha tam/zpět ---------- */
+async function backupTests(pinSeed) {
+  let w = loadApp("", { ...pinSeed,
+    "samovy-minihry-lang": '"sk"', "samovy-minihry-vek": "6-9",
+    "samovy-minihry-hry": { pexeso: false },
+    "samovy-minihry-pokrok": { tukni: 5 },
+    "samovy-minihry-oblibene": ["tukni"],
+    "samovy-minihry-nedavne": ["pexeso", "tukni"],
+    "samovy-minihry-nastaveni": { bigText: true, sound: false }
+  });
+  const backup = w.SAMOVY_MINIHY.backup.make();
+  check("E1 export 0.16.4: verze, profily, bez PINu/tajemství",
+    backup.appVersion === "0.16.4" && !!backup.data.profiles &&
+    !/pin|hash|salt|token/i.test(JSON.stringify(Object.keys(backup.data))));
+
+  /* Obnova do čerstvé aplikace (jiné zařízení, jiný PIN). */
+  let w2 = loadApp("", pinSeed);
+  $(w2, "parent-btn").click();
+  await enterPin(w2, "1234");
+  const parsed = w2.SAMOVY_MINIHY.backup.validate(
+    JSON.parse(JSON.stringify(backup)));
+  check("E2 záloha projde validací na jiném zařízení", !!parsed);
+  check("E3 obnova použije jazyk/věk/pokrok/oblíbené/nastavení",
+    w2.SAMOVY_MINIHY.backup.apply(parsed) &&
+    w2.localStorage.getItem("samovy-minihry-vek") === "6-9" &&
+    JSON.parse(w2.localStorage.getItem("samovy-minihry-pokrok")).tukni === 5 &&
+    JSON.parse(w2.localStorage.getItem("samovy-minihry-oblibene"))
+      .includes("tukni") &&
+    JSON.parse(w2.localStorage.getItem("samovy-minihry-nastaveni"))
+      .bigText === true);
+  check("E4 PIN zařízení po obnově beze změny",
+    w2.localStorage.getItem("samovy-minihry-pin") ===
+      JSON.stringify(pinSeed["samovy-minihry-pin"]));
+
+  /* Staré zálohy 0.11/0.13/0.15 (bez nových polí) musí projít. */
+  for (const ver of ["0.11.1", "0.13.0", "0.15.0", "0.15.2"]) {
+    const old = JSON.parse(JSON.stringify(backup));
+    old.appVersion = ver;
+    delete old.data.favoriteGames;
+    delete old.data.recentGames;
+    delete old.data.creations;
+    const p = w2.SAMOVY_MINIHY.backup.validate(old);
+    check("E5 záloha " + ver + " bez oblíbených projde a nechá je být",
+      !!p && w2.SAMOVY_MINIHY.backup.apply(p) &&
+      JSON.parse(w2.localStorage.getItem("samovy-minihry-oblibene"))
+        .includes("tukni"));
+  }
+  /* Novější záloha se odmítne (dopředná nekompatibilita poctivě). */
+  const future = JSON.parse(JSON.stringify(backup));
+  future.appVersion = "0.17.0";
+  check("E6 záloha z novější verze 0.17.0 odmítnutá",
+    !w2.SAMOVY_MINIHY.backup.validate(future));
+  /* Zpětně: export po obnově staré zálohy je znovu importovatelný. */
+  const again = w2.SAMOVY_MINIHY.backup.make();
+  check("E7 re-export po obnově staré zálohy je validní",
+    !!w2.SAMOVY_MINIHY.backup.validate(
+      JSON.parse(JSON.stringify(again))));
+}
+
+/* ---------- F: i18n ---------- */
+function i18nTests() {
+  const w = loadApp("");
+  const STR = w.SAMOVY_MINIHY.strings;
+  const csKeys = Object.keys(STR.cs).sort();
+  const skKeys = Object.keys(STR.sk).sort();
+  check("F1 i18n parita klíčů CZ=SK",
+    JSON.stringify(csKeys) === JSON.stringify(skKeys),
+    csKeys.length + " klíčů");
+  const ph = s => (String(s).match(/\{[a-zA-Z]+\}/g) || []).sort().join(",");
+  const badPh = csKeys.filter(k => ph(STR.cs[k]) !== ph(STR.sk[k]));
+  check("F2 placeholdery {…} sedí CZ vs SK u všech klíčů",
+    badPh.length === 0, badPh.join(",") || "vše sedí");
+  const empty = csKeys.filter(k =>
+    !String(STR.cs[k]).trim() || !String(STR.sk[k]).trim());
+  check("F3 žádný prázdný text CZ/SK", empty.length === 0,
+    empty.join(",") || "žádný");
+  const czInSk = skKeys.filter(k => /[řěůŘĚŮ]/.test(String(STR.sk[k])));
+  check("F4 v SK textech žádné české ř/ě/ů", czInSk.length === 0,
+    czInSk.join(",") || "čisté");
+  const guideKeys = csKeys.filter(k => k.startsWith("pGuide"));
+  const guideBodies = guideKeys.filter(k => !k.endsWith("Title") &&
+    k !== "pGuideIntro" && k !== "pGuideDraft");
+  check("F5 průvodce: 23 klíčů CZ+SK, těla 10 sekcí plná (>200 znaků)",
+    guideKeys.length === 23 && guideBodies.length === 10 &&
+    guideBodies.every(k => String(STR.cs[k]).length > 200 &&
+      String(STR.sk[k]).length > 200), guideKeys.length + " klíčů");
+  /* Každý klíč použitý přes t("…") ve zdrojích existuje v obou jazycích. */
+  const srcDir = path.join(ROOT, "src", "js");
+  const used = new Set();
+  (function walk(d) {
+    for (const f of fs.readdirSync(d)) {
+      const p = path.join(d, f);
+      if (fs.statSync(p).isDirectory()) walk(p);
+      else if (f.endsWith(".js")) {
+        const s = fs.readFileSync(p, "utf8");
+        for (const m of s.matchAll(/\bt\("([A-Za-z0-9]+)"\)/g)) used.add(m[1]);
+        for (const m of s.matchAll(/\btf\("([A-Za-z0-9]+)"/g)) used.add(m[1]);
+      }
+    }
+  })(srcDir);
+  const missing = [...used].filter(k => !(k in STR.cs) || !(k in STR.sk));
+  check("F6 všechny t()/tf() klíče ze zdrojů existují CZ+SK",
+    missing.length === 0,
+    used.size + " použitých, chybí: " + (missing.join(",") || "žádný"));
+}
+
+/* ---------- G: klávesnice, všechny hry ---------- */
+async function keyboardTests() {
+  const w0 = loadApp("");
+  const gameIds = w0.SAMOVY_MINIHY.games.map(g => g.id);
+  check("G0 katalog 36 her", gameIds.length === 36);
+  const problems = [];
+  for (const id of gameIds) {
+    try {
+      const w = loadApp("?hra=" + id);
+      /* Výběr témat: karty jsou tlačítka, jdou fokusovat. */
+      const varCards = $$(w, ".var-card:not(.surprise):not(.favorite-toggle)");
+      if (!varCards.length) { problems.push(id + ": žádná témata"); continue; }
+      if (!varCards.every(c => c.tagName === "BUTTON" && !c.disabled &&
+          c.tabIndex >= 0)) {
+        problems.push(id + ": téma není fokusovatelné tlačítko"); continue;
+      }
+      varCards[0].focus();
+      if (w.document.activeElement !== varCards[0]) {
+        problems.push(id + ": fokus na téma selhal"); continue;
+      }
+      varCards[0].click(); /* Enter/Space na tlačítku = click */
+      if (!visible(w, "screen-game")) {
+        problems.push(id + ": hra se nespustila"); continue;
+      }
+      /* Ve hře: aspoň jeden fokusovatelný prvek v těle hry nebo canvas
+         s tabindex; ovládací tlačítka (ukončit/nápověda/pauza) fokus. */
+      const bodyFocus = $$(w, "#game-body button, #game-body [tabindex], " +
+        "#game-body canvas, #game-body input, #game-body summary")
+        .filter(el => !el.disabled && el.tabIndex >= 0);
+      if (!bodyFocus.length) {
+        problems.push(id + ": žádný fokusovatelný prvek ve hře"); continue;
+      }
+      bodyFocus[0].focus();
+      if (w.document.activeElement !== bodyFocus[0]) {
+        problems.push(id + ": fokus ve hře selhal"); continue;
+      }
+      /* Šipky/Enter nesmí hru shodit (canvas klávesnice i tlačítka). */
+      for (const key of ["ArrowRight", "ArrowDown", "Enter", " "]) {
+        bodyFocus[0].dispatchEvent(new w.KeyboardEvent("keydown",
+          { key, bubbles: true, cancelable: true }));
+      }
+      const exit = $(w, "exit-btn");
+      exit.focus();
+      if (w.document.activeElement !== exit) {
+        problems.push(id + ": fokus na Ukončit selhal"); continue;
+      }
+      exit.click();
+      if (!visible(w, "screen-home"))
+        problems.push(id + ": Ukončit nevede Domů");
+    } catch (e) {
+      problems.push(id + ": výjimka " + e.message);
+    }
+  }
+  check("G1 všech 36 her: téma→hra→fokus→klávesy→Ukončit→Domů",
+    problems.length === 0, problems.join("; ") || "36/36");
+  /* PIN klávesnicí: číslice fyzickou klávesnicí (regrese 0.16.0). */
+  const w = loadApp("");
+  $(w, "parent-btn").click();
+  for (const d of "1234")
+    w.document.dispatchEvent(new w.KeyboardEvent("keydown",
+      { key: d, bubbles: true }));
+  await sleep(300);
+  check("G2 PIN jde zadat fyzickou klávesnicí",
+    visible(w, "screen-pin") || visible(w, "screen-parent"));
+}
+
+/* ---------- H: kontrast + dotykové cíle z CSS ---------- */
+function cssTests() {
+  const cssDir = path.join(ROOT, "src", "styles");
+  const css = fs.readdirSync(cssDir).filter(f => f.endsWith(".css"))
+    .map(f => fs.readFileSync(path.join(cssDir, f), "utf8")).join("\n");
+  const vars = {};
+  for (const m of css.matchAll(/(--[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6})\b/g))
+    if (!(m[1] in vars)) vars[m[1]] = m[2];
+  function lum(hex) {
+    const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function ratio(a, b) {
+    const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (l1 + 0.05) / (l2 + 0.05);
+  }
+  const pairs = [
+    ["--ink", "--bg"], ["--ink", "--surface"], ["--muted", "--surface"],
+    ["--muted", "--bg"], ["--blue-dark", "--surface"],
+    ["--blue-dark", "--bg"], ["--danger", "--surface"]
+  ].filter(([a, b]) => vars[a] && vars[b]);
+  const bad = pairs.map(([a, b]) => [a + " na " + b, ratio(vars[a], vars[b])])
+    .filter(([, r]) => r < 4.5);
+  check("H1 kontrast textových dvojic z CSS proměnných ≥ 4,5:1",
+    pairs.length >= 5 && bad.length === 0,
+    pairs.map(([a, b]) => a + "/" + b + " " +
+      ratio(vars[a], vars[b]).toFixed(2)).join(", "));
+  check("H2 bílá na --blue (tlačítka) ≥ 4,5:1",
+    !vars["--blue"] || ratio("#FFFFFF", vars["--blue"]) >= 4.5,
+    vars["--blue"] ? ratio("#FFFFFF", vars["--blue"]).toFixed(2) : "chybí");
+  /* Dotykové cíle: klíčové selektory musí mít min-height ≥ 48 px
+     (nebo height/min-width obdobně) přímo v CSS. */
+  const rules = [];
+  for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+    rules.push([m[1].trim(), m[2]]);
+  function minHeightFor(selectorPart) {
+    let best = 0;
+    for (const [sel, body] of rules) {
+      if (!sel.split(",").some(s => s.trim() === selectorPart)) continue;
+      const mh = body.match(/min-height\s*:\s*(\d+)px/);
+      const h = body.match(/(?:^|;)\s*height\s*:\s*(\d+)px/);
+      best = Math.max(best, mh ? +mh[1] : 0, h ? +h[1] : 0);
+    }
+    return best;
+  }
+  const targets = [".key", ".seg button", ".toggle", ".exit-btn",
+    ".guide-sec summary", ".link-btn", ".profile-card",
+    ".profile-pick", ".profile-row-btn"];
+  const small = targets.map(t => [t, minHeightFor(t)])
+    .filter(([, h]) => h < 48);
+  check("H3 dotykové cíle klíčových prvků ≥ 48 px v CSS",
+    small.length === 0,
+    targets.map(t => t + " " + minHeightFor(t) + "px").join(", "));
+  /* Žádný interaktivní selektor s explicitní malou výškou < 40 px. */
+  const tiny = rules.filter(([sel, body]) => {
+    if (!/(button|\.btn|\.key|\.toggle|\.choice|\.card|summary)/.test(sel))
+      return false;
+    const mh = body.match(/min-height\s*:\s*(\d+)px/);
+    return mh && +mh[1] < 40;
+  }).map(([sel]) => sel);
+  check("H4 žádný interaktivní prvek s min-height < 40 px",
+    tiny.length === 0, tiny.join("; ") || "žádný");
+}
+
+/* ---------- I: 360 variací × 3 seedy (simulované průchody) ---------- */
+function seededRandom(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function variationSeedTests() {
+  const w = loadApp("");
+  const hook = w.SAMOVY_MINIHY;
+  const seeds = [1, 42, 2026];
+  const signatures = {};
+  let starts = 0;
+  const problems = [];
+  for (const seed of seeds) {
+    signatures[seed] = {};
+    for (const g of hook.games) {
+      for (const v of hook.variations[g.id]) {
+        /* Deterministický seed pro každou variaci zvlášť:
+           stejný průchod jde zopakovat a porovnat mezi seedy. */
+        w.Math.random = seededRandom(seed * 100000 + starts);
+        try {
+          const card = w.document.querySelector(
+            '.game-card[data-game-id="' + g.id + '"]');
+          if (!card) { problems.push(g.id + ": chybí karta"); continue; }
+          card.click();
+          const vc = w.document.querySelector(
+            '.var-card[data-variation="' +
+            hook.variationCatalogId(g.id, v.id) + '"]');
+          if (!vc) {
+            problems.push(g.id + "/" + v.id + ": chybí téma");
+            $(w, "exit-btn").click();
+            continue;
+          }
+          vc.click();
+          if (!visible(w, "screen-game"))
+            problems.push(g.id + "/" + v.id + " seed " + seed +
+              ": hra se neukázala");
+          const task = $(w, "task-text").textContent.trim();
+          if (!task)
+            problems.push(g.id + "/" + v.id + " seed " + seed +
+              ": prázdné zadání");
+          if (!$(w, "game-body").children.length)
+            problems.push(g.id + "/" + v.id + " seed " + seed +
+              ": prázdné tělo hry");
+          signatures[seed][g.id + "/" + v.id] =
+            task + "|" + $(w, "game-body").textContent.trim().slice(0, 200);
+          $(w, "hint-btn").click();
+          if ($(w, "hint-box").classList.contains("hidden"))
+            problems.push(g.id + "/" + v.id + " seed " + seed +
+              ": nápověda se neukázala");
+          $(w, "exit-btn").click();
+          if (!visible(w, "screen-home"))
+            problems.push(g.id + "/" + v.id + " seed " + seed +
+              ": Ukončit nevede Domů");
+          starts++;
+        } catch (e) {
+          problems.push(g.id + "/" + v.id + " seed " + seed +
+            ": výjimka " + e.message);
+          try { $(w, "exit-btn").click(); } catch (e2) {}
+        }
+      }
+    }
+  }
+  check("I1 všech 360 variací × 3 seedy: start/zadání/nápověda/ukončení",
+    starts === 1080 && problems.length === 0,
+    starts + " startů" +
+    (problems.length ? ", chyby: " + problems.slice(0, 6).join(" | ") : ""));
+  /* Různé seedy mají dávat různá zadání aspoň u části variací
+     (generátory opravdu používají náhodu, ne pevné zadání). */
+  let differ = 0, total = 0;
+  for (const key of Object.keys(signatures[seeds[0]])) {
+    total++;
+    const vals = new Set(seeds.map(s => signatures[s][key]));
+    if (vals.size > 1) differ++;
+  }
+  check("I2 seedy mění zadání (generátory nejsou pevné)",
+    differ >= 100, differ + "/" + total + " variací se liší mezi seedy");
+  /* Profilový pokrok se simulací nesmí rozbít. */
+  const st = hook.profiles.state();
+  check("I3 po 1080 startech profil konzistentní (nedávné/poslední variace)",
+    st.profiles.length === 1 &&
+    st.profiles[0].data.recentGames.length === 4 &&
+    Object.keys(st.profiles[0].data.lastVariation).length === 36);
+}
+
+/* ---------- J: profily klávesnicí, kontrast barev, cíle ---------- */
+async function profileAuditTests(pinSeed) {
+  const pid = n => "SYN-MINIHY-PROFILE-00000000-0000-4000-8000-" +
+    String(n).padStart(12, "0");
+  const data = { progress: {}, progressByVar: {}, lastVariation: {},
+    roundResults: {}, favoriteGames: [], recentGames: [],
+    playTime: null };
+  const mk = (n, name, color) => ({ id: pid(n), name, age: "4-6",
+    avatar: "skolni", color, data: JSON.parse(JSON.stringify(data)) });
+  const w = loadApp("", { ...pinSeed,
+    "samovy-minihry-profily": { schema: 1, activeId: pid(1),
+      profiles: [mk(1, "A", "zelena"), mk(2, "B", "fialova"),
+        mk(3, "C", "zluta")] } });
+  const cards = $$(w, ".profile-card");
+  cards[1].focus();
+  const focused = w.document.activeElement === cards[1];
+  cards[1].click(); /* Enter/Space na tlačítku = click */
+  check("J1 karty profilů klávesnicí: fokus, přepnutí, aria-pressed",
+    cards.length === 3 && focused &&
+    w.SAMOVY_MINIHY.profiles.active().name === "B" &&
+    $$(w, ".profile-card")
+      .filter(b => b.getAttribute("aria-pressed") === "true").length === 1 &&
+    cards.every(b => b.getAttribute("aria-label").includes("Hrát jako")));
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  $(w, "profile-add").click();
+  const nameInput = $(w, "profile-name");
+  check("J2 formulář profilu: fokus na jméno, popisek, výběry fokusovatelné",
+    w.document.activeElement === nameInput &&
+    !!w.document.querySelector('label[for="profile-name"]') &&
+    $$(w, ".profile-pick").every(b => b.tagName === "BUTTON" &&
+      b.tabIndex >= 0 && b.getAttribute("aria-pressed") !== null));
+  /* Kontrast textu na všech barvách karet profilů z CSS. */
+  const css = fs.readFileSync(
+    path.join(ROOT, "src", "styles", "profily.css"), "utf8");
+  const zaklad = fs.readFileSync(
+    path.join(ROOT, "src", "styles", "zaklad.css"), "utf8");
+  const ink = zaklad.match(/--ink:\s*(#[0-9A-Fa-f]{6})/)[1];
+  const blueDark = zaklad.match(/--blue-dark:\s*(#[0-9A-Fa-f]{6})/)[1];
+  function lum(hex) {
+    const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map(v => v <= 0.03928 ? v / 12.92
+        : Math.pow((v + 0.055) / 1.055, 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  const ratio = (a, b) => {
+    const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+    return (x + 0.05) / (y + 0.05);
+  };
+  const bgs = [...css.matchAll(/\.prof-color-[a-z]+\{background:(#[0-9A-Fa-f]{6})\}/g)]
+    .map(m => m[1]);
+  check("J3 kontrast jména i popisku na 6 barvách profilů ≥ 4,5:1",
+    bgs.length === 6 &&
+    bgs.every(bg => ratio(ink, bg) >= 4.5 && ratio(blueDark, bg) >= 4.5),
+    bgs.map(bg => ratio(blueDark, bg).toFixed(2)).join(", "));
+  check("J4 dotykové cíle profilů ≥ 52 px v CSS (karta 104 px)",
+    /\.profile-card\{[^}]*min-height:104px/.test(css) &&
+    /\.profile-row-btn\{min-height:52px\}/.test(css) &&
+    /\.profile-pick\{[^}]*min-height:64px/.test(css));
+}

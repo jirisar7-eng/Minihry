@@ -35,9 +35,37 @@ function refreshEnabledGames(){
   return ensureSomeGameEnabled();
 }
 function storeSet(key,value){
-  try{ localStorage.setItem(key,JSON.stringify(value)); }catch(e){}
+  var ok=true;
+  try{ localStorage.setItem(key,JSON.stringify(value)); }
+  catch(e){ ok=false; }
+  /* Dětské profily (0.16.4): původní klíče aktivního profilu
+     se průběžně ukládají i do profilu. */
+  if(typeof profileStoreHook==="function") profileStoreHook(key,value);
+  return ok;
 }
-function storeRemove(key){ try{ localStorage.removeItem(key); }catch(e){} }
+function storeRemove(key){
+  var ok=true;
+  try{ localStorage.removeItem(key); }catch(e){ ok=false; }
+  if(typeof profileStoreRemoveHook==="function")
+    profileStoreRemoveHook(key);
+  return ok;
+}
+/* Bezpečný zápis (0.16.5): kvóta i jiná chyba úložiště se pozná
+   zpětným čtením, volající pak může vrátit původní stav a
+   poctivě říct, že se neuložilo — nic se tiše neztratí. */
+function storeSetSafe(key,value){
+  try{
+    var text=JSON.stringify(value);
+    localStorage.setItem(key,text);
+    return localStorage.getItem(key)===text;
+  }catch(e){ return false; }
+}
+function storeRemoveSafe(key){
+  try{
+    localStorage.removeItem(key);
+    return localStorage.getItem(key)===null;
+  }catch(e){ return false; }
+}
 
 var lang = storeGet("samovy-minihry-lang","cs");
 if(lang!=="sk") lang="cs";

@@ -9,7 +9,9 @@ VARIATION_RECORDS.pribeh = [
     V("ZAHRADA","🌻","Na zahradě","V záhrade",true),
     V("VODA","💧","U vody","Pri vode",true),
     V("ZIMA","❄️","V zimě","V zime",true),
-    V("HUDBA","🎵","Hudba","Hudba",true)
+    V("HUDBA","🎵","Hudba","Hudba",true),
+    V("SKOLA","🎒","Ve škole","V škole",true),
+    V("SPORT","⚽","Sport","Šport",true)
 ];
 CATEGORY_RECORDS.push({id:"pribeh",mechanic:"sequencing",variations:VARIATION_RECORDS.pribeh,minAge:3,maxAge:9, img:IMG.pribeh, pos:"50% 72%", chip:"c-coral",
    name:{cs:"Co se stalo?",sk:"Čo sa stalo?"},

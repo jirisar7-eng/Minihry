@@ -17,7 +17,11 @@ function gamePocitej(){
     HUDBA:[["🎹","klavíry","klavíry"],["🥁","bubny","bubny"],["🎺","trumpety","trúbky"],
            ["🎸","kytary","gitary"],["🔔","zvonky","zvončeky"],["🎻","housle","husle"]],
     POCASI:[["💧","kapky vody","kvapky vody"],["❄️","sněhové vločky","snehové vločky"],
-            ["☁️","mraky","oblaky"],["⭐","hvězdy","hviezdy"],["🌈","duhy","dúhy"],["🍂","listy","listy"]]
+            ["☁️","mraky","oblaky"],["⭐","hvězdy","hviezdy"],["🌈","duhy","dúhy"],["🍂","listy","listy"]],
+    JIDLO:[["🥐","croissanty","croissanty"],["🧀","sýry","syry"],["🥚","vajíčka","vajcia"],
+           ["🍰","dorty","torty"],["🍪","sušenky","sušienky"],["🧁","muffiny","muffiny"]],
+    DOMOV:[["🏠","domy","domy"],["🚪","dveře","dvere"],["🪑","židle","stoličky"],
+           ["🛏️","postele","postele"],["🛁","vany","vane"],["🧺","koše","koše"]]
   };
   var sets=SETS[currentVariation]||SETS.OVOCE;
   var range = age==="2-4" ? [1,3] : (age==="4-6" ? [2,6] : [4,10]);
@@ -40,10 +44,12 @@ function gamePocitej(){
       return {html:String(v),label:t("numberLabel")+v,correct:v===n};
     }),function(){ round++; next(); },"num");
     var choicesEl=$("game-body").firstChild;
-    var box=document.createElement("div"); box.className="count-items";
+    var box=document.createElement("div"); box.className="count-items pocet-"+n;
+    box.setAttribute("role","img");
     box.setAttribute("aria-label",tf("pocitejAlt",{n:n,x:lang==="sk"?set[2]:set[1]}));
     for(var j=0;j<n;j++){
-      var s=document.createElement("span"); s.textContent=set[0]; box.appendChild(s);
+      var s=document.createElement("span"); s.textContent=set[0];
+      s.setAttribute("aria-hidden","true"); box.appendChild(s);
     }
     $("game-body").insertBefore(box,choicesEl);
   }

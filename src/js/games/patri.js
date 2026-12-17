@@ -85,7 +85,23 @@ var PAIR_SETS = {
     PR(["🎨","Barvy","Farby"],["🖌️","Štětec","Štetec"]),
     PR(["🧮","Počítadlo","Počítadlo"],["🔢","Čísla","Čísla"]),
     PR(["🖍️","Pastelka","Pastelka"],["🖼️","Obrázek","Obrázok"]),
-    PR(["✂️","Nůžky","Nožnice"],["🧩","Puzzle","Puzzle"])]
+    PR(["✂️","Nůžky","Nožnice"],["🧩","Puzzle","Puzzle"])],
+  ZELENINA:[
+    PR(["🥕","Mrkev","Mrkva"],["🐰","Králíček","Králik"]),
+    PR(["🍅","Rajče","Paradajka"],["🥪","Sendvič","Sendvič"]),
+    PR(["🌽","Kukuřice","Kukurica"],["🍿","Popcorn","Popcorn"]),
+    PR(["🥔","Brambora","Zemiak"],["🍲","Polévka","Polievka"]),
+    PR(["🧅","Cibule","Cibuľa"],["🍳","Pánev","Panvica"]),
+    PR(["🥒","Okurka","Uhorka"],["🫙","Zavařovací sklenice","Zavárací pohár"]),
+    PR(["🫑","Paprika","Paprika"],["🍕","Pizza","Pizza"])],
+  SPORT:[
+    PR(["⚽","Fotbalový míč","Futbalová lopta"],["🥅","Brána","Brána"]),
+    PR(["🏀","Basketbalový míč","Basketbalová lopta"],["🧺","Koš","Kôš"]),
+    PR(["🎾","Tenisový míč","Tenisová loptička"],["👟","Tenisky","Tenisky"]),
+    PR(["🚲","Kolo","Bicykel"],["🧢","Čepice","Čiapka"]),
+    PR(["🏊","Plavec","Plavec"],["🌊","Voda","Voda"]),
+    PR(["🛹","Skateboard","Skateboard"],["🛣️","Cesta","Cesta"]),
+    PR(["🏸","Badminton","Bedminton"],["🪶","Košíček s peříčky","Košíček s pierkami"])]
 };
 function makePairRound(varId,count){
   var pool=PAIR_SETS[varId]||PAIR_SETS.ZVIRATA;

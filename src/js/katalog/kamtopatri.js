@@ -9,7 +9,9 @@ VARIATION_RECORDS.kamtopatri = [
     V("PREDSIN","🚪","V předsíni","V predsieni",true),
     V("SKOLNI-TASKA","🎒","Školní taška","Školská taška",true),
     V("ZVIRATKO-DOMA","🐶","Zvířátko doma","Zvieratko doma",true),
-    V("KNIHOVNA","📚","Knihovna a stůl","Knižnica a stôl",true)
+    V("KNIHOVNA","📚","Knihovna a stůl","Knižnica a stôl",true),
+    V("SKLEP","🧺","Ve sklepě","V pivnici",true),
+    V("AUTO","🚗","Na cestu autem","Na cestu autom",true)
 ];
 CATEGORY_RECORDS.push({id:"kamtopatri",mechanic:"sorting-places",variations:VARIATION_RECORDS.kamtopatri,minAge:3,maxAge:9, img:IMG.kamtopatri, pos:"50% 35%", chip:"",
    name:{cs:"Kam to patří?",sk:"Kam to patrí?"},

@@ -21,7 +21,11 @@ function gamePismena(){
     POCASI:{cs:[["☀️","SLUNCE"],["🌧️","DÉŠŤ"],["❄️","SNÍH"],["🌈","DUHA"],["☁️","MRAK"],["💨","VÍTR"],["⭐","HVĚZDA"],["🌙","MĚSÍC"]],
             sk:[["☀️","SLNKO"],["🌧️","DÁŽĎ"],["❄️","SNEH"],["🌈","DÚHA"],["☁️","OBLAK"],["💨","VIETOR"],["⭐","HVIEZDA"],["🌙","MESIAC"]]},
     SKOLA:{cs:[["🎒","BATOH"],["📚","KNIHA"],["✏️","TUŽKA"],["📏","PRAVÍTKO"],["🎨","BARVY"],["🧮","POČÍTADLO"],["📓","SEŠIT"],["🖍️","PASTELKA"]],
-           sk:[["🎒","RUKSAK"],["📚","KNIHA"],["✏️","CERUZKA"],["📏","PRAVÍTKO"],["🎨","FARBY"],["🧮","POČÍTADLO"],["📓","ZOŠIT"],["🖍️","PASTELKA"]]}
+           sk:[["🎒","RUKSAK"],["📚","KNIHA"],["✏️","CERUZKA"],["📏","PRAVÍTKO"],["🎨","FARBY"],["🧮","POČÍTADLO"],["📓","ZOŠIT"],["🖍️","PASTELKA"]]},
+    ZELENINA:{cs:[["🥕","MRKEV"],["🍅","RAJČE"],["🌽","KUKUŘICE"],["🥦","BROKOLICE"],["🥔","BRAMBORA"],["🧅","CIBULE"],["🥒","OKURKA"],["🫑","PAPRIKA"]],
+              sk:[["🥕","MRKVA"],["🍅","PARADAJKA"],["🌽","KUKURICA"],["🥦","BROKOLICA"],["🥔","ZEMIAK"],["🧅","CIBUĽA"],["🥒","UHORKA"],["🫑","PAPRIKA"]]},
+    SPORT:{cs:[["⚽","FOTBAL"],["🏀","BASKETBAL"],["🎾","TENIS"],["🚲","KOLO"],["🏊","PLAVÁNÍ"],["🛹","SKATEBOARD"],["🏸","BADMINTON"],["🥅","BRÁNA"]],
+           sk:[["⚽","FUTBAL"],["🏀","BASKETBAL"],["🎾","TENIS"],["🚲","BICYKEL"],["🏊","PLÁVANIE"],["🛹","SKEJTBORD"],["🏸","BEDMINTON"],["🥅","BRÁNA"]]}
   };
   var pool=(WORDS[currentVariation]||WORDS.ZVIRATA)[lang];
   var letters=("ABCDEFGHIJKLMNOPRSTUVZ"+

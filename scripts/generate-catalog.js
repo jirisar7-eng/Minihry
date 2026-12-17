@@ -71,3 +71,5 @@ fs.writeFileSync(path.join(root, "catalog.json"), text, "utf8");
 fs.writeFileSync(path.join(root, "dist", "catalog.json"), text, "utf8");
 console.log(`catalog.json: ${catalog.categoryCount} kategorií, ` +
   `${catalog.variationCount} variací, verze aplikace ${catalog.appVersion}`);
+/* Aplikace má vlastní časovače (čas hraní); nástroj končí hned. */
+process.exit(0);

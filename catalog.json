@@ -2,7 +2,7 @@
   "schema": "synthesis-minihy-catalog/1",
   "project": "samovy-minihry",
   "projectCatalogId": "SYN-MINIHY",
-  "appVersion": "0.15.0",
+  "appVersion": "0.16.30",
   "generatedFrom": "src/js/katalog/*.js (build -> dist/index.html, CATALOG)",
   "note": "Jen data pro budoucí Synthesis Control. Aplikace catalog.json za běhu nečte, žádný server není připojený. ID jsou stabilní a nerecyklují se.",
   "control": {
@@ -22,7 +22,7 @@
     "pinSync": "never"
   },
   "categoryCount": 36,
-  "variationCount": 360,
+  "variationCount": 432,
   "categories": [
     {
       "id": "tukni",
@@ -130,6 +130,24 @@
           "name": {
             "cs": "Oblečení",
             "sk": "Oblečenie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-ZELENINA",
+          "name": {
+            "cs": "Zelenina",
+            "sk": "Zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SPORT",
+          "catalogId": "SYN-MINIHY-GAME-TUKNI-SPORT",
+          "name": {
+            "cs": "Sport",
+            "sk": "Šport"
           },
           "isNew": true
         }
@@ -243,6 +261,24 @@
             "sk": "Počasie"
           },
           "isNew": true
+        },
+        {
+          "id": "SPORT",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-SPORT",
+          "name": {
+            "cs": "Sport",
+            "sk": "Šport"
+          },
+          "isNew": true
+        },
+        {
+          "id": "TVARY",
+          "catalogId": "SYN-MINIHY-GAME-PEXESO-TVARY",
+          "name": {
+            "cs": "Tvary",
+            "sk": "Tvary"
+          },
+          "isNew": true
         }
       ]
     },
@@ -352,6 +388,24 @@
           "name": {
             "cs": "Červené a modré",
             "sk": "Červené a modré"
+          },
+          "isNew": true
+        },
+        {
+          "id": "ZIMA-LETO",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-ZIMA-LETO",
+          "name": {
+            "cs": "Zima a léto",
+            "sk": "Zima a leto"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SKOLA-HRISTE",
+          "catalogId": "SYN-MINIHY-GAME-TRIDENI-SKOLA-HRISTE",
+          "name": {
+            "cs": "Škola a hřiště",
+            "sk": "Škola a ihrisko"
           },
           "isNew": true
         }
@@ -465,6 +519,24 @@
             "sk": "Sam s dáždnikom"
           },
           "isNew": true
+        },
+        {
+          "id": "SAM-V-LETE",
+          "catalogId": "SYN-MINIHY-GAME-PUZZLE-SAM-V-LETE",
+          "name": {
+            "cs": "Sam v létě",
+            "sk": "Sam v lete"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SAMUV-DEN",
+          "catalogId": "SYN-MINIHY-GAME-PUZZLE-SAMUV-DEN",
+          "name": {
+            "cs": "Samův den",
+            "sk": "Samov deň"
+          },
+          "isNew": true
         }
       ]
     },
@@ -574,6 +646,24 @@
           "name": {
             "cs": "Počasí",
             "sk": "Počasie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "JIDLO",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-JIDLO",
+          "name": {
+            "cs": "Jídlo",
+            "sk": "Jedlo"
+          },
+          "isNew": true
+        },
+        {
+          "id": "DOMOV",
+          "catalogId": "SYN-MINIHY-GAME-POCITEJ-DOMOV",
+          "name": {
+            "cs": "Domov",
+            "sk": "Domov"
           },
           "isNew": true
         }
@@ -687,6 +777,24 @@
             "sk": "Škola"
           },
           "isNew": true
+        },
+        {
+          "id": "ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-ZELENINA",
+          "name": {
+            "cs": "Zelenina",
+            "sk": "Zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SPORT",
+          "catalogId": "SYN-MINIHY-GAME-PISMENA-SPORT",
+          "name": {
+            "cs": "Sport",
+            "sk": "Šport"
+          },
+          "isNew": true
         }
       ]
     },
@@ -796,6 +904,24 @@
           "name": {
             "cs": "Slunce a květina",
             "sk": "Slnko a kvet"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SNEHULAK",
+          "catalogId": "SYN-MINIHY-GAME-OMALOVANKY-SNEHULAK",
+          "name": {
+            "cs": "Sněhulák",
+            "sk": "Snehuliak"
+          },
+          "isNew": true
+        },
+        {
+          "id": "JABLKO",
+          "catalogId": "SYN-MINIHY-GAME-OMALOVANKY-JABLKO",
+          "name": {
+            "cs": "Jablko",
+            "sk": "Jablko"
           },
           "isNew": true
         }
@@ -909,6 +1035,24 @@
             "sk": "Večerná cesta"
           },
           "isNew": true
+        },
+        {
+          "id": "JARO",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-JARO",
+          "name": {
+            "cs": "Jarní cesta",
+            "sk": "Jarná cesta"
+          },
+          "isNew": true
+        },
+        {
+          "id": "MORE",
+          "catalogId": "SYN-MINIHY-GAME-BLUDISTE-MORE",
+          "name": {
+            "cs": "K moři",
+            "sk": "K moru"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1018,6 +1162,24 @@
           "name": {
             "cs": "Hřiště",
             "sk": "Ihrisko"
+          },
+          "isNew": true
+        },
+        {
+          "id": "MORE",
+          "catalogId": "SYN-MINIHY-GAME-ROZDIL-MORE",
+          "name": {
+            "cs": "Moře",
+            "sk": "More"
+          },
+          "isNew": true
+        },
+        {
+          "id": "PODZIM",
+          "catalogId": "SYN-MINIHY-GAME-ROZDIL-PODZIM",
+          "name": {
+            "cs": "Podzim",
+            "sk": "Jeseň"
           },
           "isNew": true
         }
@@ -1131,6 +1293,24 @@
             "sk": "Hudba"
           },
           "isNew": true
+        },
+        {
+          "id": "ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-ZELENINA",
+          "name": {
+            "cs": "Zelenina",
+            "sk": "Zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SPORT",
+          "catalogId": "SYN-MINIHY-GAME-VZORY-SPORT",
+          "name": {
+            "cs": "Sport",
+            "sk": "Šport"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1240,6 +1420,24 @@
           "name": {
             "cs": "Počasí",
             "sk": "Počasie"
+          },
+          "isNew": true
+        },
+        {
+          "id": "ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-STIN-ZELENINA",
+          "name": {
+            "cs": "Zelenina",
+            "sk": "Zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SPORT",
+          "catalogId": "SYN-MINIHY-GAME-STIN-SPORT",
+          "name": {
+            "cs": "Sport",
+            "sk": "Šport"
           },
           "isNew": true
         }
@@ -1353,6 +1551,24 @@
             "sk": "Škola"
           },
           "isNew": true
+        },
+        {
+          "id": "ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-PATRI-ZELENINA",
+          "name": {
+            "cs": "Zelenina",
+            "sk": "Zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SPORT",
+          "catalogId": "SYN-MINIHY-GAME-PATRI-SPORT",
+          "name": {
+            "cs": "Sport",
+            "sk": "Šport"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1462,6 +1678,24 @@
           "name": {
             "cs": "Sport",
             "sk": "Šport"
+          },
+          "isNew": true
+        },
+        {
+          "id": "ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-ZELENINA",
+          "name": {
+            "cs": "Zelenina",
+            "sk": "Zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SKOLA",
+          "catalogId": "SYN-MINIHY-GAME-NEPATRI-SKOLA",
+          "name": {
+            "cs": "Škola",
+            "sk": "Škola"
           },
           "isNew": true
         }
@@ -1575,6 +1809,24 @@
             "sk": "Hudba"
           },
           "isNew": true
+        },
+        {
+          "id": "SKOLA",
+          "catalogId": "SYN-MINIHY-GAME-PRIBEH-SKOLA",
+          "name": {
+            "cs": "Ve škole",
+            "sk": "V škole"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SPORT",
+          "catalogId": "SYN-MINIHY-GAME-PRIBEH-SPORT",
+          "name": {
+            "cs": "Sport",
+            "sk": "Šport"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1684,6 +1936,24 @@
           "name": {
             "cs": "Hřiště",
             "sk": "Ihrisko"
+          },
+          "isNew": true
+        },
+        {
+          "id": "MORE",
+          "catalogId": "SYN-MINIHY-GAME-SCHOVAL-MORE",
+          "name": {
+            "cs": "Moře",
+            "sk": "More"
+          },
+          "isNew": true
+        },
+        {
+          "id": "PODZIM",
+          "catalogId": "SYN-MINIHY-GAME-SCHOVAL-PODZIM",
+          "name": {
+            "cs": "Podzim",
+            "sk": "Jeseň"
           },
           "isNew": true
         }
@@ -1797,6 +2067,24 @@
             "sk": "Pri mori"
           },
           "isNew": true
+        },
+        {
+          "id": "PODZIM",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-PODZIM",
+          "name": {
+            "cs": "Podzim",
+            "sk": "Jeseň"
+          },
+          "isNew": true
+        },
+        {
+          "id": "KUCHYN",
+          "catalogId": "SYN-MINIHY-GAME-KRESLENI-KUCHYN",
+          "name": {
+            "cs": "Kuchyně",
+            "sk": "Kuchyňa"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1906,6 +2194,24 @@
           "name": {
             "cs": "Hřiště",
             "sk": "Ihrisko"
+          },
+          "isNew": true
+        },
+        {
+          "id": "PODZIM",
+          "catalogId": "SYN-MINIHY-GAME-NALEPKY-PODZIM",
+          "name": {
+            "cs": "Podzim",
+            "sk": "Jeseň"
+          },
+          "isNew": true
+        },
+        {
+          "id": "KUCHYN",
+          "catalogId": "SYN-MINIHY-GAME-NALEPKY-KUCHYN",
+          "name": {
+            "cs": "Kuchyně",
+            "sk": "Kuchyňa"
           },
           "isNew": true
         }
@@ -2019,6 +2325,24 @@
             "sk": "Hviezda"
           },
           "isNew": true
+        },
+        {
+          "id": "LODKA",
+          "catalogId": "SYN-MINIHY-GAME-MOZAIKA-LODKA",
+          "name": {
+            "cs": "Loďka",
+            "sk": "Loďka"
+          },
+          "isNew": true
+        },
+        {
+          "id": "RAKETA",
+          "catalogId": "SYN-MINIHY-GAME-MOZAIKA-RAKETA",
+          "name": {
+            "cs": "Raketa",
+            "sk": "Raketa"
+          },
+          "isNew": true
         }
       ]
     },
@@ -2128,6 +2452,24 @@
           "name": {
             "cs": "Rok na zahradě",
             "sk": "Rok v záhrade"
+          },
+          "isNew": true
+        },
+        {
+          "id": "LES",
+          "catalogId": "SYN-MINIHY-GAME-POCASI-LES",
+          "name": {
+            "cs": "Počasí v lese",
+            "sk": "Počasie v lese"
+          },
+          "isNew": true
+        },
+        {
+          "id": "MORE",
+          "catalogId": "SYN-MINIHY-GAME-POCASI-MORE",
+          "name": {
+            "cs": "Počasí u moře",
+            "sk": "Počasie pri mori"
           },
           "isNew": true
         }
@@ -2241,6 +2583,24 @@
             "sk": "Zvieratká v zime"
           },
           "isNew": true
+        },
+        {
+          "id": "SAVANA",
+          "catalogId": "SYN-MINIHY-GAME-ZVIRATKA-SAVANA",
+          "name": {
+            "cs": "Na savaně",
+            "sk": "Na savane"
+          },
+          "isNew": true
+        },
+        {
+          "id": "POLARNI",
+          "catalogId": "SYN-MINIHY-GAME-ZVIRATKA-POLARNI",
+          "name": {
+            "cs": "U polárního kruhu",
+            "sk": "Pri polárnom kruhu"
+          },
+          "isNew": true
         }
       ]
     },
@@ -2350,6 +2710,24 @@
           "name": {
             "cs": "Písnička Hvězdička",
             "sk": "Pesnička Hviezdička"
+          },
+          "isNew": true
+        },
+        {
+          "id": "LES",
+          "catalogId": "SYN-MINIHY-GAME-XYLOFON-LES",
+          "name": {
+            "cs": "Písnička Les",
+            "sk": "Pesnička Les"
+          },
+          "isNew": true
+        },
+        {
+          "id": "MORE",
+          "catalogId": "SYN-MINIHY-GAME-XYLOFON-MORE",
+          "name": {
+            "cs": "Písnička Moře",
+            "sk": "Pesnička More"
           },
           "isNew": true
         }
@@ -2463,6 +2841,24 @@
             "sk": "Dva vyššie tóny"
           },
           "isNew": true
+        },
+        {
+          "id": "DRIVKA-TAMBURINA",
+          "catalogId": "SYN-MINIHY-GAME-RYTMUS-DRIVKA-TAMBURINA",
+          "name": {
+            "cs": "Dřívka a tamburína",
+            "sk": "Drievka a tamburína"
+          },
+          "isNew": true
+        },
+        {
+          "id": "MARACAS-DJEMBE",
+          "catalogId": "SYN-MINIHY-GAME-RYTMUS-MARACAS-DJEMBE",
+          "name": {
+            "cs": "Maracas a djembe",
+            "sk": "Maracas a djembe"
+          },
+          "isNew": true
         }
       ]
     },
@@ -2572,6 +2968,24 @@
           "name": {
             "cs": "Ve městě",
             "sk": "V meste"
+          },
+          "isNew": true
+        },
+        {
+          "id": "PODZIM",
+          "catalogId": "SYN-MINIHY-GAME-SLYSIM-PODZIM",
+          "name": {
+            "cs": "Na podzim",
+            "sk": "Na jeseň"
+          },
+          "isNew": true
+        },
+        {
+          "id": "FARMA",
+          "catalogId": "SYN-MINIHY-GAME-SLYSIM-FARMA",
+          "name": {
+            "cs": "Na farmě",
+            "sk": "Na farme"
           },
           "isNew": true
         }
@@ -2685,6 +3099,24 @@
             "sk": "Nové nástroje"
           },
           "isNew": true
+        },
+        {
+          "id": "MALY-KONCERT",
+          "catalogId": "SYN-MINIHY-GAME-NASTROJ-MALY-KONCERT",
+          "name": {
+            "cs": "Malý koncert",
+            "sk": "Malý koncert"
+          },
+          "isNew": true
+        },
+        {
+          "id": "OBLIBENE",
+          "catalogId": "SYN-MINIHY-GAME-NASTROJ-OBLIBENE",
+          "name": {
+            "cs": "Oblíbené nástroje",
+            "sk": "Obľúbené nástroje"
+          },
+          "isNew": true
         }
       ]
     },
@@ -2794,6 +3226,24 @@
           "name": {
             "cs": "Čtvrthodiny",
             "sk": "Štvrťhodiny"
+          },
+          "isNew": true
+        },
+        {
+          "id": "CTVRT",
+          "catalogId": "SYN-MINIHY-GAME-HODINY-CTVRT",
+          "name": {
+            "cs": "Čtvrt hodiny",
+            "sk": "Štvrť hodiny"
+          },
+          "isNew": true
+        },
+        {
+          "id": "TRI-CTVRT",
+          "catalogId": "SYN-MINIHY-GAME-HODINY-TRI-CTVRT",
+          "name": {
+            "cs": "Tři čtvrtě",
+            "sk": "Tri štvrte"
           },
           "isNew": true
         }
@@ -2907,6 +3357,24 @@
             "sk": "Škola"
           },
           "isNew": true
+        },
+        {
+          "id": "ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-SLOVA-ZELENINA",
+          "name": {
+            "cs": "Zelenina",
+            "sk": "Zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SPORT",
+          "catalogId": "SYN-MINIHY-GAME-SLOVA-SPORT",
+          "name": {
+            "cs": "Sport",
+            "sk": "Šport"
+          },
+          "isNew": true
         }
       ]
     },
@@ -3016,6 +3484,24 @@
           "name": {
             "cs": "Víkend doma",
             "sk": "Víkend doma"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SKOLA",
+          "catalogId": "SYN-MINIHY-GAME-MUJDEN-SKOLA",
+          "name": {
+            "cs": "Den ve škole",
+            "sk": "Deň v škole"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SPORT",
+          "catalogId": "SYN-MINIHY-GAME-MUJDEN-SPORT",
+          "name": {
+            "cs": "Sportovní den",
+            "sk": "Športový deň"
           },
           "isNew": true
         }
@@ -3129,6 +3615,24 @@
             "sk": "Knižnica a stôl"
           },
           "isNew": true
+        },
+        {
+          "id": "SKLEP",
+          "catalogId": "SYN-MINIHY-GAME-KAMTOPATRI-SKLEP",
+          "name": {
+            "cs": "Ve sklepě",
+            "sk": "V pivnici"
+          },
+          "isNew": true
+        },
+        {
+          "id": "AUTO",
+          "catalogId": "SYN-MINIHY-GAME-KAMTOPATRI-AUTO",
+          "name": {
+            "cs": "Na cestu autem",
+            "sk": "Na cestu autom"
+          },
+          "isNew": true
         }
       ]
     },
@@ -3240,6 +3744,24 @@
             "sk": "Kvet"
           },
           "isNew": false
+        },
+        {
+          "id": "RAKETA",
+          "catalogId": "SYN-MINIHY-GAME-TECKY-RAKETA",
+          "name": {
+            "cs": "Raketa",
+            "sk": "Raketa"
+          },
+          "isNew": true
+        },
+        {
+          "id": "JABLKO",
+          "catalogId": "SYN-MINIHY-GAME-TECKY-JABLKO",
+          "name": {
+            "cs": "Jablko",
+            "sk": "Jablko"
+          },
+          "isNew": true
         }
       ]
     },
@@ -3351,6 +3873,24 @@
             "sk": "Jedlo"
           },
           "isNew": false
+        },
+        {
+          "id": "ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-BUBLINY-ZELENINA",
+          "name": {
+            "cs": "Zelenina",
+            "sk": "Zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "POCASI",
+          "catalogId": "SYN-MINIHY-GAME-BUBLINY-POCASI",
+          "name": {
+            "cs": "Počasí",
+            "sk": "Počasie"
+          },
+          "isNew": true
         }
       ]
     },
@@ -3462,6 +4002,24 @@
             "sk": "Šport"
           },
           "isNew": false
+        },
+        {
+          "id": "HUDBA",
+          "catalogId": "SYN-MINIHY-GAME-OBCHUDEK-HUDBA",
+          "name": {
+            "cs": "Hudba",
+            "sk": "Hudba"
+          },
+          "isNew": true
+        },
+        {
+          "id": "ZVIRATA",
+          "catalogId": "SYN-MINIHY-GAME-OBCHUDEK-ZVIRATA",
+          "name": {
+            "cs": "Pro zvířátka",
+            "sk": "Pre zvieratká"
+          },
+          "isNew": true
         }
       ]
     },
@@ -3573,6 +4131,24 @@
             "sk": "Domov – písmená"
           },
           "isNew": false
+        },
+        {
+          "id": "ZELENINA-OBRAZKY",
+          "catalogId": "SYN-MINIHY-GAME-SIFRY-ZELENINA-OBRAZKY",
+          "name": {
+            "cs": "Zelenina – obrázky",
+            "sk": "Zelenina – obrázky"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SPORT-PISMENA",
+          "catalogId": "SYN-MINIHY-GAME-SIFRY-SPORT-PISMENA",
+          "name": {
+            "cs": "Sport – písmena",
+            "sk": "Šport – písmená"
+          },
+          "isNew": true
         }
       ]
     },
@@ -3684,6 +4260,24 @@
             "sk": "Raketa"
           },
           "isNew": false
+        },
+        {
+          "id": "SNEHULAK",
+          "catalogId": "SYN-MINIHY-GAME-TVAROVY-SNEHULAK",
+          "name": {
+            "cs": "Sněhulák",
+            "sk": "Snehuliak"
+          },
+          "isNew": true
+        },
+        {
+          "id": "JABLKO",
+          "catalogId": "SYN-MINIHY-GAME-TVAROVY-JABLKO",
+          "name": {
+            "cs": "Jablko",
+            "sk": "Jablko"
+          },
+          "isNew": true
         }
       ]
     },
@@ -3795,6 +4389,24 @@
             "sk": "Večer"
           },
           "isNew": false
+        },
+        {
+          "id": "ZIMA",
+          "catalogId": "SYN-MINIHY-GAME-CODELA-ZIMA",
+          "name": {
+            "cs": "V zimě",
+            "sk": "V zime"
+          },
+          "isNew": true
+        },
+        {
+          "id": "LETO",
+          "catalogId": "SYN-MINIHY-GAME-CODELA-LETO",
+          "name": {
+            "cs": "V létě",
+            "sk": "V lete"
+          },
+          "isNew": true
         }
       ]
     },
@@ -3906,6 +4518,24 @@
             "sk": "Mokrý a suchý"
           },
           "isNew": false
+        },
+        {
+          "id": "TEZKY-LEHKY",
+          "catalogId": "SYN-MINIHY-GAME-OPAK-TEZKY-LEHKY",
+          "name": {
+            "cs": "Těžký a lehký",
+            "sk": "Ťažký a ľahký"
+          },
+          "isNew": true
+        },
+        {
+          "id": "VYSOKY-NIZKY",
+          "catalogId": "SYN-MINIHY-GAME-OPAK-VYSOKY-NIZKY",
+          "name": {
+            "cs": "Vysoký a nízký",
+            "sk": "Vysoký a nízky"
+          },
+          "isNew": true
         }
       ]
     },
@@ -4017,6 +4647,24 @@
             "sk": "Veľkosti"
           },
           "isNew": false
+        },
+        {
+          "id": "ZELENINA",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-ZELENINA",
+          "name": {
+            "cs": "Zelenina",
+            "sk": "Zelenina"
+          },
+          "isNew": true
+        },
+        {
+          "id": "SPORT",
+          "catalogId": "SYN-MINIHY-GAME-VELKYMALY-SPORT",
+          "name": {
+            "cs": "Sport",
+            "sk": "Šport"
+          },
+          "isNew": true
         }
       ]
     }

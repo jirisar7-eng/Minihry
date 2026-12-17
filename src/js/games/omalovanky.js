@@ -35,7 +35,7 @@ function gameOmalovanky(){
     if(!ctx) return;
     try{
       undoStack.push(ctx.getImageData(0,0,canvas.width,canvas.height));
-      if(undoStack.length>12) undoStack.shift();
+      if(undoStack.length>6) undoStack.shift(); /* max 6 snímků (paměť) */
     }catch(e){}
   }
   function hexRgb(hex){
@@ -75,8 +75,14 @@ function gameOmalovanky(){
     ctx.putImageData(data,0,0);
     return true;
   }
+  var rectCache=null;
+  function canvasRect(){
+    if(!rectCache) rectCache=canvas.getBoundingClientRect();
+    return rectCache;
+  }
+  try{ window.addEventListener("resize",function(){ rectCache=null; }); }catch(e){}
   function canvasPos(ev){
-    var r=canvas.getBoundingClientRect();
+    var r=canvasRect();
     return {
       x:Math.max(0,Math.min(canvas.width-1,Math.floor((ev.clientX-r.left)/r.width*canvas.width))),
       y:Math.max(0,Math.min(canvas.height-1,Math.floor((ev.clientY-r.top)/r.height*canvas.height)))
@@ -84,7 +90,7 @@ function gameOmalovanky(){
   }
   var drawing=false,last=null;
   canvas.addEventListener("pointerdown",function(ev){
-    ev.preventDefault();
+    ev.preventDefault(); rectCache=null;
     var p=canvasPos(ev);
     if(tool==="fill"){
       snapshot();
@@ -118,11 +124,13 @@ function gameOmalovanky(){
     b.type="button"; b.className="swatch"+(c.c===color?" on":"");
     b.style.background=c.c;
     b.setAttribute("aria-label",t("omalovankyColor")+c[lang]);
+    b.setAttribute("aria-pressed",c.c===color?"true":"false");
     b.dataset.color=c.c;
     b.addEventListener("click",function(){
       color=c.c; if(tool==="eraser") tool="fill";
       pal.querySelectorAll(".swatch").forEach(function(s){
         s.classList.toggle("on",s.dataset.color===color);
+        s.setAttribute("aria-pressed",s.dataset.color===color?"true":"false");
       });
       refreshTools();
     });
@@ -178,7 +186,34 @@ function gameOmalovanky(){
     fillBtn.classList.toggle("on",tool==="fill");
     brushBtn.classList.toggle("on",tool==="brush");
     eraserBtn.classList.toggle("on",tool==="eraser");
+    fillBtn.setAttribute("aria-pressed",tool==="fill"?"true":"false");
+    brushBtn.setAttribute("aria-pressed",tool==="brush"?"true":"false");
+    eraserBtn.setAttribute("aria-pressed",tool==="eraser"?"true":"false");
   }
   refreshTools();
   body.appendChild(tools);
+  makeCanvasKeyboard(canvas,wrap,{
+    cols:12,rows:8,
+    colorName:function(){
+      var c=palette.filter(function(x){return x.c===color;})[0];
+      return c?c[lang]:color;
+    },
+    onAction:function(pt){
+      var px=Math.floor(pt.x*canvas.width), py=Math.floor(pt.y*canvas.height);
+      if(tool==="fill"){
+        snapshot();
+        if(floodFill(px,py,color)){ painted=true; feedback(""); }
+        else{ undoStack.pop(); feedback(t("omalovankyLine"),false);
+              return t("omalovankyLine"); }
+      }else{
+        snapshot(); painted=true;
+        if(ctx){
+          ctx.fillStyle=tool==="eraser"?"#FFFFFF":color;
+          ctx.beginPath();
+          ctx.arc(px,py,(age==="2-4"?20:14),0,Math.PI*2); ctx.fill();
+        }
+      }
+      return t("canvasPainted");
+    }
+  });
 }

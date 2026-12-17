@@ -11,7 +11,9 @@ function gamePuzzle(){
     "SAM-V-ZIME":IMG.pocasi,
     "SAM-V-LISTI":IMG.schoval,
     "SAM-U-KVETIN":IMG.kvety,
-    "SAM-S-DESNIKEM":IMG.patri
+    "SAM-S-DESNIKEM":IMG.patri,
+    "SAM-V-LETE":IMG.leto,
+    "SAMUV-DEN":IMG.den
   };
   var src=IMAGES[currentVariation]||IMAGES["SAM-NA-CESTE"];
   var cols = age==="2-4" ? 2 : (age==="4-6" ? 3 : 4);
@@ -33,7 +35,7 @@ function gamePuzzle(){
   var varRec=(VARIATIONS.puzzle||[]).filter(function(v){
     return v.id===currentVariation; })[0];
   var alt=tf("puzzleAlt",{x:varRec?varRec.name[lang]:"Sam"});
-  prev.innerHTML='<span>'+t("puzzlePreview")+'</span><img src="'+src+'" alt="'+alt+'">';
+  prev.innerHTML='<span>'+t("puzzlePreview")+'</span><img loading="lazy" decoding="async" src="'+src+'" alt="'+alt+'">';
   body.appendChild(prev);
   var grid=document.createElement("div"); grid.className="puzzle";
   grid.style.gridTemplateColumns="repeat("+cols+",1fr)";
@@ -41,17 +43,23 @@ function gamePuzzle(){
   body.appendChild(grid);
   function correctCount(){ return order.filter(function(v,i){return v===i;}).length; }
   function render(){
+    return withFocusRestore(function(){ renderInner(); });
+  }
+  function renderInner(){
     setDots(correctCount(),total);
     grid.innerHTML="";
     order.forEach(function(tile,pos){
       var b=document.createElement("button");
       b.type="button";
       b.className="puzzle-tile"+(selected===pos?" selected":"");
+      b.dataset.focusKey="puzzle:"+pos;
+      b.setAttribute("aria-pressed",selected===pos?"true":"false");
       b.style.backgroundImage='url("'+src+'")';
       var col=tile%cols, row=Math.floor(tile/cols);
       b.style.backgroundSize=(cols*100)+"% "+(rows*100)+"%";
       b.style.backgroundPosition=(cols===1?0:col/(cols-1)*100)+"% "+(rows===1?0:row/(rows-1)*100)+"%";
-      b.setAttribute("aria-label",t("puzzleTile")+(pos+1));
+      b.setAttribute("aria-label",tf("puzzleTilePos",
+        {y:Math.floor(pos/cols)+1,x:(pos%cols)+1}));
       b.addEventListener("click",function(){
         if(lock) return;
         if(selected===null){ selected=pos; render(); return; }

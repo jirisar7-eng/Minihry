@@ -1,8 +1,8 @@
   <!-- ======== HOTOVO ======== -->
-  <section id="screen-done" class="hidden">
+  <section id="screen-done" class="hidden" aria-labelledby="done-title">
     <div class="done-card">
-      <img id="done-sam" src="assets/sam-skolni.webp" alt="Sam mává tlapkou na rozloučenou">
-      <h2 id="done-title">Hotovo!</h2>
+      <img id="done-sam" loading="lazy" decoding="async" src="assets/sam-skolni.webp" alt="Sam mává tlapkou na rozloučenou">
+      <h2 id="done-title" tabindex="-1">Hotovo!</h2>
       <p id="done-text">Zvládl jsi to. Sam má z tebe radost.</p>
       <div class="stars" aria-hidden="true">⭐⭐⭐</div>
       <div class="adapt-box hidden" id="adapt-box">
@@ -20,23 +20,24 @@
   </section>
 
   <!-- ======== PIN ======== -->
-  <section id="screen-pin" class="hidden">
+  <section id="screen-pin" class="hidden" aria-labelledby="pin-title">
     <div class="game-top">
       <div class="game-title" id="pin-top-title">Pro rodiče</div>
       <button class="exit-btn" type="button" id="pin-back">✕ Zpět</button>
     </div>
     <div class="pin-card">
-      <img id="pin-sam" src="" alt="">
-      <h2 id="pin-title">Zadej PIN</h2>
+      <img id="pin-sam" decoding="async" alt="" aria-hidden="true">
+      <h2 id="pin-title" tabindex="-1">Zadej PIN</h2>
       <p id="pin-sub"></p>
       <div class="pin-dots" id="pin-dots" aria-hidden="true">
         <span class="pin-dot"></span><span class="pin-dot"></span>
         <span class="pin-dot"></span><span class="pin-dot"></span>
       </div>
+      <div class="sr-only" id="pin-live" aria-live="polite" role="status"></div>
       <div class="pin-msg" id="pin-msg" aria-live="polite"></div>
-      <div class="keypad" id="keypad"></div>
+      <div class="keypad" id="keypad" role="group" aria-label="Číselná klávesnice PINu"></div>
       <button class="link-btn hidden" type="button" id="pin-forgot">Zapomněl jsem PIN</button>
-      <div class="confirm-box hidden" id="pin-reset-box">
+      <div class="confirm-box hidden" id="pin-reset-box" role="alertdialog" aria-labelledby="pin-reset-text" tabindex="-1">
         <div id="pin-reset-text"></div>
         <div class="done-actions">
           <button class="btn danger" type="button" id="pin-reset-yes"></button>

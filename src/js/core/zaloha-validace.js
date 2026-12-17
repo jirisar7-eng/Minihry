@@ -135,7 +135,25 @@ function cleanProgressByVar(v,strict){
   var keys=Object.keys(v);
   for(var i=0;i<keys.length;i++){
     var gid=keys[i];
-    if(gameIds.indexOf(gid)<0){ if(strict) return null; continue; }
+    if(gameIds.indexOf(gid)<0){
+      if(strict) return null;
+      /* Starý plochý tvar z 0.8 (klíč = katalogové ID variace)
+         se při migraci převede na vnořený, aby se pokrok
+         variace neztratil (0.16.4 profily zrcadlí očištěná data). */
+      var flatGame=null;
+      GAMES.forEach(function(g){
+        var prefix=gameCatalogId(g.id)+"-";
+        if(gid.indexOf(prefix)===0 &&
+           backupVariationIds(g.id).indexOf(gid.slice(prefix.length))>=0)
+          flatGame=g.id;
+      });
+      if(flatGame && backupInt(v[gid])!==null){
+        if(!isPlainObject(out[flatGame])) out[flatGame]={};
+        var prev=out[flatGame][gid]||0;
+        out[flatGame][gid]=Math.max(prev,v[gid]);
+      }
+      continue;
+    }
     var byVar=v[gid];
     if(!isPlainObject(byVar)){ if(strict) return null; continue; }
     var varIds=backupVariationIds(gid), inner={}, innerKeys=Object.keys(byVar);
@@ -148,7 +166,14 @@ function cleanProgressByVar(v,strict){
       }
       inner[vk]=byVar[vk];
     }
-    if(Object.keys(inner).length) out[gid]=inner;
+    if(Object.keys(inner).length){
+      /* Sloučit s případným převedeným plochým tvarem (max). */
+      var merged=isPlainObject(out[gid])?out[gid]:{};
+      Object.keys(inner).forEach(function(k){
+        merged[k]=Math.max(merged[k]||0,inner[k]);
+      });
+      out[gid]=merged;
+    }
   }
   return out;
 }
@@ -224,7 +249,8 @@ function validateBackup(obj){
   if(!isPlainObject(d)) return null;
   var fields=["lang","age","settings","enabledGames","progress",
               "progressByVar","lastVariation","roundResults",
-              "familyId","deviceId","creations"];
+              "familyId","deviceId","creations","creationsByProfile",
+              "favoriteGames","recentGames","profiles"];
   if(!Object.keys(d).every(function(k){ return fields.indexOf(k)>=0; }))
     return null;
   if(d.lang!=="cs" && d.lang!=="sk") return null;
@@ -287,12 +313,110 @@ function validateBackup(obj){
       cleanCreations.push(cc);
     }
   }
+  /* Výtvory per profil (0.16.5): volitelné pole; starší záloha
+     jen se společnými creations se obnoví do aktivního profilu.
+     Když pole je, profily musí být přítomné, klíče musí být
+     jejich ID, ID výtvorů globálně unikátní, limity 12/profil,
+     24 celkem a 720 000 znaků celkem a creations musí přesně
+     sedět s aktivním profilem — jinak se záloha odmítne celá. */
+  var cleanByProfile=undefined;
+  if(d.creationsByProfile!==undefined){
+    if(d.profiles===undefined ||
+       !isPlainObject(d.creationsByProfile)) return null;
+    cleanByProfile={};
+    var seenAll={}, totalCount=0, totalChars=0;
+    var byKeys=Object.keys(d.creationsByProfile);
+    for(var bi=0;bi<byKeys.length;bi++){
+      var pid=byKeys[bi], plist=d.creationsByProfile[pid];
+      if(!validProfileId(pid) || !Array.isArray(plist) ||
+         plist.length>MAX_CREATIONS) return null;
+      var cleanList=[];
+      for(var bj=0;bj<plist.length;bj++){
+        var pc=sanitizeCreation(plist[bj]);
+        if(!pc||seenAll[pc.id]) return null;
+        seenAll[pc.id]=true; cleanList.push(pc);
+      }
+      if(cleanList.length){
+        cleanByProfile[pid]=cleanList;
+        totalCount+=cleanList.length;
+        totalChars+=JSON.stringify(cleanList).length;
+      }
+    }
+    if(totalCount>MAX_CREATIONS_TOTAL ||
+       totalChars>MAX_CREATIONS_TOTAL_CHARS) return null;
+    if(totalCount && !cleanSettings.saveCreations) return null;
+    if(cleanCreations===null) return null;
+  }
+  /* Oblíbené/nedávné (0.16.2): volitelná pole, aby šla obnovit i
+     starší záloha bez nich (pak zůstanou současné). Když v záloze
+     jsou, musí to být čistý seznam známých her bez duplicit. */
+  function cleanGameList(v,max){
+    if(v===undefined) return undefined;
+    if(!Array.isArray(v)||v.length>max) return null;
+    var seen={},out=[];
+    for(var li=0;li<v.length;li++){
+      if(typeof v[li]!=="string"||gameIds.indexOf(v[li])<0||seen[v[li]])
+        return null;
+      seen[v[li]]=true; out.push(v[li]);
+    }
+    return out;
+  }
+  var cleanFavorites=cleanGameList(d.favoriteGames,36);
+  var cleanRecent=cleanGameList(d.recentGames,4);
+  if(cleanFavorites===null||cleanRecent===null) return null;
+  /* Dětské profily (0.16.4): volitelné pole, aby šla obnovit
+     i starší záloha bez profilů (pak vznikne jeden výchozí
+     profil z jejích dat). Když v záloze jsou, validují se
+     přísně a horní pole pokroku musí přesně sedět s aktivním
+     profilem — nekonzistentní (ručně upravená) záloha se
+     odmítne celá, stejně jako ostatní poškozené zálohy. */
+  var cleanProfiles=undefined;
+  if(d.profiles!==undefined){
+    cleanProfiles=cleanProfilesStrict(d.profiles);
+    if(!cleanProfiles) return null;
+    var act=cleanProfiles.profiles.filter(function(p){
+      return p.id===cleanProfiles.activeId;
+    })[0];
+    function same(a,b){ return JSON.stringify(a)===JSON.stringify(b); }
+    if(cleanByProfile!==undefined &&
+       (Object.keys(cleanByProfile).some(function(pid){
+          return !cleanProfiles.profiles.some(function(p){
+            return p.id===pid; });
+        }) ||
+        !same(cleanCreations,cleanByProfile[act.id]||[])))
+      return null;
+    if(d.age!==act.age ||
+       !same(cleanProgress,act.data.progress) ||
+       !same(cleanByVar,act.data.progressByVar) ||
+       !same(cleanLast,act.data.lastVariation) ||
+       !same(cleanRounds,act.data.roundResults) ||
+       (cleanFavorites!==undefined &&
+        !same(cleanFavorites,act.data.favoriteGames)) ||
+       (cleanRecent!==undefined &&
+        !same(cleanRecent,act.data.recentGames)))
+      return null;
+    return {exportedAt:obj.exportedAt,data:{
+      lang:d.lang,age:act.age,settings:cleanSettings,
+      enabledGames:cleanEnabled,progress:act.data.progress,
+      progressByVar:act.data.progressByVar,
+      lastVariation:act.data.lastVariation,
+      roundResults:act.data.roundResults,
+      familyId:familyId,deviceId:deviceId,
+      creations:cleanCreations,
+      creationsByProfile:cleanByProfile,
+      favoriteGames:act.data.favoriteGames,
+      recentGames:act.data.recentGames,
+      profiles:cleanProfiles}};
+  }
   return {exportedAt:obj.exportedAt,data:{
     lang:d.lang,age:d.age,settings:cleanSettings,
     enabledGames:cleanEnabled,progress:cleanProgress,
     progressByVar:cleanByVar,lastVariation:cleanLast,
     roundResults:cleanRounds,familyId:familyId,deviceId:deviceId,
-    creations:cleanCreations}};
+    creations:cleanCreations,
+    creationsByProfile:cleanByProfile,
+    favoriteGames:cleanFavorites,
+    recentGames:cleanRecent,profiles:cleanProfiles}};
 }
 function parseBackupText(text){
   if(typeof text!=="string") return null;

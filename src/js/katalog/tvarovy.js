@@ -9,7 +9,9 @@ VARIATION_RECORDS.tvarovy = [
     V("RYBICKA","🐟","Rybička","Rybička"),
     V("MOTYL","🦋","Motýl","Motýľ"),
     V("VLACEK","🚂","Vláček","Vláčik"),
-    V("RAKETA","🚀","Raketa","Raketa")
+    V("RAKETA","🚀","Raketa","Raketa"),
+    V("SNEHULAK","⛄","Sněhulák","Snehuliak",true),
+    V("JABLKO","🍎","Jablko","Jablko",true)
 ];
 CATEGORY_RECORDS.push({id:"tvarovy",mechanic:"shape-build",variations:VARIATION_RECORDS.tvarovy,minAge:3,maxAge:9, img:IMG.tvarovy, pos:"50% 50%", chip:"c-lilac",
    name:{cs:"Tvarový kouzelník",sk:"Tvarový kúzelník"},

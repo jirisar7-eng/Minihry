@@ -9,7 +9,9 @@ VARIATION_RECORDS.tukni = [
     V("DOMOV","🏠","Domov","Domov",true),
     V("HRACKY","⚽","Hračky","Hračky",true),
     V("JIDLO","🍞","Jídlo","Jedlo",true),
-    V("OBLECENI","👕","Oblečení","Oblečenie",true)
+    V("OBLECENI","👕","Oblečení","Oblečenie",true),
+    V("ZELENINA","🥕","Zelenina","Zelenina",true),
+    V("SPORT","⚽","Sport","Šport",true)
 ];
 CATEGORY_RECORDS.push({id:"tukni",mechanic:"choice",variations:VARIATION_RECORDS.tukni,minAge:2,maxAge:6, img:"assets/hra-tukni.webp", pos:"50% 82%", chip:"",
    name:{cs:"Ťukni a najdi",sk:"Ťukni a nájdi"},

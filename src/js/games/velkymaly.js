@@ -35,7 +35,15 @@ var VELKY_SETS={
     ["🐶","Pejskové","Psíkovia"],["🎈","Balónky","Balóniky"]],
   VELIKOSTI:[["🐘","Slon","Slon"],["🐭","Myška","Myška"],
     ["🦒","Žirafa","Žirafa"],["🐢","Želva","Korytnačka"],
-    ["🏠","Domeček","Domček"],["🌳","Strom","Strom"]]
+    ["🏠","Domeček","Domček"],["🌳","Strom","Strom"]],
+  ZELENINA:[["🥕","Mrkev","Mrkva"],["🍅","Rajče","Paradajka"],
+    ["🌽","Kukuřice","Kukurica"],["🥦","Brokolice","Brokolica"],
+    ["🥔","Brambora","Zemiak"],["🫑","Paprika","Paprika"]],
+  SPORT:[["⚽","Fotbalový míč","Futbalová lopta"],
+    ["🏀","Basketbalový míč","Basketbalová lopta"],
+    ["🎾","Tenisový míč","Tenisová loptička"],
+    ["🚲","Kolo","Bicykel"],["🏸","Badminton","Bedminton"],
+    ["🥁","Bubínek","Bubienok"]]
 };
 function makeVelkyRound(varId,kind,count){
   var items=(VELKY_SETS[varId]||VELKY_SETS.ZVIRATKA).map(function(a){
@@ -83,9 +91,16 @@ function gameVelkymaly(){
         span.style.lineHeight="1.15";
         if(r.item.color) span.style.color=r.item.color;
         b.appendChild(span);
-        b.setAttribute("aria-label",(opt.value>=68
-          ?(lang==="sk"?"veľký ":"velký "):(lang==="sk"?"malý ":"malý "))
-          +r.item.label[lang]);
+        /* Popisek podle pořadí velikosti (0.16.2): při třech
+           obrázcích je prostřední „střední“, jinak by dva zněly
+           stejně „velký“ a odečítač by je nerozlišil. */
+        var sorted=r.options.map(function(o){return o.value;})
+          .sort(function(a,b){return a-b;});
+        var rank=sorted.indexOf(opt.value);
+        var sizeWord=rank===0?(lang==="sk"?"malý ":"malý ")
+          :(rank===sorted.length-1?(lang==="sk"?"veľký ":"velký ")
+            :(lang==="sk"?"stredný ":"střední "));
+        b.setAttribute("aria-label",sizeWord+r.item.label[lang]);
       }else{
         var group=document.createElement("span");
         group.className="compare-group";
@@ -103,10 +118,7 @@ function gameVelkymaly(){
         if(opt.correct){
           lock=true; b.classList.add("correct"); recordResult(true);
           feedback(pick(t("praise")),true);
-          var why=document.createElement("div");
-          why.className="world-why";
-          why.textContent=tf("velkyWhy",{x:r.item.label[lang]});
-          body.appendChild(why);
+          var why=showWhy(body,tf("velkyWhy",{x:r.item.label[lang]}));
           if(settings.autoRead) speak(why.textContent);
           var tools=toolRow(body);
           var nextBtn=addToolBtn(tools,t("worldNext"),function(){

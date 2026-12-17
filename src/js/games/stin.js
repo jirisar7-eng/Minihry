@@ -51,7 +51,19 @@ var SHADOW_SETS = {
     ["☀️","Slunce","Slnko"],["🌧️","Déšť","Dážď"],
     ["❄️","Sníh","Sneh"],["🌈","Duha","Dúha"],
     ["☁️","Mrak","Oblak"],["⭐","Hvězda","Hviezda"],
-    ["🌙","Měsíc","Mesiac"],["🍂","List","List"]]
+    ["🌙","Měsíc","Mesiac"],["🍂","List","List"]],
+  ZELENINA:[
+    ["🥕","Mrkev","Mrkva"],["🍅","Rajče","Paradajka"],
+    ["🥒","Okurka","Uhorka"],["🌽","Kukuřice","Kukurica"],
+    ["🥦","Brokolice","Brokolica"],["🧅","Cibule","Cibuľa"],
+    ["🥔","Brambora","Zemiak"],["🫑","Paprika","Paprika"]],
+  SPORT:[
+    ["⚽","Fotbalový míč","Futbalová lopta"],
+    ["🏀","Basketbalový míč","Basketbalová lopta"],
+    ["🎾","Tenisový míč","Tenisová loptička"],
+    ["🏓","Stolní tenis","Stolný tenis"],
+    ["🏸","Badminton","Bedminton"],["🛹","Skateboard","Skateboard"],
+    ["🚲","Kolo","Bicykel"],["🥁","Bubínek","Bubienok"]]
 };
 function makeShadowRound(varId,count){
   var pool=SHADOW_SETS[varId]||SHADOW_SETS.ZVIRATA;

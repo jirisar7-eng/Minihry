@@ -62,7 +62,14 @@ var SHAPE_PICTURES={
   RAKETA:[["oval","white",50,39,31,90],["triangle","red",50,11,18,0],
     ["triangle","orange",31,58,18,-30],["triangle","orange",69,58,18,30],
     ["circle","sky",50,36,13,0],["star","yellow",15,17,14,0],
-    ["star","yellow",85,24,12,0]]
+    ["star","yellow",85,24,12,0]],
+  SNEHULAK:[["circle","white",50,58,36,0],["circle","white",50,32,26,0],
+    ["circle","black",44,29,5,0],["circle","black",56,29,5,0],
+    ["triangle","orange",50,35,9,90],["rect","red",50,45,22,0],
+    ["star","sky",15,15,12,0]],
+  JABLKO:[["circle","red",50,46,40,0],["oval","brown",50,22,8,90],
+    ["oval","green",63,18,18,-30],["circle","white",38,38,10,0],
+    ["circle","yellow",86,14,12,0],["rect","green",50,70,60,0]]
 };
 function shapeSvg(shape,color,x,y,size,rot,filled){
   var fill=filled?SHAPE_COLORS[color].c:"#FFFFFF";
@@ -152,17 +159,14 @@ function gameTvarovy(){
           setTimeout(function(){ b.classList.remove("wrong"); },700);
           return;
         }
-        placed[slot]=true; b.disabled=true; b.classList.add("used");
+        placed[slot]=true; b.disabled=true; focusAfterDisable(b); b.classList.add("used");
         recordResult(true); renderStage(); feedback("");
         if(placed.every(function(v){ return v; })){
           lock=true; praise();
-          var why=document.createElement("div");
-          why.className="world-why";
-          why.textContent=tf("tvarovyWhy",
+          var why=showWhy(body,tf("tvarovyWhy",
             {x:variationName("tvarovy",currentVariation),
              emoji:(VARIATIONS.tvarovy.filter(function(v){
-               return v.id===currentVariation; })[0]||{}).emoji||""});
-          body.appendChild(why);
+               return v.id===currentVariation; })[0]||{}).emoji||""}));
           if(settings.autoRead) speak(why.textContent);
           var tools=toolRow(body);
           var nextBtn=addToolBtn(tools,t("worldNext"),function(){

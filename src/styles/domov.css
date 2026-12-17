@@ -17,7 +17,7 @@
 .hero p{margin:0 0 8px;color:var(--muted);font-size:17px}
 .hero img{width:128px;height:128px;object-fit:contain;flex:0 0 auto}
 .age-label{font-weight:800;margin:20px 2px 8px;font-size:18px}
-.ages{display:flex;gap:10px}
+.ages{display:flex;gap:12px}
 .age-btn{
   flex:1;min-height:56px;border-radius:16px;border:2px solid var(--border);
   background:var(--surface);font-weight:800;font-size:18px;box-shadow:var(--shadow);
@@ -25,7 +25,7 @@
 .age-btn small{display:block;font-size:15px;font-weight:600;color:var(--muted)}
 .age-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .age-btn.on small{color:var(--blue-soft)}
-.games{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
 @media (min-width:640px){.games{grid-template-columns:1fr 1fr 1fr}.hero img{width:160px;height:160px}}
 .game-card{
   text-align:left;border:1px solid var(--border);background:var(--surface);

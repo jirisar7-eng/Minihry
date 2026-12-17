@@ -1,0 +1,31 @@
+/* Samovy minihry 0.16.5 — galerie per profil a rodičovský
+   přehled (modul). Dotykové cíle ≥ 48 px, text min. 15 px,
+   na 320 px se tlačítka skládají pod sebe bez přetečení. */
+.gallery-profiles{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.gallery-profile-btn{
+  min-height:52px;border:3px solid var(--border);border-radius:14px;
+  padding:8px 14px;font:inherit;font-weight:800;font-size:16px;
+  color:var(--ink);overflow-wrap:anywhere;max-width:100%;
+}
+.gallery-profile-btn.on{border-color:var(--blue-dark)}
+.creation-actions{display:flex;gap:8px;flex-wrap:wrap}
+.creation-actions .btn{flex:1 1 110px;min-height:52px}
+.overview-profile{
+  border:1px solid var(--border);border-radius:16px;
+  padding:10px 12px;margin-bottom:10px;
+}
+.overview-profile summary{
+  font-weight:800;font-size:17px;min-height:48px;
+  display:flex;align-items:center;cursor:pointer;
+  overflow-wrap:anywhere;
+}
+.overview-profile .progress-row{font-size:15px}
+.overview-profile .progress-count{text-align:right;
+  overflow-wrap:anywhere}
+@media (max-width:380px){
+  .gallery{grid-template-columns:1fr}
+  .creation-actions .btn{flex-basis:100%}
+}
+.overview-profile summary::after{content:"▸";margin-left:auto;
+  padding-left:12px;font-size:20px}
+.overview-profile[open] summary::after{content:"▾"}

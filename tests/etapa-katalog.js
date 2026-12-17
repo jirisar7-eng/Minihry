@@ -15,7 +15,7 @@ const { JSDOM, VirtualConsole } = require("jsdom");
 
 const ROOT = path.join(__dirname, "..");
 const HTML = fs.readFileSync(path.join(ROOT, "dist", "index.html"), "utf8");
-const EXPECTED_VERSION = "0.15.0";
+const EXPECTED_VERSION = "0.16.30";
 const QUICK = process.env.ETAPA_QUICK === "1"; /* jen pro vývoj skriptu */
 
 const results = [];
@@ -349,7 +349,7 @@ const catalog = hook.catalog;
   const places = {
     "hook.version": hook.version,
     "title": (HTML.match(/<title>[^<]*?(\d+\.\d+\.\d+)/) || [])[1],
-    "var VERSION": (HTML.match(/var VERSION = "([^"]+)"/) || [])[1],
+    "var VERSION": (HTML.match(/var VERSION="([^"]+)"/) || [])[1],
     "patička Domů": ($(w0, "foot-version").textContent.match(/\d+\.\d+\.\d+/) || [])[0],
     "package.json": pkg.version,
     "catalog.json appVersion": catFile.appVersion,
@@ -365,14 +365,16 @@ const catalog = hook.catalog;
 
 (function catalogCounts() {
   const varTotal = catalog.reduce((n, g) => n + g.variations.length, 0);
-  const each10 = catalog.every(g => g.variations.length === 10);
+  const each10 = catalog.every(g =>
+    g.variations.length === 10 || g.variations.length === 12) &&
+    catalog.filter(g => g.variations.length === 12).length === 36;
   const fieldsOk = catalog.every(g =>
     g.mechanic && typeof g.minAge === "number" && g.minAge < g.maxAge &&
     g.name.cs && g.name.sk && g.desc.cs && g.desc.sk && g.age.cs && g.age.sk &&
     g.variations.every(v => v.id && v.name.cs && v.name.sk &&
       Array.isArray(v.difficultyProfiles) && v.difficultyProfiles.length === 3));
-  check("A1-02", "36 kategorií / 360 variací spočítané z dat, každá 10, pole vyplněná",
-    catalog.length === 36 && varTotal === 360 && each10 && fieldsOk,
+  check("A1-02", "36 kategorií / 432 variací spočítané z dat, každá 10–12, pole vyplněná",
+    catalog.length === 36 && varTotal === 432 && each10 && fieldsOk,
     "kategorií=" + catalog.length + " variací=" + varTotal +
     " každá10=" + each10 + " pole=" + fieldsOk +
     " mechanik=" + new Set(catalog.map(g => g.mechanic)).size);
@@ -395,11 +397,11 @@ const catalog = hook.catalog;
   const derivedOk = catalog.every(g =>
     g.catalogId === hook.gameCatalogId(g.id) &&
     g.variations.every(v => v.catalogId === hook.variationCatalogId(g.id, v.id)));
-  check("A1-03", "jedinečnost ID her, variací v kategorii a katalogových ID (396)",
+  check("A1-03", "jedinečnost ID her, variací v kategorii a katalogových ID (468)",
     new Set(gameIds).size === 36 && varDupInGame === 0 &&
-    new Set(catIds).size === 396 && formatOk && derivedOk,
+    new Set(catIds).size === 468 && formatOk && derivedOk,
     "her=" + new Set(gameIds).size + "/36 katalogových=" +
-    new Set(catIds).size + "/396 duplicit variací v kategorii=" + varDupInGame);
+    new Set(catIds).size + "/468 duplicit variací v kategorii=" + varDupInGame);
 })();
 
 (function catalogJsonMatches() {
@@ -439,17 +441,23 @@ const catalog = hook.catalog;
         diffs.push(g.id + "/" + av.id);
     });
   });
-  check("A1-04", "catalog.json shodný s aplikací pole po poli (36 kategorií, 360 variací)",
+  check("A1-04", "catalog.json shodný s aplikací pole po poli (36 kategorií, 432 variací)",
     diffs.length === 0,
     diffs.length ? "rozdíly: " + diffs.slice(0, 10).join("; ") : "0 rozdílů");
 })();
 
 (function duplicateFunctions() {
-  /* Jen funkce na nejvyšší úrovni (sloupec 0); vnořené pomocné funkce
-     next/render uvnitř her mají vlastní rozsah a nejsou duplicita. */
-  const names = [...HTML.matchAll(/^function\s+([A-Za-z_$][\w$]*)\s*\(/gm)]
+  /* Jen funkce na nejvyšší úrovni (sloupec 0 ve zdroji); vnořené
+     pomocné funkce next/render uvnitř her mají vlastní rozsah
+     a nejsou duplicita. Čte se zdroj src/, protože dist je od
+     0.16.30 minifikovaný (odsazení pryč). */
+  const poradi = JSON.parse(fs.readFileSync(
+    path.join(ROOT, "src", "poradi.json"), "utf8"));
+  const SRC_JS = poradi.js.map(rel => fs.readFileSync(
+    path.join(ROOT, "src", rel), "utf8")).join("\n");
+  const names = [...SRC_JS.matchAll(/^function\s+([A-Za-z_$][\w$]*)\s*\(/gm)]
     .map(m => m[1]);
-  const nested = [...HTML.matchAll(/^\s+function\s+([A-Za-z_$][\w$]*)\s*\(/gm)]
+  const nested = [...SRC_JS.matchAll(/^\s+function\s+([A-Za-z_$][\w$]*)\s*\(/gm)]
     .map(m => m[1]);
   const counts = {};
   names.forEach(n => counts[n] = (counts[n] || 0) + 1);
@@ -544,7 +552,10 @@ const catalog = hook.catalog;
 
 /* ================= A1-07..11 migrace a reload ================= */
 console.log("== Migrace a reload ==");
-function homeCards(w) { return $$(w, ".game-card").length; }
+function homeCards(w) {
+  /* 0.16.2: oblíbené/nedávné karty jsou duplicity — počítat hry. */
+  return new Set($$(w, ".game-card").map(c => c.dataset.catalog)).size;
+}
 function hasCard(w, gameId) {
   return !!w.document.querySelector(
     `[data-catalog="SYN-MINIHY-GAME-${gameId.toUpperCase()}"]`);
@@ -841,12 +852,12 @@ for (const lang of ["cs", "sk"]) {
   const r = runCatalog(lang);
   catalogRun[lang] = r;
   check(lang === "cs" ? "A1-12" : "A1-13",
-    "katalog " + lang.toUpperCase() + ": všech 360 variací start/zadání/ovládání/" +
+    "katalog " + lang.toUpperCase() + ": všech 432 variací start/zadání/ovládání/" +
     "ukončení/dohrání do Hotovo/pokrok",
-    r.total === 360 && r.completed === 360 && r.failures.length === 0,
+    r.total === 432 && r.completed === 432 && r.failures.length === 0,
     "dohráno " + r.completed + "/" + r.total + ", ťuknutí při dohrávání=" +
     r.clicks + ", špatných odpovědí cestou=" + r.wrongClicks +
-    ", popisků variací sedí=" + r.pickerOk + "/360, čas=" +
+    ", popisků variací sedí=" + r.pickerOk + "/432, čas=" +
     Math.round((Date.now() - t0) / 1000) + " s" +
     (r.failures.length ? " CHYBY: " + r.failures.slice(0, 8).join(" | ") : ""));
 }

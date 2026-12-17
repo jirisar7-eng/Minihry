@@ -9,7 +9,9 @@ VARIATION_RECORDS.velkymaly = [
     V("JIDLO","🍞","Jídlo","Jedlo"),
     V("TVARY","🔷","Tvary","Tvary"),
     V("MNOZSTVI","🔢","Množství","Množstvo"),
-    V("VELIKOSTI","🐘","Velikosti","Veľkosti")
+    V("VELIKOSTI","🐘","Velikosti","Veľkosti"),
+    V("ZELENINA","🥕","Zelenina","Zelenina",true),
+    V("SPORT","⚽","Sport","Šport",true)
 ];
 CATEGORY_RECORDS.push({id:"velkymaly",mechanic:"compare-size",variations:VARIATION_RECORDS.velkymaly,minAge:3,maxAge:9, img:IMG.velkymaly, pos:"50% 60%", chip:"c-accent",
    name:{cs:"Velký a malý",sk:"Veľký a malý"},

@@ -9,7 +9,9 @@ VARIATION_RECORDS.pocitej = [
     V("ZELENINA","🥕","Zelenina","Zelenina",true),
     V("OBLECENI","🧦","Oblečení","Oblečenie",true),
     V("HUDBA","🎵","Hudba","Hudba",true),
-    V("POCASI","🌦️","Počasí","Počasie",true)
+    V("POCASI","🌦️","Počasí","Počasie",true),
+    V("JIDLO","🥐","Jídlo","Jedlo",true),
+    V("DOMOV","🏠","Domov","Domov",true)
 ];
 CATEGORY_RECORDS.push({id:"pocitej",mechanic:"counting",variations:VARIATION_RECORDS.pocitej,minAge:4,maxAge:8, img:"assets/hra-pocitej.webp", pos:"50% 50%", chip:"c-lilac",
    name:{cs:"Počítej obrázky",sk:"Počítaj obrázky"},

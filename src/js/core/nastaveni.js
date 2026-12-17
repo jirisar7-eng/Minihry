@@ -10,7 +10,10 @@ var SETTINGS_DEFAULTS = {
   calm:true, bigText:false, reduceMotion:false, fewerObjects:false,
   adapt:true,
   /* Ukládání výtvorů je výchozí vypnuté: zapíná ho jen rodič za PINem. */
-  saveCreations:false
+  saveCreations:false,
+  /* Zámek přepnutí profilu (0.16.7): výchozí vypnutý, zapíná
+     rodič; přepnutí na jiný profil pak chce PIN. */
+  profileLock:false
 };
 var settings = storeGetObj("samovy-minihry-nastaveni");
 Object.keys(SETTINGS_DEFAULTS).forEach(function(k){
@@ -32,6 +35,7 @@ var SETTING_DEFS = [
   {key:"reduceMotion",group:"access", label:"setReduceMotion",note:"setReduceMotionNote"},
   {key:"fewerObjects",group:"access", label:"setFewerObjects",note:"setFewerObjectsNote"},
   {key:"adapt",       group:"adapt",  label:"setAdapt",       note:"setAdaptNote"},
-  {key:"saveCreations",group:"creations",label:"setSaveCreations",note:"setSaveCreationsNote"}
+  {key:"saveCreations",group:"creations",label:"setSaveCreations",note:"setSaveCreationsNote"},
+  {key:"profileLock",group:"profiles",label:"setProfileLock",note:"setProfileLockNote"}
 ];
 function saveSettings(){ storeSet("samovy-minihry-nastaveni",settings); }

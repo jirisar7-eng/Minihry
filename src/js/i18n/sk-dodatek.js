@@ -1,0 +1,26 @@
+/* Samovy minihry 0.16.1 — dodatkové texty SK (modul). */
+Object.assign(STR.sk, {
+  homeFavorites:"Moje obľúbené",
+  homeRecent:"Nedávno hrané",
+  favoriteAdd:"Pridať hru medzi obľúbené",
+  favoriteRemove:"Odobrať hru z obľúbených",
+  favoriteOn:"Obľúbená hra",
+  pSearchLabel:"Hľadať hru",
+  pSearchPlaceholder:"Napíš časť názvu hry…",
+  pSearchNone:"Žiadna hra nezodpovedá hľadaniu.",
+  pProgressExport:"Stiahnuť prehľad pokroku (text)",
+  pProgressExportTitle:"Samove minihry — prehľad pokroku",
+  pOfflineOn:"Zariadenie je práve online. Hry fungujú aj bez pripojenia.",
+  pOfflineOff:"Zariadenie je práve offline. Hry fungujú ďalej bez pripojenia.",
+  homeNoGames:"Teraz tu žiadna hra nie je. Popros dospelého, nech sa pozrie do rodičovskej časti.",
+  varNone:"Všetky témy tejto hry sú práve vypnuté. Popros dospelého, nech sa pozrie do rodičovskej časti.",
+  pPlayTitle:"Čas hrania",
+  pPlayToday:"Dnes hranie: {n} min",
+  pPlayNote:"Počíta sa len čas v rozohranej hre v tomto zariadení, zvlášť pre každý profil, a vidí ho len rodič: dnešok a posledných 7 dní. Dieťaťu sa žiadny čas ani limit neukazuje a aplikácia hranie sama neukončuje.",
+  pPrintTitle:"Omaľovánky na tlač",
+  pPrintNote:"Vytlačí všetkých 10 omaľovánok, každú na vlastnú stranu. Tlač funguje v prehliadači; v aplikácii z obchodu použi webovú verziu.",
+  pPrintBtn:"Vytlačiť omaľovánky",
+  skipLink:"Preskočiť na obsah",
+  speakShort:"Prečítať",
+  pChangelog:"Čo je nové: bezpečnostný a obsahový audit, obľúbené a nedávne hry v zálohe, čas hrania a tlač omaľovánok pre rodičov (0.16.2)."
+});

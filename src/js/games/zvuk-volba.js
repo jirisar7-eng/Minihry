@@ -43,11 +43,10 @@ function gameSoundChoice(cfg){
         if(id===target){
           lock=true; b.classList.add("correct"); recordResult(true);
           feedback(pick(t("praise")),true);
-          clue.classList.remove("hidden");
-          var why=document.createElement("div");
-          why.className="world-why";
-          why.textContent=item.name[lang]+". "+item.clue[lang];
-          body.appendChild(why);
+          /* 0.16.30: nápovědu po správné odpovědi skrýt, ať se
+             stejný text neopakuje v jediné zpětné vazbě pod ní. */
+          clue.classList.add("hidden");
+          showWhy(body,item.name[lang]+". "+item.clue[lang]);
           var nextTools=toolRow(body);
           var nextBtn=addToolBtn(nextTools,t("worldNext"),function(){
             lock=false; round++; next();

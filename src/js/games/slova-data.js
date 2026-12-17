@@ -115,5 +115,23 @@ var WORD_SETS={
     WD("🖍️","pastelka","pastelka",["pas","tel","ka"],["pas","tel","ka"]),
     WD("🧮","počítadlo","počítadlo",["po","čí","tad","lo"],["po","čí","tad","lo"]),
     WD("✂️","nůžky","nožnice",["nůž","ky"],["nož","ni","ce"]),
-    WD("🪑","lavice","lavica",["la","vi","ce"],["la","vi","ca"])]
+    WD("🪑","lavice","lavica",["la","vi","ce"],["la","vi","ca"])],
+  ZELENINA:[
+    WD("🥕","mrkev","mrkva",["mr","kev"],["mr","kva"]),
+    WD("🍅","rajče","rajčina",["raj","če"],["raj","či","na"]),
+    WD("🫛","hrášek","hrášok",["hrá","šek"],["hrá","šok"]),
+    WD("🥬","salát","šalát",["sa","lát"],["šal","át"]),
+    WD("🥔","brambora","zemiak",["bram","bo","ra"],["ze","miak"]),
+    WD("🧅","cibule","cibuľa",["ci","bu","le"],["ci","bu","ľa"]),
+    WD("🥒","okurka","uhorka",["o","kur","ka"],["u","hor","ka"]),
+    WD("🫑","paprika","paprika",["pa","pri","ka"],["pa","pri","ka"])],
+  SPORT:[
+    WD("⚽","fotbal","futbal",["fot","bal"],["fut","bal"]),
+    WD("🏆","pohár","pohár",["po","hár"],["po","hár"]),
+    WD("🎾","tenis","tenis",["te","nis"],["te","nis"]),
+    WD("🚲","kolo","bicykel",["ko","lo"],["bi","cy","kel"]),
+    WD("🏊","plavání","plávanie",["pla","vá","ní"],["plá","va","nie"]),
+    WD("🥅","brána","brána",["brá","na"],["brá","na"]),
+    WD("💃","tanec","tanec",["ta","nec"],["ta","nec"]),
+    WD("🏁","závod","preteky",["zá","vod"],["pre","te","ky"])]
 };

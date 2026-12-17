@@ -9,7 +9,9 @@ VARIATION_RECORDS.nastroj = [
     V("DECHY","🎺","Dechové nástroje","Dychové nástroje",true),
     V("RYTMUS-NASTROJE","🪇","Rytmické nástroje","Rytmické nástroje",true),
     V("KONCERT","🎼","Na koncertě","Na koncerte",true),
-    V("NOVE-NASTROJE","🪕","Nové nástroje","Nové nástroje",true)
+    V("NOVE-NASTROJE","🪕","Nové nástroje","Nové nástroje",true),
+    V("MALY-KONCERT","🎼","Malý koncert","Malý koncert",true),
+    V("OBLIBENE","⭐","Oblíbené nástroje","Obľúbené nástroje",true)
 ];
 CATEGORY_RECORDS.push({id:"nastroj",mechanic:"instrument-choice",variations:VARIATION_RECORDS.nastroj,minAge:3,maxAge:9, img:IMG.nastroj, pos:"50% 45%", chip:"c-lilac",
    name:{cs:"Poznej nástroj",sk:"Spoznaj nástroj"},

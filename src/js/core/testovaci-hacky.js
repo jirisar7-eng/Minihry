@@ -39,7 +39,11 @@ var PHASE4={
   world:WORLD_SETS,makeWorldRound:makeWorldRound,
   mosaicPatterns:MOSAIC_PATTERNS,stickerScenes:STICKER_SCENES,
   maxCreations:MAX_CREATIONS,
-  getCreations:loadCreations,saveCreation:saveCreation
+  maxCreationsTotal:MAX_CREATIONS_TOTAL,
+  maxCreationsTotalChars:MAX_CREATIONS_TOTAL_CHARS,
+  getCreations:loadCreations,getAllCreations:loadAllCreations,
+  saveCreation:saveCreation,deleteCreation:deleteCreation,
+  exportCreation:exportCreation,creationSvg:creationSvg
 };
 
 var PHASE3 = {
@@ -65,6 +69,18 @@ window.SAMOVY_MINIHY={
           parseText:parseBackupText,apply:applyBackup},
   pin:{pbkdf2Iter:PIN_PBKDF2_ITER,pbkdf2Fallback:pbkdf2Fallback,
        recordValid:pinRecordValid},
+  profiles:{max:MAX_PROFILES,avatars:PROFILE_AVATARS,
+    colors:PROFILE_COLORS,
+    state:function(){ return JSON.parse(JSON.stringify(profilesState)); },
+    active:function(){ return JSON.parse(JSON.stringify(activeProfile())); },
+    switchTo:switchProfile,cleanName:cleanProfileName,
+    overview:profileOverviewStats,
+    exportOne:makeProfileExport,
+    validateExport:validateProfileExport,
+    parseExportText:parseProfileExportText,
+    applyImport:applyProfileImport,
+    weekMinutes:profileWeekMinutes,
+    summaryText:progressSummaryText},
   control:{project:CONTROL_PROJECT,config:controlConfig,
     sanitize:sanitizeControl,allowsGame:controlAllowsGame,
     allowsVariation:controlAllowsVariation,allowsAge:controlAllowsAge,

@@ -27,11 +27,13 @@ function renderPalette(body,palette,color,onPick){
     b.type="button"; b.className="swatch"+(c.c===color?" on":"");
     b.style.background=c.c;
     b.setAttribute("aria-label",t("omalovankyColor")+c[lang]);
+    b.setAttribute("aria-pressed",c.c===color?"true":"false");
     b.dataset.color=c.c;
     b.addEventListener("click",function(){
       onPick(c.c);
       pal.querySelectorAll(".swatch").forEach(function(s){
         s.classList.toggle("on",s.dataset.color===c.c);
+        s.setAttribute("aria-pressed",s.dataset.color===c.c?"true":"false");
       });
     });
     pal.appendChild(b);

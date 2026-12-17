@@ -227,4 +227,19 @@ var SORT_SETS={
       SI("🖍️","Pastelka","Pastelka",1),
       SI("🥪","Svačina","Desiata",2),SI("🧂","Láhev na pití","Fľaša na pitie",2),
       SI("🔑","Klíče","Kľúče",2)]}
+,
+  SKLEP:{places:[
+    SP("🧺","#3E7FB8","Koš","Kôš","do koše","do koša","Věci na praní patří do koše.","Veci na pranie patria do koša."),
+    SP("🗄️","#E9A820","Police","Polica","na polici","na policu","Nářadí patří na polici.","Náradie patrí na policu."),
+    SP("🧊","#1F7A68","Chladné místo","Chladné miesto","na chladné místo","na chladné miesto","Jídlo vydrží v chladu.","Jedlo vydrží v chlade.")],
+   items:[SI("👕","Tričko","Tričko",0),SI("🧦","Ponožky","Ponožky",0),SI("🧣","Šála","Šál",0),
+    SI("🔨","Kladivo","Kladivo",1),SI("🪛","Šroubovák","Skrutkovač",1),SI("🔦","Baterka","Baterka",1),
+    SI("🥔","Brambory","Zemiaky",2),SI("🍎","Jablka","Jablká",2),SI("🧅","Cibule","Cibuľa",2)]},
+  AUTO:{places:[
+    SP("🎒","#D96A4E","Batoh","Ruksak","do batohu","do ruksaka","Svačina patří do batohu.","Desiata patrí do ruksaka."),
+    SP("🧳","#7A6FC2","Kufr","Kufor","do kufru","do kufra","Oblečení patří do kufru.","Oblečenie patrí do kufra."),
+    SP("💺","#1F7A68","Sedačka","Sedačka","na sedačku","na sedačku","V autě sedíme na sedačce.","V aute sedíme na sedačke.")],
+   items:[SI("🥪","Svačina","Desiata",0),SI("🧂","Láhev","Fľaša",0),SI("📖","Kniha","Kniha",0),
+    SI("👕","Tričko","Tričko",1),SI("🧦","Ponožky","Ponožky",1),SI("🧸","Plyšák","Plyšák",1),
+    SI("🧢","Čepice","Čiapka",2),SI("🕶️","Brýle","Okuliare",2),SI("🧣","Šála","Šál",2)]}
 };

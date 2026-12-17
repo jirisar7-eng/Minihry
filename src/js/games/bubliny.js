@@ -30,7 +30,16 @@ var BUBLINY_SETS={
   TVARY:[["●","Kolečko","Koliesko","#3E7FB8"],["▲","Trojúhelník","Trojuholník","#D96A4E"],
     ["■","Čtverec","Štvorec","#1F7A68"],["★","Hvězdička","Hviezdička","#E9A820"],
     ["♥","Srdíčko","Srdiečko","#C23B4E"],["◆","Kosočtverec","Kosoštvorec","#7A6FC2"],
-    ["⬭","Ovál","Ovál","#E8873A"]]
+    ["⬭","Ovál","Ovál","#E8873A"]],
+  /* Nové sady 0.16.9; obrázky ve stylu Sama už v assets existují. */
+  ZELENINA:[["🥕","Mrkev","Mrkva"],["🍅","Rajče","Paradajka"],
+    ["🥒","Okurka","Uhorka"],["🌽","Kukuřice","Kukurica"],
+    ["🥔","Brambora","Zemiak"],["🧅","Cibule","Cibuľa"],
+    ["🫑","Paprika","Paprika"],["🎃","Dýně","Tekvica"]],
+  POCASI:[["☀️","Slunce","Slnko"],["🌧️","Déšť","Dážď"],
+    ["❄️","Sníh","Sneh"],["☁️","Mrak","Oblak"],
+    ["🌈","Duha","Dúha"],["⛈️","Bouřka","Búrka"],
+    ["🌬️","Vítr","Vietor"],["🌙","Měsíc","Mesiac"]]
 };
 var BUBLINY_COLORS=[
   {c:"#D96A4E",cs:["červenou","Červená"],sk:["červenú","Červená"]},
@@ -109,12 +118,13 @@ function gameBubliny(){
       }
       b.setAttribute("aria-label",tf("bublinyLabel",{x:opt.label[lang]}));
       b.addEventListener("click",function(){
+        b.classList.add("stopped"); /* po ťuknutí bublina stojí */
         if(lock) return;
         if(opt===r.target){
           lock=true; b.classList.add("popped");
           b.innerHTML='<span class="bubble-big">⭐</span>';
           recordResult(true); praise();
-          setTimeout(function(){ lock=false; round++; next(); },950);
+          setTimeout(function(){ lock=false; round++; next(); },roundDelay(950,$("feedback").textContent));
         }else{
           if(!b.dataset.tried){ b.dataset.tried="1"; recordResult(false); }
           b.classList.add("wrong"); feedback(t("tryAgain"),false);

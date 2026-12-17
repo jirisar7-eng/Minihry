@@ -9,6 +9,7 @@ function startGame(id,varId){
   if(!game || !enabledGames[id] || !controlAllowsGame(id) ||
      !controlAllowsAge(age) ||
      (varId && !controlAllowsVariation(id,varId))){
+    playSessionStop();
     currentGame=null; currentVariation=null;
     renderHome(); show("home"); return;
   }
@@ -21,8 +22,11 @@ function startGame(id,varId){
   stopSpeech(); stopSounds();
   $("game-title").textContent=game.name[lang];
   show("game");
-  if(!varId){ currentVariation=null; renderVariationPicker(game); return; }
+  if(!varId){ playSessionStop(); currentVariation=null;
+    renderVariationPicker(game); return; }
   currentVariation=varId;
+  playSessionStart();
+  noteRecentGame(id);
   lastVariation[id]=variationCatalogId(id,varId);
   storeSet("samovy-minihry-posledni-variace",lastVariation);
   ({tukni:gameTukni,pexeso:gamePexeso,trideni:gameTrideni,
@@ -52,13 +56,25 @@ try{
       renderHome();
       if(screenVisible("parent")) renderParent();
       if(currentGame&&(!enabledGames[currentGame]||
-       !controlAllowsGame(currentGame)||
+       !controlAllowsGame(currentGame)||!controlAllowsAge(age)||
        (currentVariation&&!controlAllowsVariation(currentGame,currentVariation)))&&
          (screenVisible("game")||screenVisible("done"))){
+        playSessionStop();
         currentGame=null; currentVariation=null; lock=true;
         stopSpeech(); stopSounds(); setPaused(false);
         renderHome(); show("home");
       }
+    }
+    if(!e.key||e.key==="samovy-minihry-vytvory"||
+       e.key==="samovy-minihry-vytvory-profily"){
+      reloadCreationsFromStorage();
+      if(screenVisible("parent")) renderCreations();
+    }
+    if(!e.key||e.key==="samovy-minihry-profily"){
+      /* Jiná záložka přepnula/upravila/smazala profil nebo
+         resetovala PIN: profily se znovu načtou, rozehraná
+         hra jiného profilu se klidně ukončí Domů. */
+      reloadProfilesFromStorage();
     }
     if(!e.key||e.key==="samovy-minihry-pin"){
       if(parentAuthed&&!requireParent()&&screenVisible("parent")){

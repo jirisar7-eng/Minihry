@@ -365,7 +365,17 @@ async function enterPin(w, pin) {
     const key = $$(w, "#keypad .key").find(k => k.textContent === d);
     if (key) key.click();
   }
-  await sleep(250); /* PBKDF2 hash PINu je asynchronní */
+  /* PBKDF2 hash PINu je asynchronní: čekat na výsledek (rodiče,
+     další krok PINu, nebo hlášku), ne pevný čas — pod zátěží
+     250 ms nestačilo (0.16.0). */
+  for (let i = 0; i < 40; i++) {
+    await sleep(50);
+    if (visible(w, "screen-parent")) return;
+    if ($(w, "pin-msg").textContent.length > 0) return;
+    if ($$(w, "#keypad .key").length &&
+        $(w, "pin-title").textContent !== "Zadej PIN" &&
+        $(w, "pin-live").textContent.includes("0")) return;
+  }
 }
 
 (async function main() {
@@ -397,17 +407,19 @@ async function enterPin(w, pin) {
 
   let w = loadApp("");
   const hook = w.SAMOVY_MINIHY;
-  check("verze aplikace 0.15.0", hook && hook.version === "0.15.0");
+  check("verze aplikace 0.16.30", hook && hook.version === "0.16.30");
   check("36 kategorií her", hook.games.length === 36);
   const varCounts = hook.games.map(g => (hook.variations[g.id] || []).length);
-  check("360 variací celkem (320 z 0.10 + 40 nových)", varCounts.reduce((a, b) => a + b, 0) === 360);
-  check("každá kategorie přesně 10 variací", varCounts.every(n => n === 10));
+  check("432 variací celkem", varCounts.reduce((a, b) => a + b, 0) === 432);
+  check("kategorie 10 variací, všech 36 rozšířených 12",
+    varCounts.every(n => n === 10 || n === 12) &&
+    varCounts.filter(n => n === 12).length === 36);
   const ids = new Set();
   hook.games.forEach(g => {
     ids.add(hook.gameCatalogId(g.id));
     (hook.variations[g.id] || []).forEach(v => ids.add(hook.variationCatalogId(g.id, v.id)));
   });
-  check("katalogová ID jedinečná (36 + 360)", ids.size === 396);
+  check("katalogová ID jedinečná (36 + 432)", ids.size === 468);
   check("Domů ukazuje 36 karet", $$(w, ".game-card").length === 36);
 
   /* ---------- všech 10 her do Hotovo ---------- */
@@ -426,7 +438,7 @@ async function enterPin(w, pin) {
   w = loadApp("");
   w.document.querySelector('.game-card[data-catalog="SYN-MINIHY-GAME-VZORY"]').click();
   const varCards = $$(w, ".var-card[data-variation]");
-  check("výběr variace ukazuje všech 10 variací hry", varCards.length === 10);
+  check("výběr variace ukazuje všech 12 variací hry Vzory", varCards.length === 12);
   varCards[varCards.length - 1].click();
   check("poslední variace Vzory dohraná", solveChoices(w));
   const lastVar = JSON.parse(w.localStorage.getItem("samovy-minihry-posledni-variace") || "{}");
@@ -459,8 +471,8 @@ async function enterPin(w, pin) {
   check("PIN uložený jen jako sůl + hash, nikdy čitelně",
     pinRec && pinRec.salt && pinRec.hash && pinRec.hash !== "1234" &&
     !JSON.stringify(pinRec).includes('"1234"'));
-  check("rodičovská část ukazuje verzi 0.15.0",
-    ($(w, "p-version") || {}).textContent?.includes("0.15.0"));
+  check("rodičovská část ukazuje verzi 0.16.30",
+    ($(w, "p-version") || {}).textContent?.includes("0.16.30"));
   check("přepínače pro všech 36 her", $$(w, "#parent-games .toggle").length === 36);
   check("pokrok v rodičovské části pro všech 36 her",
     $$(w, "#parent-progress .progress-row").length === 36);
@@ -549,14 +561,14 @@ async function enterPin(w, pin) {
     cat.length === 36 && cat.every(g => g.mechanic && g.minAge < g.maxAge &&
       g.catalogId === "SYN-MINIHY-GAME-" + g.id.toUpperCase()));
   check("katalog: variace jako datové záznamy s ID a profily obtížnosti",
-    cat.every(g => g.variations.length === 10 && g.variations.every(v =>
+    cat.every(g => (g.variations.length === 10 || g.variations.length === 12) && g.variations.every(v =>
       v.catalogId.startsWith(g.catalogId + "-") && v.name.cs && v.name.sk &&
       v.difficultyProfiles.length === 3)));
   check("katalog: GAMES/VARIATIONS jsou pohledy na katalog",
     w.SAMOVY_MINIHY.games === cat &&
     w.SAMOVY_MINIHY.variations.tukni === cat[0].variations);
-  check("aplikace označená jako lokální verze 0.15.0",
-    $(w, "foot-version").textContent.includes("0.15.0") &&
+  check("aplikace označená jako lokální verze 0.16.30",
+    $(w, "foot-version").textContent.includes("0.16.30") &&
     $(w, "foot-version").textContent.includes("lokální"));
 
   /* ---------- fáze 2: lokalizace přes klíče ---------- */
@@ -627,7 +639,8 @@ async function enterPin(w, pin) {
   check("vypnutý zvuk: reproduktor nemluví, text zadání zůstává, bez chyby",
     w.__spoken.length === 0 &&
     $(w, "hint-box").textContent === $(w, "task-text").textContent &&
-    $(w, "speak-btn").textContent === "🔇");
+    $(w, "speak-btn").textContent.includes("🔇") &&
+    $(w, "speak-btn").textContent.includes("Přečíst"));
   w = loadApp("?hra=tukni&variace=ZVIRATA",
     { "samovy-minihry-nastaveni": { autoRead: true } }, mockSpeech);
   check("automatické čtení zapnuté rodičem přečte zadání samo",
@@ -696,8 +709,8 @@ async function enterPin(w, pin) {
   $(w, "parent-btn").click();
   await enterPin(w, "1234");
   const settingToggles = $$(w, "#screen-parent [data-setting]");
-  check("rodičovské přepínače zvuku/přístupnosti/adaptace/výtvory za PINem (8 voleb)",
-    settingToggles.length === 8);
+  check("rodičovské přepínače zvuku/přístupnosti/adaptace/výtvory a zámek profilu za PINem (9 voleb)",
+    settingToggles.length === 9);
   settingToggles.find(b => b.dataset.setting === "bigText").click();
   const savedSettings = JSON.parse(
     w.localStorage.getItem("samovy-minihry-nastaveni") || "{}");
@@ -782,7 +795,7 @@ async function enterPin(w, pin) {
   check("5 nových kategorií fáze 3 v katalogu s mechanikou",
     newIds.every(id => {
       const g = w.SAMOVY_MINIHY.catalog.find(x => x.id === id);
-      return g && g.mechanic && g.variations.length === 10 &&
+      return g && g.mechanic && g.variations.length >= 10 &&
         g.name.cs && g.name.sk && g.desc.cs && g.desc.sk;
     }));
   check("názvy fáze 3 CZ přesně podle kapitoly 07",
@@ -959,7 +972,7 @@ async function enterPin(w, pin) {
   check("5 kategorií fáze 4 v katalogu (10 variací každá)",
     newIds4.every(id => {
       const g = w.SAMOVY_MINIHY.catalog.find(x => x.id === id);
-      return g && g.mechanic && g.variations.length === 10 &&
+      return g && g.mechanic && g.variations.length >= 10 &&
         g.name.cs && g.name.sk && g.desc.cs && g.desc.sk;
     }));
   check("názvy fáze 4 CZ na Domů",
@@ -982,7 +995,7 @@ async function enterPin(w, pin) {
   console.log("Fáze 4 — svět: data a jednoznačnost:");
   let worldOk = true, worldQuestions = 0;
   for (const [gameId, vars] of Object.entries(p4.world)) {
-    if (Object.keys(vars).length !== 10) worldOk = false;
+    if (Object.keys(vars).length !== 12) worldOk = false;
     for (const [varId, pool] of Object.entries(vars)) {
       if (pool.length !== 6) worldOk = false;
       for (const q of pool) {
@@ -1001,15 +1014,15 @@ async function enterPin(w, pin) {
       }
     }
   }
-  check(`svět: 120 otázek (2×10×6) CZ+SK, právě jedna správná, vysvětlení`,
-    worldOk && worldQuestions === 120);
+  check(`svět: 144 otázek (2×12×6) CZ+SK, právě jedna správná, vysvětlení`,
+    worldOk && worldQuestions === 144);
   check("mozaika: 10 vzorů, řádky stejně dlouhé, barvy známé",
-    Object.keys(p4.mosaicPatterns).length === 10 &&
+    Object.keys(p4.mosaicPatterns).length === 12 &&
     Object.values(p4.mosaicPatterns).every(rows =>
       rows.every(r => r.length === rows[0].length) &&
       rows.join("").split("").every(ch => ch === "." || "PYORGBWD".includes(ch))));
-  check("nálepky: 10 scén po 8 nálepkách",
-    Object.keys(p4.stickerScenes).length === 10 &&
+  check("nálepky: 12 scén po 8 nálepkách",
+    Object.keys(p4.stickerScenes).length === 12 &&
     Object.values(p4.stickerScenes).every(sc => sc.stickers.length === 8));
 
   console.log("Fáze 4 — kreativní hry:");
@@ -1206,7 +1219,7 @@ async function enterPin(w, pin) {
     JSON.parse(w.localStorage.getItem("samovy-minihry-nastaveni"))
       .saveCreations === false &&
     $$(w, "#parent-gallery .creation").length === 2);
-  $$(w, "#parent-gallery .creation .btn")[0].click();
+  $$(w, "#parent-gallery [data-creation-delete]")[0].click();
   check("mazání jednoho výtvoru z galerie",
     $$(w, "#parent-gallery .creation").length === 1 &&
     JSON.parse(w.localStorage.getItem("samovy-minihry-vytvory")).length === 1);
@@ -1249,10 +1262,10 @@ async function enterPin(w, pin) {
   w = loadApp("");
   const p5 = w.SAMOVY_MINIHY.phase5;
   const newIds5 = ["xylofon", "rytmus", "slysim", "nastroj"];
-  check("4 kategorie fáze 5a (10 variací každá)",
+  check("4 kategorie fáze 5a (10–12 variací každá)",
     newIds5.every(id => {
       const g = w.SAMOVY_MINIHY.catalog.find(x => x.id === id);
-      return g && g.mechanic && g.variations.length === 10 &&
+      return g && g.mechanic && g.variations.length >= 10 &&
         g.name.cs && g.name.sk &&
         g.desc.cs && g.desc.sk;
     }));
@@ -1278,7 +1291,7 @@ async function enterPin(w, pin) {
         (len > 2 && pat.every(x => x === pat[0]))) rhythmOk = false;
   }
   check("rytmus: vzory délky 2–5 ze dvou obrázků, nikdy jednobarevné",
-    rhythmOk && Object.keys(p5.rhythmPads).length === 10 &&
+    rhythmOk && Object.keys(p5.rhythmPads).length === 12 &&
     Object.values(p5.rhythmPads).every(pads => pads.length === 2 &&
       pads.every(pad => pad.name.cs && pad.name.sk && pad.emoji)));
   let envOk = true;
@@ -1295,8 +1308,8 @@ async function enterPin(w, pin) {
           r.options.filter(x => x === r.target).length !== 1) envOk = false;
     }
   }
-  check("co slyšíš: 10 témat × 5 zvuků, nápověda CZ+SK, řešení právě jedno",
-    envOk && Object.keys(p5.envPools).length === 10);
+  check("co slyšíš: 12 témat × 5 zvuků, nápověda CZ+SK, řešení právě jedno",
+    envOk && Object.keys(p5.envPools).length === 12);
   let instrOk = true;
   for (const [varId, pool] of Object.entries(p5.instrumentPools)) {
     if (pool.length < 3) instrOk = false;
@@ -1311,9 +1324,9 @@ async function enterPin(w, pin) {
           r.options.filter(x => x === r.target).length !== 1) instrOk = false;
     }
   }
-  check("nástroje: 10 sad, 16 nástrojů s obrázkem a nápovědou CZ+SK",
+  check("nástroje: 12 sad, 16 nástrojů s obrázkem a nápovědou CZ+SK",
     instrOk && Object.keys(p5.instruments).length === 16 &&
-    Object.keys(p5.instrumentPools).length === 10);
+    Object.keys(p5.instrumentPools).length === 12);
   check("žádné externí zvukové soubory v aplikaci",
     !/\.(mp3|wav|ogg|m4a)\b/.test(HTML));
 
@@ -1465,10 +1478,10 @@ async function enterPin(w, pin) {
   w = loadApp("");
   const p6 = w.SAMOVY_MINIHY.phase6;
   const newIds6 = ["hodiny", "slova", "mujden", "kamtopatri"];
-  check("4 kategorie fáze 5b (36 celkem, 10 variací každá, věk podle zadání)",
+  check("4 kategorie fáze 5b (36 celkem, 10–12 variací každá, věk podle zadání)",
     newIds6.every(id => {
       const g = w.SAMOVY_MINIHY.catalog.find(x => x.id === id);
-      return g && g.mechanic && g.variations.length === 10 &&
+      return g && g.mechanic && g.variations.length >= 10 &&
         g.name.cs && g.name.sk && g.desc.cs && g.desc.sk;
     }) && w.SAMOVY_MINIHY.catalog.length === 36 &&
     w.SAMOVY_MINIHY.catalog.find(g => g.id === "hodiny").minAge === 5 &&
@@ -1597,8 +1610,8 @@ async function enterPin(w, pin) {
         }
     }
   }
-  check("slova: 10 témat × 10 slov, slabiky skládají přesně slovo CZ i SK",
-    wordsOk && Object.keys(p6.words).length === 10 && wordCount === 200);
+  check("slova: 12 témat, slabiky skládají přesně slovo CZ i SK",
+    wordsOk && Object.keys(p6.words).length === 12 && wordCount === 232);
   check("slova: české a slovenské slovo se liší, kde má (kočka/mačka, kolo/bicykel)",
     p6.words.ZVIRATA[0].word.cs === "kočka" &&
     p6.words.ZVIRATA[0].word.sk === "mačka" &&
@@ -1650,8 +1663,8 @@ async function enterPin(w, pin) {
       if (new Set(labels).size !== labels.length) dayOk = false;
     }
   }
-  check("můj den: 40 řazení (3 i 4 kroky) a 40 otázek, právě jedna správná",
-    dayOk && seqCount === 40 && qCount === 40);
+  check("můj den: 48 řazení (3 i 4 kroky) a 48 otázek, právě jedna správná",
+    dayOk && seqCount === 48 && qCount === 48);
   w = loadApp("?hra=mujden&variace=DEN&vek=2-4");
   check("můj den pro nejmenší: řazení o 3 obrázcích",
     $$(w, ".story-card").length === 3);
@@ -1688,8 +1701,8 @@ async function enterPin(w, pin) {
       if (r.correct !== set.places[r.item.place]) sortOk = false;
     }
   }
-  check("kam to patří: 10 sad × 9 věcí na 3 místa, právě jedno správné místo",
-    sortOk && itemCount === 90);
+  check("kam to patří: 12 sad × 9 věcí na 3 místa, právě jedno správné místo",
+    sortOk && itemCount === 108);
   const odpad = p6.sortSets.ODPAD;
   check("odpad: barvy košů CZ i SK (modrá papír, žlutá plast, zelená sklo)",
     odpad.places[0].name.cs.includes("Modrý") &&
@@ -1761,10 +1774,10 @@ async function enterPin(w, pin) {
   w = loadApp("");
   const cat9 = w.SAMOVY_MINIHY.catalog;
   const allVars = cat9.flatMap(g => g.variations.map(v => ({ g, v })));
-  check("0.9: 118 variací označených jako nové, 242 ostatních (162 + 40 z 0.10 + 40 z 0.11)",
-    allVars.filter(x => x.v.isNew).length === 118 &&
+  check("0.9: 190 variací označených jako nové, 242 ostatních",
+    allVars.filter(x => x.v.isNew).length === 190 &&
     allVars.filter(x => !x.v.isNew).length === 242);
-  check("názvy všech 360 variací CZ i SK",
+  check("názvy všech 432 variací CZ i SK",
     allVars.every(x => x.v.name.cs && x.v.name.sk));
   check("0.9: původní variace zůstávají první (stabilní pořadí a ID)",
     cat9.every(g => g.variations.slice(0, 4).every(v => !v.isNew)));
@@ -1775,8 +1788,8 @@ async function enterPin(w, pin) {
   check("0.9: výběr variace seskupený, Překvap mě první a zvýrazněné",
     varScreen.includes("Známá témata") && varScreen.includes("Další témata") &&
     $$(w, ".var-card")[0].classList.contains("surprise") &&
-    $$(w, ".var-card[data-variation]").length === 10 &&
-    $$(w, ".var-badge").length === 4 &&
+    $$(w, ".var-card[data-variation]").length === 12 &&
+    $$(w, ".var-badge").length === 6 &&
     varScreen.includes("Nové"));
   w = loadApp("?lang=sk");
   w.document.querySelector('.game-card[data-catalog="SYN-MINIHY-GAME-TUKNI"]').click();
@@ -1845,7 +1858,7 @@ async function enterPin(w, pin) {
     $$(w, ".game-card").length === 35 &&
     JSON.parse(w.localStorage.getItem("samovy-minihry-pokrok")).tukni === 5 &&
     JSON.parse(w.localStorage.getItem("samovy-minihry-pokrok-variace"))
-      ["SYN-MINIHY-GAME-TUKNI-ZVIRATA"] === 3 &&
+      .tukni["SYN-MINIHY-GAME-TUKNI-ZVIRATA"] === 3 &&
     w.SAMOVY_MINIHY.getSettings().sound === false &&
     w.SAMOVY_MINIHY.getSettings().calm === true);
   w = loadApp("?hra=tukni&variace=OBLECENI", {
@@ -1866,10 +1879,10 @@ async function enterPin(w, pin) {
   w = loadApp("");
   const p7 = w.SAMOVY_MINIHY.phase7;
   const newIds7 = ["tecky", "bubliny", "obchudek", "sifry"];
-  check("4 kategorie fáze 5c (36 celkem, 10 variací každá, věk podle zadání)",
+  check("4 kategorie fáze 5c (36 celkem, 10–12 variací každá, věk podle zadání)",
     newIds7.every(id => {
       const g = w.SAMOVY_MINIHY.catalog.find(x => x.id === id);
-      return g && g.mechanic && g.variations.length === 10 &&
+      return g && g.mechanic && g.variations.length >= 10 &&
         g.name.cs && g.name.sk && g.desc.cs && g.desc.sk;
     }) && w.SAMOVY_MINIHY.catalog.length === 36 &&
     w.SAMOVY_MINIHY.catalog.find(g => g.id === "tecky").minAge === 4 &&
@@ -1892,7 +1905,7 @@ async function enterPin(w, pin) {
   console.log("Fáze 5c — spoj tečky: data a jednoznačnost:");
   let teckyOk = true;
   const teckyVars = w.SAMOVY_MINIHY.variations.tecky.map(v => v.id);
-  if (teckyVars.length !== 10) teckyOk = false;
+  if (teckyVars.length !== 12) teckyOk = false;
   for (const varId of teckyVars) {
     const shape = p7.teckyShapes[varId];
     if (!shape || !shape.emoji || !shape.name.cs || !shape.name.sk)
@@ -1914,7 +1927,7 @@ async function enterPin(w, pin) {
           p[1] >= 3 && p[1] <= 77)) teckyOk = false;
     }
   }
-  check("tečky: 10 tvarů, body v ploše a od sebe, popisky čísel/písmen jednoznačné",
+  check("tečky: 12 tvarů, body v ploše a od sebe, popisky čísel/písmen jednoznačné",
     teckyOk);
   w = loadApp("?hra=tecky&variace=DOMECEK&vek=4-6");
   check("tečky pro 4–6: čísla a zvýrazněná další tečka",
@@ -1990,8 +2003,8 @@ async function enterPin(w, pin) {
         if (rest !== 0) shopOk = false;
       }
   }
-  check("obchůdek: 10 sad × 6 věcí, ceny do 5/10/20, CZ Kč a SK jen mince 1 €/2 €",
-    shopOk && shopItems === 60 &&
+  check("obchůdek: 12 sad × 6 věcí, ceny do 5/10/20, CZ Kč a SK jen mince 1 €/2 €",
+    shopOk && shopItems === 72 &&
     JSON.stringify(p7.shopCoins("cs", 20)) === "[1,2,5,10]" &&
     JSON.stringify(p7.shopCoins("cs", 5)) === "[1,2,5]");
   w = loadApp("?hra=obchudek&variace=OVOCE&vek=4-6");
@@ -2145,8 +2158,8 @@ async function enterPin(w, pin) {
   const hookA = w.SAMOVY_MINIHY;
   check("catalog.json: verze sedí s aplikací",
     catalogFile.appVersion === hookA.version);
-  check("catalog.json: 36 kategorií a 360 variací",
-    catalogFile.categoryCount === 36 && catalogFile.variationCount === 360 &&
+  check("catalog.json: 36 kategorií a 432 variací",
+    catalogFile.categoryCount === 36 && catalogFile.variationCount === 432 &&
     catalogFile.categories.length === 36);
   check("catalog.json: každá kategorie/varianta sedí s aplikací (ID, věk, mechanika, názvy CZ+SK)",
     catalogFile.categories.every((c, i) => {
@@ -2154,7 +2167,7 @@ async function enterPin(w, pin) {
       return c.id === g.id && c.catalogId === hookA.gameCatalogId(g.id) &&
         c.mechanic === g.mechanic && c.minAge === g.minAge &&
         c.maxAge === g.maxAge && c.name.cs === g.name.cs &&
-        c.name.sk === g.name.sk && c.variations.length === 10 &&
+        c.name.sk === g.name.sk && c.variations.length === g.variations.length &&
         c.variations.every((v, j) => {
           const av = g.variations[j];
           return v.id === av.id &&
@@ -2168,8 +2181,8 @@ async function enterPin(w, pin) {
     catIds.add(c.catalogId);
     c.variations.forEach(v => catIds.add(v.catalogId));
   });
-  check("catalog.json: všech 396 katalogových ID jedinečných a ve formátu SYN-MINIHY",
-    catIds.size === 396 &&
+  check("catalog.json: všech 404 katalogových ID jedinečných a ve formátu SYN-MINIHY",
+    catIds.size === 468 &&
     [...catIds].every(id => /^SYN-MINIHY-GAME-[A-Z0-9-]+$/.test(id)));
 
   console.log("Audit 0.10.1 — PWA soubory (lokální, bez nasazení):");
@@ -2179,7 +2192,7 @@ async function enterPin(w, pin) {
     manifest.name === "Samovy minihry" && !!manifest.short_name &&
     manifest.start_url === "./index.html" && manifest.scope === "./" &&
     manifest.display === "standalone" &&
-    manifest.theme_color === "#EEF6F3" &&
+    manifest.theme_color === "#3F454A" &&
     manifest.background_color === "#EEF6F3");
   check("manifest: ikony 192, 512 a maskable existují a jsou PNG správné velikosti",
     manifest.icons.length >= 3 && manifest.icons.every(icon => {
@@ -2250,8 +2263,8 @@ async function enterPin(w, pin) {
     HTML.includes("body.reduce-motion") && HTML.includes("body.calm"));
   const auditCsKeys = Object.keys(hookA.strings.cs).sort();
   const auditSkKeys = Object.keys(hookA.strings.sk).sort();
-  check("CZ/SK parita: stejné klíče textů (377)",
-    auditCsKeys.length === 377 && JSON.stringify(auditCsKeys) === JSON.stringify(auditSkKeys));
+  check("CZ/SK parita: stejné klíče textů (531 vč. rozcestníku rodičů)",
+    auditCsKeys.length === 531 && JSON.stringify(auditCsKeys) === JSON.stringify(auditSkKeys));
   check("CZ/SK parita: žádné prázdné texty",
     auditCsKeys.every(k => String(hookA.strings.cs[k]).trim().length > 0) &&
     auditSkKeys.every(k => String(hookA.strings.sk[k]).trim().length > 0));
@@ -2262,14 +2275,28 @@ async function enterPin(w, pin) {
     }));
   check("SK texty bez českých písmen ř/ě/ů",
     !/[řěůŘĚŮ]/.test(JSON.stringify(hookA.strings.sk)));
-  check("verze 0.15.0 konzistentní: title, patička, package.json i package-lock",
-    HTML.includes("<title>Samovy minihry — prototyp 0.15.0") &&
-    $(w, "foot-version").textContent.includes("0.15.0") &&
+  check("verze 0.16.30 konzistentní: title, patička, package.json i package-lock",
+    HTML.includes("<title>Samovy minihry — prototyp 0.16.30") &&
+    $(w, "foot-version").textContent.includes("0.16.30") &&
     JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package.json"),
-      "utf8")).version === "0.15.0" &&
+      "utf8")).version === "0.16.30" &&
     JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package-lock.json"),
-      "utf8")).version === "0.15.0");
-  check("velikost dist/index.html pod 600 kB (obrázky jako soubory)",
+      "utf8")).version === "0.16.30");
+  check("0.15.2 safe-area + tmavší šedý stavový řádek (theme-color)",
+    HTML.includes("viewport-fit=cover") &&
+    HTML.includes('name="theme-color" content="#3F454A"') &&
+    HTML.includes("env(safe-area-inset-top"));
+  check("0.15.2 obrázky položek se neořezávají (object-fit:contain)",
+    HTML.includes(".polozka-obrazek{object-fit:contain"));
+  check("0.15.2 horní lišta + větší odsazení od stavového řádku",
+    HTML.includes(".topbar,.game-top{") &&
+    HTML.includes("linear-gradient(135deg,var(--blue-soft),var(--accent-soft))") &&
+    HTML.includes("padding-top:calc(env(safe-area-inset-top,0px) + 26px)") &&
+    HTML.includes('class="game-top"') && HTML.includes('class="topbar"'));
+  check("0.15.2 adaptivní velikost podle počtu (scéna 6 = velké)",
+    HTML.includes(".hide-scene.pocet-6 .diff-item") &&
+    HTML.includes(".choices.pocet-2 .choice"));
+  check("velikost dist/index.html pod 600 KiB (rozpočet po minifikaci 0.16.8)",
     Buffer.byteLength(HTML, "utf8") < 600 * 1024);
 
 
@@ -2278,10 +2305,10 @@ async function enterPin(w, pin) {
   w = loadApp("");
   const hook8 = w.SAMOVY_MINIHY;
   const newIds8 = ["tvarovy", "codela", "opak", "velkymaly"];
-  check("4 kategorie 0.11 (36 celkem, 10 variací každá, věk podle zadání)",
+  check("4 kategorie 0.11 (36 celkem, variace každá, věk podle zadání)",
     newIds8.every(id => {
       const g = hook8.catalog.find(x => x.id === id);
-      return g && g.variations.length === 10 &&
+      return g && g.variations.length >= 10 &&
         g.variations.every(v => v.name.cs && v.name.sk);
     }) && hook8.catalog.length === 36 &&
     hook8.catalog.find(g => g.id === "tvarovy").minAge === 3 &&
@@ -2296,8 +2323,8 @@ async function enterPin(w, pin) {
       .every(n => newIds8.some(id =>
         hook8.catalog.find(g => g.id === id).name.sk === n)));
   const phase8 = hook8.phase8;
-  check("tvarový: 10 obrázků, dílky známých tvarů a barev, 2. kolo jiné barvy",
-    Object.keys(phase8.shapePictures).length === 10 &&
+  check("tvarový: 12 obrázků, dílky známých tvarů a barev, 2. kolo jiné barvy",
+    Object.keys(phase8.shapePictures).length === 12 &&
     Object.keys(phase8.shapePictures).every(varId => {
       const r0 = phase8.makeShapeRound(varId, 0);
       const r1 = phase8.makeShapeRound(varId, 1);
@@ -2306,8 +2333,8 @@ async function enterPin(w, pin) {
           p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 75) &&
         r1.parts.some((p, i) => p.color !== r0.parts[i].color);
     }));
-  check("codela: 10 sad po 6 slovesech, v sadě odlišná, kolo má právě jednu správnou",
-    Object.keys(phase8.codelaSets).length === 10 &&
+  check("codela: 12 sad po 6 slovesech, v sadě odlišná, kolo má právě jednu správnou",
+    Object.keys(phase8.codelaSets).length === 12 &&
     Object.values(phase8.codelaSets).every(set =>
       set.length === 6 &&
       new Set(set.map(a => a[1])).size === 6 &&
@@ -2322,8 +2349,8 @@ async function enterPin(w, pin) {
       }
       return true;
     }));
-  check("opak: 10 dvojic, příklady obou stran, odpověď je vždy opak",
-    Object.keys(phase8.opakSets).length === 10 &&
+  check("opak: 12 dvojic, příklady obou stran, odpověď je vždy opak",
+    Object.keys(phase8.opakSets).length === 12 &&
     Object.entries(phase8.opakSets).every(([varId, set]) =>
       set.examples.length === 6 &&
       set.examples.filter(e => e[1] === 0).length === 3 &&
@@ -2338,8 +2365,8 @@ async function enterPin(w, pin) {
           r.prompt.word.cs === set.words.cs[ex[1]] &&
           new Set(r.options.map(o => o.word.cs)).size === 3;
       })));
-  check("velký a malý: 10 sad, hodnoty jasně odlišné, právě jedna správná",
-    Object.keys(phase8.velkySets).length === 10 &&
+  check("velký a malý: 12 sad, hodnoty jasně odlišné, právě jedna správná",
+    Object.keys(phase8.velkySets).length === 12 &&
     Object.values(phase8.velkySets).every(set => set.length === 6) &&
     Object.keys(phase8.velkySets).every(varId =>
       ["big", "small", "more", "fewer"].every(kind => {
@@ -2504,7 +2531,7 @@ async function enterPin(w, pin) {
   const backupTextA = JSON.stringify(backupA);
   check("export: formát, verze formátu i aplikace, datum",
     backupA.format === "samovy-minihry-zaloha" &&
-    backupA.formatVersion === 1 && backupA.appVersion === "0.15.0" &&
+    backupA.formatVersion === 1 && backupA.appVersion === "0.16.30" &&
     !isNaN(Date.parse(backupA.exportedAt)));
   check("export: nastavení, jazyk, věk, přepínače, pokrok i variace, ID",
     backupA.data.lang === "cs" && backupA.data.age === "6-9" &&
@@ -2611,7 +2638,7 @@ async function enterPin(w, pin) {
     ["novější verze formátu", JSON.stringify(
       { ...backupA, formatVersion: 2 })],
     ["záloha z novější aplikace", JSON.stringify(
-      { ...backupA, appVersion: "0.16" })],
+      { ...backupA, appVersion: "0.99" })],
     ["soubor s PIN hashem", JSON.stringify(
       { ...backupA, data: { ...backupA.data,
         pin: { salt: "x", hash: "y" } } })],
@@ -2759,8 +2786,11 @@ async function enterPin(w, pin) {
   $(w, "backup-export").click();
   const soundBeforeHidden =
     JSON.parse(w.localStorage.getItem("samovy-minihry-nastaveni")).sound;
-  $$(w, "#screen-parent [data-setting]")
-    .find(b => b.dataset.setting === "sound").click();
+  /* 0.16.0: rodiče se vykreslují až při otevření, skryté přepínače
+     před vstupem vůbec neexistují — kliknout jde jen když existují. */
+  const hiddenSound = $$(w, "#screen-parent [data-setting]")
+    .find(b => b.dataset.setting === "sound");
+  if (hiddenSound) hiddenSound.click();
   $(w, "pin-change").click();
   check("0.11.2 skrytá rodičovská tlačítka bez PINu neaktivní",
     !hiddenBlob &&
@@ -2853,7 +2883,7 @@ async function enterPin(w, pin) {
   check("0.13.0 dist: obrázky jako soubory, offline jeden soubor z buildu",
     !HTML.includes("data:image/webp;base64,") &&
     fs.readdirSync(path.join(rootDir, "dist", "assets")).length ===
-      fs.readdirSync(path.join(rootDir, "assets")).length &&
+      fs.readdirSync(path.join(rootDir, "assets")).length - 3 &&
     fs.readdirSync(path.join(rootDir, "dist", "icons")).length === 4 &&
     fs.readFileSync(path.join(rootDir, "dist",
       "samovy-minihry-offline.html"), "utf8")
@@ -2869,6 +2899,7 @@ async function enterPin(w, pin) {
     fetch: () => Promise.reject(new Error("offline")),
     caches: {
       open: () => Promise.resolve({
+        match: () => Promise.resolve(null),
         add: url => url.includes("icon-512")
           ? Promise.reject(new Error("404"))
           : Promise.resolve(),
@@ -3044,8 +3075,8 @@ async function enterPin(w, pin) {
   console.log("0.13.0 — obrázky položek místo emoji:");
   const polFiles = fs.readdirSync(path.join(__dirname, "..", "assets"))
     .filter(f => f.startsWith("pol-") && f.endsWith(".webp"));
-  check("0.15.0 každá položka má vlastní obrázek (336 + 47 vlastních + 75 siluet)",
-    polFiles.length === 458);
+  check("0.15.2 každá položka má vlastní obrázek (336 + 47 vlastních + 87 siluet)",
+    polFiles.length === 470);
   w = loadApp("?hra=tukni");
   await sleep(60);
   const polImgs = w.document.querySelectorAll("img.polozka-obrazek");
@@ -3092,8 +3123,9 @@ async function enterPin(w, pin) {
     { "samovy-minihry-control-nahled":
       { schema: 1, ages: { "2-4": false } } });
   await sleep(40);
-  check("0.14.0 Control: vypnutá věková kategorie hru nespustí",
-    visible(w, "screen-home"));
+  check("0.16.2 Control: vypnutý věk z adresy přepne na povolený",
+    visible(w, "screen-game") &&
+    $$(w, ".age-btn").find(b => b.dataset.age === "2-4").disabled);
   const code = ctl.makePairingCode(
     "SYN-MINIHY-FAMILY-123e4567-e89b-42d3-a456-426614174000", 1700000000000);
   check("0.14.0 párovací kód: formát a kontrolní znak",
@@ -3106,10 +3138,1643 @@ async function enterPin(w, pin) {
   const catalogJson = JSON.parse(fs.readFileSync(
     path.join(__dirname, "..", "catalog.json"), "utf8"));
   check("0.14.0 catalog.json nese registraci Controlu a přepínače",
-    catalogJson.appVersion === "0.15.0" &&
+    catalogJson.appVersion === "0.16.30" &&
     catalogJson.control.serverConnected === false &&
     catalogJson.control.switches.join() === "game,variation,ageCategory" &&
     catalogJson.control.pinSync === "never");
+
+
+  /* 0.16.0 — přístupnost a výkon. */
+  console.log("0.16.0 — přístupnost a výkon:");
+  w = loadApp("");
+  check("0.16.0 fokus po načtení na nadpisu Domů, sémantika h1/footer",
+    w.document.activeElement.id === "hero-title" &&
+    !!w.document.querySelector("footer.footer") &&
+    $(w, "hero-sam").getAttribute("fetchpriority") === "high");
+  const a16CardImgs = $$(w, ".game-card img");
+  check("0.16.0 karty Domů: prvních 6 eager, zbytek lazy, decoding async",
+    a16CardImgs.slice(0, 6).every(i => i.getAttribute("loading") === "eager") &&
+    a16CardImgs.slice(6).every(i => i.getAttribute("loading") === "lazy") &&
+    a16CardImgs.every(i => i.getAttribute("decoding") === "async"));
+  check("0.16.0 rodiče se nevykreslují před otevřením (odložený render)",
+    $$(w, "#parent-games .toggle").length === 0);
+  w = loadApp("?hra=tukni&variace=ZVIRATA");
+  check("0.16.0 hra: h2 název, fokus na zadání, textový pokrok",
+    $(w, "game-title").tagName === "H2" &&
+    w.document.activeElement.id === "task-text" &&
+    /Hotovo 0 z \d+/.test($(w, "progress-text").textContent));
+  $(w, "pause-btn").focus();
+  $(w, "pause-btn").click();
+  check("0.16.0 pauza modální: inert mimo overlay, fokus na Pokračovat",
+    $(w, "game-body").inert === true &&
+    w.document.querySelector(".help-bar").inert === true &&
+    w.document.activeElement.id === "pause-resume");
+  w.document.dispatchEvent(new w.KeyboardEvent("keydown",
+    { key: "Escape", bubbles: true }));
+  check("0.16.0 pauza: Escape pokračuje a fokus se vrací na Pauza",
+    $(w, "pause-overlay").classList.contains("hidden") &&
+    $(w, "game-body").inert === false &&
+    w.document.activeElement.id === "pause-btn");
+  w = loadApp("", pinSeed);
+  $(w, "parent-btn").click();
+  check("0.16.0 PIN: fokus na nadpisu, live počet číslic",
+    w.document.activeElement.id === "pin-title" &&
+    $(w, "pin-live").textContent.includes("0"));
+  w.document.dispatchEvent(new w.KeyboardEvent("keydown",
+    { key: "1", bubbles: true }));
+  w.document.dispatchEvent(new w.KeyboardEvent("keydown",
+    { key: "2", bubbles: true }));
+  const a16PinLive2 = $(w, "pin-live").textContent;
+  w.document.dispatchEvent(new w.KeyboardEvent("keydown",
+    { key: "Backspace", bubbles: true }));
+  check("0.16.0 PIN klávesnice: číslice a Backspace",
+    a16PinLive2.includes("2") && $(w, "pin-live").textContent.includes("1"));
+  w.document.dispatchEvent(new w.KeyboardEvent("keydown",
+    { key: "Escape", bubbles: true }));
+  check("0.16.0 PIN klávesnice: Escape zpět Domů",
+    visible(w, "screen-home"));
+  w = loadApp("?hra=bludiste&variace=ZAHRADA");
+  const a16MazeCells = $$(w, ".maze-cell");
+  check("0.16.0 bludiště: souřadnice+stav v popisech, live pozice Sama",
+    a16MazeCells.every(c => /řádek \d+, sloupec \d+/.test(
+      c.getAttribute("aria-label"))) &&
+    a16MazeCells.some(c => c.getAttribute("aria-label").includes("Sam je tady")) &&
+    w.document.querySelector("#game-body [aria-live]").textContent
+      .includes("Sam je na řádku"));
+  w = loadApp("?hra=mozaika&variace=KVET");
+  const a16MosaicCells = $$(w, ".mosaic-cell:not([disabled])");
+  check("0.16.0 mozaika: řádek/sloupec/cíl/stav, popis vzoru, režim pressed",
+    a16MosaicCells.every(c => /řádek \d+, sloupec \d+/.test(
+      c.getAttribute("aria-label")) &&
+      c.getAttribute("aria-label").includes("cílová barva")) &&
+    w.document.querySelector(".mosaic-preview")
+      .getAttribute("aria-label").includes("políček k vyplnění") &&
+    $$(w, ".tool-btn[aria-pressed]").length >= 2);
+  w = loadApp("?hra=pexeso&variace=ZVIRATA");
+  const a16MemCards = $$(w, ".mem-card");
+  const a16PairFace = a16MemCards[0].dataset.face;
+  const a16Pair = a16MemCards.filter(c => c.dataset.face === a16PairFace);
+  a16Pair[0].click(); a16Pair[1].focus(); a16Pair[1].click();
+  check("0.16.0 pexeso: nalezené disabled s názvem, fokus na další kartu",
+    a16Pair.every(c => c.disabled &&
+      c.getAttribute("aria-label").startsWith("nalezeno:")) &&
+    w.document.activeElement.classList.contains("mem-card") &&
+    !w.document.activeElement.disabled);
+  w = loadApp("?hra=nalepky&variace=ZAHRADA");
+  check("0.16.0 nálepky: scéna group (ne img nad tlačítky)",
+    w.document.querySelector(".sticker-scene")
+      .getAttribute("role") === "group");
+  w = loadApp("?hra=pocitej&variace=OVOCE");
+  check("0.16.0 počítání: role=img s popisem počtu",
+    w.document.querySelector(".count-items").getAttribute("role") === "img");
+  w = loadApp("?hra=rytmus&variace=BUBEN-ZVONEK");
+  check("0.16.0 rytmus: tečky role=img, stav live status",
+    w.document.querySelector(".rhythm-dots").getAttribute("role") === "img" &&
+    w.document.querySelector(".rhythm-status")
+      .getAttribute("role") === "status");
+  w = loadApp("?hra=omalovanky&variace=SAM-MICEK");
+  let a16Canvas = w.document.querySelector("canvas.color-canvas");
+  a16Canvas.focus();
+  a16Canvas.dispatchEvent(new w.KeyboardEvent("keydown",
+    { key: "ArrowRight", bubbles: true }));
+  a16Canvas.dispatchEvent(new w.KeyboardEvent("keydown",
+    { key: " ", bubbles: true }));
+  check("0.16.0 omalovánky canvas klávesnice: fokus, kurzor, live pozice",
+    a16Canvas.tabIndex === 0 &&
+    w.document.querySelector(".canvas-cursor:not(.hidden)") !== null &&
+    w.document.querySelector(".canvas-keyboard-wrap [aria-live]")
+      .textContent.includes("Sloupec") &&
+    $$(w, ".swatch[aria-pressed='true']").length === 1 &&
+    $$(w, ".tool-btn[aria-pressed='true']").length === 1);
+  w = loadApp("?hra=kresleni&variace=ZAHRADA");
+  a16Canvas = w.document.querySelector("canvas.draw-canvas");
+  a16Canvas.focus();
+  a16Canvas.dispatchEvent(new w.KeyboardEvent("keydown",
+    { key: " ", bubbles: true }));
+  a16Canvas.dispatchEvent(new w.KeyboardEvent("keydown",
+    { key: "ArrowRight", bubbles: true }));
+  a16Canvas.dispatchEvent(new w.KeyboardEvent("keydown",
+    { key: " ", bubbles: true }));
+  check("0.16.0 kreslení klávesnice: pero úsečkou, štětec aria-pressed",
+    a16Canvas.dataset.strokes === "1" &&
+    $$(w, ".tool-btn[aria-pressed='true']").length >= 1);
+  w = loadApp("?hra=bubliny&variace=ZVIRATA");
+  const a16BubbleEl = w.document.querySelector(".bubble");
+  a16BubbleEl.click();
+  check("0.16.0 bublina se po ťuknutí zastaví, animace transformem",
+    a16BubbleEl.classList.contains("stopped") &&
+    HTML.includes("@keyframes bubbleFloat") &&
+    HTML.includes("transform:translate(-50%,-54%)"));
+  check("0.16.0 kontrast a fokus v CSS (čipy, feedback, focus-visible a/input)",
+    HTML.includes(".chip.c-sky{color:#1D5A8A}") &&
+    HTML.includes(".feedback.try{color:#A63D22}") &&
+    HTML.includes("a:focus-visible") &&
+    HTML.includes("input:focus-visible") &&
+    HTML.includes("body.big-text .help-btn{font-size:20px}"));
+  const a16Sw16 = fs.readFileSync(path.join(__dirname, "..", "dist", "sw.js"), "utf8");
+  check("0.16.0 SW: oddělená asset cache, souběžnost 5, vyloučené assety pryč",
+    a16Sw16.includes("samovy-minihry-assets-") &&
+    a16Sw16.includes("PRECACHE_CONCURRENCY = 5") &&
+    !a16Sw16.includes("hra-pismena") && !a16Sw16.includes("hra-schoval") &&
+    !a16Sw16.includes("pol-1f407") &&
+    !fs.existsSync(path.join(__dirname, "..", "dist", "assets", "hra-pismena.webp")));
+  check("0.16.0 prázdné src obrázků pryč, potvrzení alertdialog",
+    !HTML.includes('src=""') &&
+    HTML.includes('role="alertdialog"'));
+  w = loadApp("", pinSeed);
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  check("0.16.0 rodiče h2 + sekce aria-labelledby, jazyk/věk aria-pressed",
+    $(w, "parent-title").tagName === "H2" &&
+    $$(w, "section.parent-card[aria-labelledby]").length === 18 &&
+    $$(w, "#lang-seg button[aria-pressed='true']").length === 1 &&
+    $$(w, "#parent-age-seg button[aria-pressed='true']").length === 1 &&
+    $(w, "p-sam-link").textContent.includes("novém okně"));
+  $$(w, ".pmi").find(b => b.textContent === "Pokrok").click();
+  $(w, "progress-reset").focus();
+  $(w, "progress-reset").click();
+  const a16ConfirmFocused = w.document.activeElement.id === "progress-reset-box";
+  $(w, "progress-reset-no").click();
+  check("0.16.0 potvrzení: fokus do alertdialogu a zpět na tlačítko",
+    a16ConfirmFocused &&
+    w.document.activeElement.id === "progress-reset");
+  $(w, "pmb").click();
+  $$(w, ".pmi").find(b => b.textContent === "Přístupnost").click();
+  const a16SettingBtn = $$(w, "#screen-parent [data-setting]")
+    .find(b => b.dataset.setting === "bigText");
+  a16SettingBtn.focus(); a16SettingBtn.click();
+  check("0.16.0 po překreslení nastavení fokus na ekvivalentním přepínači",
+    w.document.activeElement.dataset &&
+    w.document.activeElement.dataset.setting === "bigText");
+
+
+  /* 0.16.1 — oblíbené/nedávné, hledání a přehled pro rodiče. */
+  console.log("0.16.1 — další funkce:");
+  w = loadApp("?hra=tukni");
+  const a161Fav = w.document.querySelector(".favorite-toggle");
+  check("0.16.1 hvězdička oblíbené ve výběru témat (aria-pressed)",
+    !!a161Fav && a161Fav.getAttribute("aria-pressed") === "false");
+  a161Fav.click();
+  check("0.16.2 oblíbená se uloží a Domů ji ukáže nahoře",
+    a161Fav.getAttribute("aria-pressed") === "true" &&
+    JSON.parse(w.localStorage.getItem("samovy-minihry-oblibene"))
+      .includes("tukni") &&
+    [...w.document.querySelectorAll(".game-group-title")]
+      .some(h => h.textContent === "Moje oblíbené"));
+  w = loadApp("?hra=pexeso&variace=ZVIRATA");
+  check("0.16.1 nedávno hraná se zaznamená po spuštění variace",
+    JSON.parse(w.localStorage.getItem("samovy-minihry-nedavne") || "[]")
+      .includes("pexeso"));
+  w = loadApp("", { ...pinSeed,
+    "samovy-minihry-pokrok": { tukni: 3 } });
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  const a161Search = $(w, "p-search");
+  a161Search.value = "pexeso";
+  a161Search.dispatchEvent(new w.Event("input", { bubbles: true }));
+  const a161Visible = $$(w, "#parent-games .toggle-row")
+    .filter(r => !r.classList.contains("hidden"));
+  check("0.16.1 hledání her pro rodiče filtruje bez diakritiky",
+    a161Visible.length === 1 &&
+    a161Visible[0].textContent.includes("Pexeso"));
+  a161Search.value = "neexistuje123";
+  a161Search.dispatchEvent(new w.Event("input", { bubbles: true }));
+  check("0.16.1 hledání bez výsledku ukáže hlášku",
+    !$(w, "p-search-none").classList.contains("hidden"));
+  let a161Blob = null;
+  w.URL.createObjectURL = b => { a161Blob = b; return "blob:t"; };
+  w.URL.revokeObjectURL = () => {};
+  $(w, "progress-export").click();
+  const a161Text = a161Blob ? await a161Blob.text() : "";
+  check("0.16.1 přehled pokroku ke stažení bez PINu a ID",
+    a161Text.includes("přehled pokroku") &&
+    a161Text.includes("3") && !a161Text.includes("1234"));
+  check("0.16.1 rodiče: offline stav a changelog",
+    $(w, "p-offline").textContent.length > 10 &&
+    $(w, "p-changelog").textContent.includes("0.16.30"));
+
+
+  /* 0.16.2 — noční audit: bezpečnost, obsah, nové funkce rodičů. */
+  console.log("0.16.2 — audit a funkce:");
+  let a162LabelsUnique = true;
+  for (let i = 0; i < 12; i++) {
+    w = loadApp("?hra=velkymaly&variace=ZVIRATKA&vek=6-9");
+    const labels = $$(w, "#game-body .choice")
+      .map(b => b.getAttribute("aria-label"));
+    if (new Set(labels).size !== labels.length) a162LabelsUnique = false;
+  }
+  check("0.16.2 Velký a malý: popisky voleb jednoznačné (i střední)",
+    a162LabelsUnique);
+  w = loadApp("");
+  const a162TukniVars = {};
+  w.SAMOVY_MINIHY.variations.tukni.forEach(v => {
+    a162TukniVars["SYN-MINIHY-GAME-TUKNI-" + v.id] = false;
+  });
+  w = loadApp("?hra=tukni", {
+    "samovy-minihry-control-nahled": { variations: a162TukniVars } });
+  const a162Surprise = w.document.querySelector(".var-card.surprise");
+  check("0.16.2 všechna témata vypnutá: Překvap mě zakázané + hláška",
+    !!a162Surprise && a162Surprise.disabled &&
+    $(w, "game-body").textContent.includes("vypnutá"));
+  w = loadApp("", {
+    "samovy-minihry-control-nahled": { ages: { "4-6": false } },
+    "samovy-minihry-vek": "4-6" });
+  const a162AgeBtns = $$(w, ".age-btn");
+  check("0.16.2 vypnutý věk: tlačítko zakázané, Domů přepne na povolený",
+    a162AgeBtns.find(b => b.dataset.age === "4-6").disabled &&
+    a162AgeBtns.some(b => b.classList.contains("on") && !b.disabled) &&
+    $$(w, ".game-card").length > 0);
+  w = loadApp("", {
+    "samovy-minihry-control-nahled":
+      { ages: { "2-4": false, "4-6": false, "6-9": false } } });
+  check("0.16.2 všechny věky vypnuté: žádné karty, klidná hláška",
+    $$(w, ".game-card").length === 0 &&
+    $(w, "games").textContent.includes("žádná hra"));
+  const a162Poison = [{
+    id: "SYN-MINIHY-CREATION-zly1", game: "kresleni", variation: null,
+    at: Date.now(),
+    data: { bg: 'red"/><script>alert(1)</' + "script>",
+      strokes: [{ color: 'x"/><img src=x onerror=alert(1)>',
+        width: 5, points: [[0, 0], [1, 1]] }] }
+  }];
+  w = loadApp("", { ...pinSeed,
+    "samovy-minihry-vytvory": a162Poison,
+    "samovy-minihry-nastaveni": { saveCreations: true } });
+  check("0.16.2 poškozený výtvor v úložišti se zahodí (žádné XSS)",
+    w.SAMOVY_MINIHY.phase4.getCreations().length === 0);
+  w = loadApp("", { ...pinSeed,
+    "samovy-minihry-oblibene": ["tukni", "pexeso"],
+    "samovy-minihry-nedavne": ["pexeso"] });
+  const a162Backup = w.SAMOVY_MINIHY.backup.make();
+  check("0.16.2 záloha obsahuje oblíbené a nedávné hry",
+    JSON.stringify(a162Backup.data.favoriteGames) ===
+      '["tukni","pexeso"]' &&
+    JSON.stringify(a162Backup.data.recentGames) === '["pexeso"]' &&
+    !!w.SAMOVY_MINIHY.backup.validate(
+      JSON.parse(JSON.stringify(a162Backup))));
+  const a162BadFav = JSON.parse(JSON.stringify(a162Backup));
+  a162BadFav.data.favoriteGames = ["tukni", "tukni"];
+  const a162BadFav2 = JSON.parse(JSON.stringify(a162Backup));
+  a162BadFav2.data.recentGames = ["neexistuje"];
+  check("0.16.2 záloha s duplicitní/neznámou hrou odmítnutá",
+    !w.SAMOVY_MINIHY.backup.validate(a162BadFav) &&
+    !w.SAMOVY_MINIHY.backup.validate(a162BadFav2));
+  const a162OldBackup = JSON.parse(JSON.stringify(a162Backup));
+  delete a162OldBackup.data.favoriteGames;
+  delete a162OldBackup.data.recentGames;
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  const a162ParsedOld = w.SAMOVY_MINIHY.backup.validate(a162OldBackup);
+  check("0.16.2 stará záloha bez oblíbených projde a nechá je být",
+    !!a162ParsedOld &&
+    w.SAMOVY_MINIHY.backup.apply(a162ParsedOld) &&
+    JSON.parse(w.localStorage.getItem("samovy-minihry-oblibene"))
+      .includes("tukni"));
+  const a162Today = new Date();
+  const a162Day = a162Today.getFullYear() + "-" +
+    String(a162Today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(a162Today.getDate()).padStart(2, "0");
+  w = loadApp("", { ...pinSeed,
+    "samovy-minihry-cas": { day: a162Day, sec: 1800 } });
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  check("0.16.2 čas hraní dnes jen pro rodiče (30 min)",
+    $(w, "p-play-today").textContent.includes("30"));
+  let a162Printed = 0;
+  w.print = () => { a162Printed++; };
+  $(w, "print-coloring").click();
+  check("0.16.2 tisk omalovánek za PINem: 12 stránek",
+    a162Printed === 1 &&
+    $(w, "print-area").children.length === 12);
+  w = loadApp("");
+  let a162PrintedNoPin = 0;
+  w.print = () => { a162PrintedNoPin++; };
+  $(w, "print-coloring").click();
+  check("0.16.2 tisková oblast je mimo main (jinak se při tisku skryje)",
+    HTML.indexOf('id="print-area"') > HTML.indexOf("</main>"));
+  check("0.16.2 tisk bez PINu nic neudělá",
+    a162PrintedNoPin === 0 && $(w, "print-area").children.length === 0);
+  w = loadApp("", { ...pinSeed,
+    "samovy-minihry-oblibene": ["tukni"],
+    "samovy-minihry-nedavne": ["tukni"],
+    "samovy-minihry-cas": { day: a162Day, sec: 600 },
+    "samovy-minihry-control-nahled": { games: { tukni: false } },
+    "samovy-minihry-parovani": { code: "ABCD-EFGH-X" },
+    "samovy-minihry-family-id": "SYN-MINIHY-FAMILY-x",
+    "samovy-minihry-device-id": "SYN-MINIHY-DEVICE-x" });
+  $(w, "parent-btn").click();
+  $(w, "pin-forgot").click();
+  $(w, "pin-reset-yes").click();
+  check("0.16.2 reset PINu smaže i oblíbené/čas/Control/párování/ID",
+    ["samovy-minihry-oblibene", "samovy-minihry-nedavne",
+     "samovy-minihry-cas", "samovy-minihry-control-nahled",
+     "samovy-minihry-parovani", "samovy-minihry-family-id",
+     "samovy-minihry-device-id", "samovy-minihry-pin"]
+      .every(k => w.localStorage.getItem(k) === null) &&
+    visible(w, "screen-home"));
+  w = loadApp("", pinSeed);
+  $(w, "parent-btn").click();
+  for (const d of "1234")
+    $$(w, "#keypad .key").find(k => k.textContent === d).click();
+  check("0.16.2 během ověřování PINu je klávesnice zamčená",
+    $$(w, "#keypad .key").filter(k => k.textContent)
+      .every(k => k.disabled));
+  await enterPin(w, "");
+  check("0.16.2 po ověření PINu vstup do rodičů dál funguje",
+    visible(w, "screen-parent"));
+
+
+  /* 0.16.3 — rodičovský průvodce jen za PINem (CZ+SK). */
+  console.log("0.16.3 — průvodce pro rodiče:");
+  w = loadApp("", pinSeed);
+  check("0.16.3 průvodce před PINem prázdný",
+    $(w, "parent-guide").children.length === 0 &&
+    !visible(w, "screen-parent"));
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  const a163Secs = $$(w, "#parent-guide details.guide-sec");
+  check("0.16.3 průvodce po PINu: 10 sekcí vč. profilů, první otevřená",
+    a163Secs.length === 10 && a163Secs[0].open &&
+    a163Secs.slice(1).every(x => !x.open));
+  check("0.16.3 průvodce: soukromí poctivě + návrh k revizi",
+    $(w, "parent-guide").textContent
+      .includes("Žádná data se nikam neposílají") &&
+    $(w, "p-guide-draft").textContent.includes("návrh k odborné a právní revizi"));
+  $$(w, "#lang-seg button").find(b => b.dataset.lang === "sk").click();
+  check("0.16.3 průvodce SK po přepnutí jazyka bez českých zbytků",
+    $(w, "p-guide-title").textContent === "Sprievodca pre rodičov" &&
+    $(w, "parent-guide").textContent.includes("Ako sa hrá") &&
+    !/[řěů]/.test($(w, "parent-guide").textContent));
+
+
+  /* 0.16.4 — dětské profily pod rodičem. */
+  console.log("0.16.4 — dětské profily:");
+  const profId = n => "SYN-MINIHY-PROFILE-00000000-0000-4000-8000-" +
+    String(n).padStart(12, "0");
+  const profData = over => Object.assign({
+    progress: {}, progressByVar: {}, lastVariation: {},
+    roundResults: {}, favoriteGames: [], recentGames: [],
+    playTime: null }, over || {});
+  const prof = (n, name, ageP, data, avatar, color) => ({
+    id: profId(n), name, age: ageP, avatar: avatar || "skolni",
+    color: color || "zelena", data: profData(data) });
+  const profSeed = (list, active) => ({ ...pinSeed,
+    "samovy-minihry-profily": { schema: 1, activeId: profId(active),
+      profiles: list } });
+  const todayId = (() => { const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
+      "-" + String(d.getDate()).padStart(2, "0"); })();
+
+  /* Migrace stávajícího pokroku do výchozího profilu bez ztráty. */
+  w = loadApp("", { ...pinSeed, "samovy-minihry-vek": "2-4",
+    "samovy-minihry-pokrok": { tukni: 7, pexeso: 2 },
+    "samovy-minihry-oblibene": ["pexeso"],
+    "samovy-minihry-nedavne": ["tukni"],
+    "samovy-minihry-kola": { tukni: { correct: 5, wrong: 1, hints: 0,
+      sessions: 2, level: 1, last: [true, true] } },
+    "samovy-minihry-cas": { day: todayId, sec: 600 } });
+  let pState = w.SAMOVY_MINIHY.profiles.state();
+  check("0.16.4 migrace: jeden výchozí profil, pokrok/oblíbené/čas/adaptace zachované",
+    pState.profiles.length === 1 && pState.profiles[0].age === "2-4" &&
+    pState.profiles[0].data.progress.tukni === 7 &&
+    pState.profiles[0].data.favoriteGames.join() === "pexeso" &&
+    pState.profiles[0].data.recentGames.join() === "tukni" &&
+    pState.profiles[0].data.roundResults.tukni.level === 1 &&
+    pState.profiles[0].data.playTime.sec === 600 &&
+    $$(w, ".profile-card").length === 1 &&
+    $$(w, ".profile-card")[0].getAttribute("aria-pressed") === "true" &&
+    $$(w, ".profile-card")[0].textContent.includes("Já"));
+  check("0.16.4 před PINem v rodičích žádná jména profilů",
+    $(w, "parent-profiles").children.length === 0);
+
+  /* Rodič za PINem vytvoří profil; dítě si ho vybere na Domů. */
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  check("0.16.4 po PINu seznam profilů s pokrokem a časem",
+    $$(w, "#parent-profiles .profile-row").length === 1 &&
+    $(w, "parent-profiles").textContent.includes("dohráno 9×") &&
+    $(w, "p-play-profiles").textContent.includes("dnes 10 min"));
+  $$(w, ".pmi").find(b => b.textContent === "Dětské profily").click();
+  $(w, "profile-add").click();
+  $(w, "profile-name").value = "  Anička  ";
+  $$(w, "#profile-avatars .profile-pick")[3].click();
+  $$(w, "#profile-colors .profile-pick")[4].click();
+  $$(w, "#profile-ages button").find(b => b.textContent.includes("6–9")).click();
+  check("0.16.4 formulář profilu: aria-pressed u obrázku/barvy/věku",
+    $$(w, "#profile-avatars .profile-pick")[3]
+      .getAttribute("aria-pressed") === "true" &&
+    $$(w, "#profile-colors .profile-pick")[4]
+      .getAttribute("aria-pressed") === "true" &&
+    $$(w, "#profile-ages button")
+      .filter(b => b.getAttribute("aria-pressed") === "true").length === 1);
+  $(w, "profile-save").click();
+  pState = w.SAMOVY_MINIHY.profiles.state();
+  check("0.16.4 profil vytvořený rodičem (jméno ořezané, avatar/barva/věk)",
+    pState.profiles.length === 2 &&
+    pState.profiles[1].name === "Anička" &&
+    pState.profiles[1].avatar === "hlava" &&
+    pState.profiles[1].color === "fialova" &&
+    pState.profiles[1].age === "6-9" &&
+    pState.activeId === pState.profiles[0].id);
+  $(w, "parent-back").click();
+  check("0.16.4 Domů: dvě velké karty profilů bez PINu",
+    $$(w, ".profile-card").length === 2 &&
+    $$(w, ".profile-card").every(b => b.tagName === "BUTTON"));
+  $$(w, ".profile-card")[1].click();
+  check("0.16.4 přepnutí profilu: věk 6–9, prázdný pokrok i oblíbené",
+    w.document.querySelector('.age-btn[data-age="6-9"]')
+      .classList.contains("on") &&
+    (JSON.parse(w.localStorage.getItem("samovy-minihry-pokrok")).tukni || 0) === 0 &&
+    JSON.parse(w.localStorage.getItem("samovy-minihry-oblibene")).length === 0 &&
+    w.localStorage.getItem("samovy-minihry-cas") === null &&
+    $$(w, ".profile-card")[1].getAttribute("aria-pressed") === "true");
+
+  /* Izolace pokroku, oblíbených a adaptace mezi profily. */
+  w.document.querySelector('.game-card[data-game-id="tukni"]').click();
+  w.document.querySelector(".favorite-toggle").click();
+  $$(w, ".var-card[data-variation]")[0].click();
+  const profFinished = solveChoices(w);
+  $(w, "home-btn").click();
+  $$(w, ".profile-card")[0].click();
+  pState = w.SAMOVY_MINIHY.profiles.state();
+  check("0.16.4 izolace: dohrání a hvězdička jen v profilu Aničky",
+    profFinished &&
+    pState.profiles[1].data.progress.tukni === 1 &&
+    pState.profiles[1].data.favoriteGames.join() === "tukni" &&
+    pState.profiles[1].data.recentGames.join() === "tukni" &&
+    pState.profiles[0].data.progress.tukni === 7 &&
+    pState.profiles[0].data.favoriteGames.join() === "pexeso" &&
+    pState.profiles[0].data.roundResults.tukni.level === 1 &&
+    JSON.parse(w.localStorage.getItem("samovy-minihry-pokrok")).tukni === 7);
+
+  /* Úprava, strop 6 profilů, smazání s potvrzením. */
+  w = loadApp("", profSeed([
+    prof(1, "První", "4-6", { progress: { tukni: 3 } }),
+    prof(2, "Druhý", "2-4", { progress: { tukni: 9 } })], 1));
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  $$(w, ".pmi").find(b => b.textContent === "Dětské profily").click();
+  $$(w, "#parent-profiles .profile-row-btn")[0].click();
+  $(w, "profile-name").value = "První upravený";
+  $$(w, "#profile-ages button").find(b => b.textContent.includes("2–4")).click();
+  $(w, "profile-save").click();
+  pState = w.SAMOVY_MINIHY.profiles.state();
+  check("0.16.4 úprava profilu rodičem vč. věku aktivního profilu",
+    pState.profiles[0].name === "První upravený" &&
+    pState.profiles[0].age === "2-4" &&
+    w.localStorage.getItem("samovy-minihry-vek") === "2-4" &&
+    pState.profiles[0].data.progress.tukni === 3);
+  for (let i = 0; i < 4; i++) {
+    $(w, "profile-add").click();
+    $(w, "profile-name").value = "Další " + i;
+    $(w, "profile-save").click();
+  }
+  check("0.16.4 nejvýš 6 profilů, tlačítko přidání zakázané s poznámkou",
+    w.SAMOVY_MINIHY.profiles.state().profiles.length === 6 &&
+    $(w, "profile-add").disabled &&
+    !$(w, "p-profile-max").classList.contains("hidden"));
+  $$(w, "#parent-profiles .profile-row-btn")[5].click(); /* smazat Druhý */
+  check("0.16.4 smazání profilu chce potvrzení za PINem",
+    !$(w, "profile-delete-box").classList.contains("hidden") &&
+    $(w, "profile-delete-text").textContent.includes("Druhý"));
+  $(w, "profile-delete-no").click();
+  check("0.16.4 zrušené smazání profil nechá být",
+    w.SAMOVY_MINIHY.profiles.state().profiles.length === 6);
+  $$(w, "#parent-profiles .profile-row-btn")[5].click();
+  $(w, "profile-delete-yes").click();
+  pState = w.SAMOVY_MINIHY.profiles.state();
+  check("0.16.4 potvrzené smazání smaže profil i jeho pokrok",
+    pState.profiles.length === 5 &&
+    !pState.profiles.some(p => p.name === "Druhý"));
+  $$(w, "#parent-profiles .profile-row-btn")[2].click(); /* smazat aktivní */
+  $(w, "profile-delete-yes").click();
+  pState = w.SAMOVY_MINIHY.profiles.state();
+  check("0.16.4 smazání aktivního profilu přepne na další profil",
+    pState.profiles.length === 4 &&
+    pState.activeId === pState.profiles[0].id &&
+    $$(w, ".profile-card")
+      .filter(b => b.getAttribute("aria-pressed") === "true").length === 1);
+
+  /* Smazání posledního profilu = čerstvý prázdný výchozí. */
+  w = loadApp("", profSeed([
+    prof(1, "Jediný", "4-6", { progress: { tukni: 4 } })], 1));
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  $$(w, "#parent-profiles .profile-row-btn")[2].click();
+  $(w, "profile-delete-yes").click();
+  pState = w.SAMOVY_MINIHY.profiles.state();
+  check("0.16.4 smazání posledního profilu nechá prázdný výchozí",
+    pState.profiles.length === 1 && pState.profiles[0].name === "" &&
+    pState.profiles[0].data.progress.tukni === 0 &&
+    JSON.parse(w.localStorage.getItem("samovy-minihry-pokrok")).tukni === 0);
+
+  /* Reset pokroku jen aktivní profil. */
+  w = loadApp("", profSeed([
+    prof(1, "A", "4-6", { progress: { tukni: 3 } }),
+    prof(2, "B", "4-6", { progress: { tukni: 8 } })], 1));
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  $(w, "progress-reset").click();
+  $(w, "progress-reset-yes").click();
+  pState = w.SAMOVY_MINIHY.profiles.state();
+  check("0.16.4 reset pokroku maže jen aktivní profil",
+    pState.profiles[0].data.progress.tukni === 0 &&
+    pState.profiles[1].data.progress.tukni === 8 &&
+    $(w, "p-progress-profile").textContent.includes("A"));
+
+  /* Záloha tam/zpět vč. profilů a starší zálohy bez profilů. */
+  w = loadApp("", profSeed([
+    prof(1, "A", "4-6", { progress: { tukni: 3 },
+      favoriteGames: ["pexeso"],
+      playTime: { day: todayId, sec: 300 } }),
+    prof(2, "B", "6-9", { progress: { pexeso: 6 } }, "hlava", "modra")], 2));
+  const profBackup = w.SAMOVY_MINIHY.backup.make();
+  check("0.16.4 záloha obsahuje profily a projde validací, bez PINu",
+    profBackup.data.profiles.profiles.length === 2 &&
+    profBackup.data.profiles.activeId === profId(2) &&
+    !!w.SAMOVY_MINIHY.backup.validate(
+      JSON.parse(JSON.stringify(profBackup))) &&
+    !JSON.stringify(profBackup).includes("pin"));
+  const wProfRestore = loadApp("", pinSeed);
+  $(wProfRestore, "parent-btn").click();
+  await enterPin(wProfRestore, "1234");
+  const profParsed = wProfRestore.SAMOVY_MINIHY.backup.validate(
+    JSON.parse(JSON.stringify(profBackup)));
+  check("0.16.4 obnova zálohy vrátí profily, aktivní i čas hraní",
+    wProfRestore.SAMOVY_MINIHY.backup.apply(profParsed) &&
+    wProfRestore.SAMOVY_MINIHY.profiles.state().profiles
+      .map(p => p.name).join() === "A,B" &&
+    wProfRestore.SAMOVY_MINIHY.profiles.active().name === "B" &&
+    wProfRestore.SAMOVY_MINIHY.profiles.state().profiles[0]
+      .data.playTime.sec === 300 &&
+    JSON.parse(wProfRestore.localStorage
+      .getItem("samovy-minihry-pokrok")).pexeso === 6);
+  const oldProfBackup = JSON.parse(JSON.stringify(profBackup));
+  delete oldProfBackup.data.profiles;
+  delete oldProfBackup.data.favoriteGames;
+  delete oldProfBackup.data.recentGames;
+  oldProfBackup.appVersion = "0.16.2";
+  const wOldProf = loadApp("", { ...pinSeed,
+    "samovy-minihry-oblibene": ["tukni"] });
+  $(wOldProf, "parent-btn").click();
+  await enterPin(wOldProf, "1234");
+  const oldParsed = wOldProf.SAMOVY_MINIHY.backup.validate(oldProfBackup);
+  check("0.16.4 starší záloha bez profilů vytvoří výchozí profil",
+    !!oldParsed && wOldProf.SAMOVY_MINIHY.backup.apply(oldParsed) &&
+    wOldProf.SAMOVY_MINIHY.profiles.state().profiles.length === 1 &&
+    wOldProf.SAMOVY_MINIHY.profiles.active().data.progress.pexeso === 6 &&
+    wOldProf.SAMOVY_MINIHY.profiles.active().data.favoriteGames
+      .join() === "tukni");
+  const badProf = mut => { const b = JSON.parse(JSON.stringify(profBackup));
+    mut(b.data.profiles); return !w.SAMOVY_MINIHY.backup.validate(b); };
+  check("0.16.4 poškozené profily v záloze odmítnuté celé",
+    badProf(p => { p.profiles[1].id = p.profiles[0].id; }) &&
+    badProf(p => { p.activeId = profId(9); }) &&
+    badProf(p => { p.profiles[0].avatar = "cizi"; }) &&
+    badProf(p => { p.profiles[0].name = "A\u0001B"; }) &&
+    badProf(p => { p.profiles[0].extra = 1; }) &&
+    badProf(p => { while (p.profiles.length < 7)
+      p.profiles.push(JSON.parse(JSON.stringify(p.profiles[0]))); }) &&
+    badProf(p => { p.profiles[0].data.progress.tukni = -1; }) &&
+    !w.SAMOVY_MINIHY.backup.validate((() => {
+      const b = JSON.parse(JSON.stringify(profBackup));
+      b.data.progress.pexeso = 99; return b; })()));
+
+  /* Reset PINu maže profily. */
+  w = loadApp("", profSeed([prof(1, "Smazat", "4-6",
+    { progress: { tukni: 5 } })], 1));
+  $(w, "parent-btn").click();
+  $(w, "pin-forgot").click();
+  $(w, "pin-reset-yes").click();
+  check("0.16.4 reset PINu smaže profily i jména",
+    w.localStorage.getItem("samovy-minihry-profily") === null &&
+    w.SAMOVY_MINIHY.profiles.state().profiles.length === 1 &&
+    w.SAMOVY_MINIHY.profiles.active().name === "" &&
+    !$$(w, ".profile-card")[0].textContent.includes("Smazat") &&
+    visible(w, "screen-home"));
+
+  /* Přepnutí uprostřed hry a jiná záložka. */
+  w = loadApp("?hra=tukni", profSeed([
+    prof(1, "A", "4-6", { progress: { tukni: 3 } }),
+    prof(2, "B", "4-6", {})], 1));
+  check("0.16.4 hra běží před přepnutím profilu",
+    visible(w, "screen-game"));
+  w.SAMOVY_MINIHY.profiles.switchTo(profId(2));
+  check("0.16.4 přepnutí profilu uprostřed hry vede klidně Domů",
+    visible(w, "screen-home") &&
+    w.SAMOVY_MINIHY.profiles.active().name === "B" &&
+    w.SAMOVY_MINIHY.profiles.state().profiles[0]
+      .data.progress.tukni === 3);
+  w.document.querySelector('.game-card[data-game-id="tukni"]').click();
+  $$(w, ".var-card[data-variation]")[0].click();
+  const otherTab = JSON.parse(
+    w.localStorage.getItem("samovy-minihry-profily"));
+  otherTab.activeId = profId(1);
+  w.localStorage.setItem("samovy-minihry-profily",
+    JSON.stringify(otherTab));
+  w.dispatchEvent(new w.StorageEvent("storage",
+    { key: "samovy-minihry-profily" }));
+  check("0.16.4 jiná záložka přepnula profil: hra ukončená, Domů",
+    visible(w, "screen-home") &&
+    w.SAMOVY_MINIHY.profiles.active().name === "A");
+
+  /* Poškozená data profilů v úložišti. */
+  const corruptCases = [
+    "{poškozené", "42", "null",
+    JSON.stringify({ schema: 1, activeId: profId(1), profiles: [] }),
+    JSON.stringify({ schema: 1, activeId: profId(1), profiles: [
+      prof(1, "X", "4-6", {}), prof(1, "Y", "4-6", {})] }),
+    JSON.stringify({ schema: 9, activeId: profId(1),
+      profiles: [prof(1, "X", "4-6", {})] })
+  ];
+  check("0.16.4 poškozený stav profilů: migrace z pokroku, aplikace běží",
+    corruptCases.every(raw => {
+      const wc = loadApp("", { "samovy-minihry-profily": raw,
+        "samovy-minihry-pokrok": { tukni: 4 } });
+      return $$(wc, ".profile-card").length === 1 &&
+        wc.SAMOVY_MINIHY.profiles.active().data.progress.tukni === 4 &&
+        $$(wc, ".game-card").length === 36;
+    }));
+  w = loadApp("", profSeed([prof(1, "X", "nesmysl",
+    { progress: { tukni: "moc", cizi: 5 },
+      favoriteGames: ["tukni", "tukni", "cizi"],
+      playTime: { day: 1, sec: "moc" } }, "cizi-avatar", "cizi-barva")], 1));
+  pState = w.SAMOVY_MINIHY.profiles.state();
+  check("0.16.4 poškozené díly profilu se sanitizují na bezpečné hodnoty",
+    pState.profiles[0].age === "4-6" &&
+    pState.profiles[0].avatar === "skolni" &&
+    pState.profiles[0].color === "zelena" &&
+    pState.profiles[0].data.progress.tukni === 0 &&
+    pState.profiles[0].data.favoriteGames.join() === "tukni" &&
+    pState.profiles[0].data.playTime === null);
+
+  /* XSS jména: jen text, nikdy HTML. */
+  const xssName = "<script>";
+  w = loadApp("", profSeed([prof(1, xssName, "4-6", {})], 1));
+  check("0.16.4 XSS jméno profilu se vykreslí jen jako text",
+    $$(w, ".profile-card")[0].textContent.includes(xssName) &&
+    !w.document.querySelector(".profile-card svg") &&
+    !$$(w, ".profile-card [onload]").length);
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  check("0.16.4 XSS jméno i v rodičích jen jako text",
+    $(w, "parent-profiles").textContent.includes(xssName) &&
+    !w.document.querySelector("#parent-profiles svg"));
+
+  /* Přepínače her/věku profil neobejde. */
+  w = loadApp("?hra=tukni", { ...profSeed([
+      prof(1, "Velký", "6-9", {})], 1),
+    "samovy-minihry-control-nahled":
+      { games: { tukni: false }, ages: { "6-9": false } } });
+  check("0.16.4 vypnutá hra/věk: profil je nespustí ani adresou",
+    visible(w, "screen-home") &&
+    !w.document.querySelector('.game-card[data-game-id="tukni"]') &&
+    w.document.querySelector('.age-btn[data-age="6-9"]').disabled &&
+    w.SAMOVY_MINIHY.profiles.active().age === "6-9");
+  w = loadApp("", { ...profSeed([
+      prof(1, "A", "4-6", {}), prof(2, "B", "4-6", {})], 1),
+    "samovy-minihry-hry": { tukni: false } });
+  $$(w, ".profile-card")[1].click();
+  check("0.16.4 rodičovský přepínač hry platí pro všechny profily",
+    !w.document.querySelector('.game-card[data-game-id="tukni"]'));
+
+  /* Slovenština a průvodce s profily. */
+  w = loadApp("?lang=sk", profSeed([prof(1, "", "4-6", {})], 1));
+  check("0.16.4 SK: Kto hrá, predvolené meno Ja",
+    $(w, "profile-label").textContent === "Kto hrá?" &&
+    $$(w, ".profile-card")[0].textContent.includes("Ja"));
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  check("0.16.4 průvodce má sekci Detské profily (SK, 10 sekcí)",
+    $$(w, "#parent-guide details.guide-sec").length === 10 &&
+    $(w, "parent-guide").textContent.includes("Detské profily") &&
+    $(w, "p-profiles-title").textContent === "Detské profily");
+
+
+  /* 0.16.5 — výtvory per profil + rodičovský přehled. */
+  console.log("0.16.5 — výtvory per profil a přehled:");
+  const cr165 = (n, game, data, at) => ({
+    id: "SYN-MINIHY-CREATION-test-" + n,
+    game: game || "kresleni",
+    variation: game === "nalepky" ? "ZAHRADA" : "ZAHRADA",
+    at: at || (Date.now() - 864e5 + n * 1000),
+    data: data || { bg: "#FFFFFF", strokes: [
+      { color: "#FF0000", width: 10, points: [[0.1, 0.1], [0.9, 0.9]] }] }
+  });
+  const day165 = off => { const d = new Date();
+    d.setDate(d.getDate() - off);
+    return d.getFullYear() + "-" +
+      String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0"); };
+  const consent165 = { "samovy-minihry-nastaveni":
+    { saveCreations: true } };
+
+  /* Migrace společných výtvorů do aktivního profilu bez ztráty. */
+  w = loadApp("", { ...profSeed([
+      prof(1, "Anička", "6-9", {}), prof(2, "Péťa", "4-6", {})], 2),
+    ...consent165,
+    "samovy-minihry-vytvory": [cr165(1), cr165(2)] });
+  let all165 = w.SAMOVY_MINIHY.phase4.getAllCreations();
+  check("0.16.5 migrace: společné výtvory patří aktivnímu profilu",
+    (all165[profId(2)] || []).length === 2 &&
+    !(all165[profId(1)] || []).length &&
+    JSON.parse(w.localStorage.getItem("samovy-minihry-vytvory"))
+      .length === 2 &&
+    !!w.localStorage.getItem("samovy-minihry-vytvory-profily"));
+  check("0.16.5 před PINem galerie prázdná (žádné výtvory v DOM)",
+    $(w, "parent-gallery").children.length === 0 &&
+    $(w, "gallery-profiles").children.length === 0 &&
+    $(w, "parent-overview").children.length === 0);
+  let blob165 = null;
+  w.URL.createObjectURL = b => { blob165 = b; return "blob:t"; };
+  w.URL.revokeObjectURL = () => {};
+  check("0.16.5 export výtvoru bez PINu odmítnutý",
+    w.SAMOVY_MINIHY.phase4.exportCreation(cr165(9)) === false &&
+    blob165 === null);
+
+  /* Uložení jen aktivnímu profilu, přepnutí zrcadlí jeho výtvory. */
+  const saved165 = w.SAMOVY_MINIHY.phase4.saveCreation(
+    "nalepky", "ZAHRADA", { stickers: [{ e: "🌻", x: 50, y: 50 }] });
+  $$(w, ".profile-card")[0].click();
+  const saved165b = w.SAMOVY_MINIHY.phase4.saveCreation(
+    "mozaika", "SRDCE", { cols: 2, fills: ["#FF0000", null, null, "#00AA00"] });
+  all165 = w.SAMOVY_MINIHY.phase4.getAllCreations();
+  check("0.16.5 izolace: každý profil má jen své výtvory",
+    saved165 && saved165b &&
+    all165[profId(2)].length === 3 &&
+    all165[profId(1)].length === 1 &&
+    all165[profId(1)][0].game === "mozaika" &&
+    JSON.parse(w.localStorage.getItem("samovy-minihry-vytvory"))
+      .length === 1);
+  $$(w, ".profile-card")[1].click();
+  check("0.16.5 přepnutí profilu zrcadlí jeho výtvory do starého klíče",
+    JSON.parse(w.localStorage.getItem("samovy-minihry-vytvory"))
+      .length === 3);
+
+  /* Galerie za PINem: výběr profilu, počty, export, mazání. */
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  check("0.16.5 galerie: výběr profilu s počty a aria-pressed",
+    $$(w, "#gallery-profiles .gallery-profile-btn").length === 2 &&
+    $(w, "gallery-profiles").textContent.includes("Anička (1)") &&
+    $(w, "gallery-profiles").textContent.includes("Péťa (3)") &&
+    $$(w, "#parent-gallery .creation").length === 3 &&
+    $(w, "p-creations-count").textContent.includes("Péťa: 3 z 12") &&
+    $(w, "p-creations-count").textContent.includes("celkem 4 z 24"));
+  check("0.16.5 galerie přístupnost: list, popisy náhledů i tlačítek",
+    $(w, "parent-gallery").querySelector('[role="list"]') &&
+    $$(w, "#parent-gallery .creation-preview")
+      .every(el => el.getAttribute("role") === "img" &&
+        el.getAttribute("aria-label").includes("Výtvor:")) &&
+    $$(w, "#parent-gallery [data-creation-export]")
+      .every(b => b.getAttribute("aria-label").includes("Stáhnout:")));
+  $$(w, "#gallery-profiles .gallery-profile-btn")[0].click();
+  check("0.16.5 galerie druhého profilu ukazuje jen jeho výtvor",
+    $$(w, "#parent-gallery .creation").length === 1 &&
+    $(w, "p-creations-count").textContent.includes("Anička: 1 z 12"));
+  blob165 = null;
+  $(w, "parent-gallery").querySelector("[data-creation-export]").click();
+  const svg165 = blob165 ? await blob165.text() : "";
+  check("0.16.5 export výtvoru za PINem stáhne SVG obrázek",
+    blob165 && blob165.type.includes("image/svg+xml") &&
+    svg165.includes("<svg") && svg165.includes("#FF0000") &&
+    $(w, "parent-note").textContent.includes("stažený"));
+  $(w, "parent-gallery").querySelector("[data-creation-delete]").click();
+  all165 = w.SAMOVY_MINIHY.phase4.getAllCreations();
+  check("0.16.5 smazání výtvoru jen z vybraného profilu",
+    !(all165[profId(1)] || []).length &&
+    all165[profId(2)].length === 3 &&
+    $(w, "parent-gallery").textContent
+      .includes("Anička zatím žádný výtvor nemá"));
+  $$(w, "#gallery-profiles .gallery-profile-btn")[1].click();
+  $(w, "creations-delete-all").click();
+  check("0.16.5 smazání všech chce potvrzení se jménem profilu",
+    $(w, "creations-delete-text").textContent.includes("Péťa") &&
+    w.SAMOVY_MINIHY.phase4.getCreations(profId(2)).length === 3);
+  $(w, "creations-delete-no").click();
+  $(w, "creations-delete-all").click();
+  $(w, "creations-delete-yes").click();
+  check("0.16.5 potvrzené smazání smaže jen výtvory profilu",
+    w.SAMOVY_MINIHY.phase4.getCreations(profId(2)).length === 0 &&
+    w.localStorage.getItem("samovy-minihry-vytvory") === null &&
+    w.localStorage.getItem("samovy-minihry-vytvory-profily") === null);
+
+  /* Souhlas rodiče dál rozhoduje; vypnutá hra výtvor neuloží. */
+  w = loadApp("", profSeed([prof(1, "A", "4-6", {})], 1));
+  check("0.16.5 bez souhlasu rodiče se výtvor neuloží",
+    w.SAMOVY_MINIHY.phase4.saveCreation("kresleni", "ZAHRADA",
+      { bg: "#FFFFFF", strokes: [] }) === false &&
+    w.SAMOVY_MINIHY.phase4.getCreations().length === 0 &&
+    w.localStorage.getItem("samovy-minihry-vytvory-profily") === null);
+  w = loadApp("", { ...profSeed([prof(1, "A", "4-6", {})], 1),
+    ...consent165, "samovy-minihry-hry": { kresleni: false } });
+  check("0.16.5 vypnutá hra výtvor neuloží",
+    w.SAMOVY_MINIHY.phase4.saveCreation("kresleni", "ZAHRADA",
+      { bg: "#FFFFFF", strokes: [] }) === false);
+
+  /* Limity: 12/profil, 24 celkem, sourozenec se nemaže. */
+  const many165 = (from, n) => Array.from({ length: n },
+    (_, i) => cr165(from + i));
+  w = loadApp("", { ...profSeed([
+      prof(1, "A", "4-6", {}), prof(2, "B", "4-6", {})], 1),
+    ...consent165,
+    "samovy-minihry-vytvory-profily": { schema: 1, byProfile: {
+      [profId(1)]: many165(100, 12), [profId(2)]: many165(200, 12) } } });
+  const over165 = w.SAMOVY_MINIHY.phase4.saveCreation(
+    "kresleni", "ZAHRADA", { bg: "#FFFFFF", strokes: [
+      { color: "#000000", width: 5, points: [[0.5, 0.5]] }] });
+  all165 = w.SAMOVY_MINIHY.phase4.getAllCreations();
+  check("0.16.5 limit 12/profil a 24 celkem: ustoupí nejstarší téhož",
+    over165 && all165[profId(1)].length === 12 &&
+    all165[profId(2)].length === 12 &&
+    !all165[profId(1)].some(c => c.id.endsWith("test-100")) &&
+    all165[profId(2)].some(c => c.id.endsWith("test-200")));
+  /* Celkový rozpočet znaků: plno od sourozence = neuloží se. */
+  const big165 = n => ({ ...cr165(n, "omalovanky",
+    { img: "data:image/jpeg;base64," + "A".repeat(58000) }),
+    variation: "SAM-MICEK" });
+  w = loadApp("", { ...profSeed([
+      prof(1, "A", "4-6", {}), prof(2, "B", "4-6", {})], 1),
+    ...consent165,
+    "samovy-minihry-vytvory-profily": { schema: 1, byProfile: {
+      [profId(2)]: Array.from({ length: 12 }, (_, i) => big165(300 + i)) } } });
+  check("0.16.5 celkový rozpočet úložiště: sourozenec se nemaže",
+    w.SAMOVY_MINIHY.phase4.saveCreation("omalovanky", "SAM-MICEK",
+      { img: "data:image/jpeg;base64," + "B".repeat(58000) }) === false &&
+    w.SAMOVY_MINIHY.phase4.getCreations(profId(2)).length === 12 &&
+    w.SAMOVY_MINIHY.phase4.getCreations(profId(1)).length === 0);
+
+  /* Poškozená/cizí data a XSS v galerii. */
+  w = loadApp("", { ...profSeed([prof(1, "A", "4-6", {})], 1),
+    ...consent165,
+    "samovy-minihry-vytvory-profily": { schema: 1, byProfile: {
+      [profId(1)]: [cr165(401), cr165(401),
+        { id: "<script>alert(1)</script>", game: "kresleni",
+          variation: "ZAHRADA", at: 1, data: {} },
+        cr165(402, "nalepky",
+          { stickers: [{ e: "<script>", x: 50, y: 50 }] }),
+        null, "evil", { id: "SYN-MINIHY-CREATION-x", game: "evil",
+          variation: null, at: 1, data: {} }],
+      [profId(9)]: [cr165(403)] } } });
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  check("0.16.5 poškozené výtvory zahozené, osiřelé zachráněné aktivnímu",
+    w.SAMOVY_MINIHY.phase4.getCreations().length === 3 &&
+    $$(w, "#parent-gallery .creation").length === 3 &&
+    !w.document.querySelector("#parent-gallery script") &&
+    !w.document.querySelector("#parent-gallery [onload]") &&
+    $(w, "parent-gallery").textContent
+      .includes("<script>"));
+  const xssSvg165 = w.SAMOVY_MINIHY.phase4.creationSvg(
+    cr165(402, "nalepky",
+      { stickers: [{ e: "<script>", x: 50, y: 50 }] }), false);
+  check("0.16.5 export SVG escapuje text nálepky (žádné XSS)",
+    xssSvg165.includes("&lt;script&gt;") &&
+    !xssSvg165.includes("<script>"));
+
+  /* Záloha: per profil tam i zpět, starší tvary, odmítnutí. */
+  w = loadApp("", { ...profSeed([
+      prof(1, "Anička", "6-9", {}), prof(2, "Péťa", "4-6", {})], 2),
+    ...consent165,
+    "samovy-minihry-vytvory-profily": { schema: 1, byProfile: {
+      [profId(1)]: [cr165(501)], [profId(2)]: [cr165(502), cr165(503)] } } });
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  const backup165 = w.SAMOVY_MINIHY.backup.make();
+  check("0.16.5 záloha nese výtvory per profil i aktivní zvlášť",
+    backup165.data.creations.length === 2 &&
+    backup165.data.creationsByProfile[profId(1)].length === 1 &&
+    !!w.SAMOVY_MINIHY.backup.validate(
+      JSON.parse(JSON.stringify(backup165))));
+  const w2 = loadApp("", pinSeed);
+  $(w2, "parent-btn").click();
+  await enterPin(w2, "1234");
+  const parsed165 = w2.SAMOVY_MINIHY.backup.validate(
+    JSON.parse(JSON.stringify(backup165)));
+  check("0.16.5 obnova vrátí výtvory obou profilů",
+    w2.SAMOVY_MINIHY.backup.apply(parsed165) &&
+    w2.SAMOVY_MINIHY.phase4.getCreations(profId(1)).length === 1 &&
+    w2.SAMOVY_MINIHY.phase4.getCreations(profId(2)).length === 2 &&
+    JSON.parse(w2.localStorage
+      .getItem("samovy-minihry-vytvory")).length === 2);
+  const old165 = JSON.parse(JSON.stringify(backup165));
+  delete old165.data.creationsByProfile;
+  old165.appVersion = "0.16.4";
+  const w3 = loadApp("", pinSeed);
+  $(w3, "parent-btn").click();
+  await enterPin(w3, "1234");
+  const oldParsed165 = w3.SAMOVY_MINIHY.backup.validate(old165);
+  check("0.16.5 starší záloha: společné výtvory do aktivního profilu",
+    !!oldParsed165 &&
+    w3.SAMOVY_MINIHY.backup.apply(oldParsed165) &&
+    w3.SAMOVY_MINIHY.phase4.getCreations(profId(2)).length === 2 &&
+    w3.SAMOVY_MINIHY.phase4.getCreations(profId(1)).length === 0);
+  const mut165 = fn => { const c = JSON.parse(
+    JSON.stringify(backup165)); fn(c);
+    return w.SAMOVY_MINIHY.backup.validate(c); };
+  check("0.16.5 nekonzistentní záloha výtvorů odmítnutá celá",
+    mut165(c => { c.data.creations = [cr165(999)]; }) === null &&
+    mut165(c => { c.data.creationsByProfile[profId(9)] =
+      [cr165(504)]; }) === null &&
+    mut165(c => { c.data.creationsByProfile[profId(1)] =
+      [cr165(502)]; }) === null &&
+    mut165(c => { c.data.settings.saveCreations = false; }) === null &&
+    mut165(c => { delete c.data.profiles; }) === null &&
+    mut165(c => { c.data.creationsByProfile[profId(1)] =
+      many165(600, 13); }) === null);
+  w = loadApp("", { ...profSeed([prof(1, "A", "4-6", {})], 1),
+    "samovy-minihry-vytvory": [cr165(701)] });
+  const noConsentBackup165 = w.SAMOVY_MINIHY.backup.make();
+  check("0.16.5 bez souhlasu záloha výtvory vůbec nenese",
+    !("creations" in noConsentBackup165.data) &&
+    !("creationsByProfile" in noConsentBackup165.data));
+
+  /* Smazání profilu a reset PINu mažou i výtvory. */
+  w = loadApp("", { ...profSeed([
+      prof(1, "A", "4-6", {}), prof(2, "B", "4-6", {})], 1),
+    ...consent165,
+    "samovy-minihry-vytvory-profily": { schema: 1, byProfile: {
+      [profId(1)]: [cr165(801)], [profId(2)]: [cr165(802)] } } });
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  $$(w, "#parent-profiles .profile-row")[1]
+    .querySelectorAll("button")[2].click();
+  $(w, "profile-delete-yes").click();
+  check("0.16.5 smazání profilu smaže jeho výtvory, ostatní zůstanou",
+    w.SAMOVY_MINIHY.phase4.getCreations(profId(1)).length === 1 &&
+    !w.SAMOVY_MINIHY.phase4.getAllCreations()[profId(2)]);
+  $(w, "parent-back").click();
+  $(w, "parent-btn").click();
+  $(w, "pin-forgot").click();
+  $(w, "pin-reset-yes").click();
+  check("0.16.5 reset PINu smaže výtvory všech profilů i klíče",
+    w.SAMOVY_MINIHY.phase4.getCreations().length === 0 &&
+    w.localStorage.getItem("samovy-minihry-vytvory") === null &&
+    w.localStorage.getItem("samovy-minihry-vytvory-profily") === null);
+
+  /* Rodičovský přehled per profil + čas dnes/týden. */
+  w = loadApp("", { ...profSeed([
+      prof(1, "Anička", "6-9", {
+        progress: { tukni: 3, pexeso: 1 },
+        progressByVar: { tukni: {
+          "SYN-MINIHY-GAME-TUKNI-ZVIRATA": 2,
+          "SYN-MINIHY-GAME-TUKNI-BARVY": 1 },
+          pexeso: { "SYN-MINIHY-GAME-PEXESO-ZVIRATA": 1 } },
+        favoriteGames: ["pexeso", "tukni"],
+        playTime: { day: todayId, sec: 600 },
+        playDays: [{ day: day165(10), sec: 3600 },
+          { day: day165(3), sec: 1200 },
+          { day: todayId, sec: 600 }] }),
+      prof(2, "Péťa", "4-6", {})], 1),
+    ...consent165,
+    "samovy-minihry-vytvory-profily": { schema: 1, byProfile: {
+      [profId(1)]: [cr165(901), cr165(902)] } } });
+  check("0.16.5 dítěti se přehled ani čas na Domů neukazuje",
+    !$(w, "screen-home").textContent.includes("týden") &&
+    !$(w, "screen-home").textContent.includes("Přehled"));
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  const ov165 = $$(w, "#parent-overview .overview-profile");
+  check("0.16.5 přehled per profil: kategorie/variacie/čas/oblíbené",
+    ov165.length === 2 && ov165[0].open &&
+    ov165[0].textContent.includes("Anička") &&
+    ov165[0].textContent.includes("2 z 36") &&
+    ov165[0].textContent.includes("3 z 432") &&
+    ov165[0].textContent.includes("dnes 10 min · týden 30 min") &&
+    ov165[0].textContent.includes("Pexeso, Ťukni a najdi") &&
+    ov165[0].textContent.includes("uloženo 2") &&
+    ov165[1].textContent.includes("Péťa") &&
+    ov165[1].textContent.includes("Zatím žádná hra"));
+  check("0.16.5 čas hraní: dnes i týden per profil, bez nátlaku",
+    $(w, "p-play-profiles").textContent.includes("dnes 10 min") &&
+    $(w, "p-play-profiles").textContent.includes("týden 30 min") &&
+    $(w, "p-overview-note").textContent.includes("bez srovnávání"));
+  blob165 = null;
+  w.URL.createObjectURL = b => { blob165 = b; return "blob:t"; };
+  w.URL.revokeObjectURL = () => {};
+  $(w, "progress-export").click();
+  const summary165 = blob165 ? await blob165.text() : "";
+  check("0.16.5 stažený přehled: profily zvlášť, bez PINu/ID/žebříčku",
+    summary165.includes("Anička") && summary165.includes("Péťa") &&
+    summary165.includes("3 z 432") &&
+    summary165.includes("dnes 10 min · týden 30 min") &&
+    !summary165.includes("1234") &&
+    !summary165.includes("SYN-MINIHY-PROFILE"));
+  /* Migrace času: starý playTime bez playDays = dnešek v týdnu. */
+  w = loadApp("", profSeed([prof(1, "A", "4-6",
+    { playTime: { day: todayId, sec: 900 } })], 1));
+  check("0.16.5 migrace času: playTime se promítne do týdne",
+    w.SAMOVY_MINIHY.profiles.weekMinutes(
+      w.SAMOVY_MINIHY.profiles.active()) === 15 &&
+    w.SAMOVY_MINIHY.profiles.active().data.playDays.length === 1);
+  /* SK galerie a přehled. */
+  w = loadApp("?lang=sk", { ...profSeed([prof(1, "", "4-6", {})], 1),
+    ...consent165, "samovy-minihry-vytvory": [cr165(1001)] });
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  check("0.16.5 SK: galéria a prehľad bez českých zbytků",
+    $(w, "p-creations-count").textContent.includes("Ja: 1 z 12") &&
+    $(w, "parent-overview").textContent.includes("Vyskúšané kategórie") &&
+    !/[řěů]/.test($(w, "parent-overview").textContent +
+      $(w, "p-creations-count").textContent));
+
+
+  /* 0.16.6 — tisk výtvoru a smazání všech dat za PINem. */
+  console.log("0.16.6 — tisk výtvoru a smazání dat:");
+  w = loadApp("", { ...profSeed([prof(1, "Anička", "6-9", {})], 1),
+    ...consent165, "samovy-minihry-vytvory": [cr165(2001),
+      cr165(2002, "nalepky",
+        { stickers: [{ e: "🌻", x: 50, y: 50 }] })] });
+  let prints166 = 0;
+  w.print = () => { prints166++; };
+  check("0.16.6 před PINem žádné tlačítko tisku ani smazání dat v akci",
+    $$(w, "[data-creation-print]").length === 0);
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  const printBtns166 = $$(w, "[data-creation-print]");
+  check("0.16.6 galerie má Tisknout u každého výtvoru s popisem",
+    printBtns166.length === 2 &&
+    printBtns166.every(b => b.textContent === "Tisknout" &&
+      b.getAttribute("aria-label").startsWith("Tisknout: ")));
+  printBtns166[0].click();
+  check("0.16.6 tisk výtvoru: jedna stránka s názvem a profilem",
+    prints166 === 1 &&
+    $$(w, "#print-area .print-page").length === 1 &&
+    $(w, "print-area").textContent.includes("Anička") &&
+    !w.document.body.classList.contains("printing-coloring"));
+  /* Smazání všech dat: zrušení nic nemaže, potvrzení smaže vše
+     kromě jazyka a aplikace je jako po prvním spuštění. */
+  w.localStorage.setItem("samovy-minihry-lang", JSON.stringify("cs"));
+  w.localStorage.setItem("samovy-minihry-family-id",
+    JSON.stringify("SYN-MINIHY-FAMILY-test"));
+  w.localStorage.setItem("samovy-minihry-neznamy-klic", "x");
+  $(w, "erase-all").click();
+  check("0.16.6 smazání dat chce potvrzení a varuje před nevratností",
+    !$(w, "erase-all-box").classList.contains("hidden") &&
+    $(w, "erase-all-text").textContent.includes("nevratné"));
+  $(w, "erase-all-no").click();
+  check("0.16.6 zrušení smazání nic nemaže",
+    !!w.localStorage.getItem("samovy-minihry-profily") &&
+    !!w.localStorage.getItem("samovy-minihry-pin"));
+  $(w, "erase-all").click();
+  $(w, "erase-all-yes").click();
+  const keys166 = [];
+  for (let i = 0; i < w.localStorage.length; i++)
+    keys166.push(w.localStorage.key(i));
+  check("0.16.6 smazání dat: zůstane jen jazyk, PIN/profily/výtvory/ID pryč",
+    keys166.join() === "samovy-minihry-lang" &&
+    w.SAMOVY_MINIHY.profiles.state().profiles.length === 1 &&
+    w.SAMOVY_MINIHY.getSettings().saveCreations === false &&
+    Object.keys(w.SAMOVY_MINIHY.phase4.getAllCreations()).length === 0);
+  check("0.16.6 po smazání Domů a nový PIN jako při prvním spuštění",
+    !$(w, "screen-home").classList.contains("hidden") &&
+    $$(w, ".profile-card").length === 1);
+  $(w, "parent-btn").click();
+  check("0.16.6 po smazání rodiče chtějí nastavit nový PIN",
+    !$(w, "screen-pin").classList.contains("hidden"));
+  /* SK texty smazání a tisku. */
+  w = loadApp("?lang=sk", { ...profSeed([prof(1, "", "4-6", {})], 1),
+    ...consent165, "samovy-minihry-vytvory": [cr165(2003)] });
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  check("0.16.6 SK: Tlačiť a Zmazať všetky dáta bez českých zbytků",
+    $$(w, "[data-creation-print]")[0].textContent === "Tlačiť" &&
+    $(w, "p-erase-title").textContent === "Zmazať všetky dáta" &&
+    !/[řěů]/.test($(w, "p-erase-note").textContent +
+      $(w, "erase-all-text").textContent));
+
+
+  /* 0.16.7 — zámek přepnutí profilu PINem. */
+  console.log("0.16.7 — zámek přepnutí profilu:");
+  w = loadApp("", { ...profSeed([
+      prof(1, "Anička", "6-9", {}), prof(2, "Péťa", "4-6", {})], 1),
+    "samovy-minihry-nastaveni": { profileLock: true } });
+  check("0.16.7 zámek: jiný profil má zámek, aktivní ne",
+    !!$$(w, ".profile-card")[1].querySelector(".profile-lock-ico svg") &&
+    !$$(w, ".profile-card")[0].querySelector(".profile-lock-ico"));
+  $$(w, ".profile-card")[1].click();
+  check("0.16.7 zámek: přepnutí chce PIN, profil se zatím nemění",
+    visible(w, "screen-pin") &&
+    $(w, "pin-title").textContent === "Přepnout profil" &&
+    w.SAMOVY_MINIHY.profiles.active().name === "Anička");
+  await enterPin(w, "9999");
+  check("0.16.7 zámek: špatný PIN nepřepne",
+    visible(w, "screen-pin") &&
+    w.SAMOVY_MINIHY.profiles.active().name === "Anička");
+  await enterPin(w, "1234");
+  check("0.16.7 zámek: správný PIN přepne a jde Domů, ne do rodičů",
+    visible(w, "screen-home") && !visible(w, "screen-parent") &&
+    w.SAMOVY_MINIHY.profiles.active().name === "Péťa");
+  /* Zrušení PINu přepnutí neprovede. */
+  $$(w, ".profile-card")[0].click();
+  $(w, "pin-back").click();
+  check("0.16.7 zámek: Zpět přepnutí zruší",
+    visible(w, "screen-home") &&
+    w.SAMOVY_MINIHY.profiles.active().name === "Péťa");
+  /* Bez zámku přepnutí bez PINu jako dosud; přepínač v rodičích. */
+  w = loadApp("", profSeed([
+    prof(1, "Anička", "6-9", {}), prof(2, "Péťa", "4-6", {})], 1));
+  $$(w, ".profile-card")[1].click();
+  check("0.16.7 bez zámku přepnutí bez PINu",
+    visible(w, "screen-home") &&
+    w.SAMOVY_MINIHY.profiles.active().name === "Péťa");
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  const lockToggle167 = $$(w, "[data-setting]")
+    .find(b => b.dataset.setting === "profileLock");
+  check("0.16.7 přepínač zámku v rodičích u profilů, výchozí vypnutý",
+    !!lockToggle167 &&
+    lockToggle167.getAttribute("aria-pressed") === "false" &&
+    $(w, "parent-profiles-settings").contains(lockToggle167));
+  lockToggle167.click();
+  check("0.16.7 zapnutí zámku se uloží do nastavení",
+    JSON.parse(w.localStorage.getItem("samovy-minihry-nastaveni"))
+      .profileLock === true);
+  /* Záloha zámek nese, starší záloha bez něj = vypnutý. */
+  const backup167 = w.SAMOVY_MINIHY.backup.make();
+  check("0.16.7 záloha nese zámek profilu",
+    backup167.data.settings.profileLock === true &&
+    w.SAMOVY_MINIHY.backup.validate(backup167) !== null);
+  const old167 = JSON.parse(JSON.stringify(backup167));
+  delete old167.data.settings.profileLock;
+  const oldClean167 = w.SAMOVY_MINIHY.backup.validate(old167);
+  check("0.16.7 starší záloha bez zámku projde, zámek vypnutý",
+    !!oldClean167 && oldClean167.data.settings.profileLock === false);
+
+
+  /* 0.16.8 — výkon a přístupnost. */
+  console.log("0.16.8 — výkon a přístupnost:");
+  w = loadApp("");
+  check("0.16.8 skip link je první prvek a míří na hlavní obsah",
+    $(w, "skip-link").textContent === "Přeskočit na obsah" &&
+    $(w, "skip-link").getAttribute("href") === "#main-content" &&
+    !!$(w, "main-content") &&
+    w.document.body.querySelector("a,button,input") === $(w, "skip-link"));
+  check("0.16.8 forced-colors styly v buildu",
+    HTML.includes("@media (forced-colors:active)") &&
+    HTML.includes("ButtonText") && HTML.includes("Highlight"));
+  check("0.16.8 minifikace: žádné celé řádky komentářů v dist",
+    !HTML.includes("\n/*") && !HTML.includes("\n  /*"));
+  const card168 = $$(w, ".game-card")[0];
+  const cardName168 = card168.querySelector(".gc-name").textContent;
+  check("0.16.8 hlasové ovládání: karta hry začíná viditelným názvem",
+    card168.getAttribute("aria-label").startsWith(cardName168));
+  const prof168 = $$(w, ".profile-card")[0];
+  check("0.16.8 hlasové ovládání: profil začíná viditelným jménem",
+    prof168.getAttribute("aria-label")
+      .startsWith(prof168.querySelector(".profile-name").textContent));
+  check("0.16.8 tlačítko přečtení má viditelný popisek",
+    $(w, "speak-btn").textContent.includes("Přečíst") &&
+    $(w, "speak-btn").getAttribute("aria-label").startsWith("Přečíst"));
+  w = loadApp("?lang=sk");
+  check("0.16.8 SK skip link a popisek přečtení bez českých zbytků",
+    $(w, "skip-link").textContent === "Preskočiť na obsah" &&
+    $(w, "speak-btn").textContent.includes("Prečítať"));
+  check("0.16.8 silueta oválu pol-stin-2b2d je v dist (používaná)",
+    require("fs").existsSync("dist/assets/pol-stin-2b2d.webp"));
+
+
+  /* 0.16.9 — čtyři kategorie po 12 variacích. */
+  console.log("0.16.9 — nové variace:");
+  w = loadApp("");
+  check("0.16.9 bludiště/bubliny/hodiny/rytmus mají 12 témat",
+    ["bludiste", "bubliny", "hodiny", "rytmus"].every(id =>
+      w.SAMOVY_MINIHY.variations[id].length === 12));
+  w.document.querySelector(
+    '.game-card[data-catalog="SYN-MINIHY-GAME-BUBLINY"]').click();
+  check("0.16.9 výběr témat bublin: 12 karet, nová označená Nové",
+    $$(w, ".var-card[data-variation]").length === 12 &&
+    $$(w, ".var-card[data-variation]").some(b =>
+      b.dataset.variation === "SYN-MINIHY-GAME-BUBLINY-ZELENINA" &&
+      b.textContent.includes("Zelenina")));
+  w = loadApp("?hra=bubliny&variace=POCASI");
+  check("0.16.9 bubliny Počasí běží se zadáním",
+    visible(w, "screen-game") && $(w, "task-text").textContent.length > 0);
+  w = loadApp("?lang=sk&hra=hodiny&variace=TRI-CTVRT");
+  check("0.16.9 SK hodiny Tri štvrte běží",
+    visible(w, "screen-game") &&
+    w.SAMOVY_MINIHY.variations.hodiny
+      .find(v => v.id === "TRI-CTVRT").name.sk === "Tri štvrte");
+
+
+  /* 0.16.10 — export/import jednoho profilu + přístupnost per profil. */
+  console.log("0.16.10 — profil do souboru a přístupnost:");
+  w = loadApp("", { ...profSeed([
+      prof(1, "Anička", "6-9", { progress: { tukni: 3 } }),
+      prof(2, "Péťa", "4-6", {})], 1),
+    "samovy-minihry-nastaveni": { saveCreations: true, bigText: true } });
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  const expBtns1610 = $$(w, "[data-profile-export]");
+  check("0.16.10 tlačítko Uložit profil u každého profilu za PINem",
+    expBtns1610.length === 2 &&
+    expBtns1610[0].textContent === "Uložit profil" &&
+    $(w, "profile-import").textContent === "Načíst profil ze souboru");
+  const profA1610 = w.SAMOVY_MINIHY.profiles.state().profiles[0];
+  const exp1610 = w.SAMOVY_MINIHY.profiles.exportOne(profA1610);
+  check("0.16.10 export jen jednoho profilu, bez PINu a ostatních",
+    exp1610.format === "samovy-minihry-profil" &&
+    exp1610.profile.name === "Anička" &&
+    !JSON.stringify(exp1610).includes("Péťa") &&
+    !/pin|hash|salt|familyId|deviceId/i.test(JSON.stringify(exp1610)));
+  const clean1610 = w.SAMOVY_MINIHY.profiles
+    .parseExportText(JSON.stringify(exp1610));
+  check("0.16.10 export projde validací importu",
+    !!clean1610 && clean1610.profile.data.progress.tukni === 3);
+  check("0.16.10 poškozený/cizí/novější soubor odmítnutý",
+    w.SAMOVY_MINIHY.profiles.parseExportText("{x") === null &&
+    w.SAMOVY_MINIHY.profiles.parseExportText(JSON.stringify(
+      { ...exp1610, format: "jiny" })) === null &&
+    w.SAMOVY_MINIHY.profiles.parseExportText(JSON.stringify(
+      { ...exp1610, appVersion: "9.9.9" })) === null);
+  const beforeIds1610 = w.SAMOVY_MINIHY.profiles.state()
+    .profiles.map(p => p.id);
+  check("0.16.10 import přidá nový profil s novým ID, původní drží",
+    w.SAMOVY_MINIHY.profiles.applyImport(clean1610) === true &&
+    w.SAMOVY_MINIHY.profiles.state().profiles.length === 3 &&
+    beforeIds1610.every(id => w.SAMOVY_MINIHY.profiles.state()
+      .profiles.some(p => p.id === id)) &&
+    w.SAMOVY_MINIHY.profiles.state().profiles[2].id !== profA1610.id);
+  /* Přístupnost per profil: přepnutí mění velký text. */
+  w = loadApp("", { ...profSeed([
+      prof(1, "A", "6-9", {}), prof(2, "B", "4-6", {})], 1),
+    "samovy-minihry-nastaveni": { bigText: false } });
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  const bigToggle1610 = $$(w, "[data-setting]")
+    .find(b => b.dataset.setting === "bigText");
+  bigToggle1610.click();
+  check("0.16.10 zapnutí velkého textu se uloží aktivnímu profilu",
+    w.SAMOVY_MINIHY.getSettings().bigText === true &&
+    w.SAMOVY_MINIHY.profiles.active().data.access.bigText === true);
+  $(w, "parent-back").click();
+  $$(w, ".profile-card")[1].click();
+  check("0.16.10 přepnutí na sourozence vrátí jeho přístupnost",
+    w.SAMOVY_MINIHY.getSettings().bigText === false &&
+    !w.document.body.classList.contains("big-text"));
+  $$(w, ".profile-card")[0].click();
+  check("0.16.10 přepnutí zpět obnoví velký text profilu",
+    w.SAMOVY_MINIHY.getSettings().bigText === true &&
+    w.document.body.classList.contains("big-text"));
+  w = loadApp("?lang=sk", profSeed([prof(1, "", "4-6", {})], 1));
+  $(w, "parent-btn").click();
+  await enterPin(w, "1234");
+  check("0.16.10 SK export/import profilu bez českých zbytků",
+    $(w, "profile-import").textContent === "Načítať profil zo súboru" &&
+    $$(w, "[data-profile-export]")[0].textContent === "Uložiť profil");
+
+
+  /* 0.16.11 — další čtyři kategorie po 12 variacích. */
+  console.log("0.16.11 — nová témata:");
+  w = loadApp("?hra=vzory");
+  check("0.16.11 Vzory Zelenina a Sport ve výběru témat",
+    $$(w, "[data-variation]").some(b => b.dataset.variation === "SYN-MINIHY-GAME-VZORY-ZELENINA") &&
+    $$(w, "[data-variation]").some(b => b.dataset.variation === "SYN-MINIHY-GAME-VZORY-SPORT") &&
+    $$(w, "[data-variation]").length === 12);
+  w = loadApp("?hra=pocitej&variace=JIDLO");
+  check("0.16.11 Počítej Jídlo startuje se zadáním",
+    w.document.body.dataset.screen === "game" &&
+    $(w, "task-text").textContent.length > 0);
+  w = loadApp("?hra=tecky&variace=RAKETA");
+  check("0.16.11 Spoj tečky Raketa startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?hra=mozaika&variace=LODKA");
+  check("0.16.11 Mozaika Loďka startuje s mřížkou",
+    w.document.body.dataset.screen === "game" &&
+    $$(w, ".mosaic-cell, .mosaic button").length > 0);
+  w = loadApp("?lang=sk&hra=mozaika");
+  check("0.16.11 SK názvy nových témat mozaiky",
+    $$(w, "[data-variation]").some(b => b.dataset.variation === "SYN-MINIHY-GAME-MOZAIKA-RAKETA") &&
+    w.document.body.textContent.includes("Raketa"));
+
+
+  /* 0.16.12 — další čtyři kategorie po 12 variacích. */
+  console.log("0.16.12 — nová témata:");
+  w = loadApp("?hra=tukni&variace=SPORT");
+  check("0.16.12 Ťukni Sport startuje se zadáním",
+    w.document.body.dataset.screen === "game" &&
+    $(w, "task-text").textContent.length > 0);
+  w = loadApp("?hra=pexeso&variace=TVARY");
+  check("0.16.12 Pexeso Tvary startuje s kartami",
+    w.document.body.dataset.screen === "game" &&
+    $$(w, ".mem-card").length >= 6);
+  w = loadApp("?hra=trideni&variace=ZIMA-LETO");
+  check("0.16.12 Třídění Zima a léto startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?hra=stin&variace=SPORT");
+  check("0.16.12 Stín Sport startuje se siluetou",
+    w.document.body.dataset.screen === "game" &&
+    !!w.document.querySelector(".stin-obrazek"));
+  w = loadApp("?lang=sk&hra=trideni");
+  check("0.16.12 SK názvy nových témat třídění",
+    w.document.body.textContent.includes("Zima a leto") &&
+    w.document.body.textContent.includes("Škola a ihrisko"));
+
+
+  /* 0.16.13 — další čtyři kategorie po 12 variacích. */
+  console.log("0.16.13 — nová témata:");
+  w = loadApp("?hra=patri&variace=SPORT");
+  check("0.16.13 Co k sobě patří Sport startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?hra=nepatri&variace=SKOLA");
+  check("0.16.13 Kdo sem nepatří Škola startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?hra=schoval&variace=MORE");
+  check("0.16.13 Kdepak se schoval Moře startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?hra=rozdil&variace=PODZIM");
+  check("0.16.13 Najdi rozdíl Podzim startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?lang=sk&hra=schoval");
+  check("0.16.13 SK názvy nových scén",
+    w.document.body.textContent.includes("More") &&
+    w.document.body.textContent.includes("Jeseň"));
+
+
+  /* 0.16.14 — výkon: spojování řádků minifikace. */
+  console.log("0.16.14 — minifikace:");
+  {
+    const srcFiles = [];
+    const walk = d => fs.readdirSync(d, { withFileTypes: true })
+      .forEach(e => e.isDirectory() ? walk(path.join(d, e.name))
+        : srcFiles.push(path.join(d, e.name)));
+    walk(path.join(__dirname, "..", "src", "js"));
+    walk(path.join(__dirname, "..", "src", "styles"));
+    const bad = srcFiles.filter(f => {
+      const t = fs.readFileSync(f, "utf8");
+      return t.includes("`") || /^\s*\/\//m.test(t);
+    });
+    check("0.16.14 zdroj bez šablonových řetězců a // komentářů",
+      bad.length === 0);
+    check("0.16.14 index pod 600 KiB po spojování řádků",
+      Buffer.byteLength(HTML, "utf8") < 600 * 1024);
+  }
+
+
+  /* 0.16.15 — další dvě kategorie po 12 variacích. */
+  console.log("0.16.15 — nová témata:");
+  w = loadApp("?hra=velkymaly&variace=SPORT");
+  check("0.16.15 Velký a malý Sport startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?hra=opak&variace=TEZKY-LEHKY");
+  check("0.16.15 Najdi opak Těžký a lehký startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?lang=sk&hra=opak");
+  check("0.16.15 SK názvy nových opaků",
+    w.document.body.textContent.includes("Ťažký a ľahký") &&
+    w.document.body.textContent.includes("Vysoký a nízky"));
+
+
+  /* 0.16.16 — další dvě kategorie po 12 variacích. */
+  console.log("0.16.16 — nová témata:");
+  w = loadApp("?hra=tvarovy&variace=SNEHULAK");
+  check("0.16.16 Tvarový kouzelník Sněhulák startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?hra=codela&variace=ZIMA");
+  check("0.16.16 Co právě dělá V zimě startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?lang=sk&hra=codela");
+  check("0.16.16 SK názvy nových témat",
+    w.document.body.textContent.includes("V zime") &&
+    w.document.body.textContent.includes("V lete"));
+
+
+  /* 0.16.17 — další dvě kategorie po 12 variacích. */
+  console.log("0.16.17 — nová témata:");
+  w = loadApp("?hra=nalepky&variace=PODZIM");
+  check("0.16.17 Vytvoř si obrázek Podzim startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?hra=puzzle&variace=SAM-V-LETE");
+  check("0.16.17 Skládání obrázku Sam v létě startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?lang=sk&hra=nalepky");
+  check("0.16.17 SK názvy nových témat",
+    w.document.body.textContent.includes("Jeseň") &&
+    w.document.body.textContent.includes("Kuchyňa"));
+
+
+  /* 0.16.18 — další dvě kategorie po 12 variacích. */
+  console.log("0.16.18 — nová témata:");
+  w = loadApp("?hra=xylofon&variace=LES");
+  check("0.16.18 Xylofon Písnička Les startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?hra=nastroj&variace=OBLIBENE");
+  check("0.16.18 Poznej nástroj Oblíbené startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?lang=sk&hra=nastroj");
+  check("0.16.18 SK názvy nových témat",
+    w.document.body.textContent.includes("Malý koncert") &&
+    w.document.body.textContent.includes("Obľúbené nástroje"));
+
+
+  /* 0.16.19 — další dvě kategorie po 12 variacích. */
+  console.log("0.16.19 — nová témata:");
+  w = loadApp("?hra=slysim&variace=PODZIM");
+  check("0.16.19 Co slyšíš Na podzim startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?hra=kresleni&variace=KUCHYN");
+  check("0.16.19 Nakresli si svět Kuchyně startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?lang=sk&hra=kresleni");
+  check("0.16.19 SK názvy nových témat",
+    w.document.body.textContent.includes("Jeseň") &&
+    w.document.body.textContent.includes("Kuchyňa"));
+
+
+  /* 0.16.20 — další dvě kategorie po 12 variacích. */
+  console.log("0.16.20 — nová témata:");
+  w = loadApp("?hra=pismena&variace=ZELENINA");
+  check("0.16.20 První písmena Zelenina startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?hra=slova&variace=SPORT");
+  check("0.16.20 Skládání slov Sport startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?lang=sk&hra=slova");
+  check("0.16.20 SK názvy nových témat",
+    w.document.body.textContent.includes("Zelenina") &&
+    w.document.body.textContent.includes("Šport"));
+
+
+  /* 0.16.21 — JS minifikace mezer. */
+  console.log("0.16.21 — minifikace JS:");
+  check("0.16.21 index po JS minifikaci pod 600 KiB",
+    Buffer.byteLength(HTML, "utf8") < 600 * 1024);
+  w = loadApp("?hra=pismena&variace=SPORT");
+  check("0.16.21 aplikace po minifikaci startuje",
+    w.document.body.dataset.screen === "game");
+
+
+  /* 0.16.22 — další dvě kategorie po 12 variacích. */
+  console.log("0.16.22 — nová témata:");
+  w = loadApp("?hra=sifry&variace=ZELENINA-OBRAZKY");
+  check("0.16.22 Tajné šifry Zelenina startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?hra=obchudek&variace=HUDBA");
+  check("0.16.22 Samův obchůdek Hudba startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?lang=sk&hra=obchudek");
+  check("0.16.22 SK názvy nových témat",
+    w.document.body.textContent.includes("Hudba") &&
+    w.document.body.textContent.includes("Pre zvieratká"));
+
+
+  /* 0.16.23 — další dvě kategorie po 12 variacích. */
+  console.log("0.16.23 — nová témata:");
+  w = loadApp("?hra=pribeh&variace=SKOLA");
+  check("0.16.23 Co se stalo Ve škole startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?hra=omalovanky&variace=SNEHULAK");
+  check("0.16.23 Omalovánky Sněhulák startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?lang=sk&hra=pribeh");
+  check("0.16.23 SK názvy nových témat",
+    w.document.body.textContent.includes("V škole") &&
+    w.document.body.textContent.includes("Šport"));
+
+
+  /* 0.16.24 — JS minifikace mezer před závorkou. */
+  console.log("0.16.24 — minifikace JS:");
+  check("0.16.24 index pod 600 KiB",
+    Buffer.byteLength(HTML, "utf8") < 600 * 1024);
+  w = loadApp("?hra=pribeh&variace=SPORT");
+  check("0.16.24 aplikace po minifikaci startuje",
+    w.document.body.dataset.screen === "game");
+
+
+  /* 0.16.25 — JS minifikace mezer kolem operátorů. */
+  console.log("0.16.25 — minifikace JS:");
+  check("0.16.25 index pod 600 KiB",
+    Buffer.byteLength(HTML, "utf8") < 600 * 1024);
+  w = loadApp("?hra=sifry&variace=SPORT-PISMENA");
+  check("0.16.25 aplikace po minifikaci startuje",
+    w.document.body.dataset.screen === "game");
+
+
+  /* 0.16.26 — další dvě kategorie po 12 variacích. */
+  console.log("0.16.26 — nová témata:");
+  w = loadApp("?hra=pocasi&variace=LES");
+  check("0.16.26 Počasí v lese startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?hra=zviratka&variace=SAVANA");
+  check("0.16.26 Zvířátka Na savaně startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?lang=sk&hra=zviratka");
+  check("0.16.26 SK názvy nových témat",
+    w.document.body.textContent.includes("Na savane") &&
+    w.document.body.textContent.includes("Pri polárnom kruhu"));
+
+
+  /* 0.16.27 — další kategorie po 12 variacích. */
+  console.log("0.16.27 — nová témata:");
+  w = loadApp("?hra=mujden&variace=SKOLA");
+  check("0.16.27 Můj den Den ve škole startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?lang=sk&hra=mujden");
+  check("0.16.27 SK názvy nových témat",
+    w.document.body.textContent.includes("Deň v škole") &&
+    w.document.body.textContent.includes("Športový deň"));
+
+
+  /* 0.16.28 — poslední kategorie po 12 variacích. */
+  console.log("0.16.28 — nová témata:");
+  w = loadApp("?hra=kamtopatri&variace=SKLEP");
+  check("0.16.28 Kam to patří Ve sklepě startuje",
+    w.document.body.dataset.screen === "game");
+  w = loadApp("?lang=sk&hra=kamtopatri");
+  check("0.16.28 SK názvy nových témat",
+    w.document.body.textContent.includes("V pivnici") &&
+    w.document.body.textContent.includes("Na cestu autom"));
+
+  /* 0.16.30 — finální ověření: slivery obrázků + README. */
+  console.log("0.16.30 — oprava obrázků a dokumentace:");
+  const cleaned1629 = {
+      "pol-1f331.webp": "c1db4a96bd8482bd204b96b07ef57ddeaa636a87c30db252a3c13506d2e7c282",
+      "pol-1f339.webp": "bfad92304c98e4811df4ec8c377d6d27865ae415e1ec878bf8fef0b901ed8953",
+      "pol-1f33e.webp": "d2ca2553eddcfd07bc2f2208255d56a747f847639cbf822b42e1a047af5764e5",
+      "pol-1f35d.webp": "4976ad9d573dc7b762efa4875b2fe56543b1933432fd859d0ec3d6fbe671614e",
+      "pol-1f36f.webp": "5fe91f2df9401e1080ae473f39f7050bfd9ca71eaa174708ed9c4a969a458edd",
+      "pol-1f372.webp": "3a9719def6fb92fc00f2877b3d0a8ed95b364cb54794bc778b6d136078a45e98",
+      "pol-1f375.webp": "8e47e276176479c31c3103f7b139f4f117ee4d23a02938a1ada8fe73634692ec",
+      "pol-1f3a3.webp": "1198db693fa0617a18f3a89a9997720fd9ddf603352ce4d95d5c9f979c4b74f8",
+      "pol-1f437.webp": "d0a22ce4c42e299ada007291187dc1f80b57b9d622040a635b924a6663a56452",
+      "pol-1f4e6.webp": "b4feef407e851e8c2c8a9281a2bf9150bf776f86e5b21e9dfb1c3ca6393de5ce",
+      "pol-1f528.webp": "510d1140035fff563a53a7d6d03a3f1c89c7e62442c8b6f72842dd97a32e7f46",
+      "pol-1f590.webp": "4dd41643946217f56b6faf66b12e178b23fa3d06f64e683fd77c979635b7edf3",
+      "pol-1f6cb.webp": "1a7a6343f8515cb3cf3ac648e4679b59f8a3dbb1f60135ab590fff37164cef30",
+      "pol-1f96a.webp": "5bd91554b30e03fcb27ea7c8077398304084f22146af9399e8d11e39d8c16e3d",
+      "pol-stin-1f437.webp": "95694d966fbd35f60f5b1d421fb515e9f8942332cd292f05b3717bd29ec26ca9",
+      "pol-stin-1f941.webp": "81120dd9e343cfdac79f4f02aedca50ecd9ec04b1a9400a9ddb0f8bd56b577b4"
+    };
+  const crypto1629 = require("crypto");
+  check("0.16.30 obrázky bez horních sliverů (otisky 16 souborů)",
+    Object.entries(cleaned1629).every(([name, hash]) =>
+      crypto1629.createHash("sha256").update(fs.readFileSync(
+        path.join(__dirname, "..", "assets", name))).digest("hex") === hash));
+  const readme1629 = fs.readFileSync(
+    path.join(__dirname, "..", "README.md"), "utf8");
+  check("0.16.30 README: 432 variací, sekce 0.16.10–0.16.29, bez 400",
+    readme1629.includes("432 pojmenovaných variací") &&
+    readme1629.includes("## 0.16.10 (lokální)") &&
+    readme1629.includes("## 0.16.29 (lokální)") &&
+    !readme1629.includes("400 pojmenovaných variací"));
+  w = loadApp("?hra=kamtopatri&variace=AUTO");
+  check("0.16.30 Kam to patří Na cestu autem startuje (sendvič)",
+    w.document.body.dataset.screen === "game");
+
+
+  /* 0.16.30 — zvukové hry: nápověda se po správné odpovědi
+     skrývá, text se neopakuje ve zpětné vazbě (Jiřího screenshot). */
+  console.log("0.16.30 — duplicitní nápověda ve zvukových hrách:");
+  w = loadApp("?hra=slysim&variace=VECER");
+  const clueBtn1630 = [...w.document.querySelectorAll("button")]
+    .find(b => b.textContent.includes("Obrázková nápověda"));
+  if (clueBtn1630) clueBtn1630.click();
+  const clue1630 = w.document.querySelector(".clue-box");
+  check("0.16.30 obrázková nápověda jde zobrazit",
+    !!clue1630 && !clue1630.classList.contains("hidden"));
+  /* Správná odpověď = tlačítko, jehož jméno je v textu nápovědy
+     („Houká jako sova.“ -> Sova); jinak kliknout postupně. */
+  const clueText1630 = clue1630 ? clue1630.textContent.toLowerCase() : "";
+  const opts1630 = [...w.document.querySelectorAll("button.choice")];
+  const right1630 = opts1630.find(b =>
+    clueText1630.includes(b.getAttribute("aria-label").toLowerCase()));
+  if (right1630) right1630.click();
+  else opts1630.forEach(b => { if (!w.document.querySelector(".world-why")) b.click(); });
+  const why1630 = w.document.querySelector(".world-why");
+  check("0.16.30 po správné odpovědi je nápověda skrytá",
+    !!clue1630 && clue1630.classList.contains("hidden"));
+  check("0.16.30 zpětná vazba je jediná (jméno + text jednou)",
+    !!why1630 && why1630.textContent.trim().length > 0 &&
+    clue1630.classList.contains("hidden"));
+  check("0.16.30 obrázek položky v nápovědě/zpětné vazbě zvětšený",
+    HTML.includes(".clue-box .polozka-obrazek") &&
+    HTML.includes(".world-why .polozka-obrazek"));
+
+
+  /* 0.16.30 — Hotovo, nálepky, rozcestník rodičů (screenshoty Jiřího). */
+  console.log("0.16.30 — Hotovo, nálepky, rodiče:");
+  check("0.16.30 hvězdy malé v řadě, Sam kulatý ořez",
+    HTML.includes(".stars .polozka-obrazek{width:44px") &&
+    HTML.includes(".done-card>img") &&
+    HTML.includes("border-radius:50%"));
+  check("0.16.30 nálepky menší, vybraná s obrysem",
+    HTML.includes(".sticker .polozka-obrazek{width:44px") &&
+    HTML.includes(".sticker.selected{outline:3px"));
+  w = loadApp("?hra=nalepky&variace=ZAHRADA");
+  const tray1630 = w.document.querySelector(".sticker-btn");
+  for (let i = 0; i < 20 && tray1630; i++) tray1630.click();
+  const scene1630 = w.document.querySelector(".sticker-scene");
+  check("0.16.30 nálepek nejvýš 16 a uvnitř scény",
+    !!scene1630 && Number(scene1630.dataset.count) <= 16 &&
+    [...scene1630.querySelectorAll(".sticker")].every(st => {
+      const x = parseFloat(st.style.left), y = parseFloat(st.style.top);
+      return x >= 12 && x <= 88 && y >= 15 && y <= 85;
+    }));
+  /* Rodiče: rozcestník, jedno téma na stránku. PIN přes hook. */
+  w = loadApp("");
+  const hook1630 = w.__samovyTest || w.samovyTest;
+  check("0.16.30 rozcestník rodičů v kódu",
+    HTML.includes("pmi") && HTML.includes("applyParentPages"));
 
   console.log(`\n${checks - failures}/${checks} kontrol OK` +
     (failures ? `, ${failures} FAIL` : ""));

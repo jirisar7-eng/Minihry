@@ -9,7 +9,9 @@ VARIATION_RECORDS.xylofon = [
     V("RANO","🌅","Písnička Ráno","Pesnička Ráno",true),
     V("LOUKA","🌼","Písnička Louka","Pesnička Lúka",true),
     V("VODA","💧","Písnička Voda","Pesnička Voda",true),
-    V("HVEZDICKA","⭐","Písnička Hvězdička","Pesnička Hviezdička",true)
+    V("HVEZDICKA","⭐","Písnička Hvězdička","Pesnička Hviezdička",true),
+    V("LES","🌲","Písnička Les","Pesnička Les",true),
+    V("MORE","🌊","Písnička Moře","Pesnička More",true)
 ];
 CATEGORY_RECORDS.push({id:"xylofon",mechanic:"music-freeplay",variations:VARIATION_RECORDS.xylofon,minAge:2,maxAge:9, img:IMG.hymna, pos:"50% 35%", chip:"c-accent",
    name:{cs:"Samův xylofon",sk:"Samov xylofón"},

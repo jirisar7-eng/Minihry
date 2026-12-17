@@ -29,7 +29,11 @@ var TECKY_SHAPES={
   LODKA:{emoji:"⛵",name:{cs:"Loďka",sk:"Loďka"},letters:true,
     points:[[50,8],[50,42],[74,42],[86,52],[74,68],[28,68],[16,52],[40,52],[28,42]]},
   KVETINA:{emoji:"🌻",name:{cs:"Květina",sk:"Kvet"},letters:true,
-    points:[[50,10],[66,17],[72,33],[64,49],[50,56],[50,72],[36,49],[28,33],[34,17]]}
+    points:[[50,10],[66,17],[72,33],[64,49],[50,56],[50,72],[36,49],[28,33],[34,17]]},
+  RAKETA:{emoji:"🚀",name:{cs:"Raketa",sk:"Raketa"},letters:true,
+    points:[[50,6],[64,22],[64,44],[80,60],[64,60],[64,73],[36,73],[36,60],[20,60],[36,44],[36,22]]},
+  JABLKO:{emoji:"🍎",name:{cs:"Jablko",sk:"Jablko"},letters:false,
+    points:[[50,22],[62,14],[70,24],[82,34],[78,56],[64,72],[50,66],[36,72],[22,56],[18,34],[30,24],[38,14]]}
 };
 function teckyLabels(count,useLetters){
   var out=[];
@@ -110,11 +114,8 @@ function gameTecky(){
           step++; wrongThisStep=false; recordResult(true); refresh();
           if(step>=r.points.length){
             lock=true; praise();
-            var why=document.createElement("div");
-            why.className="world-why";
-            why.textContent=tf("teckyWhy",
-              {x:r.shape.name[lang],emoji:r.shape.emoji});
-            body.appendChild(why);
+            var why=showWhy(body,tf("teckyWhy",
+              {x:r.shape.name[lang],emoji:r.shape.emoji}));
             if(settings.autoRead) speak(why.textContent);
             var tools=toolRow(body);
             var nextBtn=addToolBtn(tools,t("worldNext"),function(){

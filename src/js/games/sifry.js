@@ -10,7 +10,9 @@ var SIFRY_THEMES={
   "DOPRAVA-OBRAZKY":{set:"DOPRAVA",mode:"picture"},
   "DOPRAVA-PISMENA":{set:"DOPRAVA",mode:"letter"},
   "DOMOV-OBRAZKY":{set:"DOMOV",mode:"picture"},
-  "DOMOV-PISMENA":{set:"DOMOV",mode:"letter"}
+  "DOMOV-PISMENA":{set:"DOMOV",mode:"letter"},
+  "ZELENINA-OBRAZKY":{set:"ZELENINA",mode:"picture"},
+  "SPORT-PISMENA":{set:"SPORT",mode:"letter"}
 };
 var SIFRY_SYMBOLS=["⭐","🌙","☀️","🍎","🐶","🐱","🌸","🍄","🚗","⚽","🎈","🔔","🍓","🦋","🐢","🌻"];
 var SIFRY_LETTERS="ABCDEFGHJKLMNPRSTUVXYZ".split("");
@@ -91,16 +93,13 @@ function gameSifry(){
       b.addEventListener("click",function(){
         if(lock||b.disabled) return;
         if(ch===r.letters[step]){
-          b.disabled=true; b.classList.add("used");
+          b.disabled=true; focusAfterDisable(b); b.classList.add("used");
           slots[step].classList.add("filled");
           slots[step].querySelector(".cipher-letter").textContent=ch;
           step++; feedback(pick(t("praise")),true);
           if(step>=r.letters.length){
             lock=true; recordResult(true);
-            var why=document.createElement("div");
-            why.className="world-why";
-            why.textContent=tf("sifryWhy",{x:r.word,emoji:r.entry.emoji});
-            body.appendChild(why);
+            var why=showWhy(body,tf("sifryWhy",{x:r.word,emoji:r.entry.emoji}));
             if(settings.autoRead) speak(why.textContent);
             var tools=toolRow(body);
             var nextBtn=addToolBtn(tools,t("worldNext"),function(){

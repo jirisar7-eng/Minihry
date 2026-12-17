@@ -9,7 +9,9 @@ VARIATION_RECORDS.kresleni = [
     V("FARMA","🐮","Farma","Farma",true),
     V("ZIMA","❄️","Zima","Zima",true),
     V("VECER","🌙","Večer","Večer",true),
-    V("MORE","🌊","U moře","Pri mori",true)
+    V("MORE","🌊","U moře","Pri mori",true),
+    V("PODZIM","🍂","Podzim","Jeseň",true),
+    V("KUCHYN","🍽️","Kuchyně","Kuchyňa",true)
 ];
 CATEGORY_RECORDS.push({id:"kresleni",mechanic:"drawing",variations:VARIATION_RECORDS.kresleni,minAge:2,maxAge:9, img:IMG.kresleni, pos:"50% 35%", chip:"c-accent",
    name:{cs:"Nakresli si svět",sk:"Nakresli si svet"},

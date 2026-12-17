@@ -9,7 +9,9 @@ VARIATION_RECORDS.rozdil = [
     V("LOUKA","🌼","Louka","Lúka",true),
     V("ZIMA","⛄","Zima","Zima",true),
     V("KUCHYN","🍽️","Kuchyně","Kuchyňa",true),
-    V("HRISTE","⚽","Hřiště","Ihrisko",true)
+    V("HRISTE","⚽","Hřiště","Ihrisko",true),
+    V("MORE","🌊","Moře","More",true),
+    V("PODZIM","🍂","Podzim","Jeseň",true)
 ];
 CATEGORY_RECORDS.push({id:"rozdil",mechanic:"difference",variations:VARIATION_RECORDS.rozdil,minAge:4,maxAge:9, img:IMG.leto, pos:"50% 30%", chip:"c-sky",
    name:{cs:"Najdi rozdíl",sk:"Nájdi rozdiel"},

@@ -14,14 +14,14 @@
 .mosaic-top .tool-row{margin-top:0;justify-content:flex-start}
 .mosaic-tools{position:sticky;bottom:6px;z-index:5;background:var(--bg);
   padding:4px 0;border-radius:16px}
-.mosaic-preview{width:48px;padding:4px}
+.mosaic-preview{width:84px;padding:6px}
 .mosaic-preview .mp-label{display:none}
 .color-wrap{width:min(100%,76vh);margin:0 auto}
 .palette{gap:6px}
 .swatch{width:48px;height:48px}
 .tool-btn{min-height:48px;padding:8px 14px}
 @media (max-width:560px){
-  main{padding:10px 12px 24px}
+  main{padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(env(safe-area-inset-bottom,0px) + 24px)}
   .game-top{margin:0 0 4px;gap:4px}
   .game-title{font-size:23px;line-height:1.2;letter-spacing:-.02em}
   .exit-btn{min-height:48px;padding:8px 2px;flex:0 0 auto}
@@ -43,7 +43,7 @@
   .big-picture{padding:10px;margin-bottom:10px}
   .big-picture .emoji{font-size:64px}
   .clock-svg{width:min(240px,72vw,36vh)}
-  .palette{margin-left:-10px;margin-right:-10px;gap:4px}
+  .palette{margin-left:0;margin-right:0;gap:4px}
   .tool-row{gap:6px;margin-top:8px}
   .tool-btn{padding:8px 11px}
   .maze-arrows{margin-top:10px;gap:8px}
@@ -72,13 +72,13 @@
   .task-text{font-size:21px;line-height:1.25}
   .help-bar{margin-bottom:4px}
   .mosaic-top{margin-bottom:4px}
-  .mosaic-preview{width:42px}
+  .mosaic-preview{width:76px}
   .palette{margin-top:4px}
   .tool-row{margin-top:2px}
-  main{padding-top:6px}
+  main{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
 }
 @media (max-height:860px) and (min-width:561px){
-  main{padding-top:10px}
+  main{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
   .task-card{padding:8px 16px;margin-bottom:10px}
   .task-card img{width:48px;height:48px}
   .help-bar{margin-bottom:10px}

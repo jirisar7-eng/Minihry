@@ -9,7 +9,9 @@ VARIATION_RECORDS.patri = [
     V("OBLECENI","🧣","Oblečení","Oblečenie",true),
     V("HUDBA","🎵","Hudba","Hudba",true),
     V("POCASI","🌦️","Počasí","Počasie",true),
-    V("SKOLA","🎒","Škola","Škola",true)
+    V("SKOLA","🎒","Škola","Škola",true),
+    V("ZELENINA","🥕","Zelenina","Zelenina",true),
+    V("SPORT","⚽","Sport","Šport",true)
 ];
 CATEGORY_RECORDS.push({id:"patri",mechanic:"pairing",variations:VARIATION_RECORDS.patri,minAge:3,maxAge:9, img:IMG.patri, pos:"50% 35%", chip:"c-sky",
    name:{cs:"Co k sobě patří?",sk:"Čo k sebe patrí?"},

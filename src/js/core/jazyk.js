@@ -6,6 +6,7 @@ function applyLang(){
      jazyka se maže, jinak by zůstala česky ve slovenštině (A3-L11). */
   parentNote("");
   document.title = t("title");
+  $("skip-link").textContent = t("skipLink");
   $("brand-name").textContent = t("brand");
   $("brand-sub").textContent = t("brandSub");
   $("parent-btn").textContent = t("parentBtn");
@@ -28,6 +29,9 @@ function applyLang(){
   $("pin-reset-no").textContent = t("cancel");
   $("parent-title").textContent = t("parentTitle");
   $("parent-back").textContent = t("back");
+  $("p-profiles-title").textContent = t("pProfiles");
+  $("profile-delete-yes").textContent = t("pProfileDeleteYes");
+  $("profile-delete-no").textContent = t("cancel");
   $("p-lang-title").textContent = t("pLang");
   $("p-age-title").textContent = t("pAge");
   $("p-games-title").textContent = t("pGames");
@@ -74,6 +78,18 @@ function applyLang(){
   $("p-privacy-text").textContent = t("pPrivacy");
   $("p-future-text").textContent = t("pFuture");
   $("p-sam-link").textContent = t("pSamLink");
+  $("p-search-label").textContent = t("pSearchLabel");
+  $("p-search").placeholder = t("pSearchPlaceholder");
+  $("p-search").setAttribute("aria-label",t("pSearchLabel"));
+  $("progress-export").textContent = t("pProgressExport");
+  $("p-changelog").textContent = t("pChangelog");
+  $("p-play-title").textContent = t("pPlayTitle");
+  $("p-play-note").textContent = t("pPlayNote");
+  paintPlayTime();
+  $("p-print-title").textContent = t("pPrintTitle");
+  $("p-print-note").textContent = t("pPrintNote");
+  $("print-coloring").textContent = t("pPrintBtn");
+  paintOfflineState();
   $("p-version").textContent =
     t("pVersion") + VERSION + " (" + t("localWord") + ")";
   $("foot-version").textContent = VERSION + " · " + t("localWord");
@@ -87,7 +103,7 @@ function applyLang(){
   $("p-sound-title").textContent = t("pSound");
   $("p-sound-note").textContent = t("pSoundNote");
   $("p-access-title").textContent = t("pAccess");
-  $("p-access-note").textContent = t("pAccessNote");
+  $("p-access-note").textContent = t("pAccessNote")+" "+t("pAccessCanvas");
   $("p-adapt-title").textContent = t("pAdapt");
   $("p-adapt-note").textContent = t("pAdaptNote");
   $("p-creations-title").textContent = t("pCreations");
@@ -95,13 +111,25 @@ function applyLang(){
   $("creations-delete-all").textContent = t("creationsDeleteAll");
   $("creations-delete-text").textContent = t("creationsDeleteText");
   $("creations-delete-yes").textContent = t("pinResetYes");
+  $("p-erase-title").textContent = t("pEraseTitle");
+  $("p-erase-note").textContent = t("pEraseNote");
+  $("erase-all").textContent = t("pEraseBtn");
+  $("erase-all-text").textContent = t("pEraseText");
+  $("erase-all-yes").textContent = t("pEraseYes");
+  $("erase-all-no").textContent = t("cancel");
   $("creations-delete-no").textContent = t("cancel");
   applySettings();
   document.querySelectorAll("#lang-seg button").forEach(function(b){
     b.classList.toggle("on", b.dataset.lang===lang);
+    b.setAttribute("aria-pressed", b.dataset.lang===lang?"true":"false");
   });
+  $("pairing-input-label").textContent=t("pairingLabel");
+  $("pairing-input").setAttribute("aria-label",t("pairingLabel"));
+  $("keypad").setAttribute("aria-label",t("pinKeypad"));
   renderHome();
-  renderParent();
+  /* Rodiče se překreslí hned jen když jsou vidět; jinak až při
+     otevření (odložený renderParent, výkon při startu). */
+  if(screenVisible("parent")) renderParent(); else parentDirty=true;
   updatePinTexts();
   /* Přepnutí jazyka uprostřed hry nesmí nechat smíšený jazyk:
      rozehraná hra se restartuje v novém jazyce (A3-L12). Přes UI se

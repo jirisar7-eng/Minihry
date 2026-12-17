@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 0.15.1: tmavší šedý stavový řádek se světlými hodinami/ikonami.
+         windowLightStatusBar=false = světlé ikony. Na Androidu 15+
+         (edge-to-edge) systém barvu řádku ignoruje, proto MainActivity
+         navíc odsazuje obsah o skutečné insety zařízení. -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#3F454A</item>
+        <item name="android:navigationBarColor">#3F454A</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowBackground">#EEF6F3</item>
+    </style>
+</resources>

@@ -9,7 +9,9 @@ VARIATION_RECORDS.pocasi = [
     V("DEN-NOC","🌙","Den a noc","Deň a noc",true),
     V("OBLOHA","☁️","Obloha","Obloha",true),
     V("VODA","💧","Voda v přírodě","Voda v prírode",true),
-    V("ZAHRADA-ROK","🌻","Rok na zahradě","Rok v záhrade",true)
+    V("ZAHRADA-ROK","🌻","Rok na zahradě","Rok v záhrade",true),
+    V("LES","🌲","Počasí v lese","Počasie v lese",true),
+    V("MORE","🌊","Počasí u moře","Počasie pri mori",true)
 ];
 CATEGORY_RECORDS.push({id:"pocasi",mechanic:"world-choice",variations:VARIATION_RECORDS.pocasi,minAge:3,maxAge:9, img:IMG.pocasi, pos:"50% 30%", chip:"c-sky",
    name:{cs:"Počasí a roční období",sk:"Počasie a ročné obdobia"},

@@ -9,7 +9,9 @@ VARIATION_RECORDS.nepatri = [
     V("OBLECENI","👕","Oblečení","Oblečenie",true),
     V("HUDBA","🎵","Hudba","Hudba",true),
     V("POCASI","🌦️","Počasí","Počasie",true),
-    V("SPORT","⚽","Sport","Šport",true)
+    V("SPORT","⚽","Sport","Šport",true),
+    V("ZELENINA","🥕","Zelenina","Zelenina",true),
+    V("SKOLA","🎒","Škola","Škola",true)
 ];
 CATEGORY_RECORDS.push({id:"nepatri",mechanic:"odd-one-out",variations:VARIATION_RECORDS.nepatri,minAge:3,maxAge:9, img:IMG.nepatri, pos:"50% 50%", chip:"c-accent",
    name:{cs:"Kdo sem nepatří?",sk:"Kto sem nepatrí?"},

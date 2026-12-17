@@ -9,7 +9,9 @@ VARIATION_RECORDS.pismena = [
     V("OBLECENI","👕","Oblečení","Oblečenie",true),
     V("HUDBA","🎵","Hudba","Hudba",true),
     V("POCASI","🌦️","Počasí","Počasie",true),
-    V("SKOLA","🎒","Škola","Škola",true)
+    V("SKOLA","🎒","Škola","Škola",true),
+    V("ZELENINA","🥕","Zelenina","Zelenina",true),
+    V("SPORT","⚽","Sport","Šport",true)
 ];
 CATEGORY_RECORDS.push({id:"pismena",mechanic:"letters",variations:VARIATION_RECORDS.pismena,minAge:5,maxAge:9, img:"assets/hra-slova.webp", pos:"50% 32%", chip:"",
    name:{cs:"První písmena",sk:"Prvé písmená"},

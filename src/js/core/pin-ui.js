@@ -3,6 +3,7 @@ function pinTitles(){
   if(pinMode==="setup") return [t("pinSetupTitle"),t("pinSetupSub")];
   if(pinMode==="confirm"||pinMode==="changeConfirm") return [t("pinConfirmTitle"),t("pinConfirmSub")];
   if(pinMode==="change") return [t("pinChangeTitle"),t("pinChangeSub")];
+  if(pinMode==="profileSwitch") return [t("pinProfileTitle"),t("pinProfileSub")];
   return [t("pinEnterTitle"),t("pinEnterSub")];
 }
 function updatePinTexts(){
@@ -10,7 +11,8 @@ function updatePinTexts(){
   $("pin-title").textContent=titles[0];
   $("pin-sub").textContent=titles[1];
   $("pin-sam").src=SAM_HEAD;
-  $("pin-forgot").classList.toggle("hidden", pinMode!=="enter");
+  $("pin-forgot").classList.toggle("hidden",
+    pinMode!=="enter" && pinMode!=="profileSwitch");
   renderPinDots();
   renderKeypad();
   if(Date.now()<pinLockedUntil) startPinLockCountdown();
@@ -18,26 +20,44 @@ function updatePinTexts(){
 function renderPinDots(){
   var dots=$("pin-dots").children;
   for(var i=0;i<4;i++) dots[i].classList.toggle("full", i<pinBuffer.length);
+  liveSet($("pin-live"),tf("pinDigits",{n:pinBuffer.length}));
 }
 function pinMessage(msg,ok){
   var m=$("pin-msg");
-  m.textContent=msg||"";
+  liveSet(m,msg||"");
   m.className="pin-msg"+(ok?" ok":"");
 }
 function renderKeypad(){
-  var pad=$("keypad"); pad.innerHTML="";
+  var pad=$("keypad");
+  var activeKey=document.activeElement && document.activeElement.dataset ?
+    document.activeElement.dataset.pinKey : null;
+  pad.innerHTML="";
   var locked=Date.now()<pinLockedUntil;
   ["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(function(key){
     var b=document.createElement("button");
     b.type="button"; b.className="key"+(key==="⌫"?" wide":"");
-    b.textContent=key;
-    if(key===""){ b.disabled=true; b.style.visibility="hidden"; }
+    b.textContent=key; b.dataset.pinKey=key;
+    b.dataset.focusKey="pinkey:"+key;
+    if(key===""){ b.disabled=true; b.style.visibility="hidden";
+      b.setAttribute("aria-hidden","true"); b.tabIndex=-1; }
     if(key==="⌫") b.setAttribute("aria-label",t("pinDeleteLabel"));
-    b.disabled = locked || key==="";
+    b.disabled = locked || pinBusy || key==="";
     b.addEventListener("click",function(){ pinKey(key); });
     pad.appendChild(b);
   });
+  if(activeKey && document.activeElement===document.body){
+    var again=pad.querySelector('[data-pin-key="'+activeKey+'"]');
+    if(again && !again.disabled) focusEl(again);
+  }
 }
+/* Fyzická klávesnice na PIN obrazovce: číslice, Backspace, Escape. */
+document.addEventListener("keydown",function(ev){
+  if(!screenVisible("pin")) return;
+  if(ev.metaKey||ev.ctrlKey||ev.altKey) return;
+  if(/^[0-9]$/.test(ev.key)){ ev.preventDefault(); pinKey(ev.key); }
+  else if(ev.key==="Backspace"){ ev.preventDefault(); pinKey("⌫"); }
+  else if(ev.key==="Escape"){ ev.preventDefault(); $("pin-back").click(); }
+});
 function openPin(mode){
   pinMode=mode; pinBuffer=""; pinFirst="";
   $("pin-reset-box").classList.add("hidden");
@@ -54,7 +74,7 @@ function openParentGate(){
   else openPin("setup");
 }
 function pinKey(key){
-  if(Date.now()<pinLockedUntil) return;
+  if(pinBusy||Date.now()<pinLockedUntil) return;
   pinMessage("");
   if(key==="⌫"){ pinBuffer=pinBuffer.slice(0,-1); renderPinDots(); return; }
   if(pinBuffer.length>=4) return;
@@ -81,7 +101,9 @@ function pinComplete(entered){
        změna vyžaduje platnou rodičovskou relaci. */
     if(!wasChange&&storedPinRaw()!==null){ openPin("enter"); return; }
     if(wasChange&&!requireParent()){ openParentGate(); return; }
+    pinBusy=true; renderKeypad();
     savePin(entered).then(function(){
+      pinBusy=false;
       pinBuffer=""; pinFirst=""; clearPinLock();
       setParentAuthed(storedPin());
       show("parent"); renderParent();
@@ -105,13 +127,24 @@ function pinComplete(entered){
     }
     return;
   }
+  pinBusy=true; renderKeypad();
   verifyPin(entered,rec).then(function(okPin){
+    pinBusy=false;
     pinBuffer=""; renderPinDots();
     if(okPin){
       clearPinLock();
       /* Migrace starého záznamu na PBKDF2 (v2) po správném PINu.
          Když přepis selže, zůstává starý záznam a vstup platí dál. */
       var enter=function(){
+        if(pinMode==="profileSwitch"){
+          /* Správný PIN jen přepne profil, rodičovskou relaci
+             neotevírá (0.16.7). */
+          var targetId=pendingProfileSwitchId;
+          pendingProfileSwitchId=null;
+          if(targetId) switchProfile(targetId);
+          show("home"); renderHome();
+          return;
+        }
         setParentAuthed(storedPin()||rec);
         show("parent"); renderParent(); parentNote("");
       };
@@ -128,6 +161,7 @@ function pinComplete(entered){
       }else{
         savePinLock();
         pinMessage(t("pinWrong"));
+        renderKeypad();
       }
     }
   });

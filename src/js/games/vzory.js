@@ -10,7 +10,9 @@ function gameVzory(){
     JIDLO:{kind:"emoji",items:["🍎","🍌","🍞","🧀","🥕","🍓","🥚","🍰"]},
     DOPRAVA:{kind:"emoji",items:["🚗","🚌","🚲","✈️","🚂","⛵","🚁","🚜"]},
     POCASI:{kind:"emoji",items:["☀️","🌧️","❄️","🌈","☁️","⭐","🌙","🍂"]},
-    HUDBA:{kind:"emoji",items:["🎹","🎸","🎻","🎺","🥁","🔔","🎵","🪈"]}
+    HUDBA:{kind:"emoji",items:["🎹","🎸","🎻","🎺","🥁","🔔","🎵","🪈"]},
+    ZELENINA:{kind:"emoji",items:["🥕","🍅","🥒","🌽","🥦","🧅"]},
+    SPORT:{kind:"emoji",items:["⚽","🏀","🎾","🏓","🏸","🛹"]}
   };
   var round=0,total=5;
   function itemHtml(set,item){

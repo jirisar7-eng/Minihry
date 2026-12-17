@@ -1,94 +1,170 @@
   <!-- ======== RODIČE ======== -->
-  <section id="screen-parent" class="hidden">
+  <section id="screen-parent" class="hidden" aria-labelledby="parent-title">
     <div class="game-top">
-      <div class="game-title" id="parent-title">Pro rodiče</div>
+      <h2 class="game-title" id="parent-title" tabindex="-1">Pro rodiče</h2>
       <button class="exit-btn" type="button" id="parent-back">✕ Zpět</button>
     </div>
     <div class="parent-note" id="parent-note" aria-live="polite"></div>
 
-    <div class="parent-card">
+    <section class="parent-card" aria-labelledby="p-guide-title">
+      <h3 id="p-guide-title">Průvodce pro rodiče</h3>
+      <p class="muted" id="p-guide-intro"></p>
+      <div id="parent-guide"></div>
+      <p class="muted" id="p-guide-draft"></p>
+    </section>
+
+    <section class="parent-card" aria-labelledby="p-profiles-title">
+      <h3 id="p-profiles-title">Dětské profily</h3>
+      <p class="muted" id="p-profiles-note"></p>
+      <div id="parent-profiles"></div>
+      <div id="parent-profiles-settings"></div>
+      <div class="parent-actions">
+        <button class="btn secondary" type="button" id="profile-add"></button>
+        <button class="btn secondary" type="button" id="profile-import"></button>
+        <input class="hidden" type="file" id="profile-file" accept="application/json,.json" aria-hidden="true" tabindex="-1">
+      </div>
+      <div class="confirm-box hidden" id="profile-import-box" role="alertdialog" aria-labelledby="profile-import-text" tabindex="-1">
+        <div id="profile-import-text"></div>
+        <div class="done-actions">
+          <button class="btn" type="button" id="profile-import-yes"></button>
+          <button class="btn secondary" type="button" id="profile-import-no"></button>
+        </div>
+      </div>
+      <p class="muted hidden" id="p-profile-max" role="status"></p>
+      <div class="profile-form hidden" id="profile-form">
+        <h4 id="profile-form-title"></h4>
+        <label id="profile-name-label" for="profile-name"></label>
+        <input id="profile-name" type="text" maxlength="24" autocomplete="off">
+        <p class="muted" id="profile-name-note"></p>
+        <label id="profile-avatar-label"></label>
+        <div class="profile-picks" id="profile-avatars" role="group" aria-labelledby="profile-avatar-label"></div>
+        <label id="profile-color-label"></label>
+        <div class="profile-picks" id="profile-colors" role="group" aria-labelledby="profile-color-label"></div>
+        <label id="profile-age-label"></label>
+        <div class="seg" id="profile-ages" role="group" aria-labelledby="profile-age-label"></div>
+        <div class="parent-actions">
+          <button class="btn secondary" type="button" id="profile-copy-access"></button>
+        </div>
+        <div class="parent-actions">
+          <button class="btn" type="button" id="profile-save"></button>
+          <button class="btn secondary" type="button" id="profile-cancel"></button>
+        </div>
+      </div>
+      <div class="confirm-box hidden" id="profile-delete-box" role="alertdialog" aria-labelledby="profile-delete-text" tabindex="-1">
+        <div id="profile-delete-text"></div>
+        <div class="done-actions">
+          <button class="btn danger" type="button" id="profile-delete-yes"></button>
+          <button class="btn secondary" type="button" id="profile-delete-no"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="parent-card" aria-labelledby="p-lang-title">
       <h3 id="p-lang-title">Jazyk</h3>
-      <div class="seg" id="lang-seg">
+      <div class="seg" id="lang-seg" role="group" aria-labelledby="p-lang-title">
         <button type="button" data-lang="cs">Čeština</button>
         <button type="button" data-lang="sk">Slovenčina</button>
       </div>
-    </div>
+    </section>
 
-    <div class="parent-card">
+    <section class="parent-card" aria-labelledby="p-age-title">
       <h3 id="p-age-title">Výchozí věk dítěte</h3>
-      <div class="seg" id="parent-age-seg">
+      <div class="seg" id="parent-age-seg" role="group" aria-labelledby="p-age-title">
         <button type="button" data-age="2-4">2–4</button>
         <button type="button" data-age="4-6">4–6</button>
         <button type="button" data-age="6-9">6–9</button>
       </div>
-    </div>
+    </section>
 
-    <div class="parent-card">
+    <section class="parent-card" aria-labelledby="p-sound-title">
       <h3 id="p-sound-title">Zvuk a předčítání</h3>
       <p class="muted" id="p-sound-note"></p>
       <div id="parent-sound-settings"></div>
-    </div>
+    </section>
 
-    <div class="parent-card">
+    <section class="parent-card" aria-labelledby="p-access-title">
       <h3 id="p-access-title">Přístupnost</h3>
       <p class="muted" id="p-access-note"></p>
       <div id="parent-access-settings"></div>
-    </div>
+    </section>
 
-    <div class="parent-card">
+    <section class="parent-card" aria-labelledby="p-adapt-title">
       <h3 id="p-adapt-title">Obtížnost</h3>
       <p class="muted" id="p-adapt-note"></p>
       <div id="parent-adapt-settings"></div>
-    </div>
+    </section>
 
-    <div class="parent-card">
+    <section class="parent-card" aria-labelledby="p-creations-title">
       <h3 id="p-creations-title">Výtvory</h3>
       <p class="muted" id="p-creations-note"></p>
       <div id="parent-creations-settings"></div>
+      <div class="gallery-profiles" id="gallery-profiles" role="group"></div>
       <p class="muted" id="p-creations-count"></p>
       <div id="parent-gallery"></div>
       <div class="parent-actions">
         <button class="btn danger hidden" type="button" id="creations-delete-all"></button>
       </div>
-      <div class="confirm-box hidden" id="creations-delete-box">
+      <div class="confirm-box hidden" id="creations-delete-box" role="alertdialog" aria-labelledby="creations-delete-text" tabindex="-1">
         <div id="creations-delete-text"></div>
         <div class="done-actions">
           <button class="btn danger" type="button" id="creations-delete-yes"></button>
           <button class="btn secondary" type="button" id="creations-delete-no"></button>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="parent-card">
+    <section class="parent-card" aria-labelledby="p-games-title">
       <h3 id="p-games-title">Hry</h3>
       <p class="muted" id="p-games-note"></p>
+      <label id="p-search-label" for="p-search"></label>
+      <input id="p-search" type="search" autocomplete="off">
+      <p class="muted hidden" id="p-search-none" role="status"></p>
       <div id="parent-games"></div>
-    </div>
+    </section>
 
-    <div class="parent-card">
+    <section class="parent-card" aria-labelledby="p-progress-title">
       <h3 id="p-progress-title">Pokrok</h3>
+      <p class="muted" id="p-overview-note"></p>
+      <div id="parent-overview"></div>
+      <p class="muted" id="p-progress-profile"></p>
       <div id="parent-progress"></div>
       <div class="parent-actions">
+        <button class="btn secondary" type="button" id="progress-export"></button>
         <button class="btn danger" type="button" id="progress-reset"></button>
       </div>
-      <div class="confirm-box hidden" id="progress-reset-box">
+      <div class="confirm-box hidden" id="progress-reset-box" role="alertdialog" aria-labelledby="progress-reset-text" tabindex="-1">
         <div id="progress-reset-text"></div>
         <div class="done-actions">
           <button class="btn danger" type="button" id="progress-reset-yes"></button>
           <button class="btn secondary" type="button" id="progress-reset-no"></button>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="parent-card">
+    <section class="parent-card" aria-labelledby="p-pin-title">
       <h3 id="p-pin-title">PIN</h3>
       <p class="muted" id="p-pin-note"></p>
       <div class="parent-actions">
         <button class="btn secondary" type="button" id="pin-change"></button>
       </div>
-    </div>
+    </section>
 
-    <div class="parent-card">
+    <section class="parent-card" aria-labelledby="p-play-title">
+      <h3 id="p-play-title">Čas hraní</h3>
+      <p id="p-play-today"></p>
+      <div id="p-play-profiles"></div>
+      <p class="muted" id="p-play-note"></p>
+    </section>
+
+    <section class="parent-card" aria-labelledby="p-print-title">
+      <h3 id="p-print-title">Omalovánky k tisku</h3>
+      <p class="muted" id="p-print-note"></p>
+      <div class="parent-actions">
+        <button class="btn secondary" type="button" id="print-coloring"></button>
+      </div>
+    </section>
+
+    <section class="parent-card" aria-labelledby="p-backup-title">
       <h3 id="p-backup-title">Záloha a obnova</h3>
       <p class="muted" id="p-backup-text"></p>
       <div class="parent-actions">
@@ -96,16 +172,16 @@
         <button class="btn secondary" type="button" id="backup-import"></button>
       </div>
       <input class="hidden" type="file" id="backup-file" accept=".json,application/json" aria-hidden="true" tabindex="-1">
-      <div class="confirm-box hidden" id="backup-import-box">
+      <div class="confirm-box hidden" id="backup-import-box" role="alertdialog" aria-labelledby="backup-import-text" tabindex="-1">
         <div id="backup-import-text"></div>
         <div class="done-actions">
           <button class="btn danger" type="button" id="backup-import-yes"></button>
           <button class="btn secondary" type="button" id="backup-import-no"></button>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="parent-card">
+    <section class="parent-card" aria-labelledby="p-sync-title">
       <h3 id="p-sync-title">Synchronizace</h3>
       <p class="muted" id="p-sync-text"></p>
       <div id="sync-ids" class="hidden">
@@ -118,9 +194,9 @@
         <button class="btn secondary hidden" type="button" id="sync-copy-device"></button>
       </div>
       <p class="muted" id="p-sync-note"></p>
-    </div>
+    </section>
 
-    <div class="parent-card">
+    <section class="parent-card" aria-labelledby="p-control-title">
       <h3 id="p-control-title">Synthesis Control</h3>
       <p class="muted" id="p-control-text"></p>
       <div class="progress-row"><span id="control-project-label"></span><span class="progress-count" id="control-project"></span></div>
@@ -136,22 +212,40 @@
         <button class="btn secondary" type="button" id="pairing-create"></button>
       </div>
       <div class="parent-actions">
-        <input id="pairing-input" type="text" autocomplete="off" autocapitalize="characters" maxlength="11" aria-label="Párovací kód">
+        <label class="pairing-label" for="pairing-input" id="pairing-input-label">Párovací kód</label><input id="pairing-input" type="text" autocomplete="off" autocapitalize="characters" maxlength="11" aria-label="Párovací kód">
         <button class="btn secondary" type="button" id="pairing-check"></button>
       </div>
       <div class="parent-actions">
         <button class="btn secondary hidden" type="button" id="pwa-install"></button>
       </div>
-    </div>
+    </section>
 
-    <div class="parent-card">
+    <section class="parent-card" aria-labelledby="p-erase-title">
+      <h3 id="p-erase-title">Smazat všechna data</h3>
+      <p class="muted" id="p-erase-note"></p>
+      <div class="parent-actions">
+        <button class="btn danger" type="button" id="erase-all"></button>
+      </div>
+      <div class="confirm-box hidden" id="erase-all-box" role="alertdialog" aria-labelledby="erase-all-text" tabindex="-1">
+        <div id="erase-all-text"></div>
+        <div class="parent-actions">
+          <button class="btn danger" type="button" id="erase-all-yes"></button>
+          <button class="btn secondary" type="button" id="erase-all-no"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="parent-card" aria-labelledby="p-about-title">
       <h3 id="p-about-title">O aplikaci</h3>
       <p id="p-about-text"></p>
       <p class="muted" id="p-privacy-text"></p>
       <p class="muted" id="p-future-text"></p>
       <p><a id="p-sam-link" href="https://zachranar.tatovacesta.cz/" target="_blank" rel="noopener"></a></p>
+      <p class="muted" id="p-offline"></p>
+      <p class="muted" id="p-changelog"></p>
       <p class="muted" id="p-version"></p>
-    </div>
+    </section>
   </section>
 
 </main>
+<div id="print-area" aria-hidden="true"></div>

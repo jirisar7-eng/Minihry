@@ -85,7 +85,7 @@ $("hint-btn").addEventListener("click",showHint);
 $("pause-btn").addEventListener("click",function(){ setPaused(true); });
 $("pause-resume").addEventListener("click",function(){ setPaused(false); });
 $("pause-home").addEventListener("click",function(){
-  setPaused(false); lock=false; stopSounds(); show("home"); renderHome();
+  setPaused(false); playSessionStop(); lock=false; stopSounds(); show("home"); renderHome();
 });
 $("adapt-yes").addEventListener("click",function(){
   if(!adaptOffer) return;

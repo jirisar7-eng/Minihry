@@ -168,4 +168,31 @@ var DAY_QUESTIONS={
     WQ("📖","Co děláme večer o víkendu?","Čo robíme večer cez víkend?",
       [["📖","Čteme pohádku","Čítame rozprávku",1],["🥣","Snídáme","Raňajkujeme",0],["🌅","Vstáváme","Vstávame",0]],
       "Večer čteme pohádku.","Večer čítame rozprávku.")]
+,
+  SKOLA:[
+    WQ("🎒","Co si ráno balíme do školy?","Čo si ráno balíme do školy?",
+      [["🎒","Batoh","Ruksak",1],["🛏️","Postel","Posteľ",0],["🛁","Vanu","Vaňu",0]],
+      "Ráno si balíme batoh.","Ráno si balíme ruksak."),
+    WQ("📚","Kdy se ve škole učíme?","Kedy sa v škole učíme?",
+      [["☀️","Dopoledne","Dopoludnia",1],["🌙","V noci","V noci",0],["🌇","Večer","Večer",0]],
+      "Ve škole se učíme dopoledne.","V škole sa učíme dopoludnia."),
+    WQ("🍲","Co jíme ve škole v poledne?","Čo jeme v škole na poludnie?",
+      [["🍲","Oběd","Obed",1],["🥣","Snídani","Raňajky",0],["🍽️","Večeři","Večeru",0]],
+      "V poledne jíme oběd.","Na poludnie jeme obed."),
+    WQ("🏠","Kdy jdeme ze školy domů?","Kedy ideme zo školy domov?",
+      [["🌤️","Odpoledne","Popoludnia",1],["🌅","Ráno","Ráno",0],["🌙","V noci","V noci",0]],
+      "Ze školy jdeme domů odpoledne.","Zo školy ideme domov popoludnia.")],
+  SPORT:[
+    WQ("⚽","Kdy si hrajeme venku s míčem?","Kedy sa hráme vonku s loptou?",
+      [["☀️","Přes den","Cez deň",1],["🌙","V noci","V noci",0],["🛏️","Ve spánku","V spánku",0]],
+      "S míčem si hrajeme přes den.","S loptou sa hráme cez deň."),
+    WQ("💧","Co pijeme po sportu?","Čo pijeme po športe?",
+      [["💧","Vodu","Vodu",1],["🍲","Polévku","Polievku",0],["🧀","Sýr","Syr",0]],
+      "Po sportu pijeme vodu.","Po športe pijeme vodu."),
+    WQ("🧼","Co děláme po hraní venku?","Čo robíme po hraní vonku?",
+      [["🧼","Myjeme si ruce","Umývame si ruky",1],["🥣","Snídáme","Raňajkujeme",0],["🌙","Spíme","Spíme",0]],
+      "Po hraní si myjeme ruce.","Po hraní si umývame ruky."),
+    WQ("🏅","Co dostane vítěz závodu?","Čo dostane víťaz pretekov?",
+      [["🏅","Medaili","Medailu",1],["🧦","Ponožky","Ponožky",0],["📚","Knihu","Knihu",0]],
+      "Vítěz dostane medaili.","Víťaz dostane medailu.")]
 };

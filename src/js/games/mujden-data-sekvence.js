@@ -80,4 +80,15 @@ var DAY_SEQUENCES={
     DS([["🌳","Procházka","Prechádzka"],["🍲","Oběd","Obed"],["🛋️","Odpočinek","Odpočinok"]]),
     DS([["🌅","Ráno vstávám","Ráno vstávam"],["🥣","Snídaně","Raňajky"],["🧸","Hraní doma","Hranie doma"],["🍽️","Večeře","Večera"]]),
     DS([["🥣","Snídaně","Raňajky"],["🌳","Procházka","Prechádzka"],["🍲","Oběd","Obed"],["📖","Pohádka večer","Rozprávka večer"]])]
+,
+  SKOLA:[
+    DS([["🥣","Snídaně","Raňajky"],["🎒","Batoh","Ruksak"],["🏫","Škola","Škola"]]),
+    DS([["🏫","Škola","Škola"],["🍲","Oběd","Obed"],["🏠","Domů","Domov"]]),
+    DS([["🌅","Vstávám","Vstávam"],["🥣","Snídaně","Raňajky"],["🏫","Škola","Škola"],["🍲","Oběd","Obed"]]),
+    DS([["🏫","Škola","Škola"],["🌳","Hraní venku","Hranie vonku"],["🍽️","Večeře","Večera"],["📖","Pohádka","Rozprávka"]])],
+  SPORT:[
+    DS([["👕","Sportovní oblečení","Športové oblečenie"],["⚽","Hra s míčem","Hra s loptou"],["💧","Voda","Voda"]]),
+    DS([["🏃","Běh","Beh"],["🏁","Cíl","Cieľ"],["🏅","Medailie","Medaila"]]),
+    DS([["🥣","Snídaně","Raňajky"],["🚲","Kolo","Bicykel"],["🍲","Oběd","Obed"],["🧼","Mytí rukou","Umývanie rúk"]]),
+    DS([["⚽","Fotbal","Futbal"],["🧼","Sprcha","Sprcha"],["🍽️","Večeře","Večera"],["🛏️","Postel","Posteľ"]])]
 };

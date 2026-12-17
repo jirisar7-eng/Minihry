@@ -1,0 +1,26 @@
+/* Samovy minihry 0.16.1 — dodatkové texty CS (modul). */
+Object.assign(STR.cs, {
+  homeFavorites:"Moje oblíbené",
+  homeRecent:"Nedávno hrané",
+  favoriteAdd:"Přidat hru mezi oblíbené",
+  favoriteRemove:"Odebrat hru z oblíbených",
+  favoriteOn:"Oblíbená hra",
+  pSearchLabel:"Hledat hru",
+  pSearchPlaceholder:"Napiš část názvu hry…",
+  pSearchNone:"Žádná hra neodpovídá hledání.",
+  pProgressExport:"Stáhnout přehled pokroku (text)",
+  pProgressExportTitle:"Samovy minihry — přehled pokroku",
+  pOfflineOn:"Zařízení je právě online. Hry fungují i bez připojení.",
+  pOfflineOff:"Zařízení je právě offline. Hry fungují dál bez připojení.",
+  homeNoGames:"Teď tu žádná hra není. Popros dospělého, ať se podívá do rodičovské části.",
+  varNone:"Všechna témata téhle hry jsou právě vypnutá. Popros dospělého, ať se podívá do rodičovské části.",
+  pPlayTitle:"Čas hraní",
+  pPlayToday:"Dnes hraní: {n} min",
+  pPlayNote:"Počítá se jen čas v rozehrané hře v tomto zařízení, zvlášť pro každý profil, a vidí ho jen rodič: dnešek a posledních 7 dní. Dítěti se žádný čas ani limit neukazuje a aplikace hraní sama neukončuje.",
+  pPrintTitle:"Omalovánky k tisku",
+  pPrintNote:"Vytiskne všech 10 omalovánek, každou na vlastní stránku. Tisk funguje v prohlížeči; v aplikaci z obchodu použij webovou verzi.",
+  pPrintBtn:"Vytisknout omalovánky",
+  skipLink:"Přeskočit na obsah",
+  speakShort:"Přečíst",
+  pChangelog:"Co je nového: bezpečnostní a obsahový audit, oblíbené a nedávné hry v záloze, čas hraní a tisk omalovánek pro rodiče (0.16.2)."
+});

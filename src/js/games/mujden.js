@@ -47,7 +47,7 @@ function gameMujden(){
       b.addEventListener("click",function(){
         if(lock||b.classList.contains("placed")) return;
         if(stepIdx===placed){
-          b.classList.add("placed"); b.disabled=true;
+          b.classList.add("placed"); b.disabled=true; focusAfterDisable(b);
           slots[placed].textContent=step[0];
           slots[placed].classList.add("filled");
           placed++; recordResult(true);
@@ -104,9 +104,7 @@ function gameMujden(){
         if(opt[3]===1){
           lock=true; b.classList.add("correct"); recordResult(true);
           feedback(pick(t("praise")),true);
-          var why=document.createElement("div");
-          why.className="world-why"; why.textContent=q.why[lang];
-          body.appendChild(why);
+          showWhy(body,q.why[lang]);
           if(settings.autoRead) speak(q.why[lang]);
           var tools=toolRow(body);
           var nextBtn=addToolBtn(tools,t("worldNext"),function(){

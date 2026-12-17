@@ -1,8 +1,17 @@
 /* Samovy minihry 0.13.0 — rámec hry: zpětná vazba, Hotovo, odpovědi (modul, skládá scripts/build.js). */
 function feedback(msg,good){
   var f=$("feedback");
-  f.textContent=msg||"";
+  liveSet(f,msg||"");
   f.className="feedback"+(msg?(good?" good":" try"):"");
+}
+function showWhy(body,text){
+  var why=document.createElement("div");
+  why.className="world-why";
+  why.setAttribute("role","status");
+  why.setAttribute("aria-live","polite");
+  body.appendChild(why);
+  liveSet(why,text);
+  return why;
 }
 function praise(){
   var msg=pick(t("praise"));
@@ -10,6 +19,7 @@ function praise(){
   if(settings.autoRead) speak(msg);
 }
 function finish(text){
+  playSessionStop();
   if(typeof stopSounds==="function") stopSounds();
   if(!currentGame){ renderHome(); show("home"); return; }
   if(abortIfGameDisabled()) return;
@@ -40,7 +50,7 @@ function finish(text){
 /* Výběrové odpovědi: options = [{html, label, correct}] */
 function renderChoices(options,onCorrect,extraClass){
   var body=$("game-body"); body.innerHTML="";
-  var wrap=document.createElement("div"); wrap.className="choices";
+  var wrap=document.createElement("div"); wrap.className="choices pocet-"+options.length;
   shuffle(options).forEach(function(opt){
     var b=document.createElement("button");
     b.type="button"; b.className="choice"+(extraClass?" "+extraClass:"");
@@ -49,7 +59,8 @@ function renderChoices(options,onCorrect,extraClass){
       if(lock) return;
       if(opt.correct){
         lock=true; b.classList.add("correct"); recordResult(true); praise();
-        setTimeout(function(){ lock=false; onCorrect(); },950);
+        setTimeout(function(){ lock=false; onCorrect(); },
+          roundDelay(950,$("feedback").textContent));
       }else{
         if(!b.dataset.tried){ b.dataset.tried="1"; recordResult(false); }
         b.classList.add("wrong"); feedback(t("tryAgain"),false);

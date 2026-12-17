@@ -9,7 +9,9 @@ VARIATION_RECORDS.sifry = [
     V("DOPRAVA-OBRAZKY","🚗","Doprava – obrázky","Doprava – obrázky"),
     V("DOPRAVA-PISMENA","🔤","Doprava – písmena","Doprava – písmená"),
     V("DOMOV-OBRAZKY","🏠","Domov – obrázky","Domov – obrázky"),
-    V("DOMOV-PISMENA","🔤","Domov – písmena","Domov – písmená")
+    V("DOMOV-PISMENA","🔤","Domov – písmena","Domov – písmená"),
+    V("ZELENINA-OBRAZKY","🥕","Zelenina – obrázky","Zelenina – obrázky",true),
+    V("SPORT-PISMENA","🔤","Sport – písmena","Šport – písmená",true)
 ];
 CATEGORY_RECORDS.push({id:"sifry",mechanic:"cipher-word",variations:VARIATION_RECORDS.sifry,minAge:6,maxAge:9, img:IMG.sifry, pos:"50% 88%", chip:"c-coral",
    name:{cs:"Tajné šifry",sk:"Tajné šifry"},

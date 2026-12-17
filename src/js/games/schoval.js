@@ -63,7 +63,19 @@ var HIDE_SCENES = {
     ["🌳","Strom","Strom"],["☀️","Slunce","Slnko"],
     ["🧸","Medvídek","Medvedík"],["🎈","Balónek","Balónik"],
     ["🚲","Kolo","Bicykel"],["🌻","Slunečnice","Slnečnica"],
-    ["🦋","Motýl","Motýľ"]]}
+    ["🦋","Motýl","Motýľ"]]},
+  MORE:{bg:"linear-gradient(#D9EEF9,#FFF6DE)",items:[
+    ["🌊","Moře","More"],["⛵","Plachetnice","Plachetnica"],
+    ["🐟","Ryba","Ryba"],["🦀","Krab","Krab"],
+    ["🐚","Mušle","Mušľa"],["☀️","Slunce","Slnko"],
+    ["🏖️","Pláž","Pláž"],["🦆","Kachna","Kačica"],
+    ["🌈","Duha","Dúha"]]},
+  PODZIM:{bg:"linear-gradient(#FFF3D6,#FDEBE6)",items:[
+    ["🍂","Listí","Lístie"],["🍄","Houba","Huba"],
+    ["🌰","Žalud","Žaluď"],["🦔","Ježek","Ježko"],
+    ["🎃","Dýně","Tekvica"],["🌳","Strom","Strom"],
+    ["☁️","Mrak","Oblak"],["🐿️","Veverka","Veverička"],
+    ["🍎","Jablko","Jablko"]]}
 };
 function makeHideRound(varId,count){
   var scene=HIDE_SCENES[varId]||HIDE_SCENES.ZAHRADA;
@@ -87,7 +99,7 @@ function gameSchoval(){
          [18,82],[50,84],[82,82]];
     var body=$("game-body"); body.innerHTML="";
     var sc=document.createElement("div");
-    sc.className="diff-scene hide-scene";
+    sc.className="diff-scene hide-scene pocet-"+r.items.length;
     sc.style.background=r.scene.bg;
     shuffle(r.items).forEach(function(item,i){
       var b=document.createElement("button");
@@ -100,7 +112,7 @@ function gameSchoval(){
         if(item===r.target){
           lock=true; b.classList.add("found");
           recordResult(true); praise(); round++;
-          setTimeout(function(){ lock=false; next(); },1000);
+          setTimeout(function(){ lock=false; next(); },roundDelay(1000,$("feedback").textContent));
         }else{
           if(!b.dataset.tried){ b.dataset.tried="1"; recordResult(false); }
           feedback(t("tryAgain"),false);

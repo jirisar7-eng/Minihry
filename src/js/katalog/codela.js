@@ -9,7 +9,9 @@ VARIATION_RECORDS.codela = [
     V("SKOLA","🎒","Škola","Škola"),
     V("VODA","💧","U vody","Pri vode"),
     V("ZAHRADA","🌻","Na zahradě","V záhrade"),
-    V("VECER","🌙","Večer","Večer")
+    V("VECER","🌙","Večer","Večer"),
+    V("ZIMA","⛄","V zimě","V zime",true),
+    V("LETO","☀️","V létě","V lete",true)
 ];
 CATEGORY_RECORDS.push({id:"codela",mechanic:"verb-choice",variations:VARIATION_RECORDS.codela,minAge:4,maxAge:9, img:IMG.codela, pos:"50% 25%", chip:"c-sky",
    name:{cs:"Co právě dělá?",sk:"Čo práve robí?"},

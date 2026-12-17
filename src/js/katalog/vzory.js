@@ -9,7 +9,9 @@ VARIATION_RECORDS.vzory = [
     V("JIDLO","🍎","Jídlo","Jedlo",true),
     V("DOPRAVA","🚗","Doprava","Doprava",true),
     V("POCASI","🌦️","Počasí","Počasie",true),
-    V("HUDBA","🎵","Hudba","Hudba",true)
+    V("HUDBA","🎵","Hudba","Hudba",true),
+    V("ZELENINA","🥕","Zelenina","Zelenina",true),
+    V("SPORT","⚽","Sport","Šport",true)
 ];
 CATEGORY_RECORDS.push({id:"vzory",mechanic:"pattern",variations:VARIATION_RECORDS.vzory,minAge:5,maxAge:9, img:IMG.rada, pos:"50% 50%", chip:"c-lilac",
    name:{cs:"Vzory a řady",sk:"Vzory a rady"},

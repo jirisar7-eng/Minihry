@@ -9,7 +9,9 @@ VARIATION_RECORDS.pexeso = [
     V("ZELENINA","🥕","Zelenina","Zelenina",true),
     V("OBLECENI","👕","Oblečení","Oblečenie",true),
     V("HUDBA","🎵","Hudba","Hudba",true),
-    V("POCASI","🌦️","Počasí","Počasie",true)
+    V("POCASI","🌦️","Počasí","Počasie",true),
+    V("SPORT","⚽","Sport","Šport",true),
+    V("TVARY","⭐","Tvary","Tvary",true)
 ];
 CATEGORY_RECORDS.push({id:"pexeso",mechanic:"memory",variations:VARIATION_RECORDS.pexeso,minAge:3,maxAge:9, img:"assets/hra-pexeso.webp", pos:"50% 50%", chip:"c-sky",
    name:{cs:"Pexeso",sk:"Pexeso"},

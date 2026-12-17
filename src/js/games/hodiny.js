@@ -72,6 +72,9 @@ function clockPool(varId){
   else if(varId==="POLEDNE") add([11,12,1],[0,30]);
   else if(varId==="VECER") add([6,7,8],[0,30]);
   else if(varId==="CTVRTHODINY") add(hours,[15,45]);
+  /* Nové úrovně 0.16.9: jen čtvrt, jen tři čtvrtě. */
+  else if(varId==="CTVRT") add(hours,[15]);
+  else if(varId==="TRI-CTVRT") add(hours,[45]);
   else add(hours,[0,30]); /* CELE-PUL i VYZVA */
   return pool;
 }
@@ -95,7 +98,8 @@ function makeClockRound(varId,count,close,used){
        shifted(0,30),shifted(1,0)];
   /* U variací Celé/Půl/Čtvrthodiny drží rušivé časy stejné
      minuty jako cíl, ať variace učí jen svůj druh času. */
-  if(varId==="CELE"||varId==="PUL"||varId==="CTVRTHODINY")
+  if(varId==="CELE"||varId==="PUL"||varId==="CTVRTHODINY"||
+     varId==="CTVRT"||varId==="TRI-CTVRT")
     candidates=candidates.filter(function(c){
       return c.minute===target.minute; })
       .concat([shifted(1,0),shifted(-1,0),shifted(2,0),shifted(-2,0)]);
@@ -150,7 +154,7 @@ function gameHodiny(){
     var varId=currentVariation;
     if((age==="2-4"||diffLevel()<0)&&
        (varId==="PUL"||varId==="CELE-PUL"||varId==="VYZVA"||
-        varId==="CTVRTHODINY"))
+        varId==="CTVRTHODINY"||varId==="CTVRT"||varId==="TRI-CTVRT"))
       varId="CELE";
     var r=makeClockRound(varId,optionCount(),closeDistractors(),used);
     used.push(r.target);
@@ -169,9 +173,7 @@ function gameHodiny(){
         if(opt.hour===r.target.hour&&opt.minute===r.target.minute){
           lock=true; b.classList.add("correct"); recordResult(true);
           feedback(pick(t("praise")),true);
-          var why=document.createElement("div");
-          why.className="world-why"; why.textContent=clockWhy(r.target);
-          body.appendChild(why);
+          showWhy(body,clockWhy(r.target));
           if(settings.autoRead) speak(clockWhy(r.target));
           var tools=toolRow(body);
           var nextBtn=addToolBtn(tools,t("worldNext"),function(){

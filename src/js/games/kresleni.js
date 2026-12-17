@@ -2,7 +2,8 @@
 /* ---------- Nakresli si svět: čisté plátno ---------- */
 var DRAW_BG={ZAHRADA:"#F2F9EC",LES:"#EDF6EE",OBLOHA:"#EEF6FD",
              DOMOV:"#FFF6EC",ZVIRATA:"#FFF9EE",RYBNIK:"#EAF5FA",
-             FARMA:"#FFF8E8",ZIMA:"#F2F8FC",VECER:"#ECECF6",MORE:"#E8F6F8"};
+             FARMA:"#FFF8E8",ZIMA:"#F2F8FC",VECER:"#ECECF6",MORE:"#E8F6F8",
+             PODZIM:"#FFF4E4",KUCHYN:"#FFF6EC"};
 /* Nápady na kreslení podle tématu: z každé sady se losují 3,
    tlačítko Jiný nápad losuje znovu — desítky kombinací na téma. */
 var DRAW_IDEAS={
@@ -15,7 +16,9 @@ var DRAW_IDEAS={
   FARMA:[["🐮","Kráva","Krava"],["🐷","Prasátko","Prasiatko"],["🐔","Slepice","Sliepka"],["🚜","Traktor","Traktor"],["🏠","Domeček","Domček"],["🌻","Slunečnice","Slnečnica"]],
   ZIMA:[["⛄","Sněhulák","Snehuliak"],["🌲","Stromeček","Stromček"],["❄️","Vločka","Vločka"],["🧣","Šála","Šál"],["🏠","Domeček","Domček"],["⭐","Hvězda","Hviezda"]],
   VECER:[["🌙","Měsíc","Mesiac"],["⭐","Hvězda","Hviezda"],["🦉","Sova","Sova"],["🏠","Domeček","Domček"],["💡","Lampa","Lampa"],["🛏️","Postel","Posteľ"]],
-  MORE:[["🌊","Vlny","Vlny"],["🐟","Ryba","Ryba"],["⛵","Plachetnice","Plachetnica"],["☀️","Slunce","Slnko"],["🐚","Mušle","Mušľa"],["🏖️","Pláž","Pláž"]]
+  MORE:[["🌊","Vlny","Vlny"],["🐟","Ryba","Ryba"],["⛵","Plachetnice","Plachetnica"],["☀️","Slunce","Slnko"],["🐚","Mušle","Mušľa"],["🏖️","Pláž","Pláž"]],
+  PODZIM:[["🍂","Listí","Lístie"],["🍄","Houba","Huba"],["🎃","Dýně","Tekvica"],["🦔","Ježek","Ježko"],["🍎","Jablko","Jablko"],["🌳","Strom","Strom"]],
+  KUCHYN:[["🍎","Jablko","Jablko"],["🍞","Chléb","Chlieb"],["🧀","Sýr","Syr"],["🥛","Mléko","Mlieko"],["☕","Hrnek","Hrnček"],["🍳","Pánev","Panvica"]]
 };
 function gameKresleni(){
   var bg=DRAW_BG[currentVariation]||"#FFFFFF";
@@ -76,26 +79,46 @@ function gameKresleni(){
       ctx.stroke();
     });
   }
+  function drawSegment(st,from,to){
+    if(!ctx) return;
+    ctx.strokeStyle=st.color; ctx.fillStyle=st.color;
+    ctx.lineWidth=st.width; ctx.lineCap="round"; ctx.lineJoin="round";
+    ctx.beginPath();
+    ctx.moveTo(from[0]*canvas.width,from[1]*canvas.height);
+    ctx.lineTo(to[0]*canvas.width,to[1]*canvas.height);
+    ctx.stroke();
+  }
+  function drawDot(st,p){
+    if(!ctx) return;
+    ctx.fillStyle=st.color;
+    ctx.beginPath();
+    ctx.arc(p[0]*canvas.width,p[1]*canvas.height,st.width/2,0,Math.PI*2);
+    ctx.fill();
+  }
   function snapshot(){
     history.push(JSON.stringify(strokes));
     if(history.length>20) history.shift();
   }
+  var rectCache=null;
+  try{ window.addEventListener("resize",function(){ rectCache=null; }); }catch(e){}
   function pos(ev){
-    var r=canvas.getBoundingClientRect();
+    if(!rectCache) rectCache=canvas.getBoundingClientRect();
+    var r=rectCache;
     var w=r.width||canvas.width, h=r.height||canvas.height;
     return [Math.max(0,Math.min(1,(ev.clientX-(r.left||0))/w)),
             Math.max(0,Math.min(1,(ev.clientY-(r.top||0))/h))];
   }
   function round3(v){ return Math.round(v*1000)/1000; }
   canvas.addEventListener("pointerdown",function(ev){
-    ev.preventDefault();
+    ev.preventDefault(); rectCache=null;
     if(strokes.length>=80) return;
     snapshot();
     var p=pos(ev);
     drawing={color:eraser?bg:color,width:eraser?width*2:width,
              points:[[round3(p[0]),round3(p[1])]]};
     strokes.push(drawing); totalPoints++;
-    redraw();
+    canvas.dataset.strokes=String(strokes.length);
+    drawDot(drawing,drawing.points[0]);
   });
   canvas.addEventListener("pointermove",function(ev){
     if(!drawing) return;
@@ -103,8 +126,9 @@ function gameKresleni(){
     if(totalPoints>=2500 || drawing.points.length>=300) return;
     var p=pos(ev), last=drawing.points[drawing.points.length-1];
     if(Math.abs(p[0]-last[0])+Math.abs(p[1]-last[1])<0.006) return;
-    drawing.points.push([round3(p[0]),round3(p[1])]); totalPoints++;
-    redraw();
+    var np=[round3(p[0]),round3(p[1])];
+    drawing.points.push(np); totalPoints++;
+    drawSegment(drawing,last,np); /* jen nový segment, ne celé plátno */
   });
   ["pointerup","pointercancel","pointerleave"].forEach(function(name){
     canvas.addEventListener(name,function(){ drawing=null; });
@@ -140,9 +164,51 @@ function gameKresleni(){
   function refreshTools(){
     brushBtns.forEach(function(b,i){
       b.classList.toggle("on",!eraser&&width===widths[i]);
+      b.setAttribute("aria-pressed",
+        (!eraser&&width===widths[i])?"true":"false");
     });
     eraserBtn.classList.toggle("on",eraser);
+    eraserBtn.setAttribute("aria-pressed",eraser?"true":"false");
   }
   refreshTools();
   redraw();
+  var kbStroke=null;
+  makeCanvasKeyboard(canvas,wrap,{
+    cols:12,rows:8,penToggle:true,
+    colorName:function(){
+      if(eraser) return t("omalovankyEraser");
+      var c=palette.filter(function(x){return x.c===color;})[0];
+      return c?c[lang]:color;
+    },
+    onAction:function(pt,kind){
+      if(kind==="dot"){
+        if(strokes.length>=80) return "";
+        snapshot();
+        var st={color:eraser?bg:color,width:eraser?width*2:width,
+                points:[[round3(pt.x),round3(pt.y)]]};
+        strokes.push(st); totalPoints++;
+        canvas.dataset.strokes=String(strokes.length);
+        drawDot(st,st.points[0]);
+        return t("canvasPainted");
+      }
+      if(!kbStroke){
+        if(strokes.length>=80) return "";
+        snapshot();
+        kbStroke={color:eraser?bg:color,width:eraser?width*2:width,
+                  points:[[round3(pt.x),round3(pt.y)]]};
+        strokes.push(kbStroke); totalPoints++;
+        canvas.dataset.strokes=String(strokes.length);
+        drawDot(kbStroke,kbStroke.points[0]);
+        return t("canvasPenOn");
+      }
+      kbStroke=null;
+      return t("canvasPenOff");
+    },
+    onSegment:function(from,to){
+      if(!kbStroke) return;
+      var np=[round3(to.x),round3(to.y)];
+      kbStroke.points.push(np); totalPoints++;
+      drawSegment(kbStroke,[from.x,from.y],np);
+    }
+  });
 }

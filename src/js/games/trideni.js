@@ -82,7 +82,23 @@ function gameTrideni(){
              ["🚗","Červené auto","Červené auto","a"],["❤️","Srdíčko","Srdiečko","a"],
              ["🔵","Modré kolečko","Modré koliesko","b"],["🫜","Borůvka","Čučoriedka","b"],
              ["🐳","Velryba","Veľryba","b"],["👖","Modré kalhoty","Modré nohavice","b"],
-             ["💧","Kapka vody","Kvapka vody","b"],["📘","Modrá kniha","Modrá kniha","b"]]}
+             ["💧","Kapka vody","Kvapka vody","b"],["📘","Modrá kniha","Modrá kniha","b"]]},
+    "ZIMA-LETO":{
+      baskets:[["a","Zima","Zima","❄️"],["b","Léto","Leto","☀️"]],
+      items:[["❄️","Sněhová vločka","Snehová vločka","a"],["⛄","Sněhulák","Snehuliak","a"],
+             ["🧣","Šála","Šál","a"],["🧤","Rukavice","Rukavice","a"],
+             ["🛷","Sáňky","Sánky","a"],["🎿","Lyže","Lyže","a"],
+             ["☀️","Slunce","Slnko","b"],["🍦","Zmrzlina","Zmrzlina","b"],
+             ["🏖️","Pláž","Pláž","b"],["🕶️","Sluneční brýle","Slnečné okuliare","b"],
+             ["🍉","Meloun","Melón","b"],["🏊","Plavání","Plávanie","b"]]},
+    "SKOLA-HRISTE":{
+      baskets:[["a","Škola","Škola","🎒"],["b","Hřiště","Ihrisko","⚽"]],
+      items:[["🎒","Aktovka","Školská taška","a"],["📚","Knihy","Knihy","a"],
+             ["✏️","Tužka","Ceruzka","a"],["📓","Sešit","Zošit","a"],
+             ["🖍️","Pastelka","Pastelka","a"],["📏","Pravítko","Pravítko","a"],
+             ["⚽","Míč","Lopta","b"],["🛝","Klouzačka","Šmykľavka","b"],
+             ["🪁","Drak","Šarkan","b"],["🚲","Kolo","Bicykel","b"],
+             ["🏀","Basketbalový míč","Basketbalová lopta","b"],["🛹","Skateboard","Skateboard","b"]]}
   };
   var D=DATA[currentVariation]||DATA["ZVIRATA-DOPRAVA"];
   var total = age==="2-4" ? 4 : 6;
@@ -103,8 +119,10 @@ function gameTrideni(){
     var card=document.createElement("button");
     card.type="button"; card.className="sort-item"; card.textContent=item[0];
     card.setAttribute("aria-label",lang==="sk"?item[2]:item[1]);
+    card.setAttribute("aria-pressed","false");
     card.addEventListener("click",function(){
       selected=true; card.classList.add("selected");
+      card.setAttribute("aria-pressed","true");
       feedback(t("trideniPick"),true);
     });
     wrap.appendChild(card); body.appendChild(wrap);
@@ -118,7 +136,8 @@ function gameTrideni(){
         if(!selected){ feedback(t("trideniFirst"),false); return; }
         if(basket[0]===item[3]){
           lock=true; recordResult(true); praise(); round++;
-          setTimeout(function(){ lock=false; next(); },950);
+          setTimeout(function(){ lock=false; next(); },
+          roundDelay(950,$("feedback").textContent));
         }else{
           if(!b.dataset.tried){ b.dataset.tried="1"; recordResult(false); }
           b.classList.add("wrong"); feedback(t("tryAgain"),false);

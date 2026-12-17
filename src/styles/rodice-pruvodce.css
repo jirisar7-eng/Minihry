@@ -1,0 +1,21 @@
+/* Samovy minihry 0.16.3 — rodičovský průvodce (modul). */
+.guide-sec{border-bottom:1px solid var(--border)}
+.guide-sec:last-child{border-bottom:none}
+.guide-sec summary{
+  min-height:52px;display:flex;align-items:center;gap:8px;
+  padding:8px 2px;font-size:17px;font-weight:800;color:var(--ink);
+  cursor:pointer;list-style:none;
+}
+.guide-sec summary::-webkit-details-marker{display:none}
+.guide-sec summary::after{
+  content:"›";margin-left:auto;font-size:24px;line-height:1;
+  color:var(--blue-dark);transition:transform .15s ease;
+}
+.guide-sec[open] summary::after{transform:rotate(90deg)}
+.guide-sec summary:focus-visible{
+  outline:3px solid var(--blue);outline-offset:2px;border-radius:10px;
+}
+.guide-sec p{margin:0 2px 14px;font-size:16px;line-height:1.55;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){
+  .guide-sec summary::after{transition:none}
+}

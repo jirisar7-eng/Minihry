@@ -1,0 +1,160 @@
+/* Samovy minihry 0.16.0 — přístupnost a výkon: kontrast, fokus,
+   úzký displej, velký text, klidné bubliny (modul, načítá se poslední).
+   Kontrast spočítaný (WCAG poměr): čipy věku sky 6,2 / coral 5,5 /
+   lilac 6,2 na světlém pozadí; age small bílá na zelené 5,2;
+   feedback „zkus znovu“ 5,8 na pozadí; muted 5,9 na pozadí.
+   Xylofon: název v bílé pilulce s tmavým textem (13,5) místo
+   bílého textu na barevném kameni (bylo 2,1–5,2). */
+:root{--muted:#48645C}
+.chip.c-sky{color:#1D5A8A}
+.chip.c-coral{color:#A63D22}
+.chip.c-lilac{color:#55489E}
+.age-btn.on small{color:#FFFFFF}
+.feedback.try{color:#A63D22}
+.xylo-stone{color:#18332E}
+.xylo-stone .xylo-name{display:inline-block;background:rgba(255,255,255,.92);
+  border-radius:999px;padding:2px 12px;text-shadow:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+button:focus-visible,a:focus-visible,input:focus-visible,
+[tabindex]:focus-visible,canvas:focus-visible{
+  outline:3px solid var(--sky);outline-offset:2px}
+/* Nadpisy/zadání s tabindex=-1 dostávají fokus programově při
+   změně obrazovky — viditelný obrys by dítěti vypadal jako chyba,
+   odečítač je ohlásí i bez něj. Interaktivní prvky obrys mají. */
+[tabindex="-1"]:focus{outline:none}
+.dots-wrap{display:flex;align-items:center;justify-content:center;gap:12px;
+  order:6;margin:8px 0 0}
+#screen-game .dots{order:initial;margin:0}
+.progress-text{font-size:15px;font-weight:800;color:var(--muted)}
+.canvas-keyboard-wrap{position:relative}
+.canvas-cursor{position:absolute;width:34px;height:34px;border:3px solid var(--ink);
+  border-radius:50%;background:rgba(255,255,255,.35);
+  transform:translate(-50%,-50%);pointer-events:none;z-index:3;
+  box-shadow:0 0 0 3px #fff}
+.canvas-cursor::after{content:"";position:absolute;left:50%;top:50%;
+  width:6px;height:6px;border-radius:50%;background:var(--ink);
+  transform:translate(-50%,-50%)}
+.canvas-keys-hint{font-size:15px;font-weight:700;color:var(--muted);
+  text-align:center;margin:8px 4px 2px}
+.pairing-label{font-weight:800;font-size:17px;align-self:center}
+#pairing-input{min-height:56px;min-width:0;flex:1 1 160px;font-size:20px;
+  font-weight:800;letter-spacing:1px;padding:10px 14px;border-radius:14px;
+  border:2px solid var(--border);background:var(--surface);color:var(--ink)}
+#p-sam-link{display:inline-flex;align-items:center;min-height:52px;
+  padding:8px 6px;font-size:17px;font-weight:800;color:var(--blue-dark)}
+/* Rodiče: dlouhé hodnoty (Control projekt, ID) se zalomí, ne přetečou */
+.progress-row{flex-wrap:wrap}
+.progress-count{white-space:normal;overflow-wrap:anywhere;text-align:right}
+.toggle-row{flex-wrap:wrap}
+.toggle-row>span{min-width:0;overflow-wrap:break-word}
+/* Pexeso 6–9 (12–20 karet) na 320 px: menší mezery a písmo,
+   karta dál ≥64 px široká (4 sloupce × 64 + mezery < 296 px) */
+@media (max-width:380px){
+  .memory{gap:8px}
+  .memory.pocet-12 .mem-card{font-size:44px;min-height:56px}
+  .memory.pocet-16 .mem-card,.memory.pocet-20 .mem-card{
+    font-size:38px;min-height:56px}
+  .mem-card{padding:2px;border-radius:14px}
+  .parent-card{padding:14px 12px}
+  .seg{gap:8px}
+  .seg button{padding:8px 4px}
+}
+/* Bubliny: pohyb jen transformem (ne margin), klidný/stojící režim
+   i mimo calm — po ťuknutí se bublina zastaví, v calm/reduced-motion
+   stojí všechny. */
+@keyframes bubbleFloat{
+  from{transform:translate(-50%,-54%)}
+  to{transform:translate(-50%,-46%)}}
+.bubble.stopped{animation:none}
+body.calm .bubble,body.reduce-motion .bubble{animation:none}
+@media (prefers-reduced-motion:reduce){
+  .bubble{animation:none}
+  .var-card:active,.game-card:active{transform:none}
+}
+body.reduce-motion .var-card:active{transform:none}
+/* Velký text: dotáhnout help lištu a drobné texty (dřív na mobilu
+   help-btn zůstával 17 px i s big-text) */
+body.big-text .help-btn{font-size:20px}
+body.big-text .progress-text,body.big-text .canvas-keys-hint,
+body.big-text .footer,body.big-text .chip,body.big-text .age-btn small,
+body.big-text .parent-card .muted,body.big-text .creation-meta,
+body.big-text .var-badge,body.big-text .scene-label{font-size:18px}
+body.big-text .brand small,body.big-text .pin-card p,
+body.big-text .confirm-box,body.big-text .link-btn{font-size:19px}
+body.big-text .toggle{font-size:18px}
+body.big-text .tool-btn,body.big-text .idea-label,
+body.big-text .idea-chip{font-size:20px}
+body.big-text .game-title{font-size:26px}
+body.big-text #pairing-input{font-size:22px}
+body.big-text #p-sam-link{font-size:20px}
+@media (max-width:560px){
+  body.big-text .help-btn{font-size:19px;padding:4px 1px}
+  body.big-text .task-text{font-size:24px}
+}
+/* Vizuální QA 0.16.0: mozaika na tabletu byla posunutá vpravo
+   (left:50% + translate ve flex obalu). */
+.mosaic{left:auto;transform:none}
+/* 0.16.1: hledání her pro rodiče — velký cíl jako párovací vstup. */
+#p-search{display:block;width:100%;min-height:56px;font-size:19px;
+  padding:10px 14px;margin:6px 0 12px;border:2px solid var(--border);
+  border-radius:16px;background:var(--surface);color:var(--text);
+  box-sizing:border-box}
+#p-search-label{font-weight:800;font-size:17px}
+.favorite-toggle[aria-pressed="true"]{border-color:#D9A400}
+/* 0.16.2: tisk omalovánek jen z rodičovské části. Na obrazovce je
+   tisková oblast skrytá, při tisku se tiskne jen ona. */
+#print-area{display:none}
+@media print{
+  body.printing-coloring main,body.printing-coloring footer{display:none}
+  body.printing-coloring #print-area{display:block}
+  .print-page{page-break-after:always;text-align:center;padding:24px}
+  .print-page h2{font-size:28px;margin:0 0 16px}
+  .print-page img{max-width:100%;max-height:88vh}
+  .print-creation-svg svg{width:100%;height:auto;max-height:88vh}
+}
+
+/* 0.16.8: odkaz pro přeskočení na obsah — viditelný jen při
+   fokusu z klávesnice, cíl aspoň 52 px. */
+.skip-link{position:absolute;left:12px;top:-80px;z-index:50;
+  display:inline-flex;align-items:center;min-height:52px;
+  padding:10px 18px;border-radius:14px;background:var(--ink);
+  color:#FFFFFF;font-weight:800;text-decoration:none}
+.skip-link:focus{top:calc(env(safe-area-inset-top,0px) + 10px)}
+/* Tlačítko přečtení má viditelný popisek (hlasové ovládání);
+   šířka se přizpůsobí textu, výška zůstává velký cíl. */
+.speak-btn{width:auto;min-width:56px;padding:8px 14px;
+  display:inline-flex;align-items:center;gap:6px;font-size:17px;
+  font-weight:800;white-space:nowrap}
+@media (max-width:560px){
+  .speak-btn{width:auto;min-width:52px;height:52px;font-size:16px;
+    padding:6px 10px}
+}
+/* 0.16.8: režim vynucených barev (Windows vysoký kontrast).
+   Systém přepíše barvy; hranice, fokus a vybraný stav proto
+   nesou systémové barvy, ne jen jemné stíny/pozadí. Barva jako
+   obsah hry (bubliny, mozaika) má vždy i textový popisek. */
+@media (forced-colors:active){
+  button,a,input,canvas,[tabindex]{forced-color-adjust:auto}
+  .game-card,.var-card,.profile-card,.parent-card,.task-card,
+  .choice,.age-btn,.seg button,.toggle,.help-btn,.exit-btn,
+  .parent-btn,.speak-btn,.key,.btn,.mem-card,.bubble,
+  .rhythm-pad,.maze,.maze-cell,.maze-arrow,.story-card,
+  .gallery .creation,.confirm-box,.pause-card,.pin-card{
+    border:2px solid ButtonText;box-shadow:none}
+  button:focus-visible,a:focus-visible,input:focus-visible,
+  [tabindex]:focus-visible,canvas:focus-visible{
+    outline:3px solid Highlight;outline-offset:2px}
+  .age-btn.on,.seg button.on,.toggle.on,.profile-card.on,
+  [aria-pressed="true"]{outline:3px solid Highlight;
+    outline-offset:-3px}
+  .skip-link{background:Canvas;color:LinkText;
+    border:2px solid LinkText}
+  .dots .dot{border:2px solid CanvasText}
+  .dots .dot.on{background:Highlight}
+  .chip,.var-badge{border:1px solid CanvasText}
+  .feedback.try,.feedback.good{color:CanvasText}
+  .maze-cell.here,.maze-cell.goal{outline:3px solid Highlight;
+    outline-offset:-3px}
+  [tabindex="-1"]:focus{outline:none}
+}

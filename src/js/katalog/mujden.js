@@ -9,7 +9,9 @@ VARIATION_RECORDS.mujden = [
     V("ODPOLEDNE","🌤️","Odpoledne","Popoludnie",true),
     V("VENKU","🌳","Venku","Vonku",true),
     V("HYGIENA","🪥","Mytí a čištění","Umývanie a čistenie",true),
-    V("VIKEND","🧸","Víkend doma","Víkend doma",true)
+    V("VIKEND","🧸","Víkend doma","Víkend doma",true),
+    V("SKOLA","🎒","Den ve škole","Deň v škole",true),
+    V("SPORT","⚽","Sportovní den","Športový deň",true)
 ];
 CATEGORY_RECORDS.push({id:"mujden",mechanic:"day-sequence",variations:VARIATION_RECORDS.mujden,minAge:3,maxAge:9, img:IMG.den, pos:"50% 30%", chip:"c-coral",
    name:{cs:"Můj den",sk:"Môj deň"},

@@ -9,7 +9,9 @@ VARIATION_RECORDS.mozaika = [
     V("STROM","🌳","Strom","Strom",true),
     V("AUTO","🚗","Autíčko","Autíčko",true),
     V("PTACEK","🐦","Ptáček","Vtáčik",true),
-    V("HVEZDA","⭐","Hvězda","Hviezda",true)
+    V("HVEZDA","⭐","Hvězda","Hviezda",true),
+    V("LODKA","⛵","Loďka","Loďka",true),
+    V("RAKETA","🚀","Raketa","Raketa",true)
 ];
 CATEGORY_RECORDS.push({id:"mozaika",mechanic:"mosaic",variations:VARIATION_RECORDS.mozaika,minAge:3,maxAge:9, img:IMG.mozaika, pos:"50% 50%", chip:"c-lilac",
    name:{cs:"Barevná mozaika",sk:"Farebná mozaika"},

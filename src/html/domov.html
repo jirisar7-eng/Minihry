@@ -1,7 +1,8 @@
-<main>
+<a class="skip-link" id="skip-link" href="#main-content">Přeskočit na obsah</a>
+<main id="main-content" tabindex="-1">
 
   <!-- ======== DOMŮ ======== -->
-  <section id="screen-home">
+  <section id="screen-home" aria-labelledby="hero-title">
     <div class="topbar">
       <div class="brand"><span id="brand-name">Samovy minihry</span><small id="brand-sub">Klidné hry pro děti</small></div>
       <button class="parent-btn" type="button" id="parent-btn">Pro rodiče</button>
@@ -9,11 +10,14 @@
 
     <div class="hero">
       <div class="hero-text">
-        <h1 id="hero-title">Ahoj! Já jsem Sam.</h1>
+        <h1 id="hero-title" tabindex="-1">Ahoj! Já jsem Sam.</h1>
         <p id="hero-text">Co si spolu zahrajeme? Žádný spěch, žádný čas.</p>
       </div>
-      <img id="hero-sam" src="assets/sam-skolni.webp" alt="Sam, štěně v modré vestě, mává tlapkou">
+      <img id="hero-sam" fetchpriority="high" decoding="async" src="assets/sam-skolni.webp" alt="Sam, štěně v modré vestě, mává tlapkou">
     </div>
+
+    <div class="profile-label" id="profile-label">Kdo hraje?</div>
+    <div class="profiles" id="profiles" role="group" aria-labelledby="profile-label"></div>
 
     <div class="age-label" id="age-label">Kolik je ti let?</div>
     <div class="ages" role="group" aria-labelledby="age-label">
@@ -24,10 +28,10 @@
 
     <div class="games" id="games"></div>
 
-    <div class="footer">
+    <footer class="footer">
       <span id="foot-ads">Bez reklam</span>
       <span id="foot-offline">Funguje offline</span>
       <span class="sam-link" id="foot-sam">Bezpečně se Samem</span>
       <span id="foot-version"></span>
-    </div>
+    </footer>
   </section>

@@ -76,7 +76,17 @@ async function enterPin(w, pin) {
     const key = $$(w, "#keypad .key").find(k => k.textContent === d);
     if (key) key.click();
   }
-  await sleep(250); /* PBKDF2 */
+  for (let i = 0; i < 40; i++) {
+    await sleep(50);
+    const par = w.document.getElementById("screen-parent");
+    const msg = w.document.getElementById("pin-msg");
+    const live = w.document.getElementById("pin-live");
+    if (par && !par.classList.contains("hidden")) return;
+    if (msg && msg.textContent.length > 0) return;
+    if (live && /0/.test(live.textContent) &&
+        w.document.getElementById("pin-title").textContent !== "Zadej PIN")
+      return;
+  }
 }
 async function openParent(w, pin) {
   $(w, "parent-btn").click();
@@ -173,7 +183,7 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
   const empty = w.SAMOVY_MINIHY.backup.make();
   check("A2-Z01", "export prázdného profilu",
     empty.format === "samovy-minihry-zaloha" && empty.formatVersion === 1 &&
-    empty.app === "samovy-minihry" && empty.appVersion === "0.15.0" &&
+    empty.app === "samovy-minihry" && empty.appVersion === "0.16.30" &&
     !isNaN(Date.parse(empty.exportedAt)) &&
     empty.data.lang === "cs" && empty.data.age === "4-6" &&
     Object.keys(empty.data.enabledGames).length === 36 &&
@@ -415,8 +425,20 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
   const parseText = t => w.SAMOVY_MINIHY.backup.parseText(t);
   const boundary = [];
   const mut = fn => { const c = clone(rich); fn(c); return c; };
-  boundary.push(["pokrok 1000000", !!validate(mut(c =>
-    c.data.progress.tukni = 1000000))]);
+  /* 0.16.5: creations musí sedět s creationsByProfile aktivního
+     profilu, mutace platných záloh drží obě pole konzistentní. */
+  const setCreations = (c, list) => {
+    c.data.creations = list;
+    if (c.data.creationsByProfile && c.data.profiles)
+      c.data.creationsByProfile[c.data.profiles.activeId] = clone(list);
+  };
+  boundary.push(["pokrok 1000000", !!validate(mut(c => {
+    c.data.progress.tukni = 1000000;
+    if (c.data.profiles) c.data.profiles.profiles.forEach(p => {
+      if (p.id === c.data.profiles.activeId)
+        p.data.progress.tukni = 1000000;
+    });
+  }))]);
   boundary.push(["právě jedna hra zapnutá", !!validate(mut(c => {
     Object.keys(c.data.enabledGames).forEach(k =>
       c.data.enabledGames[k] = k === "tukni"); }))]);
@@ -424,15 +446,17 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
     ["0.10.9", "0.11", "0.11.1", "0.11.2", "0.12.0"].every(v =>
       !!validate(mut(c => c.appVersion = v)))]);
   boundary.push(["12 výtvorů", !!validate(mut(c => {
-    c.data.creations = Array.from({ length: 12 }, (_, i) =>
-      ({ ...clone(creation), id: "SYN-MINIHY-CREATION-a2-" + i })); }))]);
+    setCreations(c, Array.from({ length: 12 }, (_, i) =>
+      ({ ...clone(creation), id: "SYN-MINIHY-CREATION-a2-" + i }))); }))]);
   const missingOpt = validate(mut(c => {
-    delete c.data.familyId; delete c.data.deviceId; delete c.data.creations;
+    delete c.data.familyId; delete c.data.deviceId; delete c.data.creations; delete c.data.creationsByProfile;
   }));
   boundary.push(["chybějící familyId/deviceId/creations = null",
     !!missingOpt && missingOpt.data.familyId === null &&
     missingOpt.data.creations === null]);
   const missingKeys = validate(mut(c => {
+    delete c.data.profiles; /* starší záloha bez profilů */
+    delete c.data.creationsByProfile;
     c.data.enabledGames = { pexeso: false };
     c.data.progress = { tukni: 7 };
     c.data.settings = { sound: false, saveCreations: true };
@@ -485,8 +509,8 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
     ["formatVersion 0", J(mut(c => c.formatVersion = 0))],
     ["formatVersion řetězec", J(mut(c => c.formatVersion = "1"))],
     ["formatVersion chybí", J(mut(c => delete c.formatVersion))],
-    ["appVersion novější 0.15.1", J(mut(c => c.appVersion = "0.15.1"))],
-    ["appVersion novější 0.16.0", J(mut(c => c.appVersion = "0.16.0"))],
+    ["appVersion novější 0.16.31", J(mut(c => c.appVersion = "0.16.31"))],
+    ["appVersion novější 0.17.0", J(mut(c => c.appVersion = "0.17.0"))],
     ["appVersion novější 1.0.0", J(mut(c => c.appVersion = "1.0.0"))],
     ["appVersion neplatná", J(mut(c => c.appVersion = "0.11.1<script>"))],
     ["appVersion číslo", J(mut(c => c.appVersion = 11))],
@@ -682,8 +706,8 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
 
   /* nálepka s HTML: přijata, ale vykreslena jako text (žádné XSS) */
   const htmlSticker = mut(c => {
-    c.data.creations = [stickerCreation(
-      [{ e: "<b>x</b>", x: 10, y: 10, authToken: "x", pinCode: PIN }])];
+    setCreations(c, [stickerCreation(
+      [{ e: "<b>x</b>", x: 10, y: 10, authToken: "x", pinCode: PIN }])]);
   });
   const parsedSticker = validate(htmlSticker);
   const wXss = loadApp("", { ...richSeed,
@@ -1023,7 +1047,9 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
   const hiddenExport = !!capHidden.blob;
   capHidden.restore();
   const gameIdx = w.SAMOVY_MINIHY.games.findIndex(g => g.id === "tukni");
-  $$(w, "#parent-games .toggle")[gameIdx].click();
+  /* 0.16.0 odložený render rodičů: skrytý přepínač nemusí existovat */
+  const hiddenGameBtn = $$(w, "#parent-games .toggle")[gameIdx];
+  if (hiddenGameBtn) hiddenGameBtn.click();
   const hiddenGameToggle =
     (lsObj(w, "samovy-minihry-hry") || {}).tukni === false;
   const soundToggle = w.document.querySelector(
@@ -1123,9 +1149,9 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
     visible(urlOff2, "screen-home") && !visible(urlOff2, "screen-game") &&
     visible(urlOn, "screen-game") &&
     visible(urlBadVar, "screen-game") &&
-    $$(urlBadVar, ".var-card[data-variation]").length === 10 &&
-    $$(urlOtherVar, ".var-card[data-variation]").length === 10,
-    "?hra=pexeso i s variací → Domů; zapnutá hra s variací běží; neplatná/cizí variace → výběr 10 variací");
+    $$(urlBadVar, ".var-card[data-variation]").length === 12 &&
+    $$(urlOtherVar, ".var-card[data-variation]").length === 12,
+    "?hra=pexeso i s variací → Domů; zapnutá hra s variací běží; neplatná/cizí variace → výběr 12 variací");
   check("A2-V03", "výběr variací vypnuté hry z Domů nedostupný",
     !$$(wOffReload, ".game-card").some(c =>
       c.dataset.catalog === "SYN-MINIHY-GAME-PEXESO"),

@@ -21,7 +21,7 @@
 }
 .feedback.good{color:var(--blue-dark)}
 .feedback.try{color:var(--coral)}
-.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px}
 .choice{
   min-height:104px;border:2px solid var(--border);border-radius:var(--radius);
   background:var(--surface);box-shadow:var(--shadow);font-size:56px;line-height:1.1;

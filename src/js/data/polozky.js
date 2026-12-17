@@ -38,6 +38,9 @@ var POLOZKY = {};
   s.split(" ").forEach(function(e){ if(e) POLOZKY[e] = 1; });
 });
 Object.keys(POLOZKY_VLASTNI).forEach(function(e){ POLOZKY[e] = 1; });
+/* Alias duplicitního obrázku (stejný obsah): 🐇 používá soubor 🐰,
+   duplicitní pol-1f407.webp build do dist/APK/precache nedává. */
+var POLOZKY_ALIAS = { "pol-1f407.webp": "pol-1f430.webp" };
 function polozkaSoubor(emoji){
   var vlastni = POLOZKY_VLASTNI[emoji] ||
     POLOZKY_VLASTNI[emoji.replace("\uFE0F","")];
@@ -53,6 +56,7 @@ function polozkaSoubor(emoji){
     if (c !== 0xFE0F) kody.push(c.toString(16));
   }
   var soubor = "pol-" + kody.join("-") + ".webp";
+  soubor = POLOZKY_ALIAS[soubor] || soubor;
   if (typeof POLOZKY_DATA !== "undefined" && POLOZKY_DATA[soubor])
     return POLOZKY_DATA[soubor];
   return "assets/" + soubor;
@@ -68,6 +72,7 @@ function nahradPolozkyVTextu(node){
     if (m.index > pos) kusy.push(document.createTextNode(text.slice(pos, m.index)));
     var img = document.createElement("img");
     img.className = "polozka-obrazek";
+    img.decoding = "async";
     img.src = polozkaSoubor(e);
     img.alt = e;
     img.setAttribute("aria-hidden", "true");
@@ -101,13 +106,25 @@ var polozkyObserver = null;
 function spustNahraduPolozek(){
   nahradPolozky(document.body);
   if (polozkyObserver || typeof MutationObserver === "undefined") return;
-  var planovano = false;
-  polozkyObserver = new MutationObserver(function(){
+  /* Observer zpracuje jen změněné uzly, ne celé body při každé
+     změně (výkon při překreslování her). Vlastní náhrady observer
+     znovu nespustí do smyčky: obrázky nemají textové emoji. */
+  var fronta = [], planovano = false;
+  polozkyObserver = new MutationObserver(function(mutations){
+    mutations.forEach(function(m){
+      m.addedNodes.forEach(function(n){
+        if (n.nodeType === 1) fronta.push(n);
+        else if (n.nodeType === 3 && n.parentNode) fronta.push(n.parentNode);
+      });
+    });
     if (planovano) return;
     planovano = true;
     setTimeout(function(){
       planovano = false;
-      nahradPolozky(document.body);
+      var uzly = fronta; fronta = [];
+      uzly.forEach(function(n){
+        if (document.contains(n)) nahradPolozky(n);
+      });
     }, 0);
   });
   polozkyObserver.observe(document.body, {childList: true, subtree: true});

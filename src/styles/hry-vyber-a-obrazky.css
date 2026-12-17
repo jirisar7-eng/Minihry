@@ -1,6 +1,6 @@
 /* Samovy minihry 0.13.0 — styly výběru variací a obrázkových her (modul, skládá scripts/build.js). */
 /* Výběr variace (tématu) */
-.var-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.var-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (min-width:640px){.var-grid{grid-template-columns:1fr 1fr 1fr}}
 .var-heading{font-size:19px;font-weight:900;margin:18px 2px 10px;color:var(--ink)}
 .var-card{
@@ -83,7 +83,7 @@
   border:2px solid var(--accent);background:var(--accent-soft);
   font-size:28px;line-height:1;box-shadow:var(--shadow);
 }
-.help-bar{display:grid;grid-template-columns:1.3fr 1.15fr .85fr;gap:8px;margin:0 0 16px}
+.help-bar{display:grid;grid-template-columns:1.3fr 1.15fr .85fr;gap:10px;margin:0 0 16px}
 .help-btn{
   min-width:0;min-height:56px;padding:8px 2px;border-radius:16px;
   border:2px solid var(--border);background:var(--surface);

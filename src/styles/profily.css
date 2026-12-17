@@ -1,0 +1,56 @@
+/* Samovy minihry 0.16.4 — dětské profily (modul).
+   Velké karty na Domů (min. 104 px), barvy ze Sama, text vždy
+   tmavý na světlém pozadí karty (kontrast ≥ 4,5:1). */
+.profile-label{font-weight:800;margin:20px 2px 8px;font-size:18px}
+.profiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (min-width:640px){.profiles{grid-template-columns:1fr 1fr 1fr}}
+.profile-card{
+  min-height:104px;border:3px solid var(--border);border-radius:20px;
+  background:var(--surface);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;padding:10px 8px;text-align:center;
+}
+.profile-card img{width:64px;height:64px;object-fit:contain;border-radius:16px}
+.profile-card .profile-name{
+  font-weight:800;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.profile-card .profile-sub{font-size:15px;font-weight:700;color:var(--blue-dark)}
+.profile-card.on{border-color:var(--blue-dark)}
+.profile-card.on .profile-sub{color:var(--blue-dark)}
+.prof-color-zelena{background:#DFF2EC}
+.prof-color-modra{background:#E1EEF9}
+.prof-color-koralova{background:#FDEBE6}
+.prof-color-zluta{background:#FEF3D3}
+.prof-color-fialova{background:#EBE8FA}
+.prof-color-nebeska{background:#E0F2F7}
+.profile-row{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;
+  border:1px solid var(--border);border-radius:16px;margin-bottom:10px;
+  flex-wrap:wrap;
+}
+.profile-row img{width:56px;height:56px;object-fit:contain;flex:0 0 auto;border-radius:14px}
+.profile-row-text{flex:1 1 160px;min-width:0}
+.profile-row-name{display:block;font-weight:800;font-size:17px;
+  overflow-wrap:anywhere}
+.profile-row-text small{display:block;font-size:15px}
+.profile-row-btn{min-height:52px}
+.profile-form{border-top:1px solid var(--border);margin-top:12px;
+  padding-top:12px}
+.profile-form h4{margin:0 0 10px;font-size:17px}
+.profile-form label{display:block;font-weight:700;font-size:16px;
+  margin:12px 0 6px}
+.profile-form input[type="text"]{
+  width:100%;min-height:52px;border:2px solid var(--border);
+  border-radius:14px;padding:10px 14px;font:inherit;font-size:17px;
+  background:var(--surface);color:var(--ink);
+}
+.profile-picks{display:flex;gap:10px;flex-wrap:wrap}
+.profile-pick{
+  min-width:64px;min-height:64px;border:3px solid var(--border);
+  border-radius:16px;background:var(--surface);
+  display:flex;align-items:center;justify-content:center;
+  padding:6px 10px;font-weight:700;font-size:15px;
+}
+.profile-pick img{width:52px;height:52px;object-fit:contain;border-radius:12px}
+.profile-pick.on{border-color:var(--blue-dark)}
+.profile-swatch{min-height:52px}
+.profile-lock-ico{line-height:1;vertical-align:-2px}

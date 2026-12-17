@@ -9,7 +9,9 @@ VARIATION_RECORDS.bludiste = [
     V("OBLOHA","☁️","Pod oblohou","Pod oblohou",true),
     V("ZIMA","❄️","Zimní cesta","Zimná cesta",true),
     V("PODZIM","🍂","Podzimní cesta","Jesenná cesta",true),
-    V("VECER","🌙","Večerní cesta","Večerná cesta",true)
+    V("VECER","🌙","Večerní cesta","Večerná cesta",true),
+    V("JARO","🌸","Jarní cesta","Jarná cesta",true),
+    V("MORE","🌊","K moři","K moru",true)
 ];
 CATEGORY_RECORDS.push({id:"bludiste",mechanic:"maze",variations:VARIATION_RECORDS.bludiste,minAge:4,maxAge:9, img:IMG.bludiste, pos:"50% 40%", chip:"",
    name:{cs:"Bludiště",sk:"Bludisko"},

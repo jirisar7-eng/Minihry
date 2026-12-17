@@ -9,7 +9,9 @@ VARIATION_RECORDS.zviratka = [
     V("MORE","🐳","V moři","V mori",true),
     V("MLADATA","🐣","Mláďata","Mláďatá",true),
     V("HMYZ","🐞","Hmyz","Hmyz",true),
-    V("ZIMA","🦊","Zvířátka v zimě","Zvieratká v zime",true)
+    V("ZIMA","🦊","Zvířátka v zimě","Zvieratká v zime",true),
+    V("SAVANA","🦁","Na savaně","Na savane",true),
+    V("POLARNI","🐧","U polárního kruhu","Pri polárnom kruhu",true)
 ];
 CATEGORY_RECORDS.push({id:"zviratka",mechanic:"world-choice",variations:VARIATION_RECORDS.zviratka,minAge:3,maxAge:9, img:IMG.zviratka, pos:"50% 30%", chip:"",
    name:{cs:"Naše zvířátka",sk:"Naše zvieratká"},

@@ -40,7 +40,13 @@ var SHOP_SETS={
     SH("📚","Básničky","Básničky",12,20,3,6),SH("🪩","Leporelo","Leporelo",12,20,3,6)],
   SPORT:[SH("🏸","Pálka","Pálka",12,20,3,6),SH("🥏","Létající talíř","Lietajúci tanier",12,20,2,5),
     SH("👑","Čelenka","Čelenka",8,15,2,4),SH("🧂","Láhev na vodu","Fľaša na vodu",12,20,3,6),
-    SH("📣","Píšťalka","Píšťalka",8,15,2,4),SH("🪁","Drak","Šarkan",15,20,3,6)]
+    SH("📣","Píšťalka","Píšťalka",8,15,2,4),SH("🪁","Drak","Šarkan",15,20,3,6)],
+  HUDBA:[SH("🥁","Bubínek","Bubienok",12,20,3,6),SH("🔔","Zvonek","Zvonček",8,15,2,4),
+    SH("🪇","Maracas","Maracas",10,20,2,5),SH("🎺","Trubka","Trúbka",15,20,4,8),
+    SH("🎸","Kytara","Gitara",15,20,4,8),SH("🪈","Flétna","Flauta",12,20,3,6)],
+  ZVIRATA:[SH("🦴","Kost","Kosť",5,10,1,2),SH("🧶","Klubíčko","Klubko",5,10,1,2),
+    SH("🪶","Peříčko","Pierko",3,6,1,1),SH("🥕","Mrkev","Mrkva",5,10,1,2),
+    SH("🌻","Semínka","Semienka",5,10,1,2),SH("🧺","Košík","Košík",10,20,2,4)]
 };
 var SHOP_TIER2={ZELENINA:1,NAPOJE:1,SKOLA:1,KVETINY:1,SPORT:1};
 function shopCurrency(language){ return language==="sk"?"€":"Kč"; }
@@ -150,12 +156,9 @@ function gameObchudek(){
       var s=sum();
       if(s===r.price){
         lock=true; recordResult(true); praise();
-        var why=document.createElement("div");
-        why.className="world-why";
-        why.textContent=tf("obchudekWhy",{
+        var why=showWhy(body,tf("obchudekWhy",{
           eq:paid.join(" + ")+" = "+r.price+".",
-          x:shopMoney(r.price)});
-        body.appendChild(why);
+          x:shopMoney(r.price)}));
         if(settings.autoRead) speak(why.textContent);
         var tools2=toolRow(body);
         var nextBtn=addToolBtn(tools2,t("worldNext"),function(){

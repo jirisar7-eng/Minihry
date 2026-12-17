@@ -53,7 +53,10 @@ function gameBludiste(){
     OBLOHA:{wall:"#7A6FC2",bg:"#F0EEFB",dc:-1,dr:2},
     ZIMA:{wall:"#5B8DB8",bg:"#F2F8FC",dc:0,dr:1},
     PODZIM:{wall:"#C26A2E",bg:"#FDF0E2",dc:2,dr:0},
-    VECER:{wall:"#4A4E8F",bg:"#ECECF6",dc:-1,dr:1}
+    VECER:{wall:"#4A4E8F",bg:"#ECECF6",dc:-1,dr:1},
+    /* Nové cesty 0.16.9: jarní (čtvercové) a k moři (široké). */
+    JARO:{wall:"#C2517D",bg:"#FDF0F5",dc:1,dr:1},
+    MORE:{wall:"#1D6FA5",bg:"#E8F4FB",dc:2,dr:1}
   };
   var theme=THEMES[currentVariation]||THEMES.ZAHRADA;
   var size=age==="2-4"?4:(age==="4-6"?6:8);
@@ -78,50 +81,84 @@ function gameBludiste(){
   var body=$("game-body"); body.innerHTML="";
   var grid=document.createElement("div"); grid.className="maze";
   grid.style.gridTemplateColumns="repeat("+cols+",1fr)";
+  grid.setAttribute("role","group");
+  grid.setAttribute("aria-label",t("bludisteTask"));
   body.appendChild(grid);
+  var live=document.createElement("div");
+  live.className="sr-only"; live.setAttribute("aria-live","polite");
+  live.setAttribute("role","status");
+  body.appendChild(live);
+  function pathNames(x,y){
+    var names=[],w=walls[y][x];
+    if(!w[0]) names.push(t("bludisteUp"));
+    if(!w[1]) names.push(t("bludisteRight"));
+    if(!w[2]) names.push(t("bludisteDown"));
+    if(!w[3]) names.push(t("bludisteLeft"));
+    return names;
+  }
+  function announcePos(){
+    liveSet(live,tf("bludisteLive",{y:pos.y+1,x:pos.x+1,
+      gy:rows,gx:cols,paths:pathNames(pos.x,pos.y).join(", ")}));
+  }
   function canMove(dx,dy){
     var dir=dy===-1?0:(dx===1?1:(dy===1?2:3));
     return !walls[pos.y][pos.x][dir];
   }
+  var cells=[];
+  function paintCell(b,x,y){
+    b.style.background=theme.bg;
+    var w=walls[y][x];
+    b.style.borderTop=w[0]?"5px solid "+theme.wall:"1px solid var(--border)";
+    b.style.borderRight=w[1]?"5px solid "+theme.wall:"1px solid var(--border)";
+    b.style.borderBottom=w[2]?"5px solid "+theme.wall:"1px solid var(--border)";
+    b.style.borderLeft=w[3]?"5px solid "+theme.wall:"1px solid var(--border)";
+    var state;
+    b.classList.remove("here","goal","path");
+    if(x===pos.x&&y===pos.y){
+      b.textContent="🐶"; b.classList.add("here"); state=t("bludisteHere")+
+        ". "+tf("bludistePaths",{x:pathNames(x,y).join(", ")});
+    }else if(x===cols-1&&y===rows-1){
+      b.textContent="🏠"; b.classList.add("goal"); state=t("bludisteGoal");
+    }else if(trail[x+","+y]){
+      b.textContent="·"; b.classList.add("path"); state=t("bludisteTrail");
+    }else{ b.textContent=""; state=t("bludisteEmpty"); }
+    b.setAttribute("aria-label",
+      tf("bludistePos",{y:y+1,x:x+1})+", "+state);
+  }
+  /* Buňky se staví jednou; pohyb překreslí jen starou a novou
+     pozici Sama (dílčí update, fokus i DOM zůstávají). */
+  for(var yy=0;yy<rows;yy++){ cells.push([]);
+    for(var xx=0;xx<cols;xx++){
+      (function(x,y){
+        var b=document.createElement("button");
+        b.type="button"; b.className="maze-cell";
+        b.dataset.x=x; b.dataset.y=y;
+        b.dataset.focusKey="maze:"+x+","+y;
+        paintCell(b,x,y);
+        b.addEventListener("click",function(){
+          var dx=x-pos.x,dy=y-pos.y;
+          if(Math.abs(dx)+Math.abs(dy)===1) move(dx,dy);
+        });
+        cells[y].push(b); grid.appendChild(b);
+      })(xx,yy);
+    }
+  }
   function move(dx,dy){
     if(lock) return;
     if(!canMove(dx,dy)){ recordResult(false); feedback(t("tryAgain"),false); return; }
+    var oldX=pos.x,oldY=pos.y;
     pos.x+=dx; pos.y+=dy; steps++;
     trail[pos.x+","+pos.y]=true;
     feedback("");
-    render();
+    paintCell(cells[oldY][oldX],oldX,oldY);
+    paintCell(cells[pos.y][pos.x],pos.x,pos.y);
+    announcePos();
     if(pos.x===cols-1&&pos.y===rows-1){
       lock=true; setDots(1,1); recordResult(true); praise();
       setTimeout(function(){ lock=false; finish(t("doneBludiste")); },1000);
     }
   }
-  function render(){
-    grid.innerHTML="";
-    for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){
-      (function(x,y){
-        var b=document.createElement("button");
-        b.type="button"; b.className="maze-cell";
-        b.style.background=theme.bg;
-        var w=walls[y][x];
-        b.style.borderTop=w[0]?"5px solid "+theme.wall:"1px solid var(--border)";
-        b.style.borderRight=w[1]?"5px solid "+theme.wall:"1px solid var(--border)";
-        b.style.borderBottom=w[2]?"5px solid "+theme.wall:"1px solid var(--border)";
-        b.style.borderLeft=w[3]?"5px solid "+theme.wall:"1px solid var(--border)";
-        var label=t("bludisteCell");
-        if(x===pos.x&&y===pos.y){ b.textContent="🐶"; b.classList.add("here"); label=t("bludisteSam"); }
-        else if(x===cols-1&&y===rows-1){ b.textContent="🏠"; b.classList.add("goal"); label=t("bludisteGoal"); }
-        else if(trail[x+","+y]){ b.textContent="·"; b.classList.add("path"); }
-        b.setAttribute("aria-label",label);
-        b.dataset.x=x; b.dataset.y=y;
-        b.addEventListener("click",function(){
-          var dx=x-pos.x,dy=y-pos.y;
-          if(Math.abs(dx)+Math.abs(dy)===1) move(dx,dy);
-        });
-        grid.appendChild(b);
-      })(x,y);
-    }
-  }
-  render();
+  announcePos();
   var arrows=document.createElement("div"); arrows.className="maze-arrows";
   [["⬆️","bludisteUp",0,-1],["⬅️","bludisteLeft",-1,0],
    ["⬇️","bludisteDown",0,1],["➡️","bludisteRight",1,0]].forEach(function(a){

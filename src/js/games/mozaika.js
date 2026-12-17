@@ -14,7 +14,9 @@ var MOSAIC_PATTERNS={
   STROM:[".GGGG.","GGGGGG","GGGGGG",".GGGG.","..DD..","..DD..",".DDDD."],
   AUTO:["..BBB.",".BWWB.","RRRRRR","RRRRRR",".D..D."],
   PTACEK:["..BB..",".BBBB.","BBWBB.","BBBBBO",".BBB..","..Y.Y."],
-  HVEZDA:["..YY..","..YY..","YYYYYY",".YYYY.","YY..YY","Y....Y"]
+  HVEZDA:["..YY..","..YY..","YYYYYY",".YYYY.","YY..YY","Y....Y"],
+  LODKA:["..B...","..BB..","..BBB.","..BBBB","DDDDDD",".DDDD."],
+  RAKETA:["..RR..",".RWWR.",".RWWR.","RRRRRR","R.YY.R","..YY.."]
 };
 function gameMozaika(){
   var rows=MOSAIC_PATTERNS[currentVariation]||MOSAIC_PATTERNS.KVET;
@@ -56,13 +58,23 @@ function gameMozaika(){
   grid.dataset.filled="0";
   var preview=document.createElement("div"); preview.className="mosaic-preview";
   preview.setAttribute("role","img");
-  preview.setAttribute("aria-label",t("mozaikaPreview"));
+  var colorName=function(hex){
+    var found=CREATIVE_COLORS.filter(function(c){return c.c===hex;})[0];
+    if(found) return found[lang];
+    var extra={"#E58BB1":["Růžová","Ružová"],"#BFE3F2":["Světle modrá","Svetlomodrá"]};
+    return extra[hex]?extra[hex][lang==="sk"?1:0]:hex;
+  };
+  preview.setAttribute("aria-label",tf("mozaikaPatternDesc",{
+    x:variationName("mozaika",currentVariation),
+    n:targets.filter(Boolean).length,
+    colors:needed.map(colorName).join(", ")}));
   preview.style.gridTemplateColumns="repeat("+cols+",1fr)";
   var previewLabel=document.createElement("div");
   previewLabel.className="mp-label"; previewLabel.textContent=t("mozaikaPreview");
   preview.appendChild(previewLabel);
   targets.forEach(function(c){
     var cell=document.createElement("span");
+    cell.setAttribute("aria-hidden","true");
     cell.className="mp-cell";
     if(c) cell.style.background=c;
     preview.appendChild(cell);
@@ -77,6 +89,9 @@ function gameMozaika(){
     return targets.every(function(c,i){ return !c||fills[i]===c; });
   }
   function render(){
+    return withFocusRestore(function(){ renderInner(); });
+  }
+  function renderInner(){
     grid.dataset.filled=String(filledCount());
     grid.innerHTML="";
     targets.forEach(function(target,i){
@@ -84,9 +99,16 @@ function gameMozaika(){
       b.type="button";
       b.className="mosaic-cell"+(target?"":" empty");
       b.disabled=!target;
+      b.dataset.focusKey="mosaic:"+i;
+      if(!target){ b.tabIndex=-1; b.setAttribute("aria-hidden","true"); }
       if(target) b.dataset.target=target;
       if(fills[i]){ b.style.background=fills[i]; b.dataset.filledColor=fills[i]; }
-      b.setAttribute("aria-label",t("mozaikaCell")+" "+(i+1));
+      b.setAttribute("aria-label",
+        tf("mozaikaCellPos",{y:Math.floor(i/cols)+1,x:(i%cols)+1})+
+        (target?", "+tf("mozaikaTarget",{x:colorName(target)})+", "+
+          (fills[i]?tf("mozaikaFilled",{x:colorName(fills[i])})
+                   :t("mozaikaEmpty"))
+                :", "+t("mozaikaEmpty")));
       b.addEventListener("click",function(){
         if(!target) return;
         if(mode==="pattern"&&color!==target){
@@ -106,6 +128,8 @@ function gameMozaika(){
     preview.classList.toggle("hidden",mode!=="pattern");
     patternBtn.classList.toggle("on",mode==="pattern");
     freeBtn.classList.toggle("on",mode==="free");
+    patternBtn.setAttribute("aria-pressed",mode==="pattern"?"true":"false");
+    freeBtn.setAttribute("aria-pressed",mode==="free"?"true":"false");
   }
   function setMode(next){ mode=next; render(); feedback(""); }
   renderPalette(body,palette,color,function(c){ color=c; });

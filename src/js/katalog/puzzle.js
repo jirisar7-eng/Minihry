@@ -9,7 +9,9 @@ VARIATION_RECORDS.puzzle = [
     V("SAM-V-ZIME","❄️","Sam v zimě","Sam v zime",true),
     V("SAM-V-LISTI","🍂","Sam v listí","Sam v lístí",true),
     V("SAM-U-KVETIN","🌸","Sam u květin","Sam pri kvetoch",true),
-    V("SAM-S-DESNIKEM","☂️","Sam s deštníkem","Sam s dáždnikom",true)
+    V("SAM-S-DESNIKEM","☂️","Sam s deštníkem","Sam s dáždnikom",true),
+    V("SAM-V-LETE","☀️","Sam v létě","Sam v lete",true),
+    V("SAMUV-DEN","🌻","Samův den","Samov deň",true)
 ];
 CATEGORY_RECORDS.push({id:"puzzle",mechanic:"puzzle",variations:VARIATION_RECORDS.puzzle,minAge:2,maxAge:9, img:"assets/hra-puzzle.webp", pos:"50% 50%", chip:"c-accent",
    name:{cs:"Skládání obrázku",sk:"Skladanie obrázka"},

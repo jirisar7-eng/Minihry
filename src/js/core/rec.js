@@ -28,7 +28,7 @@ function stopSpeech(){
 function repeatTask(){
   /* Opakování zadání: text znovu na očích + hlas, když je zvuk zapnutý. */
   var box=$("hint-box");
-  box.textContent=currentTaskText;
+  liveSet(box,currentTaskText);
   box.classList.remove("hidden");
   speak(currentTaskText);
 }

@@ -9,7 +9,9 @@ VARIATION_RECORDS.schoval = [
     V("LOUKA","🌼","Louka","Lúka",true),
     V("KUCHYN","🍽️","Kuchyně","Kuchyňa",true),
     V("ZIMA","⛄","Zima","Zima",true),
-    V("HRISTE","⚽","Hřiště","Ihrisko",true)
+    V("HRISTE","⚽","Hřiště","Ihrisko",true),
+    V("MORE","🌊","Moře","More",true),
+    V("PODZIM","🍂","Podzim","Jeseň",true)
 ];
 CATEGORY_RECORDS.push({id:"schoval",mechanic:"scene-search",variations:VARIATION_RECORDS.schoval,minAge:2,maxAge:9, img:IMG.schoval, pos:"50% 35%", chip:"",
    name:{cs:"Kdepak se schoval?",sk:"Kde sa schoval?"},

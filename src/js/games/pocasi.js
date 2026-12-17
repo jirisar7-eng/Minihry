@@ -36,9 +36,7 @@ function gameWorld(gameId,doneKey){
         if(opt[3]===1){
           lock=true; b.classList.add("correct"); recordResult(true);
           feedback(pick(t("praise")),true);
-          var why=document.createElement("div");
-          why.className="world-why"; why.textContent=q.why[lang];
-          body.appendChild(why);
+          showWhy(body,q.why[lang]);
           if(settings.autoRead) speak(q.why[lang]);
           var tools=toolRow(body);
           var nextBtn=addToolBtn(tools,t("worldNext"),function(){

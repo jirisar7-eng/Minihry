@@ -22,26 +22,62 @@ function showHint(){
   var key=(!currentVariation || !currentGame)
     ? "hintPicker" : (HINT_KEYS[currentGame]||"hintPicker");
   var box=$("hint-box");
-  box.textContent="💡 "+t(key);
+  liveSet(box,"💡 "+t(key));
   box.classList.remove("hidden");
   if(settings.autoRead) speak(t(key));
 }
+function pauseInert(on){
+  /* Modální pauza: inertní je vše na herní obrazovce mimo overlay
+     (nadpis, zadání, lišta, tělo hry, hláška), ne jen tělo hry. */
+  var screen=$("screen-game");
+  if(!screen) return;
+  Array.prototype.forEach.call(screen.children,function(el){
+    if(el.id==="pause-overlay") return;
+    try{ el.inert=!!on; }catch(e){}
+    if(on) el.setAttribute("aria-hidden","true");
+    else el.removeAttribute("aria-hidden");
+  });
+}
 function setPaused(on){
+  var wasPaused=paused;
   paused=!!on;
+  if(paused) playSessionStop();
+  else if(wasPaused&&screenVisible("game")&&currentVariation)
+    playSessionStart();
   var overlay=$("pause-overlay");
   if(paused){
     pausedLock=lock; lock=true; stopSpeech();
     if(typeof stopSounds==="function") stopSounds();
     $("pause-sam").src=SAM_BY_AGE[age];
     overlay.classList.remove("hidden");
-    try{ $("game-body").inert=true; }catch(e){}
-    var resume=$("pause-resume"); if(resume && resume.focus) resume.focus();
+    pauseInert(true);
+    focusEl($("pause-resume"));
   }else{
     lock=pausedLock;
     overlay.classList.add("hidden");
-    try{ $("game-body").inert=false; }catch(e){}
+    pauseInert(false);
+    /* Návrat fokusu na Pauzu jen při skutečném pokračování,
+       ne při odchodu Domů / ukončení hry. */
+    if(wasPaused && screenVisible("game") &&
+       document.activeElement &&
+       $("pause-overlay").contains(document.activeElement))
+      focusEl($("pause-btn"));
   }
 }
+document.addEventListener("keydown",function(ev){
+  if(!paused) return;
+  if(ev.key==="Escape"){ ev.preventDefault(); setPaused(false); return; }
+  if(ev.key==="Tab"){
+    /* Pojistka pro prostředí bez inert: fokus drží v overlay. */
+    var btns=[$("pause-resume"),$("pause-home")].filter(Boolean);
+    var idx=btns.indexOf(document.activeElement);
+    ev.preventDefault();
+    var next=ev.shiftKey ?
+      btns[(idx<=0?btns.length:idx)-1] :
+      btns[(idx+1)%btns.length];
+    focusEl(next);
+  }
+});
 
 /* Jemná adaptace: záznam kol lokálně, nabídka až na obrazovce Hotovo,
    nikdy potají, bez trestů a bez žebříčku. Vypnutá adaptace

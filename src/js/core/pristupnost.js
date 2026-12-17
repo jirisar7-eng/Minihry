@@ -13,7 +13,11 @@ function applySettings(){
   document.body.classList.toggle("fewer-objects", !!settings.fewerObjects);
   var sb=$("speak-btn");
   if(sb){
-    sb.textContent = settings.sound ? "🔊" : "🔇";
+    /* Viditelný popisek vedle ikony: název pro hlasové
+       ovládání začíná viditelným textem (0.16.8). */
+    sb.innerHTML = '<span aria-hidden="true">' +
+      (settings.sound ? "🔊" : "🔇") + '</span> <span>' +
+      t("speakShort") + "</span>";
     sb.setAttribute("aria-label",
       settings.sound ? t("speakTask") : t("speakTaskOff"));
   }
@@ -21,10 +25,14 @@ function applySettings(){
     if(typeof stopSounds==="function") stopSounds(); }
 }
 function renderSettings(){
+  return withFocusRestore(function(){ renderSettingsInner(); });
+}
+function renderSettingsInner(){
   var groups={sound:$("parent-sound-settings"),
               access:$("parent-access-settings"),
               adapt:$("parent-adapt-settings"),
-              creations:$("parent-creations-settings")};
+              creations:$("parent-creations-settings"),
+              profiles:$("parent-profiles-settings")};
   Object.keys(groups).forEach(function(g){ if(groups[g]) groups[g].innerHTML=""; });
   SETTING_DEFS.forEach(function(def){
     var host=groups[def.group]; if(!host) return;
@@ -37,13 +45,20 @@ function renderSettings(){
     text.appendChild(name); text.appendChild(note);
     var btn=document.createElement("button");
     btn.type="button"; btn.dataset.setting=def.key;
+    btn.dataset.focusKey="setting:"+def.key;
     btn.className="toggle"+(settings[def.key]?" on":"");
     btn.textContent=settings[def.key]?t("gameOn"):t("gameOff");
     btn.setAttribute("aria-pressed", settings[def.key]?"true":"false");
-    btn.setAttribute("aria-label", t(def.label));
+    btn.setAttribute("aria-label",
+      (settings[def.key]?t("gameOn"):t("gameOff")) + ": " + t(def.label));
     btn.addEventListener("click",function(){
       if(!requireParent()) return;
       settings[def.key]=!settings[def.key];
+      /* Přístupnost patří aktivnímu profilu (0.16.10). */
+      if(def.group==="access" && typeof activeProfile==="function"){
+        var ap=activeProfile();
+        if(ap){ ap.data.access=currentAccess(); saveProfiles(); }
+      }
       saveSettings(); applySettings(); renderSettings(); renderHome();
     });
     row.appendChild(text); row.appendChild(btn); host.appendChild(row);

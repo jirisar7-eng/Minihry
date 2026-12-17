@@ -44,9 +44,7 @@ function gameKamtopatri(){
         if(place===r.correct){
           lock=true; b.classList.add("correct"); recordResult(true);
           feedback(pick(t("praise")),true);
-          var why=document.createElement("div");
-          why.className="world-why"; why.textContent=sortWhy(r);
-          body.appendChild(why);
+          showWhy(body,sortWhy(r));
           if(settings.autoRead) speak(sortWhy(r));
           var tools=toolRow(body);
           var nextBtn=addToolBtn(tools,t("worldNext"),function(){

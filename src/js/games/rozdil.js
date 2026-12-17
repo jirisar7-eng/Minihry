@@ -11,7 +11,9 @@ function gameRozdil(){
     LOUKA:{bg:"linear-gradient(#FFF6DE,#EAF4DE)",items:["☀️","🌼","🦋","🐝","🐞","🌷","🐰","🌳","🌈"]},
     ZIMA:{bg:"linear-gradient(#EAF4FB,#FFFFFF)",items:["⛄","🌲","❄️","🧣","🧤","🐰","⭐","🏠","🌙"]},
     KUCHYN:{bg:"linear-gradient(#FFF3E2,#FDEBE6)",items:["🍎","🍞","🧀","🥛","🍽️","☕","🍳","🪴","🕰️"]},
-    HRISTE:{bg:"linear-gradient(#DFF2EC,#FFF6DE)",items:["⚽","🛝","🌳","☀️","🧸","🎈","🚲","🌻","🦋"]}
+    HRISTE:{bg:"linear-gradient(#DFF2EC,#FFF6DE)",items:["⚽","🛝","🌳","☀️","🧸","🎈","🚲","🌻","🦋"]},
+    MORE:{bg:"linear-gradient(#D9EEF9,#FFF6DE)",items:["🌊","⛵","🐟","🦀","🐚","☀️","🏖️","🦆","🌈"]},
+    PODZIM:{bg:"linear-gradient(#FFF3D6,#FDEBE6)",items:["🍂","🍄","🌰","🦔","🎃","🌳","☁️","🐿️","🍎"]}
   };
   var ALTS=["⭐","🎈","🍎","🦋","🌷","🐢","🍄","⚽","🌙","🐞"];
   var scene=SCENES[currentVariation]||SCENES.ZAHRADA;
@@ -36,7 +38,7 @@ function gameRozdil(){
     var body=$("game-body"); body.innerHTML="";
     var wrap=document.createElement("div"); wrap.className="diff-scenes";
     [0,1].forEach(function(side){
-      var sc=document.createElement("div"); sc.className="diff-scene";
+      var sc=document.createElement("div"); sc.className="diff-scene pocet-"+scene.items.length;
       sc.style.background=scene.bg;
       var lab=document.createElement("span"); lab.className="scene-label";
       lab.textContent=side===0?t("rozdilFirst"):t("rozdilSecond");
@@ -46,7 +48,9 @@ function gameRozdil(){
         b.type="button"; b.className="diff-item";
         b.style.left=positions[i][0]+"%"; b.style.top=positions[i][1]+"%";
         b.textContent=(side===1&&changed[i])?changed[i]:emoji;
-        b.setAttribute("aria-label",t("rozdilItem")+" "+(i+1)+", "+(side===0?t("rozdilFirst"):t("rozdilSecond")));
+        b.setAttribute("aria-label",tf("rozdilItemPos",
+          {y:Math.floor(i/3)+1,x:(i%3)+1,
+           side:side===0?t("rozdilFirst"):t("rozdilSecond")}));
         b.dataset.index=i; b.dataset.side=side;
         b.addEventListener("click",function(){
           if(lock||found[i]) return;
@@ -55,10 +59,13 @@ function gameRozdil(){
             found[i]=true; recordResult(true);
             wrap.querySelectorAll('.diff-item[data-index="'+i+'"]').forEach(function(el){
               el.classList.add("found");
+              el.setAttribute("aria-label",tf("rozdilFoundItem",
+                {y:Math.floor(i/3)+1,x:(i%3)+1,
+                 side:+el.dataset.side===0?t("rozdilFirst"):t("rozdilSecond")}));
             });
             if(Object.keys(found).length>=n){
               lock=true; praise(); round++;
-              setTimeout(function(){ lock=false; next(); },1000);
+              setTimeout(function(){ lock=false; next(); },roundDelay(1000,$("feedback").textContent));
             }else{
               feedback(t("rozdilFound"),true);
             }

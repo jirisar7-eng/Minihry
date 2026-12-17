@@ -1,6 +1,6 @@
-# Samovy minihry — prototyp 0.15.0 (LOKÁLNÍ, nepushnutá)
+# Samovy minihry — prototyp 0.16.30 (LOKÁLNÍ, nepushnutá)
 
-Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026 („Další hry teď“, „Každá kategorie bude mít desítky variací.“). Tohle je hratelný prototyp verze **0.15.0 — lokální, zatím nepushnutá na GitHub a nikde nenasazená** (opravy obsahu a slovenštiny podle auditu 16. 12. 2026; předtím klientský rámec Synthesis Controlu a párování, příprava vydání; dál 36 kategorií × 10 pojmenovaných variací CZ+SK = 360 variací). V aplikaci je verze označená v patičce Domů i v části pro rodiče jako lokální. Poslední pushnutá verze v repu je 0.13.0. **Rozhodnutí Jiřího 16. 12. 2026: první vydání ponese veřejné označení alfa 0.1.0, které odpovídá vnitřní verzi 0.20.10; do té doby se nic nevydává ani nenasazuje.**
+Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026 („Další hry teď“, „Každá kategorie bude mít desítky variací.“). Tohle je hratelný prototyp verze **0.16.30 — lokální, zatím nepushnutá na GitHub a nikde nenasazená** (finální noční ověření 17. 12. 2026: opravené horní slivery na 16 obrázcích položek a siluet a opravená dokumentace; předtím všech 36 kategorií po 12 tématech, export/import jednoho profilu, přístupnost per profil, minifikace buildu a další přístupnost; 36 kategorií, 432 pojmenovaných variací CZ+SK — každá kategorie má 12 témat). V aplikaci je verze označená v patičce Domů i v části pro rodiče jako lokální. Poslední pushnutá verze v repu je 0.15.0 (0.15.1, 0.15.2 a 0.16.0–0.16.30 jsou lokální). **Rozhodnutí Jiřího 16. 12. 2026: první vydání ponese veřejné označení alfa 0.1.0, které odpovídá vnitřní verzi 0.20.10; do té doby se nic nevydává ani nenasazuje.**
 
 Repo projektu: https://github.com/jirisar7-eng/Minihry.git
 
@@ -30,7 +30,7 @@ samovy-minihry/
 ├── catalog.json       ← katalog pro budoucí Synthesis Control (data)
 ├── tests/             ← jsdom testy proti dist/ (run-tests + etapa-*)
 ├── .github/workflows/ ← CI (npm ci, build, test, etapové testy)
-├── package.json + package-lock.json ← jen testy (jsdom), verze 0.15.0
+├── package.json + package-lock.json ← jen testy (jsdom), verze 0.16.30
 ├── dist/              ← výstup buildu (negeneruje se do repa, .gitignore)
 └── README.md
 ```
@@ -503,3 +503,438 @@ Všechny obrázky v `assets/` jsou schválené ilustrace převzaté z `maly-zach
 3. Rozhodnout technologii hotové aplikace (jedna platforma web/PWA/APK jako u Sama) a případné nasazení `dist/` přes https (PWA instalace a offline po nasazení zatím neověřené).
 4. Připojení na Synthesis Control (projekt, přepínače her a variací podle katalogových ID) a Synthesis ID (nejdřív párování přes ID/kód/QR, později společný rodičovský účet, profily dětí, synchronizace pokroku jen se souhlasem; PIN se nikdy nesynchronizuje).
 5. Další fáze podle auditu (další variace a hry, např. mapa pokladu; výběr schvaluje Jiří). Emoce/sociální a bezpečnostní situace až po odborném rámci.
+
+## 0.15.1 (lokální): opravy ze screenshotu APK 0.15.0
+
+Zpětná vazba Jiřího 16. 12. 2026 18:49–18:51 z prvního APK:
+obrázky ve scéně byly zbytečně malé, některé špatně seříznuté,
+obsah lezl do stavového řádku a řádek s hodinami má být barevně
+odlišený (tmavší šedá).
+
+- **Adaptivní velikost podle počtu:** scény (Kdepak se schoval?
+  6/9, Najdi rozdíl), výběrové odpovědi (2/3/4), Počítej obrázky,
+  Pexeso, nálepky i jedna velká položka — málo položek znamená
+  výrazně větší obrázky a využitou plochu; cíle ≥48 px.
+- **Obrázky položek vyčištěné:** úplná inventura 458 souborů
+  `assets/pol-*.webp` — krémové pozadí odstraněné do průhledna,
+  slivery z cizích dlaždic pryč, motiv normalizovaný s okrajem
+  (nic se nedotýká hrany), `object-fit:contain` místo `cover`.
+  Oříznuté hlavy (králíček, kočička, pejsek, prasátko, žabka,
+  křeček, opička, myška, kravička, koník, panda, medvěd, vlk)
+  nahrazené celými zvířátky ve stylu Sama; nový motýl a slunce
+  bez obličeje a bez světlého pozadí. Siluety přegenerované
+  z vyčištěných zdrojů. Skript: `scripts/oprava-obrazku.py`.
+- **Stavový řádek:** tmavší šedá `#3F454A` se světlými
+  hodinami/ikonami — Android téma (`statusBarColor`,
+  `windowLightStatusBar=false`) + MainActivity, PWA
+  `theme-color` sladěná. Obsah má horní safe-area odsazení
+  (`env(safe-area-inset-top)` + minimum, `viewport-fit=cover`);
+  v APK navíc odsazení o skutečné insety zařízení
+  (statusBars + výřez), takže nadpis ani Ukončit nikdy nelezou
+  do řádku s hodinami. Na Androidu 15+ systém barvu řádku
+  ignoruje (edge-to-edge) — pruh drží šedé pozadí okna
+  a čitelnost; chování na jiných telefonech NOT_VERIFIED.
+- Verze 0.15.1 všude, vnitřní testovací APK
+  `samovy-minihry-0.15.1.apk` (versionCode 1501). Nic pushnuté
+  ani nasazené; alfa 0.1.0 = vnitřní 0.20.10 dál platí.
+
+## 0.16.0 (lokální): přístupnost a výkon
+
+Podle plánu cesty k alfě a auditů z 16. 12. 2026. Nic pushnuté
+ani nasazené; alfa 0.1.0 = vnitřní 0.20.10 dál platí.
+
+- **Fokus a oznamování:** změna obrazovky přesune fokus na nadpis,
+  nové kolo na zadání (bez dvojího live oznamování), po překreslení
+  se fokus vrací na ekvivalentní prvek (nastavení, přepínače her,
+  galerie, mřížky), zakázaná dlaždice předá fokus dalšímu prvku.
+  Živé hlášky se před zápisem čistí, proč-vysvětlení jsou
+  `role=status`, pokrok je textově „Hotovo X z Y“, potvrzení jsou
+  `alertdialog` s fokusem, při automatickém čtení je pauza před
+  dalším kolem delší podle délky hlášky.
+- **Pauza modální:** inertní je vše mimo overlay, Escape pokračuje,
+  fokus se vrací na tlačítko Pauza.
+- **Popisy:** bludiště souřadnice/stav/cesty + live pozice Sama,
+  mozaika řádek/sloupec/cíl/vyplněno + popis vzoru, pexeso názvy
+  CZ/SK a stav nalezeno (nalezené disabled), nálepky scéna
+  `role=group`, počítání a rytmus `role=img/status`, puzzle
+  a rozdíl pozice v názvu.
+- **Canvas klávesnicí:** omalovánky i kreslení mají fokusovatelné
+  plátno, instrukce CZ/SK, šipky + viditelný kurzor, mezerník/Enter
+  akci a live oznámení pozice/barvy. Kreslení perem úsečkami mezi
+  políčky, omalovánky bodově — plné tažení prstem klávesnice
+  nenahradí (poctivě napsané rodičům v přístupnosti).
+- **Kontrast, stavy, sémantika:** čipy věku, xylofon, age small
+  i feedback ≥4,5:1 (spočítané poměry v CSS), `aria-pressed`
+  všude u vybraného stavu, h2 názvy, sekce `aria-labelledby`,
+  footer, hierarchie variací, 320 px pexeso i rodiče bez přetečení,
+  velké cíle párovacího vstupu a odkazu na Sama (vč. upozornění
+  na nové okno), `focus-visible` pro a/input/[tabindex], big-text
+  dotáhnutý i na help lištu a drobné texty, PIN fyzickou
+  klávesnicí (0–9/Backspace/Escape) s live počtem číslic,
+  bubliny po ťuknutí stojí a animace běží transformem.
+- **Výkon:** Domů prvních 6 karet eager, zbytek lazy, hero
+  `fetchpriority=high`, obrázky položek `decoding=async`, variace
+  a galerie lazy; service worker precache s omezenou souběžností
+  (5) a oddělenou asset cache verzovanou otiskem obrázků
+  (aktualizace textu nepřestahuje obrázky, offline zachované);
+  observer položek zpracuje jen změněné uzly; rodiče se vykreslují
+  až při otevření; Domů fragment + delegace; duplicitní assety
+  `hra-pismena`, `hra-schoval` a `pol-1f407` (alias `pol-1f430`)
+  build do dist/APK/precache nedává (zdroje zůstávají, odkaz na ně
+  build odmítne); APK bez catalog/manifestu/PWA ikon; kreslení
+  dokresluje jen segmenty s cache obdélníku, omalovánky undo max 6,
+  bludiště překresluje jen starou/novou pozici. Žádné ztrátové
+  zmenšení obrázků ani náhledy karet.
+
+## 0.16.1 (lokální): oblíbené, nedávné a nástroje rodičů
+
+Noční rozšíření podle Jiřího 16. 12. 2026 22:55. Nic pushnuté
+ani nasazené.
+
+- **Oblíbené hry:** hvězdička ve výběru témat (aria-pressed),
+  sekce „Moje oblíbené“ nahoře na Domů. Jen v zařízení.
+- **Nedávno hrané:** poslední 4 spuštěné hry na Domů (bez
+  duplicit s oblíbenými); vypnuté hry rodičem se schovají.
+- **Rodiče:** hledání her (bez diakritiky) v přepínačích,
+  přehled pokroku ke stažení jako text (bez PINu a ID),
+  stav připojení a changelog v „O aplikaci“.
+- Texty CZ/SK v dodatkových modulech `i18n/cs-dodatek.js`
+  a `sk-dodatek.js` (limit modulu 24 KiB).
+
+## 0.16.2 (lokální): noční bezpečnostní a obsahový audit
+
+Další noční kola podle Jiřího 16. 12. 2026 22:55. Nic pushnuté,
+nasazené ani vydané; balík 150 her nesloučený, server nestavěný.
+
+- **Bezpečnost:** výtvory z úložiště se sanitizují stejně jako
+  import (poškozený záznam = žádné XSS v galerii), klávesnice PINu
+  se během ověřování zamkne (žádné souběžné pokusy), reset PINu
+  maže i oblíbené/nedávné/čas hraní/Control/párování/ID, service
+  worker necachuje chybovou navigaci, APK pouští ven jen https
+  odkazy a má explicitní WebView pojistky. Záloha fuzz (cizí pole,
+  PIN/token, `__proto__`, SVG výtvor, novější verze) odmítnutá.
+- **Přepínače:** všechna témata hry vypnutá = „Překvap mě“ zakázané
+  a klidná hláška; vypnutá věková kategorie nejde vybrat a Domů
+  přepne na povolenou; vypnutí věku v jiné záložce ukončí hru.
+- **Obsah:** DOM průchod 360 variací CZ+SK, opakované průchody
+  voleb (24×) našly jen nejednoznačné popisky Velký a malý při
+  třech velikostech — prostřední je teď „střední/stredný“. i18n
+  parita 427/427, v SK žádné české zbytky (ř/ě/ů), štítky věku
+  sedí s katalogem, obrázky voleb existují.
+- **Vizuál:** screenshoty všech 36 her 412 px + vzorek 320/820
+  (`scripts/screenshoty-vsech-her.js`), kontaktní listy prohlédnuté;
+  opravený malý náhled vzoru mozaiky a paleta u kraje na 320 px.
+- **Funkce rodičů:** oblíbené a nedávné hry v záloze (starší záloha
+  bez nich je nechá beze změny), dnešní čas hraní jen pro rodiče
+  (dítěti se nic neukazuje, bez limitů) a tisk všech 10 omalovánek
+  za PINem v prohlížeči.
+
+## 0.16.3 (lokální): rodičovský průvodce a audit kandidáta alfy
+
+Další noční kolo přípravy kandidáta alfy bez bran. Nic pushnuté,
+nasazené ani vydané; balík 150 her nesloučený, server nestavěný.
+
+- **Průvodce pro rodiče** jen za PINem (CZ+SK, modulárně
+  `i18n/cs-pruvodce.js` + `sk-pruvodce.js`, render
+  `core/rodice-pruvodce.js`, styly `styles/rodice-pruvodce.css`):
+  9 sbalitelných sekcí — jak hrát, věk, přístupnost a zvuk, PIN,
+  oblíbené/nedávné/hledání, čas hraní, tisk omalovánek, záloha
+  a soukromí/bezpečí/offline. Texty popisují jen skutečné chování
+  (žádná data ven, lokálně, bez reklam/chatu/AI/mikrofonu)
+  a jsou označené jako návrh k odborné a právní revizi.
+- **Nová auditní sada** `npm run test:audit`
+  (`tests/audit-0-16-3.js`, 63 kontrol): průvodce před/po PINu
+  CZ+SK, výkonnostní rozpočet (index/assety/precache/offline/APK
+  assety, lazy/eager počty), offline SW simulace (install,
+  activate, navigace online/404/offline, cache-first assety,
+  cizí origin a POST bez zásahu), migrace dat 0.11/0.13/0.15,
+  záloha tam/zpět vč. starých záloh a odmítnutí novější,
+  i18n placeholdery a parita (448 klíčů), klávesnicový průchod
+  všech 36 her, kontrast ≥ 4,5:1 a dotykové cíle ≥ 48 px z CSS.
+- Revizní balíčky, checklist na zařízení a runbook vydání jsou
+  v `~/workspace/goals/minihry-se-samem/files/` (jen podklady,
+  nic se neprovádí).
+
+## 0.16.4 (lokální): dětské profily pod rodičem a auditní kolo
+
+Další noční kolo. Nic pushnuté, nasazené ani vydané; balík 150
+her nesloučený, server nestavěný. Alfa 0.1.0 = vnitřní 0.20.10.
+
+- **Dětské profily** (modulárně `core/profily-data.js`,
+  `core/profily-domov.js`, `core/profily-rodice.js`,
+  `styles/profily.css`, texty `i18n/cs-profily.js` +
+  `sk-profily.js`): rodič za PINem vytvoří/upraví/smaže nejvýš
+  6 profilů — jméno/přezdívka jen lokálně (nejvýš 24 znaků,
+  vykreslovaná jen jako text), obrázek Sama (4 varianty), barva
+  karty (6 barev ze Sama), věková kategorie. Dítě si na Domů
+  vybírá velkou kartou bez PINu; žádný dětský login ani heslo.
+- **Zvlášť per profil:** pokrok, pokrok variací, poslední
+  variace, oblíbené, nedávné, čas hraní a adaptace (záznam kol).
+  **Společné rodičovské:** přepínače her, jazyk, nastavení, PIN.
+  Přepínače her/věku (rodič i Control náhled) profil neobejde.
+- **Migrace bez ztráty:** dosavadní pokrok se při prvním spuštění
+  přesune do výchozího profilu „Já“ (vč. oblíbených, času,
+  adaptace a starého plochého pokroku variací z 0.8); aktivní
+  profil se zrcadlí do původních klíčů úložiště.
+- **Záloha/obnova profilů** vč. jmen a času hraní, přísná
+  validace; starší záloha bez profilů vytvoří jeden výchozí
+  profil. Reset PINu maže i profily, smazání profilu je jen za
+  PINem s potvrzením, reset pokroku maže jen aktivní profil.
+  Přepnutí profilu uprostřed hry i z jiné záložky hru klidně
+  ukončí Domů. Průvodce má novou sekci Dětské profily (10 sekcí).
+- **Auditní kolo** (`tests/audit-0-16-4.js`, 70 kontrol):
+  simulované průchody všech 360 variací × 3 seedy (1080 startů,
+  zadání/nápověda/ukončení, 272/360 zadání se mezi seedy liší),
+  klávesnice profilů, kontrast barev karet ≥ 4,5:1, dotykové
+  cíle, výkonnostní rozpočet (index ≤ 640 KiB). Screenshoty
+  profilů a Domů 320/412/820 + SK (`nahledy-0.16.4/`,
+  `scripts/screenshoty-0.16.4.js`) prohlédnuté, bez přetečení.
+- Testy: `npm test` 643/643, `npm run test:audit` 70/70,
+  etapové testy a `verify:release` viz report verze v cíli
+  (`files/verze-0.16.4.md`). Vnitřní APK 0.16.4 (versionCode
+  1604) jen lokálně; zařízení NOT_VERIFIED.
+
+## 0.16.5 (lokální): výtvory per profil a rodičovský přehled
+
+Další noční kolo. Nic pushnuté, nasazené ani vydané; balík 150
+her nesloučený, server nestavěný. Alfa 0.1.0 = vnitřní 0.20.10.
+
+- **Výtvory zvlášť per dětský profil** (modulárně
+  `core/vytvory-data.js` + `core/vytvory-galerie.js`, styly
+  `styles/vytvory-prehled.css`): ukládání dál jen se souhlasem
+  rodiče za PINem a jen lokálně. Společné výtvory z doby před
+  profily se migrují do aktivního/výchozího profilu bez ztráty
+  (aktivní profil se dál zrcadlí do původního klíče). Galerie
+  za PINem má výběr profilu s počty; jeden výtvor jde stáhnout
+  jako obrázek (omalovánka JPG/PNG, ostatní SVG) jen za PINem,
+  smazání jednoho i všech výtvorů se týká jen vybraného
+  profilu. Smazání profilu maže i jeho výtvory, reset PINu
+  maže výtvory všech profilů.
+- **Limity proti zaplnění úložiště:** nejvýš 12 výtvorů na
+  profil, 24 celkem a 720 000 znaků celkem (stejný celkový
+  rozpočet jako dřívější společná galerie). Nejstarší výtvor
+  téhož profilu ustoupí novému; výtvory sourozence se nikdy
+  nemažou — když je celkové místo plné, nový výtvor se
+  neuloží. Zápis se ověřuje zpětným čtením; při kvótě
+  úložiště se vrátí původní stav a uložení poctivě selže
+  (stejně uložení profilu ve formuláři).
+- **Záloha/obnova:** nové pole `creationsByProfile` s přísnou
+  validací (profily, unikátní ID, limity, konzistence
+  s aktivním profilem, souhlas); starší záloha jen se
+  společnými `creations` se obnoví do aktivního profilu,
+  záloha bez výtvorů je maže jako dosud. Bez souhlasu záloha
+  výtvory vůbec nenese.
+- **Rodičovský přehled per profil** (modul
+  `core/rodice-prehled.js`) jen za PINem: vyzkoušené
+  kategorie (x/36) a témata (x/360), dohrané hry, čas dnes
+  a za posledních 7 dní, oblíbené hry a počet výtvorů;
+  rozepsané hrané kategorie. Stažení přehledu jako text
+  obsahuje všechny kategorie per profil, bez PINu a ID.
+  Žádné žebříčky ani srovnávání dětí; dítěti se přehled ani
+  čas neukazuje. Čas po dnech (`playDays`, nejvýš 14 dní)
+  se migruje ze staršího `playTime`.
+- **Audit** (`tests/audit-0-16-5.js`): kvóta/chyby zápisu
+  výtvorů i profilu, velká záloha u rozpočtu a odmítnutí nad
+  limity, fuzz 120× poškozené profily+výtvory, přístupnost
+  galerie (fokus, aria-pressed, cíle ≥ 48 px), výkon rodičů
+  se 6 profily a 24 výtvory. Výkonnostní rozpočet indexu
+  posunutý na 672 KiB (výtvory per profil + přehled; gzip
+  cca 182 KiB, assety dál dominují).
+- Testy: `npm test` 674/674, audit 78/78, etapa A1 27/27,
+  A2 56/0, A3 57/0/3 NOT TESTED, `verify:release` OK,
+  i18n 508/508. Screenshoty galerie a přehledu 320/412/820
+  + SK (`nahledy-0.16.5/`) prohlédnuté bez přetečení.
+  Vnitřní APK 0.16.5 (versionCode 1605, 8 315 762 B,
+  SHA-256 26407037…) apksigner/aapt2 ověřená, žádná
+  oprávnění; zařízení NOT_VERIFIED. Report verze v cíli
+  (`files/verze-0.16.5.md`).
+
+## 0.16.6 (lokální): tisk výtvoru a smazání všech dat
+
+Další noční kolo. Nic pushnuté, nasazené ani vydané; balík 150
+her nesloučený, server nestavěný. Alfa 0.1.0 = vnitřní 0.20.10.
+
+- **Tisk výtvoru z galerie** jen za PINem: tlačítko Tisknout
+  u každého výtvoru vytiskne jednu stránku s názvem, tématem,
+  datem a jménem profilu (omalovánka jako obrázek, ostatní jako
+  SVG ze sanitizovaných dat — XSS text nálepky se escapuje).
+  V APK WebView tisk není, rodič může výtvor stáhnout jako
+  obrázek; text u omalovánek to říká poctivě.
+- **Smazání všech dat** (modul `core/rodice-smazani.js`) jen
+  rodič za PINem a po potvrzení s varováním před nevratností
+  a radou nejdřív uložit zálohu: smaže všechny klíče
+  `samovy-minihry-*` kromě jazyka (PIN, profily, výtvory,
+  pokrok, čas, nastavení, přepínače, párování, Control i ID)
+  a vrátí aplikaci do stavu jako při prvním spuštění; rodič si
+  pak nastaví nový PIN. Hodí se před předáním zařízení.
+  Zrušení potvrzení nic nemaže, bez PINu smazání neproběhne.
+- Průvodce a changelog CZ+SK aktualizované, i18n 514/514.
+- Testy: `npm test` 683/683, audit 82/82 (nová sekce L: bez
+  PINu nic, tisk XSS, smazání poškozených dat, nový PIN po
+  smazání), etapa A1 27/27, A2 56/0, A3 57/0/3 NOT TESTED,
+  `verify:release` OK. Screenshoty galerie se třemi tlačítky
+  a smazání dat 320/412/820 + SK (`nahledy-0.16.6/`)
+  prohlédnuté. Vnitřní APK 0.16.6 (versionCode 1606,
+  8 315 762 B, SHA-256 1539e041…) apksigner/aapt2 ověřená,
+  žádná oprávnění; zařízení NOT_VERIFIED. Report verze
+  v cíli (`files/verze-0.16.6.md`).
+
+## 0.16.7 (lokální): zámek přepnutí profilu
+
+Další noční kolo. Nic pushnuté, nasazené ani vydané; balík 150
+her nesloučený, server nestavěný. Alfa 0.1.0 = vnitřní 0.20.10.
+
+- **Zámek přepnutí profilu** (nastavení `profileLock`, výchozí
+  vypnutý): rodič ho zapne v části Dětské profily a přepnutí
+  na jiný dětský profil na Domů pak chce rodičovský PIN, aby
+  si sourozenci nepřepínali profily. Jiný profil má na kartě
+  zámek 🔒. Správný PIN jen přepne profil a vrátí Domů —
+  rodičovskou relaci neotevírá. Špatné PINy mají stejnou pauzu
+  jako u rodičů, Zpět přepnutí zruší. Bez PINu v zařízení
+  zámek neblokuje (není co ověřit).
+- Záloha zámek nese v nastavení; starší záloha bez něj projde
+  se zámkem vypnutým. Průvodce a changelog CZ+SK, i18n 517/517.
+- Testy: `npm test` 693/693, audit 85/85 (nová sekce M: pauza
+  po 3 špatných PINech, přepnutí neotevře relaci, zámek bez
+  PINu neblokuje), etapa A1 27/27, A2 56/0, A3 57/0/3 NOT
+  TESTED, `verify:release` OK. Screenshoty Domů se zámkem
+  a přepínače v rodičích 320/412/820 + SK (`nahledy-0.16.7/`)
+  prohlédnuté. Vnitřní APK 0.16.7 (versionCode 1607,
+  8 315 762 B, SHA-256 1efbb9df…) apksigner/aapt2 ověřená,
+  žádná oprávnění; zařízení NOT_VERIFIED. Report verze
+  v cíli (`files/verze-0.16.7.md`).
+
+## 0.16.8 (lokální): minifikace buildu a další přístupnost
+
+- Build bezpečně minifikuje CSS/JS (komentáře, prázdné řádky,
+  okrajové mezery; řádky kódu se nespojují, HTML se nemění):
+  `dist/index.html` 687 426 B (0.16.7) → 587 875 B, rozpočet
+  testů zpřísněn na 600 KiB. Zdroj v `src/` zůstává čitelný.
+- `assets/pol-stin-2b2d.webp` se neodstraňuje: je to silueta
+  oválu ⬭ ve hře Čí je to stín? (název se odvozuje z emoji,
+  test to hlídá).
+- Přístupnost: skip link „Přeskočit na obsah“, forced-colors
+  (Windows režim vysokého kontrastu), větší mezery cílů,
+  názvy pro hlasové ovládání začínají viditelným textem,
+  tlačítko přečtení má viditelný popisek „Přečíst“.
+- Testy 701/701, audit 92/92, etapa A1 27/27, A2 56 PASS,
+  A3 57 PASS, verify OK, vnitřní APK 0.16.8.
+
+## 0.16.9 (lokální): čtyři kategorie po 12 variacích
+
+- Bludiště (Jarní cesta, K moři), Klidné bubliny (Zelenina,
+  Počasí), Hodiny (Čtvrt hodiny, Tři čtvrtě) a Zopakuj rytmus
+  (Dřívka a tamburína, Maracas a djembe) mají 12 témat; celkem
+  36 kategorií / 368 variací CZ+SK, stabilní ID, nová témata
+  pod „Další témata“ se štítkem Nové. Obrázky ve stylu Sama
+  už existovaly, nové assety nebyly potřeba (u maracas/djembe
+  opraveny horní slivery cizího motivu).
+- Rodičovský přehled počítá témata dynamicky (368), průvodce
+  CZ+SK aktualizován.
+- Testy 707/707, audit 101/101, etapa A1 27/27, A2 56 PASS,
+  A3 57 PASS, verify OK, vnitřní APK 0.16.9.
+
+## 0.16.10 (lokální): profil do souboru, přístupnost per profil
+
+- Rodič za PINem uloží jeden dětský profil do souboru
+  (Uložit profil) a tlačítkem Načíst profil ze souboru ho
+  přidá jako nový profil s novým ID — třeba na jiném zařízení.
+  Soubor obsahuje jen ten profil (pokrok, oblíbené, čas,
+  přístupnost, výtvory při zapnutém ukládání), nikdy PIN,
+  ostatní profily ani ID zařízení/rodiny. Poškozený, cizí
+  nebo novější soubor se odmítne bez změny dat; přidání
+  chce potvrzení a při 6 profilech se odmítne.
+- Nastavení přístupnosti (klidný režim, velký text, méně
+  pohybu, méně objektů) má každý profil vlastní a přepíná
+  se s profilem; v úpravě profilu jde zkopírovat současné
+  nastavení. Starší data i zálohy bez přístupnosti per profil
+  zdědí současné nastavení, chování se nemění.
+- Testy 716/716, audit 108/108, etapa a verify viz report
+  verze; vnitřní APK 0.16.10. Nic nepushnuté, nenasazené.
+
+## 0.16.11 (lokální): další čtyři kategorie po 12 variacích
+
+- Vzory a řady (Zelenina, Sport), Počítej obrázky (Jídlo,
+  Domov), Spoj tečky (Raketa, Jablko) a Barevná mozaika
+  (Loďka, Raketa) mají 12 témat; celkem 36 kategorií /
+  376 variací CZ+SK, stabilní ID, nová témata pod „Další
+  témata“ se štítkem Nové. Obrázky ve stylu Sama už
+  existovaly, nové assety nebyly potřeba.
+- Vizuální QA: uříznutý chléb v Počítej nahrazený
+  croissantem, rozestupy teček rakety zvětšené, plachta
+  mozaikové loďky modrá místo světle modré.
+- Testy 723/723, audit 112/112, etapa A1 27/27, A2 56 PASS,
+  A3 57 PASS, verify OK, vnitřní APK 0.16.11. Nic
+  nepushnuté, nenasazené.
+
+## 0.16.12 (lokální): další čtyři kategorie po 12 variacích
+
+- Ťukni a najdi (Zelenina, Sport), Pexeso (Sport, Tvary),
+  Třídění do košíků (Zima a léto, Škola a hřiště) a Čí je
+  to stín? (Zelenina, Sport) mají 12 témat; celkem
+  36 kategorií / 384 variací CZ+SK, stabilní ID, nová
+  témata pod „Další témata“ se štítkem Nové.
+- Siluety nových položek stínu vygenerované z obrázků
+  ve stylu Sama (12 nových souborů pol-stin-*); sliver
+  na obrázku kukuřice vyčištěný.
+- Testy 728/728, audit 115/115, etapa A1 27/27, A2 56 PASS,
+  A3 57 PASS, verify OK, vnitřní APK 0.16.12. Nic
+  nepushnuté, nenasazené.
+
+## 0.16.13–0.16.28 (lokální): všech 36 kategorií po 12 tématech
+
+- 0.16.13: Co k sobě patří?, Kdo sem nepatří?, Kdepak se schoval?
+  a Najdi rozdíl po 12 (392 variací). Testy 733/733, audit 118/118.
+- 0.16.14: minifikace spojuje řádky, index 612 581 → 600 274 B.
+  Testy 735/735, audit 120/120.
+- 0.16.15: Velký a malý a Najdi opak po 12 (396). Testy 738/738,
+  audit 122/122.
+- 0.16.16: Tvarový kouzelník a Co právě dělá? po 12 (400).
+  Testy 741/741, audit 124/124.
+- 0.16.17: build odstraňuje odsazení HTML; Vytvoř si obrázek
+  a Skládání obrázku po 12 (404). Testy 744/744, audit 126/126.
+- 0.16.18: Samův xylofon a Poznej nástroj po 12 (408).
+  Testy 747/747, audit 128/128.
+- 0.16.19: Co slyšíš? a Nakresli si svět po 12 (412).
+  Testy 750/750, audit 130/130.
+- 0.16.20: CSS minifikace mezer; První písmena a Skládání slov
+  po 12 (416). Testy 753/753, audit 132/132.
+- 0.16.21: JS minifikace mezer za `, ; :` mimo řetězce a regex,
+  index 604 128 → 601 713 B. Testy 755/755, audit 134/134.
+- 0.16.22: Tajné šifry a Samův obchůdek po 12 (420).
+  Testy 762/762, audit 136/136.
+- 0.16.23: Co se stalo? a Omalovánky po 12 (424), nové SVG
+  předlohy Sněhulák a Jablko. Testy 765/765, audit 138/138.
+- 0.16.24: JS minifikace mezer před závorkami, index
+  603 787 → 603 378 B. Testy 767/767, audit 140/140.
+- 0.16.25: JS minifikace mezer kolem operátorů, index
+  603 378 → 600 370 B. Testy 769/769, audit 142/142.
+- 0.16.26: Počasí a roční období a Naše zvířátka po 12 (428).
+  Testy 772/772, audit 144/144.
+- 0.16.27: Můj den po 12 (430). Testy 774/774, audit 146/146.
+- 0.16.28: Kam to patří? po 12 (432) — všech 36 kategorií má
+  12 témat; JS minifikace mezer kolem `+ - * / %`, rozpočet
+  indexu 600 KiB, index 610 062 B. Testy 776/776, audit 148/148,
+  etapa A1 27/27, A2 56 PASS / 0 FAIL, A3 57 PASS / 0 FAIL,
+  verify OK, vnitřní APK 0.16.28. Nic nepushnuté, nenasazené.
+
+## 0.16.29 (lokální): finální noční ověření, oprava obrázků a README
+
+- Nezávislé ověření 0.16.28 našlo horní slivery cizího motivu
+  na 14 obrázcích položek (sendvič, růže, špagety, med, čaj,
+  rybářský prut, prase, krabice, kladivo, ruka, pohovka,
+  sazenička, rýže, hrnec) a 2 siluetách — vyčištěné, hlídá
+  regresní test otisků souborů.
+- README opravené: úvod uváděl zastaralých 400 variací, nadpisy
+  sekcí 0.16.10–0.16.12 byly přepsané na 0.16.28 a sekce
+  0.16.13–0.16.28 chyběly.
+- Katalog dál 36 kategorií / 432 variací CZ+SK, i18n parita
+  529/529, žádná síť/mikrofon/analytika, APK bez oprávnění.
+  Nic nepushnuté, nenasazené, nevydané.
+
+## 0.16.30 (lokální): opravy ze screenshotů Jiřího 17. 12. 2026
+
+- Zvukové hry (Co slyšíš?, Poznej nástroj): po správné odpovědi se obrázková nápověda skrývá, text je jen jednou ve zpětné vazbě; obrázek položky v nápovědě i zpětné vazbě je větší (2em), ne malá emoji.
+- Obrazovka Hotovo: hvězdy malé (44 px) v řadě vedle sebe (dřív dědily 170px z obrázku Sama a byly obří pod sebou), Sam v kulatém ořezu bez čtvercového pozadí, tlačítka Hrát znovu/Domů viditelná bez scrollu.
+- Vytvoř si obrázek: nálepky výrazně menší (44 px), umístění uvnitř scény bez ořezu na okraji, limit 16, vybraná nálepka s malým obrysem.
+- Pro rodiče: rozcestník témat, každé téma/nastavení na vlastní stránce (jedno téma na stránku), průvodce má vlastní rozcestník témat; CZ+SK, PIN pravidla beze změny.

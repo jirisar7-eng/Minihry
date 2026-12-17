@@ -38,7 +38,15 @@ var CODELA_SETS={
   VECER:[["🛌","spí","spí"],["📖","čte pohádku","číta rozprávku"],
     ["🪥","čistí si zuby","čistí si zuby"],
     ["👕","obléká si pyžamo","oblieka si pyžamo"],
-    ["🌙","svítí","svieti"],["🦉","houká","húka"]]
+    ["🌙","svítí","svieti"],["🦉","houká","húka"]],
+  ZIMA:[["⛄","staví sněhuláka","stavia snehuliaka"],
+    ["🛷","sáňkuje","sánkuje"],["⛸️","bruslí","korčuľuje"],
+    ["🧣","nosí šálu","nosí šál"],["❄️","padá sníh","padá sneh"],
+    ["☕","pije teplý čaj","pije teplý čaj"]],
+  LETO:[["🏊","plave","pláva"],["🍦","jí zmrzlinu","je zmrzlinu"],
+    ["☀️","svítí slunce","svieti slnko"],["🚲","jede na kole","jazdí na bicykli"],
+    ["🏖️","hraje si na pláži","hrá sa na pláži"],
+    ["🍓","jí jahody","je jahody"]]
 };
 function makeCodelaRound(varId,count,used){
   var items=(CODELA_SETS[varId]||CODELA_SETS.DOMA).map(function(a){
@@ -76,11 +84,8 @@ function gameCodela(){
         if(opt===r.target){
           lock=true; b.classList.add("correct"); recordResult(true);
           feedback(pick(t("praise")),true);
-          var why=document.createElement("div");
-          why.className="world-why";
-          why.textContent=tf("codelaWhy",
-            {x:r.target.emoji+" "+r.target.verb[lang]});
-          body.appendChild(why);
+          var why=showWhy(body,tf("codelaWhy",
+            {x:r.target.emoji+" "+r.target.verb[lang]}));
           if(settings.autoRead) speak(why.textContent);
           var tools=toolRow(body);
           var nextBtn=addToolBtn(tools,t("worldNext"),function(){

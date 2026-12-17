@@ -55,5 +55,9 @@ var OMALOVANKY = [
    name:{cs:"Autíčko",sk:"Autíčko"}},
   {id:"SLUNCE-KVET", img:svgTpl('<circle cx="170" cy="135" r="72"/><path d="M170 25v-8M170 253v-8M60 135h-14M294 135h-14M92 57l-10-10M258 223l-10-10M248 57l10-10M82 223l10-10"/><circle cx="560" cy="150" r="58"/><circle cx="640" cy="205" r="58"/><circle cx="615" cy="300" r="58"/><circle cx="505" cy="300" r="58"/><circle cx="480" cy="205" r="58"/><circle cx="560" cy="232" r="52"/><path d="M560 355v190"/><path d="M560 455q-95-8-125-78q92-12 125 78M560 485q95-8 125-78q-92-12-125 78"/><path d="M80 545h740"/><path d="M150 545q8-42 28-58M205 545q-4-38-24-54M760 545q8-42 28-58"/>'),
    name:{cs:"Slunce a květina",sk:"Slnko a kvet"}},
-  {id:"MOTYL", img:"assets/omalovanka-motyl.png", name:{cs:"Motýl a květiny",sk:"Motýľ a kvety"}}
+  {id:"MOTYL", img:"assets/omalovanka-motyl.png", name:{cs:"Motýl a květiny",sk:"Motýľ a kvety"}},
+  {id:"SNEHULAK", img:svgTpl('<circle cx="450" cy="420" r="130"/><circle cx="450" cy="220" r="95"/><circle cx="415" cy="200" r="10" fill="#222222"/><circle cx="485" cy="200" r="10" fill="#222222"/><polygon points="450,220 540,240 450,255"/><path d="M340 380l-110-60M560 380l110-60M80 560h740"/>'),
+   name:{cs:"Sněhulák",sk:"Snehuliak"}},
+  {id:"JABLKO", img:svgTpl('<path d="M450 180q-160-70-230 90q-60 140 60 250q70 65 170 25q100 40 170-25q120-110 60-250q-70-160-230-90z"/><path d="M450 180q0-70 40-110"/><ellipse cx="560" cy="95" rx="75" ry="35"/><path d="M80 560h740"/>'),
+   name:{cs:"Jablko",sk:"Jablko"}}
 ];

@@ -9,7 +9,9 @@ VARIATION_RECORDS.stin = [
     V("JIDLO","🍞","Jídlo","Jedlo",true),
     V("OBLECENI","👕","Oblečení","Oblečenie",true),
     V("HUDBA","🎵","Hudba","Hudba",true),
-    V("POCASI","🌦️","Počasí","Počasie",true)
+    V("POCASI","🌦️","Počasí","Počasie",true),
+    V("ZELENINA","🥕","Zelenina","Zelenina",true),
+    V("SPORT","⚽","Sport","Šport",true)
 ];
 CATEGORY_RECORDS.push({id:"stin",mechanic:"shadow",variations:VARIATION_RECORDS.stin,minAge:2,maxAge:9, img:IMG.stin, pos:"50% 35%", chip:"c-lilac",
    name:{cs:"Čí je to stín?",sk:"Čí je to tieň?"},
