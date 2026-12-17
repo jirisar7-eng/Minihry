@@ -144,7 +144,7 @@ const indexHtml =
   "<style>\n" + css + "</style>\n</head>\n<body>\n" +
   htmlParts.slice(1).join("") +
   "<script>\n\"use strict\";\n" + js + "</script>\n</body>\n</html>\n";
-if (!indexHtml.includes("<title>Samovy minihry — prototyp " + VERSION))
+if (!indexHtml.includes("<title>Samovy minihry — " + VERSION))
   fail("title v src/html/hlava.html nesedí s verzí " + VERSION);
 
 /* Obrázky a ikony: soubory, na které se aplikace odkazuje, musí existovat. */

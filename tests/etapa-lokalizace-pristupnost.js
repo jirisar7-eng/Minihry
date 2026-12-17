@@ -276,7 +276,7 @@ function staticOffline() {
   const netHits = netApis.filter(p =>
     new RegExp(p).test(HTML_NODATA));
   const fetchCount = (HTML_NODATA.match(/fetch\s*\(/g) || []).length;
-  check("A3-O02", "dist/index.html: fetch jen jednou v syncFetch na server rodiče (0.18.0), žádný XHR/WebSocket/SSE/beacon",
+  check("A3-O02", "dist/index.html: fetch jen jednou v syncFetch na server rodiče (0.19.1), žádný XHR/WebSocket/SSE/beacon",
     netHits.length === 0 && fetchCount === 1 &&
     HTML_NODATA.includes("function syncFetch"),
     netHits.join(", ") || "fetch=" + fetchCount);
@@ -309,7 +309,7 @@ function staticOffline() {
   const lsKeys = [...new Set(
     HTML_NODATA.match(/samovy-minihry-(?:lang|vek|hry|pokrok-variace|pokrok|posledni-variace|nastaveni|kola|vytvory|pin-lock|pin|family-id|device-id)/g) || [])].sort();
   check("A3-O06",
-    "PIN nikam neodchází; síť jen sync za PINem se souhlasem (0.18.0)",
+    "PIN nikam neodchází; síť jen sync za PINem se souhlasem (0.19.1)",
     netHits.length === 0 && fetchCount === 1 &&
     HTML_NODATA.includes("tombstones:[]") &&
       /new Blob\(\[text\]/.test(HTML_NODATA) &&
@@ -1020,7 +1020,7 @@ async function sound() {
   await sleep(650);
   const oscAtPause = wReal.__audio.osc.length + wReal.__audio.noise;
   $(wReal, "pause-btn").click();
-  await sleep(1900);
+  await sleep(1901);
   const oscAfterWait = wReal.__audio.osc.length + wReal.__audio.noise;
   check("A3-Z10",
     "pauza zruší i naplánované tóny přehrávání rytmu (reálný čas)",

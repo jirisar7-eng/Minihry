@@ -1,4 +1,4 @@
-# Samovy minihry server 0.18.0 — runbook nasazení a aktivace
+# Samovy minihry server 0.19.1 — runbook nasazení a aktivace
 
 **Brána:** nasazení, aktivace (`MINIHY_ACTIVE=1`), zapnutí `sync`/`stats`
 v Controlu i registrace/změna projektu v Synthesis Controlu se dělají jen
@@ -27,11 +27,11 @@ SHA-256 balíčku a Jiří schvaluje konkrétní balíček podle hashe.
    nenastavovat. Spustit a ověřit: `/healthz` vrací `active:false`,
    `/v1/control` vrací 404.
 3. **Registrace v Controlu:** projekt `samovy-minihry` (catalogId
-   `SYN-MINIHY`) podle `control-registration.json` — 44 přepínačů,
+   `SYN-MINIHY`) podle `control-registration.json` — 45 přepínačů,
    status `prepared`, sync/stats vypnuté. Ověřit počet a výchozí stavy
    zpětným čtením v Controlu.
 4. **Aktivace (samostatné schválení):** nastavit `MINIHY_ACTIVE=1`,
-   restartovat, ověřit `/healthz` (`active:true`, verze 0.18.0)
+   restartovat, ověřit `/healthz` (`active:true`, verze 0.19.1)
    a `/v1/control` (39 her, 582 variací, sync/stats stále vypnuté).
 5. **Zapnutí sync/stats (samostatné schválení):** v Controlu i
    v `control.json` nastavit `sync`/`stats` na `true` (soubor se čte
@@ -68,8 +68,8 @@ prostředí nastavená mimo tento blok):
 ```bash
 node tests/server-0-18.js
 node server/scripts/generuj-registraci.js
-tar --exclude='server/data' -czf /tmp/samovy-minihry-server-0.18.0.tar.gz catalog.json server
-sha256sum /tmp/samovy-minihry-server-0.18.0.tar.gz
+tar --exclude='server/data' -czf /tmp/samovy-minihry-server-0.19.1.tar.gz catalog.json server
+sha256sum /tmp/samovy-minihry-server-0.19.1.tar.gz
 BASE=http://127.0.0.1:8318
 curl -s "$BASE/healthz"; echo
 curl -s -o /dev/null -w '%{http_code}\n' "$BASE/v1/control"

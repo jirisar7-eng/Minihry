@@ -1,0 +1,26 @@
+/* Samovy minihry 0.19.1 — texty týdenní tabulky CS (modul). */
+Object.assign(STR.cs, {
+  boardTitle:"Tabulka týdne",
+  boardIntro:"Body za dohrané hry tento týden. Bez jména — jen přezdívka.",
+  boardYou:"Ty",
+  boardPoints:"bodů",
+  boardRank:"Tvoje pořadí",
+  boardOffline:"Tabulka se ukáže, až bude server aktivovaný. Body se zatím počítají jen v tomto zařízení.",
+  boardDisabled:"Tabulka je vypnutá. Rodič ji může zapnout v části Pro rodiče.",
+  boardLoading:"Načítám tabulku…",
+  boardEmpty:"Zatím tu nikdo není. Dohraj hru a budeš první!",
+  pBoard:"Týdenní tabulka",
+  pBoardText:"Dítě se v tabulce objeví pod automaticky vygenerovanou náhodnou přezdívkou — žádné jméno ani osobní údaje. Ukládá se jen přezdívka, věková kategorie a body za dohrané hry (ne za rychlost). Přezdívku můžeš změnit, tabulku vypnout a data ze serveru smazat. Server zatím není aktivovaný, bez adresy serveru se nic neposílá.",
+  pBoardOn:"Tabulka zapnutá",
+  pBoardOff:"Tabulka vypnutá",
+  pBoardNickname:"Přezdívka v tabulce",
+  pBoardSave:"Uložit přezdívku",
+  pBoardRandom:"Nová náhodná přezdívka",
+  pBoardDelete:"Smazat data tabulky ze serveru",
+  pBoardSaved:"Přezdívka je uložená.",
+  pBoardBadNickname:"Přezdívka musí mít 2–24 znaků, jen písmena, čísla, mezeru, pomlčku a tečku, bez dlouhého čísla.",
+  pBoardDeleted:"Data tabulky jsou smazaná. Nová přezdívka se vytvoří při dalším hraní.",
+  pBoardDeleteConfirm:"Opravdu smazat data tabulky tohoto profilu ze serveru?",
+  pBoardProfile:"Profil",
+  pBoardState:"Stav"
+});

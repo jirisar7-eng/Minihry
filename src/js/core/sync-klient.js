@@ -71,7 +71,10 @@ function syncFetch(path, options) {
   var st = syncServerState();
   options = options || {};
   options.headers = { "Content-Type": "application/json" };
-  if (st.token) options.headers.Authorization = "Bearer " + st.token;
+  if (options.boardToken)
+    options.headers.Authorization = "Bearer " + options.boardToken;
+  else if (st.token) options.headers.Authorization = "Bearer " + st.token;
+  delete options.boardToken;
   return fetch(st.url.replace(/\/+$/, "") + path, options)
     .then(function (r) {
       return r.json().catch(function () { return {}; })

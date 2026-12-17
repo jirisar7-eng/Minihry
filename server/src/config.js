@@ -1,11 +1,11 @@
 "use strict";
-/* Samovy minihry server 0.18.0 — konfigurace z prostředí.
+/* Samovy minihry server 0.19.1 — konfigurace z prostředí.
    Server je ve výchozím stavu NEAKTIVNÍ: aktivuje ho jen
    MINIHY_ACTIVE=1 po výslovném schválení Jiřího. Žádná tajemství
    se sem nepíšou; MINIHY_ADMIN_TOKEN přichází jen z prostředí. */
 const path = require("path");
 
-const VERSION = "0.18.0";
+const VERSION = "0.19.1";
 const SERVER_DIR = path.join(__dirname, "..");
 
 function intFromEnv(value, fallback, min, max) {

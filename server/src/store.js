@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 
 function emptyData() {
-  return { schema: 1, families: {}, pairingCodes: {}, stats: { games: {} } };
+  return { schema: 1, families: {}, pairingCodes: {}, stats: { games: {} }, leaderboard: { entries: {} } };
 }
 
 class Store {
@@ -38,6 +38,10 @@ class Store {
     }
     if (!data.stats || typeof data.stats !== "object" || !data.stats.games) {
       data.stats = { games: {} };
+    }
+    if (!data.leaderboard || typeof data.leaderboard !== "object" ||
+        !data.leaderboard.entries || typeof data.leaderboard.entries !== "object") {
+      data.leaderboard = { entries: {} };
     }
     data.schema = 1;
     return data;

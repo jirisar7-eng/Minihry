@@ -1,0 +1,26 @@
+/* Samovy minihry 0.19.1 — texty týždennej tabuľky SK (modul). */
+Object.assign(STR.sk, {
+  boardTitle:"Tabuľka týždňa",
+  boardIntro:"Body za dohrané hry tento týždeň. Bez mena — len prezývka.",
+  boardYou:"Ty",
+  boardPoints:"bodov",
+  boardRank:"Tvoje poradie",
+  boardOffline:"Tabuľka sa ukáže, až bude server aktivovaný. Body sa zatiaľ počítajú len v tomto zariadení.",
+  boardDisabled:"Tabuľka je vypnutá. Rodič ju môže zapnúť v časti Pre rodičov.",
+  boardLoading:"Načítavam tabuľku…",
+  boardEmpty:"Zatiaľ tu nikto nie je. Dohraj hru a budeš prvý!",
+  pBoard:"Týždenná tabuľka",
+  pBoardText:"Dieťa sa v tabuľke objaví pod automaticky vygenerovanou náhodnou prezývkou — žiadne meno ani osobné údaje. Ukladá sa len prezývka, veková kategória a body za dohrané hry (nie za rýchlosť). Prezývku môžeš zmeniť, tabuľku vypnúť a dáta zo servera zmazať. Server zatiaľ nie je aktivovaný, bez adresy servera sa nič neposiela.",
+  pBoardOn:"Tabuľka zapnutá",
+  pBoardOff:"Tabuľka vypnutá",
+  pBoardNickname:"Prezývka v tabuľke",
+  pBoardSave:"Uložiť prezývku",
+  pBoardRandom:"Nová náhodná prezývka",
+  pBoardDelete:"Zmazať dáta tabuľky zo servera",
+  pBoardSaved:"Prezývka je uložená.",
+  pBoardBadNickname:"Prezývka musí mať 2–24 znakov, len písmená, čísla, medzeru, pomlčku a bodku, bez dlhého čísla.",
+  pBoardDeleted:"Dáta tabuľky sú zmazané. Nová prezývka sa vytvorí pri ďalšom hraní.",
+  pBoardDeleteConfirm:"Naozaj zmazať dáta tabuľky tohto profilu zo servera?",
+  pBoardProfile:"Profil",
+  pBoardState:"Stav"
+});

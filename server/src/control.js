@@ -2,7 +2,7 @@
 /* Přepínače projektu ze server/control.json (Synthesis Control).
    Formát souboru: {schema:1, games:{<gameId>:bool},
    variations:{<variationCatalogId>:bool}, ages:{"2-4":bool,...},
-   sync:bool, stats:bool}.
+   sync:bool, stats:bool, leaderboard:bool}.
    Chybějící hra/variace/věk = zapnutá; sync a stats jsou zapnuté
    jen při výslovném true (výchozí soubor je má vypnuté).
    Soubor se čte při každém požadavku, aby změna přepínače
@@ -57,6 +57,9 @@ function loadControl(controlFile, catalog) {
   if (data.stats !== undefined && typeof data.stats !== "boolean") {
     throw new ControlError("control.json: stats musí být boolean");
   }
+  if (data.leaderboard !== undefined && typeof data.leaderboard !== "boolean") {
+    throw new ControlError("control.json: leaderboard musí být boolean");
+  }
 
   const games = {};
   for (const id of catalog.games.keys()) games[id] = gamesIn[id] !== false;
@@ -73,6 +76,7 @@ function loadControl(controlFile, catalog) {
     ages,
     sync: data.sync === true,
     stats: data.stats === true,
+    leaderboard: data.leaderboard === true,
   };
 }
 

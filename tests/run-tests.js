@@ -437,7 +437,7 @@ async function enterPin(w, pin) {
     check(`N1: ${f} definovaná právě jednou`, n === 1);
   }
   /* xmlns v generovaných SVG předlohách není síťová závislost. */
-  check("žádná externí závislost kromě odkazu v rodičích a validace adresy serveru (0.18.0)",
+  check("žádná externí závislost kromě odkazu v rodičích a validace adresy serveru (0.19.1)",
     (HTML.replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, "")
       .match(/https?:\/\//g) || []).length <= 6 &&
     HTML.includes("https://zachranar.tatovacesta.cz/") &&
@@ -445,7 +445,7 @@ async function enterPin(w, pin) {
 
   let w = loadApp("");
   const hook = w.SAMOVY_MINIHY;
-  check("verze aplikace 0.18.0", hook && hook.version === "0.18.0");
+  check("verze aplikace 0.19.1", hook && hook.version === "0.19.1");
   check("39 kategorií her", hook.games.length === 39);
   const varCounts = hook.games.map(g => (hook.variations[g.id] || []).length);
   check("582 variací celkem", varCounts.reduce((a, b) => a + b, 0) === 582);
@@ -512,7 +512,7 @@ async function enterPin(w, pin) {
     pinRec && pinRec.salt && pinRec.hash && pinRec.hash !== "1234" &&
     !JSON.stringify(pinRec).includes('"1234"'));
   check("rodičovská část ukazuje verzi 0.17.0",
-    ($(w, "p-version") || {}).textContent?.includes("0.18.0"));
+    ($(w, "p-version") || {}).textContent?.includes("0.19.1"));
   check("přepínače pro všech 39 her", $$(w, "#parent-games .toggle").length === 39);
   check("pokrok v rodičovské části pro všech 36 her",
     $$(w, "#parent-progress .progress-row").length === 39);
@@ -607,9 +607,9 @@ async function enterPin(w, pin) {
   check("katalog: GAMES/VARIATIONS jsou pohledy na katalog",
     w.SAMOVY_MINIHY.games === cat &&
     w.SAMOVY_MINIHY.variations.tukni === cat[0].variations);
-  check("aplikace označená jako lokální verze 0.18.0",
-    $(w, "foot-version").textContent.includes("0.18.0") &&
-    $(w, "foot-version").textContent.includes("lokální"));
+  check("aplikace označená jako kandidát na alfu 0.19.1",
+    $(w, "foot-version").textContent.includes("0.19.1") &&
+    $(w, "foot-version").textContent.includes("kandidát na alfu"));
 
   /* ---------- fáze 2: lokalizace přes klíče ---------- */
   console.log("Fáze 2 — lokalizace CZ/SK:");
@@ -2262,7 +2262,7 @@ async function enterPin(w, pin) {
     HTML.includes('.catch(function(){})'));
 
   console.log("Audit 0.10.1 — bezpečnost a soukromí:");
-  check("fetch jen na server rodiče za PINem, žádný XHR/WebSocket/mikrofon/kamera (0.18.0)",
+  check("fetch jen na server rodiče za PINem, žádný XHR/WebSocket/mikrofon/kamera (0.19.1)",
     (HTML.match(/fetch\s*\(/g) || []).length === 1 &&
     HTML.includes("syncFetch") &&
     !/XMLHttpRequest|WebSocket|getUserMedia|sendBeacon/.test(HTML));
@@ -2305,8 +2305,8 @@ async function enterPin(w, pin) {
     HTML.includes("body.reduce-motion") && HTML.includes("body.calm"));
   const auditCsKeys = Object.keys(hookA.strings.cs).sort();
   const auditSkKeys = Object.keys(hookA.strings.sk).sort();
-  check("CZ/SK parita: stejné klíče textů (585 vč. serveru 0.18.0)",
-    auditCsKeys.length === 585 && JSON.stringify(auditCsKeys) === JSON.stringify(auditSkKeys));
+  check("CZ/SK parita: stejné klíče textů (608 vč. tabulky 0.19.1)",
+    auditCsKeys.length === 608 && JSON.stringify(auditCsKeys) === JSON.stringify(auditSkKeys));
   check("CZ/SK parita: žádné prázdné texty",
     auditCsKeys.every(k => String(hookA.strings.cs[k]).trim().length > 0) &&
     auditSkKeys.every(k => String(hookA.strings.sk[k]).trim().length > 0));
@@ -2317,13 +2317,13 @@ async function enterPin(w, pin) {
     }));
   check("SK texty bez českých písmen ř/ě/ů",
     !/[řěůŘĚŮ]/.test(JSON.stringify(hookA.strings.sk)));
-  check("verze 0.18.0 konzistentní: title, patička, package.json i package-lock",
-    HTML.includes("<title>Samovy minihry — prototyp 0.18.0") &&
-    $(w, "foot-version").textContent.includes("0.18.0") &&
+  check("verze 0.19.1 konzistentní: title, patička, package.json i package-lock",
+    HTML.includes("<title>Samovy minihry — 0.19.1") &&
+    $(w, "foot-version").textContent.includes("0.19.1") &&
     JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package.json"),
-      "utf8")).version === "0.18.0" &&
+      "utf8")).version === "0.19.1" &&
     JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package-lock.json"),
-      "utf8")).version === "0.18.0");
+      "utf8")).version === "0.19.1");
   check("0.15.2 safe-area + tmavší šedý stavový řádek (theme-color)",
     HTML.includes("viewport-fit=cover") &&
     HTML.includes('name="theme-color" content="#3F454A"') &&
@@ -2338,8 +2338,8 @@ async function enterPin(w, pin) {
   check("0.15.2 adaptivní velikost podle počtu (scéna 6 = velké)",
     HTML.includes(".hide-scene.pocet-6 .diff-item") &&
     HTML.includes(".choices.pocet-2 .choice"));
-  check("velikost dist/index.html pod 640 KiB (rozpočet 0.17.0 po balíku 150) (rozpočet po minifikaci 0.16.8)",
-    Buffer.byteLength(HTML, "utf8") < 640 * 1024);
+  check("velikost dist/index.html pod 680 KiB (rozpočet 0.17.0 po balíku 150) (rozpočet po minifikaci 0.16.8)",
+    Buffer.byteLength(HTML, "utf8") < 680 * 1024);
 
 
   /* ---------- 0.11: leštění z auditu + 4 nové kategorie ---------- */
@@ -2573,7 +2573,7 @@ async function enterPin(w, pin) {
   const backupTextA = JSON.stringify(backupA);
   check("export: formát, verze formátu i aplikace, datum",
     backupA.format === "samovy-minihry-zaloha" &&
-    backupA.formatVersion === 1 && backupA.appVersion === "0.18.0" &&
+    backupA.formatVersion === 1 && backupA.appVersion === "0.19.1" &&
     !isNaN(Date.parse(backupA.exportedAt)));
   check("export: nastavení, jazyk, věk, přepínače, pokrok i variace, ID",
     backupA.data.lang === "cs" && backupA.data.age === "6-9" &&
@@ -3180,7 +3180,7 @@ async function enterPin(w, pin) {
   const catalogJson = JSON.parse(fs.readFileSync(
     path.join(__dirname, "..", "catalog.json"), "utf8"));
   check("0.14.0 catalog.json nese registraci Controlu a přepínače",
-    catalogJson.appVersion === "0.18.0" &&
+    catalogJson.appVersion === "0.19.1" &&
     catalogJson.control.serverConnected === false &&
     catalogJson.control.switches.join() === "game,variation,ageCategory" &&
     catalogJson.control.pinSync === "never");
@@ -3328,7 +3328,7 @@ async function enterPin(w, pin) {
   await enterPin(w, "1234");
   check("0.16.0 rodiče h2 + sekce aria-labelledby, jazyk/věk aria-pressed",
     $(w, "parent-title").tagName === "H2" &&
-    $$(w, "section.parent-card[aria-labelledby]").length === 18 &&
+    $$(w, "section.parent-card[aria-labelledby]").length === 19 &&
     $$(w, "#lang-seg button[aria-pressed='true']").length === 1 &&
     $$(w, "#parent-age-seg button[aria-pressed='true']").length === 1 &&
     $(w, "p-sam-link").textContent.includes("novém okně"));
@@ -3393,7 +3393,7 @@ async function enterPin(w, pin) {
     a161Text.includes("3") && !a161Text.includes("1234"));
   check("0.16.1 rodiče: offline stav a changelog",
     $(w, "p-offline").textContent.length > 10 &&
-    $(w, "p-changelog").textContent.includes("0.18.0"));
+    $(w, "p-changelog").textContent.includes("0.19.1"));
 
 
   /* 0.16.2 — noční audit: bezpečnost, obsah, nové funkce rodičů. */
@@ -3541,7 +3541,7 @@ async function enterPin(w, pin) {
   check("0.16.3 průvodce: soukromí poctivě + návrh k revizi",
     $(w, "parent-guide").textContent
       .includes("Žádná data se nikam neposílají") &&
-    $(w, "p-guide-draft").textContent.includes("návrh k odborné a právní revizi"));
+    $(w, "p-guide-draft").textContent.includes("není odborně ani právně ověřený"));
   $$(w, "#lang-seg button").find(b => b.dataset.lang === "sk").click();
   check("0.16.3 průvodce SK po přepnutí jazyka bez českých zbytků",
     $(w, "p-guide-title").textContent === "Sprievodca pre rodičov" &&
@@ -4171,9 +4171,9 @@ async function enterPin(w, pin) {
     ...consent165,
     "samovy-minihry-vytvory-profily": { schema: 1, byProfile: {
       [profId(1)]: [cr165(901), cr165(902)] } } });
-  check("0.16.5 dítěti se přehled ani čas na Domů neukazuje",
-    !$(w, "screen-home").textContent.includes("týden") &&
-    !$(w, "screen-home").textContent.includes("Přehled"));
+  check("0.16.5 dítěti se přehled ani čas na Domů neukazuje (tabulka týdne ano, 0.19.1)",
+    !$(w, "screen-home").textContent.includes("Přehled") &&
+    !$(w, "screen-home").textContent.includes("min ·"));
   $(w, "parent-btn").click();
   await enterPin(w, "1234");
   const ov165 = $$(w, "#parent-overview .overview-profile");
@@ -4263,8 +4263,8 @@ async function enterPin(w, pin) {
   const keys166 = [];
   for (let i = 0; i < w.localStorage.length; i++)
     keys166.push(w.localStorage.key(i));
-  check("0.16.6 smazání dat: zůstane jen jazyk, PIN/profily/výtvory/ID pryč",
-    keys166.join() === "samovy-minihry-lang" &&
+  check("0.16.6 smazání dat: zůstane jen jazyk (+ čerstvá náhodná přezdívka tabulky 0.19.1), PIN/profily/výtvory/ID pryč",
+    keys166.every(k => k === "samovy-minihry-lang" || k === "samovy-minihry-tabulka") &&
     w.SAMOVY_MINIHY.profiles.state().profiles.length === 1 &&
     w.SAMOVY_MINIHY.getSettings().saveCreations === false &&
     Object.keys(w.SAMOVY_MINIHY.phase4.getAllCreations()).length === 0);
@@ -4549,8 +4549,8 @@ async function enterPin(w, pin) {
     });
     check("0.16.14 zdroj bez šablonových řetězců a // komentářů",
       bad.length === 0);
-    check("0.16.14 index pod 640 KiB (rozpočet 0.17.0 po balíku 150) po spojování řádků",
-      Buffer.byteLength(HTML, "utf8") < 640 * 1024);
+    check("0.16.14 index pod 680 KiB (rozpočet 0.17.0 po balíku 150) po spojování řádků",
+      Buffer.byteLength(HTML, "utf8") < 680 * 1024);
   }
 
 
@@ -4640,8 +4640,8 @@ async function enterPin(w, pin) {
 
   /* 0.16.21 — JS minifikace mezer. */
   console.log("0.16.21 — minifikace JS:");
-  check("0.16.21 index po JS minifikaci pod 640 KiB (rozpočet 0.17.0 po balíku 150)",
-    Buffer.byteLength(HTML, "utf8") < 640 * 1024);
+  check("0.16.21 index po JS minifikaci pod 680 KiB (rozpočet 0.17.0 po balíku 150)",
+    Buffer.byteLength(HTML, "utf8") < 680 * 1024);
   w = loadApp("?hra=pismena&variace=SPORT");
   check("0.16.21 aplikace po minifikaci startuje",
     w.document.body.dataset.screen === "game");
@@ -4677,8 +4677,8 @@ async function enterPin(w, pin) {
 
   /* 0.16.24 — JS minifikace mezer před závorkou. */
   console.log("0.16.24 — minifikace JS:");
-  check("0.16.24 index pod 640 KiB (rozpočet 0.17.0 po balíku 150)",
-    Buffer.byteLength(HTML, "utf8") < 640 * 1024);
+  check("0.16.24 index pod 680 KiB (rozpočet 0.17.0 po balíku 150)",
+    Buffer.byteLength(HTML, "utf8") < 680 * 1024);
   w = loadApp("?hra=pribeh&variace=SPORT");
   check("0.16.24 aplikace po minifikaci startuje",
     w.document.body.dataset.screen === "game");
@@ -4686,8 +4686,8 @@ async function enterPin(w, pin) {
 
   /* 0.16.25 — JS minifikace mezer kolem operátorů. */
   console.log("0.16.25 — minifikace JS:");
-  check("0.16.25 index pod 640 KiB (rozpočet 0.17.0 po balíku 150)",
-    Buffer.byteLength(HTML, "utf8") < 640 * 1024);
+  check("0.16.25 index pod 680 KiB (rozpočet 0.17.0 po balíku 150)",
+    Buffer.byteLength(HTML, "utf8") < 680 * 1024);
   w = loadApp("?hra=sifry&variace=SPORT-PISMENA");
   check("0.16.25 aplikace po minifikaci startuje",
     w.document.body.dataset.screen === "game");

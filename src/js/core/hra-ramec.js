@@ -35,6 +35,7 @@ function finish(text){
       progressByVar[currentGame][vk]=(progressByVar[currentGame][vk]||0)+1;
       storeSet("samovy-minihry-pokrok-variace",progressByVar);
     }
+    if(typeof boardGameFinished==="function") boardGameFinished(currentGame);
     if(settings.adapt && !isCreative(currentGame)){
       var rec=resultRecord(currentGame);
       rec.sessions=(rec.sessions||0)+1;

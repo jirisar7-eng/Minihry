@@ -1,9 +1,9 @@
 "use strict";
 /* Generuje server/control-registration.json z ../../catalog.json:
    registrace projektu samovy-minihry pro Synthesis Control,
-   status prepared, 44 přepínačů (39 her + 3 věkové kategorie
-   + sync + stats). Sync a stats jsou výchozí vypnuté, hry a
-   věky zapnuté. Variace (582) nejsou mezi 44 přepínači; jejich
+   status prepared, 45 přepínačů (39 her + 3 věkové kategorie
+   + sync + stats + leaderboard). Sync a stats jsou výchozí vypnuté, hry a
+   věky zapnuté. Variace (582) nejsou mezi 45 přepínači; jejich
    vypínání řeší server/control.json klíčem variations podle
    catalogId, výchozí zapnuté. */
 const fs = require("fs");
@@ -56,6 +56,15 @@ function buildRegistration(catalog) {
     enabled: false,
   });
 
+  switches.push({
+    key: "leaderboard",
+    type: "feature",
+    catalogId: "SYN-MINIHY-LEADERBOARD",
+    label: { cs: "Týdenní tabulka soupeření", sk: "Týždenná tabuľka súperenia" },
+    defaultEnabled: false,
+    enabled: false,
+  });
+
   return {
     schema: "synthesis-control-project/1",
     project: "samovy-minihry",
@@ -64,7 +73,7 @@ function buildRegistration(catalog) {
     name: { cs: "Samovy minihry", sk: "Samove minihry" },
     status: "prepared",
     active: false,
-    serverVersion: "0.18.0",
+    serverVersion: "0.19.1",
     appVersion: catalog.appVersion || null,
     categoryCount: catalog.categories.length,
     variationCount: catalog.categories.reduce(
@@ -74,8 +83,9 @@ function buildRegistration(catalog) {
     switchCount: switches.length,
     switches,
     variationSwitches:
-      "Variace se vypínají v server/control.json klíčem variations podle catalogId variace; výchozí zapnuté, nejsou součástí 44 přepínačů.",
+      "Variace se vypínají v server/control.json klíčem variations podle catalogId variace; výchozí zapnuté, nejsou součástí 45 přepínačů.",
     consents: ["sync", "anonymousStats"],
+    leaderboard: "weekly, random nickname by default (Jiri 17. 12. 2026), parent can rename/disable/delete; stores only nickname + age category + points",
     pairing: "family pairing code XXXX-XXXX-C, 10 min validity, one-time, hash only",
     pinSync: "never",
   };

@@ -50,5 +50,6 @@
     "6-9": true
   },
   "sync": false,
-  "stats": false
+  "stats": false,
+  "leaderboard": false
 }

@@ -5,6 +5,7 @@ function renderHome(){
 }
 function renderHomeInner(){
   renderProfileSelector();
+  if(typeof renderBoard==="function") renderBoard();
   /* Vypnutá věková kategorie: přepnout na první povolenou, aby
      Domů neukazovalo hry, které nejdou spustit (0.16.2). */
   if(!controlAllowsAge(age)){

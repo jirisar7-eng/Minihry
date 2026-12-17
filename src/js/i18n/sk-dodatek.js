@@ -18,7 +18,7 @@ Object.assign(STR.sk, {
   pPlayToday:"Dnes hranie: {n} min",
   pPlayNote:"Počíta sa len čas v rozohranej hre v tomto zariadení, zvlášť pre každý profil, a vidí ho len rodič: dnešok a posledných 7 dní. Dieťaťu sa žiadny čas ani limit neukazuje a aplikácia hranie sama neukončuje.",
   pPrintTitle:"Omaľovánky na tlač",
-  pPrintNote:"Vytlačí všetkých 10 omaľovánok, každú na vlastnú stranu. Tlač funguje v prehliadači; v aplikácii z obchodu použi webovú verziu.",
+  pPrintNote:"Vytlačí všetkých 12 omaľovánok, každú na vlastnú stranu. Tlač funguje v prehliadači; v aplikácii z obchodu použi webovú verziu.",
   pPrintBtn:"Vytlačiť omaľovánky",
   skipLink:"Preskočiť na obsah",
   speakShort:"Prečítať",

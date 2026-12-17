@@ -1,6 +1,6 @@
 /* Samovy minihry 0.16.1 — slovenské texty (modul, skládá scripts/build.js). */
 STR.sk = {
-  title:"Samove minihry — prototyp 0.18.0 (lokálna verzia)", brand:"Samove minihry", brandSub:"Pokojné hry pre deti",
+  title:"Samove minihry — 0.19.1, kandidát na alfu (lokálna verzia)", brand:"Samove minihry", brandSub:"Pokojné hry pre deti",
   parentBtn:"Pre rodičov", heroTitle:"Ahoj! Ja som Sam.",
   heroText:"Čo si spolu zahráme? Žiadny zhon, žiadny čas.",
   heroAlt:"Sam, šteniatko v modrej veste, máva labkou",
@@ -119,7 +119,7 @@ STR.sk = {
   pPrivacy:"Súkromie: bez reklám, bez zberu osobných údajov, funguje offline. Pokrok sa ukladá len v tomto zariadení. Výtvory sa ukladajú len so súhlasom rodiča v časti Výtvory a nikam sa samy neposielajú. Zálohu do súboru môže uložiť len rodič za PINom; PIN v nej nikdy nie je.",
   pFuture:"Do budúcna sa aplikácia pripojí na Synthesis Control a Synthesis ID (spoločný rodičovský účet).",
   pSamLink:"Bezpečne so Samom — web aplikácie (otvorí sa v novom okne)",
-  localWord:"lokálna verzia, zatiaľ nevydaná",
+  localWord:"kandidát na alfu, zatiaľ nevydaný",
   speakTask:"Prečítať zadanie nahlas", speakTaskOff:"Zadanie (zvuk je vypnutý)",
   repeatBtn:"🔁 Zopakovať", hintBtn:"💡 Nápoveda", pauseBtn:"⏸ Pauza",
   pauseTitle:"Pauza", pauseText:"Oddýchni si. Hra na teba počká.",
@@ -344,5 +344,5 @@ STR.sk = {
   rozdilItemPos:"Obrázok, riadok {y}, stĺpec {x}, {side}",
   rozdilFoundItem:"nájdený rozdiel, riadok {y}, stĺpec {x}, {side}",
   pAccessCanvas:"Plátno omaľovánok a kreslenia ide ovládať aj klávesnicou (šípky a medzerník/Enter), ale len bodovo, prípadne úsečkami medzi políčkami — plné ťahanie prstom klávesnica nenahradí.",
-  pVersion:"Verzia prototypu "
+  pVersion:"Verzia "
 };

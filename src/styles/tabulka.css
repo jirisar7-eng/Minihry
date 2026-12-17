@@ -1,0 +1,5 @@
+/* Týdenní tabulka 0.19.1 */
+.board-card{background:#fff;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(20,60,50,.08)}
+.board-row{font-size:19px;padding:10px 12px;border-radius:12px;margin:6px 0;background:#eef6f3}
+.board-row.own{background:#ffe9b8;font-weight:700}
+.board-rank{font-size:20px;font-weight:700}

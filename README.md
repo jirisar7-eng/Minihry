@@ -1,6 +1,6 @@
-# Samovy minihry — prototyp 0.18.0 (LOKÁLNÍ, nepushnutá)
+# Samovy minihry — 0.19.1 kandidát na alfu (LOKÁLNÍ, nepushnutá)
 
-Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026. Tohle je hratelný prototyp verze **0.18.0 — lokální, zatím nepushnutá na GitHub a nikde nenasazená** (etapa 0.18 podle schváleného plánu k alfě, Jiří zvolil pokračovat 17. 12. 2026: serverová část a Synthesis Control připravené lokálně, produkčně neaktivní; celkem **39 kategorií, 582 pojmenovaných variací CZ+SK**). Poslední pushnutá verze v repu je 0.16.30 (push 0.15.1–0.16.30 kompletní, CI #13 zelené). **Rozhodnutí Jiřího 16. 12. 2026: první vydání ponese veřejné označení alfa 0.1.0, které odpovídá vnitřní verzi 0.20.10; do té doby se nic nevydává ani nenasazuje.**
+Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026. Tohle je verze **0.19.1 — kandidát na alfu 0.1.0, lokální, zatím nepushnutá na GitHub a nikde nenasazená** (0.19 kandidát + týdenní tabulka soupeření, Jiří 17. 12. 2026 12:40 Europe/Prague). Celkem **39 kategorií, 582 pojmenovaných variací CZ+SK**; server a Synthesis Control jsou připravené, ale neaktivované. Poslední pushnutá verze v repu je 0.18.0 (push 0.17.0+0.18.0 kompletní, CI #17 zelené). **Obsah zatím není odborně ani právně ověřený; revize proběhne, pokud se najde někdo, kdo s ní pomůže, a alfu neblokuje (Jiří 17. 12. 2026). Rozhodnutí Jiřího 16. 12. 2026: první vydání ponese veřejné označení alfa 0.1.0, které odpovídá vnitřní verzi 0.20.10; do té doby se nic nevydává ani nenasazuje.**
 
 Repo projektu: https://github.com/jirisar7-eng/Minihry.git
 
@@ -988,3 +988,41 @@ do hlavní aplikace bez duplicitních kategorií:
   Nasazovací balíček a runbook: `server/RUNBOOK.md`.
 - Nic pushnuté, nenasazené ani aktivované; produkční Control
   se neměnil. Alfa 0.1.0 = 0.20.10 platí.
+
+## 0.19.0 (lokální): kandidát na alfu 0.1.0
+
+- Finální leštění kandidáta: aktuální informace na všech
+  stránkách CZ+SK (verze 0.19.0, 39 kategorií a 582 témat,
+  server/Control připravené a neaktivované, 12 omalovánek
+  k tisku), pravdivé upozornění v průvodci, že obsah zatím
+  není odborně ani právně ověřený a revize proběhne, pokud
+  se najde pomoc (revize alfu neblokují, Jiří 17. 12. 2026).
+- Changelog v rodičovské části aktualizovaný na 0.19.0 CZ+SK.
+- Vizuální QA všech kategorií mobil 412 + tablet 820,
+  přístupnost a výkon, celé testy + audit + server testy.
+- Checklist testu na zařízení pro Jiřího a vydávací balíček
+  s runbookem pro 0.20.10 (web/PWA/APK); adresa, podpisový
+  klíč a krátký název zůstávají rozhodnutími Jiřího.
+- Nic pushnuté, nenasazené, neaktivované ani nevydané.
+  Alfa 0.1.0 = vnitřní 0.20.10 platí.
+
+## 0.19.1 (lokální): týdenní tabulka soupeření
+
+- Bezpečná verze veřejné tabulky podle Jiřího 17. 12. 2026
+  12:40–12:41: bez svolení rodiče se dítě objeví pod
+  automaticky vygenerovanou náhodnou přezdívkou. Změna oproti
+  původnímu návrhu opt-in se souhlasem rodiče je vědomá a
+  zaznamenaná; ochrana: ukládá se jen přezdívka, věková
+  kategorie a body za dohrané hry (ne za rychlost), žádné
+  jméno, fotka ani osobní údaje.
+- Rodič za PINem může přezdívku změnit, tabulku vypnout a
+  data ze serveru smazat. Dítě vidí svoje pořadí a okolí,
+  ne seznam posledních. Body 10 za dohrání, stropy proti
+  podvádění (20 dohrání denně, 1000 bodů týdně, 20 s mezi
+  připsáními).
+- Server: přepínač `leaderboard` v Control registraci
+  (45 přepínačů, výchozí vypnutý), server výchozí neaktivní,
+  bez adresy serveru se nic neposílá a body se počítají
+  lokálně. CZ+SK.
+- Nic pushnuté, nenasazené, neaktivované ani nevydané.
+  Alfa 0.1.0 = vnitřní 0.20.10 platí.

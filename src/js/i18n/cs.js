@@ -1,7 +1,7 @@
 /* Samovy minihry 0.16.1 — české texty (modul, skládá scripts/build.js). */
 var STR = {
 cs:{
-  title:"Samovy minihry — prototyp 0.18.0 (lokální)", brand:"Samovy minihry", brandSub:"Klidné hry pro děti",
+  title:"Samovy minihry — 0.19.1, kandidát na alfu (lokální)", brand:"Samovy minihry", brandSub:"Klidné hry pro děti",
   parentBtn:"Pro rodiče", heroTitle:"Ahoj! Já jsem Sam.",
   heroText:"Co si spolu zahrajeme? Žádný spěch, žádný čas.",
   heroAlt:"Sam, štěně v modré vestě, mává tlapkou",
@@ -121,7 +121,7 @@ cs:{
   pPrivacy:"Soukromí: bez reklam, bez sběru osobních dat, funguje offline. Pokrok se ukládá jen v tomto zařízení. Výtvory se ukládají jen se souhlasem rodiče v části Výtvory a nikam se samy neposílají. Zálohu do souboru může uložit jen rodič za PINem; PIN v ní nikdy není.",
   pFuture:"Do budoucna se aplikace připojí na Synthesis Control a Synthesis ID (společný rodičovský účet).",
   pSamLink:"Bezpečně se Samem — web aplikace (otevře se v novém okně)",
-  localWord:"lokální verze, zatím nevydaná",
+  localWord:"kandidát na alfu, zatím nevydaný",
   speakTask:"Přečíst zadání nahlas", speakTaskOff:"Zadání (zvuk je vypnutý)",
   repeatBtn:"🔁 Zopakovat", hintBtn:"💡 Nápověda", pauseBtn:"⏸ Pauza",
   pauseTitle:"Pauza", pauseText:"Odpočiň si. Hra na tebe počká.",
@@ -346,5 +346,5 @@ cs:{
   rozdilItemPos:"Obrázek, řádek {y}, sloupec {x}, {side}",
   rozdilFoundItem:"nalezený rozdíl, řádek {y}, sloupec {x}, {side}",
   pAccessCanvas:"Plátno omalovánek a kreslení jde ovládat i klávesnicí (šipky a mezerník/Enter), ale jen bodově, případně úsečkami mezi políčky — plné tažení prstem klávesnice nenahradí.",
-  pVersion:"Verze prototypu "
+  pVersion:"Verze "
 }};

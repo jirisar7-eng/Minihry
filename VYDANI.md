@@ -1,39 +1,63 @@
-# Vydání Samových miniher — příprava (lokální)
+# Vydání Samových miniher — runbook pro alfa 0.1.0 (vnitřní 0.20.10)
 
 **Rozhodnutí Jiřího 16. 12. 2026:** první vydání ponese veřejné
 označení **alfa 0.1.0**, které odpovídá vnitřní verzi **0.20.10**.
-Do dosažení vnitřní 0.20.10 se nic nevydává ani nenasazuje;
-0.16.29 je vnitřní vývoj směrem k 0.20.10 (přístupnost a výkon podle auditu 16. 12. 2026; předtím obsah a slovenština, glosář pro rodilého mluvčího v `docs/slovencina-glosar.md`).
+Do dosažení vnitřní 0.20.10 se nic nevydává ani nenasazuje.
+Aktuálně je lokálně **0.19.1 — kandidát na alfu** (39 kategorií,
+582 variací CZ+SK); poslední pushnutá verze je 0.18.0 (CI #17
+zelené). Server a Synthesis Control jsou připravené, výchozí
+neaktivní; karta Miniher v rozcestníku Controlu je skrytá
+„Připravujeme“.
+
+**Obsah zatím není odborně ani právně ověřený.** Podle Jiřího
+17. 12. 2026 revize alfu neblokují a proběhnou, pokud se najde
+někdo, kdo s nimi pomůže; aplikace i web to musí pravdivě
+uvádět bez slibu revize.
+
+## Otevřená rozhodnutí Jiřího (brány vydání)
+
+1. Krátký název na ploše telefonu (návrh „Samovy hry“).
+2. Adresa webu/PWA (doména nebo cesta) a schválení nasazení.
+3. Podpisový klíč APK pro veřejné vydání (uložený mimo repo,
+   nikdy do chatu/Gitu/Notionu) a cesta distribuce APK.
+4. Aktivace serveru a registrace v produkčním Controlu
+   konkrétním balíčkem (nebo vydání bez serveru, jen lokálně).
+5. Schválení konkrétní verze 0.20.10 a artefaktů k vydání.
 
 ## Co je připravené lokálně
 
-- **PWA:** manifest (název, krátký název „Samovy hry“ — potvrzení
-  Jiřího dál čeká), ikony 192/512/maskable/apple-touch, service
-  worker s odolným precache (souběžnost 5, oddělená asset cache
-  verzovaná otiskem obrázků), offline hraní,
-  tlačítko instalace v rodičovské části (ukáže se, jen když
-  prohlížeč instalaci nabídne; vyžaduje nasazení přes https).
-- **Offline soubor:** `dist/samovy-minihry-offline.html` — jeden
-  soubor se všemi obrázky, funguje bez serveru.
+- **PWA:** manifest (krátký název čeká na potvrzení), ikony
+  192/512/maskable/apple-touch, service worker s odolným
+  precache, offline hraní, tlačítko instalace v rodičích
+  (vyžaduje nasazení přes https).
+- **Offline soubor:** `dist/samovy-minihry-offline.html`.
+- **Server:** modulární `server/` + `server/RUNBOOK.md`,
+  výchozí neaktivní (bez aktivace API kromě healthz 404).
 - **Ověření:** `npm run build && npm run catalog &&
-  npm run verify:release` zkontroluje manifest, rozměry ikon,
-  precache proti souborům, catalog.json i offline soubor.
+  npm run verify:release`, `npm test`, `npm run test:etapa`,
+  `npm run test:audit`, `npm run test:server`,
+  `npm run test:klient-sync`.
 
-## APK (vnitřní testovací; veřejné až po schválení konkrétní verze)
+## Postup vydání 0.20.10 (až po schválení Jiřího)
 
-Vnitřní testovací APK se staví lokálně přes `android/scripts/`
-(WebView obal nad dist/, bez catalog/manifestu/PWA ikon, žádná
-oprávnění) — to není vydání. Veřejná cesta po schválení: nasadit `dist/` přes
-https na schválenou adresu → TWA balíček (Bubblewrap) nad PWA →
-podpisový klíč uložený mimo repo → `assetlinks.json` na doméně →
-test na mobilu a tabletu. Potřebuje: adresu/doménu, rozhodnutí
-o krátkém názvu, podpisový klíč a výslovné schválení Jiřího
-pro konkrétní verzi a artefakt. iOS aplikace se nedělá, Apple
-zařízení používají web.
+1. Zmrazit obsah, bump verze na 0.20.10 všude (aplikace,
+   server, katalog, manifest, Android versionCode 2010),
+   changelog CZ+SK, aktuální informace na všech stránkách.
+2. Celé testy + audit + server testy zelené, vizuální QA
+   mobil 412 + tablet 820, checklist na zařízení Jiřího
+   (mobil + tablet) projitý a opravy zapracované.
+3. Push na GitHub + zelené CI pro přesný commit vydání.
+4. Vydávací balíček: `dist/` (web/PWA), offline soubor,
+   APK podepsané vydávacím klíčem, případně serverový
+   balíček; SHA-256 každého artefaktu zaznamenat.
+5. Nasazení webu přes https na schválenou adresu se zálohou
+   předchozího obsahu a návratem obnovením zálohy; příkazy
+   pro Jiřího v jednom kopírovatelném bloku.
+6. Případná aktivace serveru a Controlu podle
+   `server/RUNBOOK.md`; zviditelnění karty v rozcestníku
+   až po rozhodnutí v chatu Miniher.
+7. Ověření zvenku: verze, manifest, ikony, service worker,
+   offline, Domů CZ+SK, rodiče a PIN, stažení APK a jeho
+   instalace. Teprve potom označit alfa 0.1.0 za vydanou.
 
-## Brány před alfa 0.1.0 (vnitřní 0.20.10)
-
-Test na mobilu a tabletu Jiřího, slovenština rodilým mluvčím,
-odborná a právní revize, rozhodnutí o balíku 150 her a krátkém
-názvu, adresa a schválení nasazení. Synthesis Control a serverová
-synchronizace jsou zatím jen klientský rámec bez serveru.
+iOS aplikace se nedělá, Apple zařízení používají web.

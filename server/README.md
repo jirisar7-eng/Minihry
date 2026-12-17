@@ -1,11 +1,11 @@
-# Samovy minihry — server 0.18.0
+# Samovy minihry — server 0.19.1
 
 Serverová část Samových miniher: rodiny a párování zařízení, synchronizace
-postupu, přepínače Synthesis Controlu a anonymní souhrnné statistiky.
+postupu, přepínače Synthesis Controlu, anonymní souhrnné statistiky a týdenní tabulku soupeření.
 Čistý Node.js (jen standardní knihovna, CommonJS, žádné závislosti).
 
 **Stav: prepared / neaktivní.** Bez `MINIHY_ACTIVE=1` server vrací kromě
-`GET /healthz` na vše 404. V `control.json` jsou `sync` i `stats` výchozí
+`GET /healthz` na vše 404. V `control.json` jsou `sync`, `stats` i `leaderboard` výchozí
 vypnuté. Nasazení, aktivace i zapnutí sync/stats jsou brány po výslovném
 schválení Jiřího — postup je v `RUNBOOK.md`. Nic z toho se nedělá automaticky.
 
@@ -15,7 +15,7 @@ Všechny příkazy v jednom bloku (spouští se z kořene projektu
 `samovy-minihry/`; server se ukončí Ctrl+C):
 
 ```bash
-node tests/server-0-18.js
+node tests/server-0-19-1.js && node tests/server-tabulka-0-19-1.js
 node server/scripts/generuj-registraci.js
 node server/server.js
 # v druhém terminálu: curl -s http://127.0.0.1:8318/healthz
@@ -53,7 +53,7 @@ při vytvoření rodiny / spárování — ukládá se jen jeho SHA-256 hash.
 
 | Metoda a cesta | Autorizace | Popis |
 | --- | --- | --- |
-| `GET /healthz` | — | `{ok, version:"0.18.0", active}`; jediný endpoint i v neaktivním stavu. |
+| `GET /healthz` | — | `{ok, version:"0.19.1", active}`; jediný endpoint i v neaktivním stavu. |
 | `GET /v1/control` | — | Přepínače projektu: `games` (39), `variations` (582 dle catalogId), `ages` (`2-4`, `4-6`, `6-9`), `sync`, `stats`. |
 | `POST /v1/families` | — | `{deviceId:"SYN-MINIHY-DEVICE-<uuid>", consentSync:true, consentStats:bool}` → 201 `{familyId, deviceId, deviceToken, …}`. Vyžaduje zapnutý `sync` v Controlu, jinak 403. |
 | `POST /v1/pairing-codes` | Bearer | Vytvoří párovací kód `XXXX-XXXX-C` (abeceda bez záměnných znaků + kontrolní znak), platnost 10 minut, jednorázový, uložený jen hash. Nový kód ruší předchozí nepoužitý. |
@@ -66,6 +66,11 @@ při vytvoření rodiny / spárování — ukládá se jen jeho SHA-256 hash.
 | `DELETE /v1/family` | Bearer | Smaže rodinu vč. zařízení, dokumentu a párovacích kódů; token pak vrací 401. |
 | `POST /v1/stats` | — | `{gameId, event:"completed"}` anonymní souhrnný počet, jen při zapnutém `stats`. Jakékoli ID zařízení/rodiny v těle → 422. |
 | `GET /v1/stats` | admin Bearer | Souhrnné počty per hra. Jen s `MINIHY_ADMIN_TOKEN` (timing-safe porovnání), jinak 401/404. |
+| `GET /v1/leaderboard?age=&profileKey=` | — | Týdenní tabulka věkové kategorie: top 10 + vlastní pořadí a okolí (ne seznam posledních). Jen při zapnutém `leaderboard`. |
+| `POST /v1/leaderboard` | — | `{profileKey:uuid, age, nickname?}` → záznam + token (jen jednou). Bez přezdívky se vygeneruje náhodná (Jiří 17. 12. 2026). Ukládá se jen přezdívka + věk + body + hash tokenu. |
+| `POST /v1/leaderboard/points` | Bearer token tabulky | `{profileKey, gameId}` → +10 bodů za dohrání, stropy 20/den, 1000/týden, 20 s mezi připsáními. |
+| `PUT /v1/leaderboard` | Bearer token tabulky | `{profileKey, nickname?, age?}` změna přezdívky rodičem. |
+| `DELETE /v1/leaderboard?profileKey=` | Bearer token tabulky | Smaže záznam tabulky. |
 
 ### Sync dokument a merge
 
@@ -126,9 +131,9 @@ rodiče a při zapnutém přepínači `stats`.
   (vše zapnuté), `sync`/`stats` vypnuté.
 - `control-registration.json` — registrace pro Synthesis Control
   (projekt `samovy-minihry`, catalogId `SYN-MINIHY`, status `prepared`,
-  44 přepínačů = 39 her + 3 věky + sync + stats), generovaná skriptem
+  45 přepínačů = 39 her + 3 věky + sync + stats + leaderboard), generovaná skriptem
   `scripts/generuj-registraci.js` z `catalog.json`. Variace nejsou mezi
-  44 přepínači; vypínají se v `control.json` klíčem `variations`.
+  45 přepínači; vypínají se v `control.json` klíčem `variations`.
 - `../tests/server-0-18.js` — testy s vlastními dočasnými daty.
 
 Přepínače zatím nejsou napojené na API Synthesis Controlu: `control.json`

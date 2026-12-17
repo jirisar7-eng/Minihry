@@ -230,6 +230,21 @@
       </div>
     </section>
 
+    <section class="parent-card" aria-labelledby="p-board-title">
+      <h3 id="p-board-title">Týdenní tabulka</h3>
+      <p class="muted" id="p-board-text"></p>
+      <p id="p-board-profile"></p>
+      <div class="toggle-row"><span id="p-board-state"></span><button class="toggle" type="button" id="board-toggle"></button></div>
+      <div class="parent-actions">
+        <label class="pairing-label" for="board-nickname" id="board-nickname-label">Přezdívka v tabulce</label><input id="board-nickname" type="text" maxlength="24" autocomplete="off">
+        <button class="btn secondary" type="button" id="board-save"></button>
+        <button class="btn secondary" type="button" id="board-random"></button>
+      </div>
+      <div class="parent-actions">
+        <button class="btn danger" type="button" id="board-delete"></button>
+      </div>
+    </section>
+
     <section class="parent-card" aria-labelledby="p-erase-title">
       <h3 id="p-erase-title">Smazat všechna data</h3>
       <p class="muted" id="p-erase-note"></p>

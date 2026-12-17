@@ -24,6 +24,7 @@ const auth = require("./auth");
 const { RateLimiter } = require("./rate-limit");
 const { mergeDocuments } = require("./sync-merge");
 const { recordCompleted, statsSummary } = require("./statistiky");
+const tabulka = require("./tabulka");
 
 const ROUTES = {
   "/healthz": ["GET"],
@@ -37,6 +38,8 @@ const ROUTES = {
   "/v1/export": ["GET"],
   "/v1/family": ["DELETE"],
   "/v1/stats": ["GET", "POST"],
+  "/v1/leaderboard": ["GET", "POST", "PUT", "DELETE"],
+  "/v1/leaderboard/points": ["POST"],
 };
 
 function createApp(options) {
@@ -242,6 +245,7 @@ function createApp(options) {
         ages: ctrl.ages,
         sync: ctrl.sync,
         stats: ctrl.stats,
+        leaderboard: ctrl.leaderboard,
       });
       return;
     }
@@ -457,6 +461,61 @@ function createApp(options) {
       store.save();
       sendJson(req, res, 200, { ok: true, deleted: true });
       return;
+    }
+
+    if (pathname === "/v1/leaderboard" || pathname === "/v1/leaderboard/points") {
+      const ctrl = control();
+      if (!ctrl.leaderboard) {
+        throw new ApiError(403, "leaderboard_disabled", "Tabulka je v Controlu vypnutá");
+      }
+      const week = tabulka.weekKey(nowMs);
+      if (pathname === "/v1/leaderboard" && req.method === "GET") {
+        const age = url.searchParams.get("age") || "";
+        if (!catalog.ageIds.includes(age)) throw bad("age musí být věková kategorie");
+        let ownId = null;
+        const pk = url.searchParams.get("profileKey");
+        if (pk) ownId = tabulka.entryId(tabulka.requireProfileKey(pk));
+        sendJson(req, res, 200, tabulka.boardView(store.data, age, week, ownId));
+        return;
+      }
+      if (pathname === "/v1/leaderboard" && req.method === "DELETE") {
+        const pk = url.searchParams.get("profileKey");
+        const e = tabulka.requireEntry(store.data, pk, bearerToken(req));
+        delete tabulka.ensureBoard(store.data).entries[e.id];
+        store.save();
+        sendJson(req, res, 200, { ok: true, deleted: true });
+        return;
+      }
+      requireObject(body);
+      if (pathname === "/v1/leaderboard/points") {
+        onlyKeys(body, ["profileKey", "gameId"]);
+        const out = tabulka.addPoints(store.data,
+          Object.assign({}, body, { token: bearerToken(req) }), catalog, nowMs);
+        store.save();
+        sendJson(req, res, 200, out);
+        return;
+      }
+      if (req.method === "POST") {
+        onlyKeys(body, ["profileKey", "age", "nickname"]);
+        const out = tabulka.joinBoard(store.data, body, catalog, nowMs);
+        store.save();
+        sendJson(req, res, out.created ? 201 : 200, out);
+        return;
+      }
+      if (req.method === "PUT") {
+        onlyKeys(body, ["profileKey", "nickname", "age"]);
+        const e = tabulka.requireEntry(store.data, body.profileKey, bearerToken(req));
+        if (body.nickname !== undefined) e.nickname = tabulka.cleanNickname(body.nickname);
+        if (body.age !== undefined) {
+          if (!catalog.ageIds.includes(body.age)) throw bad("age musí být věková kategorie");
+          e.age = body.age;
+        }
+        e.updatedAt = iso(nowMs);
+        store.save();
+        sendJson(req, res, 200, { entry: { nickname: e.nickname, age: e.age,
+          points: e.pointsByWeek[week] || 0 } });
+        return;
+      }
     }
 
     if (pathname === "/v1/stats" && req.method === "POST") {

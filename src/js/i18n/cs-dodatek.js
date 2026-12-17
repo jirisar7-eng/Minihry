@@ -18,7 +18,7 @@ Object.assign(STR.cs, {
   pPlayToday:"Dnes hraní: {n} min",
   pPlayNote:"Počítá se jen čas v rozehrané hře v tomto zařízení, zvlášť pro každý profil, a vidí ho jen rodič: dnešek a posledních 7 dní. Dítěti se žádný čas ani limit neukazuje a aplikace hraní sama neukončuje.",
   pPrintTitle:"Omalovánky k tisku",
-  pPrintNote:"Vytiskne všech 10 omalovánek, každou na vlastní stránku. Tisk funguje v prohlížeči; v aplikaci z obchodu použij webovou verzi.",
+  pPrintNote:"Vytiskne všech 12 omalovánek, každou na vlastní stránku. Tisk funguje v prohlížeči; v aplikaci z obchodu použij webovou verzi.",
   pPrintBtn:"Vytisknout omalovánky",
   skipLink:"Přeskočit na obsah",
   speakShort:"Přečíst",
