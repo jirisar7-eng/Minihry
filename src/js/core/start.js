@@ -2,10 +2,12 @@
 bindControl();
 bindSyncServer();
 bindBoard();
+bindParentId();
 bindInstallPrompt();
+bindUpdater();
 /* Jazyk z adresy musí platit už při prvním vykreslení Domů, jinak
    se např. náhodná přezdívka tabulky vygeneruje česky i pro SK
-   (regrese CI #21 / A3-L07, 0.19.2). */
+   (regrese CI #21 / A3-L07, 0.19.3). */
 try{
   var startLang=new URLSearchParams(location.search).get("lang");
   if(startLang==="sk"||startLang==="cs") lang=startLang;

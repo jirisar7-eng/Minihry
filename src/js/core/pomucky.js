@@ -12,7 +12,7 @@ function optionCount(){
 
 var parentDirty=true;
 function show(screen){
-  ["home","game","done","pin","parent"].forEach(function(s){
+  ["home","game","done","pin","parent","id"].forEach(function(s){
     $("screen-"+s).classList.toggle("hidden", s!==screen);
   });
   document.body.dataset.screen=screen;
@@ -22,13 +22,13 @@ function show(screen){
      typeof renderParent==="function") renderParent();
   /* Odchod z rodičů Domů/do hry rodičovskou relaci zamkne:
      další vstup i skrytá tlačítka znovu vyžadují PIN. */
-  if(screen==="home"||screen==="game"||screen==="done")
+  if(screen==="home"||screen==="game"||screen==="done"||screen==="id")
     clearParentAuth();
   window.scrollTo(0,0);
   /* Fokus na nadpis obrazovky (tabindex=-1, není live region,
      takže odečítač neoznamuje dvakrát). */
   focusEl($({home:"hero-title",game:"game-title",done:"done-title",
-             pin:"pin-title",parent:"parent-title"}[screen]));
+             pin:"pin-title",parent:"parent-title",id:"id-title"}[screen]));
 }
 function screenVisible(screen){
   var el=$("screen-"+screen);

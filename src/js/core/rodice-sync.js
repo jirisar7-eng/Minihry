@@ -4,6 +4,8 @@ function parentNote(msg,ok){
   var n=$("parent-note");
   liveSet(n,msg||"");
   n.className="parent-note"+(ok?" ok":"");
+  var m=$("id-note");
+  if(m){ liveSet(m,msg||""); m.className=n.className; }
 }
 /* Synchronizace: jen lokální příprava ID, žádná serverová část */
 function newUuid(){

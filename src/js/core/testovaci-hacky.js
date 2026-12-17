@@ -87,6 +87,24 @@ window.SAMOVY_MINIHY={
     sanitize:sanitizeControl,allowsGame:controlAllowsGame,
     allowsVariation:controlAllowsVariation,allowsAge:controlAllowsAge,
     makePairingCode:makePairingCode,validPairingCode:validPairingCode},
+  updater:{validate:updaterValidate,check:updaterCheck,
+    state:function(){ return updaterState.kind; },
+    versionCode:UPDATER_VERSION_CODE,metadataUrl:UPDATER_METADATA_URL},
   sync:{document:syncDocument,apply:applySyncDocument,
-    validUrl:validServerUrl,state:syncServerState}
+    validUrl:validServerUrl,state:syncServerState},
+  synthesisId:{state:function(){ var st=idState();
+      return {url:st.url,loggedIn:idLoggedIn(st),email:st.email,
+        mapping:st.mapping,queue:st.queue,unlocks:st.unlocks,
+        sharedProfiles:st.sharedProfiles}; },
+    login:idLogin,logout:idLogout,me:idMe,sessions:idSessions,
+    revokeOthers:idRevokeOthers,changePassword:idChangePassword,
+    consents:idConsents,setConsent:idSetConsent,
+    consentGranted:idConsentGranted,
+    loadSharedProfiles:idLoadSharedProfiles,mapProfile:idMapProfile,
+    progressPayload:idProgressPayload,badgesPayload:idBadgesPayload,
+    appSettingsPayload:idAppSettingsPayload,
+    familySettingsPayload:idFamilySettingsPayload,
+    applyProgress:idApplyProgress,mergeProgress:idMergeProgress,
+    loadUnlocks:idLoadUnlocks,unlockedGames:idUnlockedGames,
+    syncAll:idSyncAll,enqueue:idEnqueue,noteForError:idNoteForError}
 };

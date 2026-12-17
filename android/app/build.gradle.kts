@@ -12,7 +12,7 @@ android {
     defaultConfig {
         applicationId = "cz.tatovacesta.samovyminihry"
         minSdk = 26; targetSdk = 35
-        versionCode = 1902; versionName = "0.19.2"
+        versionCode = 1905; versionName = "0.19.5"
     }
     buildTypes {
         release { signingConfig = signingConfigs.getByName("internalDebug"); isMinifyEnabled = false; isDebuggable = false }

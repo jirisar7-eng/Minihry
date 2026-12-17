@@ -261,8 +261,11 @@ function staticOffline() {
   const urls = HTML_NODATA.match(/https?:\/\/[^\s"'<>)]+/g) || [];
   const external = urls.filter(u =>
     u !== "https://zachranar.tatovacesta.cz/" &&
+    u !== "https://zachranar.tatovacesta.cz" &&
     u !== "http://www.w3.org/2000/svg" &&
-    u !== "https://…" && u !== "http://localhost");
+    u !== "https://…" && u !== "http://localhost" &&
+    u !== "https://soubory.tatovacesta.cz/samovy-minihry/metadata.json" &&
+    u !== "https://soubory.tatovacesta.cz/samovy-minihry/");
   check("A3-O01",
     "externí URL jen odkaz v rodičích (+ xmlns SVG, není síť)",
     external.length === 0 &&
@@ -276,9 +279,10 @@ function staticOffline() {
   const netHits = netApis.filter(p =>
     new RegExp(p).test(HTML_NODATA));
   const fetchCount = (HTML_NODATA.match(/fetch\s*\(/g) || []).length;
-  check("A3-O02", "dist/index.html: fetch jen jednou v syncFetch na server rodiče (0.19.2), žádný XHR/WebSocket/SSE/beacon",
-    netHits.length === 0 && fetchCount === 1 &&
-    HTML_NODATA.includes("function syncFetch"),
+  check("A3-O02", "dist/index.html: fetch jen třikrát (syncFetch/idFetch/updater za PINem, 0.19.5), žádný XHR/WebSocket/SSE/beacon",
+    netHits.length === 0 && fetchCount === 3 &&
+    HTML_NODATA.includes("function syncFetch") &&
+    HTML_NODATA.includes("function idFetch"),
     netHits.join(", ") || "fetch=" + fetchCount);
   const sensorApis = ["getUserMedia", "mediaDevices", "geolocation",
     "google-analytics", "adsbygoogle", "\\bgtag\\b", "<iframe",
@@ -309,8 +313,8 @@ function staticOffline() {
   const lsKeys = [...new Set(
     HTML_NODATA.match(/samovy-minihry-(?:lang|vek|hry|pokrok-variace|pokrok|posledni-variace|nastaveni|kola|vytvory|pin-lock|pin|family-id|device-id)/g) || [])].sort();
   check("A3-O06",
-    "PIN nikam neodchází; síť jen sync za PINem se souhlasem (0.19.2)",
-    netHits.length === 0 && fetchCount === 1 &&
+    "PIN nikam neodchází; síť jen sync, Synthesis ID a updater za PINem (0.19.5)",
+    netHits.length === 0 && fetchCount === 3 &&
     HTML_NODATA.includes("tombstones:[]") &&
       /new Blob\(\[text\]/.test(HTML_NODATA) &&
       (HTML_NODATA.match(/clipboard\.writeText/g) || []).length >= 1,
@@ -683,7 +687,7 @@ async function parentAndLangSwitch(S) {
       parentNoteAfterSwitch + "“");
   /* Programatické přepnutí uprostřed rozehrané hry: přes UI se do
      rodičů bez ukončení hry nedostaneš, ale applyLang hru nepřekreslí. */
-  /* Regrese CI #21 (0.19.2): konstantní náhoda vybere před i po
+  /* Regrese CI #21 (0.19.3): konstantní náhoda vybere před i po
      restartu žabku. Tvar „žabku“ i šablona „Ťukni na …“ jsou v CS
      a SK shodné, takže zadání smí zůstat doslova stejné; jednotný
      slovenský jazyk dokazují titul, ukončení a popisky odpovědí. */

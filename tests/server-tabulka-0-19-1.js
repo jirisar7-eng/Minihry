@@ -1,5 +1,5 @@
 "use strict";
-/* Tabulka 0.19.2: náhodná přezdívka bez svolení rodiče (Jiří
+/* Tabulka 0.19.3: náhodná přezdívka bez svolení rodiče (Jiří
    17. 12. 2026), jen přezdívka+věk+body, anti-cheat stropy. */
 const fs=require("fs"),os=require("os"),path=require("path"),crypto=require("crypto");
 const {createServer}=require("../server/src/app");

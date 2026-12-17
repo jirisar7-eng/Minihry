@@ -1,6 +1,6 @@
-# Samovy minihry — 0.19.2 kandidát na alfu (LOKÁLNÍ, nepushnutá)
+# Samovy minihry — 0.19.5 kandidát na alfu (LOKÁLNÍ, nepushnutá)
 
-Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026. Tohle je verze **0.19.2 — kandidát na alfu 0.1.0, lokální, zatím nepushnutá na GitHub a nikde nenasazená** (oprava CI #21 po 0.19.0+0.19.1; týdenní tabulka soupeření podle Jiřího 17. 12. 2026 12:40 Europe/Prague). Celkem **39 kategorií, 582 pojmenovaných variací CZ+SK**; server a Synthesis Control jsou připravené, ale neaktivované. V repu je pushnutá 0.19.1 (commit d9948dc8), ale CI #21 pro ni selhalo v etapových testech; 0.19.2 je lokální oprava k dokončení zeleného CI v rámci Jiřího schválení pushe 0.19.0+0.19.1. **Obsah zatím není odborně ani právně ověřený; revize proběhne, pokud se najde někdo, kdo s ní pomůže, a alfu neblokuje (Jiří 17. 12. 2026). Rozhodnutí Jiřího 16. 12. 2026: první vydání ponese veřejné označení alfa 0.1.0, které odpovídá vnitřní verzi 0.20.10; do té doby se nic nevydává ani nenasazuje.**
+Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026. Tohle je verze **0.19.5 — kandidát na alfu 0.1.0, lokální, zatím nepushnutá na GitHub** (oprava formuláře přihlášení, rozcestník v kategoriích a přihlášení mimo PIN podle Jiřího 17. 12. 2026 večer; Synthesis Updater z 0.19.4, klient Synthesis ID z 0.19.3; na Gitu je 0.19.2, commit 7660083a, CI #22 zelené). Celkem **39 kategorií, 582 pojmenovaných variací CZ+SK**; server, Synthesis Control i Synthesis ID backend jsou připravené, ale neaktivované. **Obsah zatím není odborně ani právně ověřený; revize proběhne, pokud se najde někdo, kdo s ní pomůže, a alfu neblokuje (Jiří 17. 12. 2026). Rozhodnutí Jiřího 16. 12. 2026: první vydání ponese veřejné označení alfa 0.1.0, které odpovídá vnitřní verzi 0.20.10; do té doby se nic nevydává ani nenasazuje.**
 
 Repo projektu: https://github.com/jirisar7-eng/Minihry.git
 
@@ -1044,4 +1044,53 @@ do hlavní aplikace bez duplicitních kategorií:
   z adresy platí od prvního vykreslení a server přijímá
   volitelné `lang: "cs"|"sk"` při joinu bez přezdívky.
 - Nic nenasazené, neaktivované ani nevydané.
+  Alfa 0.1.0 = vnitřní 0.20.10 platí.
+
+## 0.19.3 (lokální): klient Synthesis ID
+
+- Přihlášení rodiče e-mail+heslo přes `/api/v1/id/*`
+  (`clientApp: samovy-minihry`), odhlášení, stav účtu, seznam
+  session, odhlásit všude a změna hesla, vše jen za rodičovským
+  PINem CZ+SK. Registrace v Minihrách nevzniká; bez přihlášení
+  hry fungují dál jen lokálně.
+- Session: Bearer token jen v localStorage aplikace (v APK
+  soukromé úložiště WebView, `allowBackup=false`), nikdy
+  v záloze ani synchronizovaném dokumentu. PIN, hesla ani
+  tokeny se nikdy nesynchronizují.
+- Sdílené profily jen z `shared/profiles_core` a společné
+  nastavení z `shared/family_settings`; adresa a krizová karta
+  v Minihrách nikdy nejsou a klient je nežádá. Mapování
+  lokálních profilů na sdílené potvrzuje rodič (sloučit /
+  převzít / ponechat lokálně), nikdy automaticky podle jména.
+- Souhlasy per projekt za PINem: `shared_profiles`,
+  `sync:samovy-minihry`, `cross_app_unlock`; chybějící souhlas
+  i vypnutý přepínač znamenají klidný lokální režim, odvolání
+  maže na serveru jen data daného rozsahu.
+- Sync `progress`/`badges`/`app_settings` ve scope
+  `samovy-minihry` podle allowlistu fáze 4, verzování a 409
+  s monotónním sloučením, offline fronta bez duplikace.
+  Čtení odemčení `GET /api/v1/id/unlocks`: jen klíče her
+  profilu, trvalé, bez tlaku.
+- Nic pushnuté, nenasazené, neaktivované ani nevydané.
+  Alfa 0.1.0 = vnitřní 0.20.10 platí.
+
+## 0.19.5 (lokální): přihlášení a rozcestník rodičů
+
+- Opravený rozbitý formulář přihlášení Synthesis ID ze
+  screenshotu Jiřího z mobilu: popisek nad polem, pole na plnou
+  šířku, tlačítko pod formulářem (i změna hesla za PINem).
+- Adresa serveru Synthesis ID předvyplněná výchozí
+  `https://zachranar.tatovacesta.cz`, editovatelná; samotná
+  adresa nic neposílá, požadavky jdou až po přihlášení.
+- Přihlášení Synthesis ID je viditelné přímo na Domů
+  (zvýrazněná karta se stavem účtu) a **bez rodičovského
+  PINu** (Jiří 17. 12. 2026 22:22). Souhlasy, sdílené
+  profily, změna hesla, session a odhlásit všude dál jen
+  za PINem v rodičovské části.
+- Rozcestník Pro rodiče seskupený do kategorií (Jiří
+  17. 12. 2026 22:21): Dítě a hry, Nastavení, Účet a
+  propojení, Zabezpečení a data, Aplikace; Synthesis ID
+  zvýrazněné nahoře se stavem přihlášení. Každé téma dál
+  vlastní stránka, CZ+SK.
+- Nic pushnuté ani nenasazené bez schválení Jiřího.
   Alfa 0.1.0 = vnitřní 0.20.10 platí.

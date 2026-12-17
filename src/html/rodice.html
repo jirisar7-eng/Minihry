@@ -230,6 +230,38 @@
       </div>
     </section>
 
+    <section class="parent-card" aria-labelledby="p-id-title">
+      <h3 id="p-id-title">Synthesis ID</h3>
+      <p class="muted" id="p-id-parent-note"></p>
+      <div id="id-account-box" class="hidden">
+        <div class="parent-actions">
+          <button class="btn secondary" type="button" id="id-sync-now"></button>
+          <button class="btn secondary" type="button" id="id-logout"></button>
+        </div>
+        <p class="muted" id="id-unlocks"></p>
+        <h4 id="id-consents-title"></h4>
+        <div class="toggle-row"><span id="id-consent-shared-label"></span><button class="toggle" type="button" id="id-consent-shared_profiles"></button></div>
+        <div class="toggle-row"><span id="id-consent-sync-label"></span><button class="toggle" type="button" id="id-consent-sync"></button></div>
+        <div class="toggle-row"><span id="id-consent-unlock-label"></span><button class="toggle" type="button" id="id-consent-cross_app_unlock"></button></div>
+        <label class="id-guardian"><input type="checkbox" id="id-guardian"> <span id="id-guardian-label"></span></label>
+        <h4 id="id-profiles-title"></h4>
+        <p class="muted" id="id-profiles-text"></p>
+        <div class="parent-actions"><button class="btn secondary" type="button" id="id-profiles-load"></button></div>
+        <div id="id-profiles"></div>
+        <h4 id="id-sessions-title"></h4>
+        <div class="parent-actions"><button class="btn secondary" type="button" id="id-sessions-load"></button></div>
+        <div id="id-sessions"></div>
+        <div class="id-form">
+          <label class="pairing-label" for="id-password2" id="id-password2-label">Současné heslo</label><input id="id-password2" type="password" autocomplete="current-password">
+          <button class="btn secondary" type="button" id="id-revoke-others"></button>
+        </div>
+        <div class="id-form">
+          <label class="pairing-label" for="id-new-password" id="id-new-password-label">Nové heslo</label><input id="id-new-password" type="password" autocomplete="new-password">
+          <button class="btn secondary" type="button" id="id-change-password"></button>
+        </div>
+      </div>
+    </section>
+
     <section class="parent-card" aria-labelledby="p-board-title">
       <h3 id="p-board-title">Týdenní tabulka</h3>
       <p class="muted" id="p-board-text"></p>
@@ -258,6 +290,12 @@
           <button class="btn secondary" type="button" id="erase-all-no"></button>
         </div>
       </div>
+    </section>
+
+    <section class="parent-card" aria-labelledby="p-updater-title">
+      <h3 id="p-updater-title">Aktualizace aplikace</h3>
+      <p class="muted" id="p-updater-text"></p>
+      <div id="updater-body"></div>
     </section>
 
     <section class="parent-card" aria-labelledby="p-about-title">

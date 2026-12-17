@@ -73,7 +73,7 @@ function buildRegistration(catalog) {
     name: { cs: "Samovy minihry", sk: "Samove minihry" },
     status: "prepared",
     active: false,
-    serverVersion: "0.19.2",
+    serverVersion: "0.19.3",
     appVersion: catalog.appVersion || null,
     categoryCount: catalog.categories.length,
     variationCount: catalog.categories.reduce(

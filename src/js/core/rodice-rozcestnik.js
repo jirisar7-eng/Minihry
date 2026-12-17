@@ -1,4 +1,42 @@
-/* 0.16.30 rozcestník rodičů: jedno téma na stránku (Jiří 17. 12.). */
+/* Rozcestník rodičů: jedno téma na stránku (Jiří 17. 12.),
+   0.19.5 témata seskupená do kategorií (Jiří 17. 12. 22:21)
+   a přihlášení Synthesis ID zvýrazněné nahoře (22:22). */
+var PARENT_CATEGORIES = [
+  ["pCatChild", ["p-profiles-title", "p-age-title",
+    "p-games-title", "p-adapt-title", "p-play-title",
+    "p-progress-title", "p-creations-title", "p-print-title",
+    "p-board-title"]],
+  ["pCatSettings", ["p-lang-title", "p-sound-title",
+    "p-access-title"]],
+  ["pCatAccount", ["p-id-title", "p-sync-title",
+    "p-control-title"]],
+  ["pCatSecurity", ["p-pin-title", "p-backup-title",
+    "p-erase-title"]],
+  ["pCatApp", ["p-guide-title", "p-updater-title",
+    "p-about-title"]]
+];
+function parentCategoryOf(card) {
+  var id = card.getAttribute("aria-labelledby") || "";
+  for (var c = 0; c < PARENT_CATEGORIES.length; c++)
+    if (PARENT_CATEGORIES[c][1].indexOf(id) >= 0) return c;
+  return PARENT_CATEGORIES.length - 1;
+}
+function parentMenuButton(cards, i, extraClass, label) {
+  var h = cards[i].querySelector("h3");
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "pmi" + (extraClass ? " " + extraClass : "");
+  b.dataset.parentPage = i;
+  b.textContent = label || (h ? h.textContent : String(i + 1));
+  b.addEventListener("click", function () {
+    if (!requireParent()) return;
+    parentPage = i;
+    applyParentPages();
+    var head = cards[i].querySelector("h3");
+    if (head) { head.setAttribute("tabindex", "-1"); head.focus(); }
+  });
+  return b;
+}
 var parentPage = null;
 var guidePage = null;
 function parentCards() {
@@ -52,22 +90,38 @@ function applyParentPages() {
     title.className = "pmt";
     title.textContent = t("pMenuTitle");
     menu.appendChild(title);
-    cards.forEach(function (card, i) {
+    cards.forEach(function (card) {
       card.classList.add("hidden");
-      var h = card.querySelector("h3");
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "pmi";
-      b.dataset.parentPage = i;
-      b.textContent = h ? h.textContent : String(i + 1);
-      b.addEventListener("click", function () {
-        if (!requireParent()) return;
-        parentPage = i;
-        applyParentPages();
-        var head = cards[i].querySelector("h3");
-        if (head) { head.setAttribute("tabindex", "-1"); head.focus(); }
+    });
+    /* Zvýrazněné přihlášení Synthesis ID nahoře (za PINem). */
+    var idIndex = -1;
+    cards.forEach(function (card, i) {
+      if (card.getAttribute("aria-labelledby") === "p-id-title")
+        idIndex = i;
+    });
+    if (idIndex >= 0 && typeof idState === "function") {
+      var st = idState();
+      var stateText = idLoggedIn(st)
+        ? tf("pIdStateOn", { email: st.email })
+        : t("pIdStateOff");
+      var loginBtn = parentMenuButton(cards, idIndex, "pmi-id",
+        t("pIdTitle"));
+      var state = document.createElement("span");
+      state.className = "pmi-id-state";
+      state.textContent = stateText;
+      loginBtn.appendChild(state);
+      menu.appendChild(loginBtn);
+    }
+    PARENT_CATEGORIES.forEach(function (cat, ci) {
+      var head = document.createElement("h4");
+      head.className = "pmc";
+      head.textContent = t(cat[0]);
+      menu.appendChild(head);
+      cards.forEach(function (card, i) {
+        if (parentCategoryOf(card) !== ci) return;
+        menu.appendChild(parentMenuButton(cards, i,
+          i === idIndex ? "pmi-id-item" : ""));
       });
-      menu.appendChild(b);
     });
   } else {
     menu.classList.add("hidden");

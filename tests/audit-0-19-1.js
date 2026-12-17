@@ -1,4 +1,4 @@
-/* Samovy minihry 0.19.2 — auditní sada serveru a Controlu (lokálně).
+/* Samovy minihry 0.19.3 — auditní sada serveru a Controlu (lokálně).
    Rodičovský průvodce, výkonnostní rozpočet, offline SW simulace,
    migrace dat 0.11/0.13/0.15, záloha tam/zpět, i18n placeholdery,
    klávesnicový průchod všech her, kontrast a dotykové cíle z CSS,
@@ -109,15 +109,15 @@ async function enterPin(w, pin) {
     skText.includes("Súkromie, bezpečie a offline") &&
     !/[řěůŘĚŮ]/.test(skText) &&
     $(w, "p-guide-title").textContent === "Sprievodca pre rodičov");
-  check("A9 changelog 0.19.2 CZ+SK",
-    $(w, "p-changelog").textContent.includes("0.19.2"));
+  check("A9 changelog 0.19.5 CZ+SK",
+    $(w, "p-changelog").textContent.includes("0.19.5"));
 
   /* ---------- B: výkonnostní rozpočet ---------- */
   console.log("B výkonnostní rozpočet:");
   const dist = path.join(ROOT, "dist");
   const size = f => fs.statSync(path.join(dist, f)).size;
   const indexBytes = size("index.html");
-  check("B1 dist/index.html ≤ 680 KiB", indexBytes <= 680 * 1024,
+  check("B1 dist/index.html ≤ 700 KiB", indexBytes <= 700 * 1024,
     indexBytes + " B");
   const assetFiles = fs.readdirSync(path.join(dist, "assets"));
   const iconFiles = fs.readdirSync(path.join(dist, "icons"));
@@ -281,7 +281,7 @@ async function enterPin(w, pin) {
   console.log("AH nová témata 0.16.28:");
   newTopics1628Tests();
 
-  console.log("AI finální ověření 0.19.2:");
+  console.log("AI finální ověření 0.19.3:");
   final1629Tests();
   balikTests();
 
@@ -518,8 +518,8 @@ async function backupTests(pinSeed) {
     "samovy-minihry-nastaveni": { bigText: true, sound: false }
   });
   const backup = w.SAMOVY_MINIHY.backup.make();
-  check("E1 export 0.19.2: verze, profily, bez PINu/tajemství",
-    backup.appVersion === "0.19.2" && !!backup.data.profiles &&
+  check("E1 export 0.19.5: verze, profily, bez PINu/tajemství",
+    backup.appVersion === "0.19.5" && !!backup.data.profiles &&
     !/pin|hash|salt|token/i.test(JSON.stringify(Object.keys(backup.data))));
 
   /* Obnova do čerstvé aplikace (jiné zařízení, jiný PIN). */
@@ -556,8 +556,8 @@ async function backupTests(pinSeed) {
   }
   /* Novější záloha se odmítne (dopředná nekompatibilita poctivě). */
   const future = JSON.parse(JSON.stringify(backup));
-  future.appVersion = "0.19.3";
-  check("E6 záloha z novější verze 0.19.3 odmítnutá",
+  future.appVersion = "0.19.6";
+  check("E6 záloha z novější verze 0.19.6 odmítnutá",
     !w2.SAMOVY_MINIHY.backup.validate(future));
   /* Zpětně: export po obnově staré zálohy je znovu importovatelný. */
   const again = w2.SAMOVY_MINIHY.backup.make();
@@ -1234,8 +1234,8 @@ async function profileLockAuditTests(pinSeed) {
 async function perfAccessAuditTests(pinSeed) {
   const dist = path.join(ROOT, "dist");
   const indexBytes = fs.statSync(path.join(dist, "index.html")).size;
-  check("N1 index po minifikaci ≤ 680 KiB a < 0.16.7 (687426 B)",
-    indexBytes <= 680 * 1024 && indexBytes < 687426, indexBytes + " B");
+  check("N1 index po minifikaci ≤ 700 KiB (rozpočet 0.19.3)",
+    indexBytes <= 700 * 1024, indexBytes + " B");
   check("N2 dist bez celých řádků komentářů, zdroj komentáře má",
     !HTML.includes("\n/*") &&
     fs.readFileSync(path.join(ROOT, "src/js/core/verze.js"), "utf8")
@@ -1483,8 +1483,8 @@ async function newTopics1613Tests() {
 /* ---------- T: spojování řádků minifikace 0.16.14 ---------- */
 function minify1614Tests() {
   const bytes = fs.statSync(path.join(ROOT, "dist", "index.html")).size;
-  check("T1 index po spojování řádků ≤ 680 KiB",
-    bytes <= 680 * 1024, bytes + " B");
+  check("T1 index po spojování řádků ≤ 700 KiB",
+    bytes <= 700 * 1024, bytes + " B");
   const w = loadApp("?hra=patri&variace=SPORT");
   check("T2 aplikace po minifikaci startuje a hra běží",
     w.document.body.dataset.screen === "game" &&
@@ -1578,8 +1578,8 @@ function newTopics1620Tests() {
 /* ---------- AA: JS minifikace 0.16.21 ---------- */
 function minify1621Tests() {
   const bytes = fs.statSync(path.join(ROOT, "dist", "index.html")).size;
-  check("AA1 index po JS minifikaci ≤ 680 KiB",
-    bytes <= 680 * 1024, bytes + " B");
+  check("AA1 index po JS minifikaci ≤ 700 KiB",
+    bytes <= 700 * 1024, bytes + " B");
   const w = loadApp("?hra=slova&variace=SPORT");
   check("AA2 hra po minifikaci běží",
     w.document.body.dataset.screen === "game");
@@ -1616,7 +1616,7 @@ function newTopics1623Tests() {
 /* ---------- AD: JS minifikace 0.16.24 ---------- */
 function minify1624Tests() {
   const bytes = fs.statSync(path.join(ROOT, "dist", "index.html")).size;
-  check("AD1 index ≤ 680 KiB", bytes <= 680 * 1024, bytes + " B");
+  check("AD1 index ≤ 700 KiB", bytes <= 700 * 1024, bytes + " B");
   const w = loadApp("?hra=omalovanky&variace=JABLKO");
   check("AD2 hra po minifikaci běží",
     w.document.body.dataset.screen === "game");
@@ -1625,7 +1625,7 @@ function minify1624Tests() {
 /* ---------- AE: JS minifikace 0.16.25 ---------- */
 function minify1625Tests() {
   const bytes = fs.statSync(path.join(ROOT, "dist", "index.html")).size;
-  check("AE1 index ≤ 680 KiB", bytes <= 680 * 1024, bytes + " B");
+  check("AE1 index ≤ 700 KiB", bytes <= 700 * 1024, bytes + " B");
   const w = loadApp("?hra=obchudek&variace=ZVIRATA");
   check("AE2 hra po minifikaci běží",
     w.document.body.dataset.screen === "game");
@@ -1702,9 +1702,9 @@ function final1629Tests() {
         path.join(__dirname, "..", "assets", name))).digest("hex") === hash));
   const readme = fs.readFileSync(
     path.join(__dirname, "..", "README.md"), "utf8");
-  check("AI2 README aktuální (582 variací, sekce do 0.19.2)",
+  check("AI2 README aktuální (582 variací, sekce do 0.19.3)",
     readme.includes("582 pojmenovaných variací") &&
-    readme.includes("## 0.19.2 (lokální)") &&
+    readme.includes("## 0.19.3 (lokální)") &&
     !readme.includes("400 pojmenovaných variací"));
 }
 

@@ -1,4 +1,4 @@
-# Samovy minihry — server 0.19.2
+# Samovy minihry — server 0.19.3
 
 Serverová část Samových miniher: rodiny a párování zařízení, synchronizace
 postupu, přepínače Synthesis Controlu, anonymní souhrnné statistiky a týdenní tabulku soupeření.
@@ -53,7 +53,7 @@ při vytvoření rodiny / spárování — ukládá se jen jeho SHA-256 hash.
 
 | Metoda a cesta | Autorizace | Popis |
 | --- | --- | --- |
-| `GET /healthz` | — | `{ok, version:"0.19.2", active}`; jediný endpoint i v neaktivním stavu. |
+| `GET /healthz` | — | `{ok, version:"0.19.3", active}`; jediný endpoint i v neaktivním stavu. |
 | `GET /v1/control` | — | Přepínače projektu: `games` (39), `variations` (582 dle catalogId), `ages` (`2-4`, `4-6`, `6-9`), `sync`, `stats`. |
 | `POST /v1/families` | — | `{deviceId:"SYN-MINIHY-DEVICE-<uuid>", consentSync:true, consentStats:bool}` → 201 `{familyId, deviceId, deviceToken, …}`. Vyžaduje zapnutý `sync` v Controlu, jinak 403. |
 | `POST /v1/pairing-codes` | Bearer | Vytvoří párovací kód `XXXX-XXXX-C` (abeceda bez záměnných znaků + kontrolní znak), platnost 10 minut, jednorázový, uložený jen hash. Nový kód ruší předchozí nepoužitý. |

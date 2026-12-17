@@ -11,6 +11,7 @@ function renderParentInner(){
   renderCreations();
   renderParentOverview();
   if(typeof renderParentBoard==="function") renderParentBoard();
+  if(typeof renderParentId==="function") renderParentId();
   paintPlayTime();
   document.querySelectorAll("#parent-age-seg button").forEach(function(b){
     b.classList.toggle("on", b.dataset.age===age);

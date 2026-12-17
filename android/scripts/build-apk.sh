@@ -7,7 +7,7 @@ set -eu
 cd "$(dirname "$0")/.."
 BT="$ANDROID_HOME/build-tools/35.0.0"
 AJ="$ANDROID_HOME/platforms/android-35/android.jar"
-OUT="${1:-/tmp/samovy-minihry-0.19.2.apk}"
+OUT="${1:-/tmp/samovy-minihry-0.19.5.apk}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/gen" "$WORK/classes"
@@ -17,7 +17,7 @@ sh scripts/prepare-assets.sh
   --manifest app/src/main/AndroidManifest.xml \
   -A app/src/main/assets --java "$WORK/gen" "$WORK/res.zip" \
   --min-sdk-version 26 --target-sdk-version 35 \
-  --version-code 1902 --version-name 0.19.2
+  --version-code 1905 --version-name 0.19.5
 "$JAVA_HOME/bin/javac" -encoding UTF-8 -source 17 -target 17 -cp "$AJ" \
   -d "$WORK/classes" $(find "$WORK/gen" app/src/main/java -name "*.java")
 "$BT/d8" --lib "$AJ" --min-api 26 --output "$WORK" \

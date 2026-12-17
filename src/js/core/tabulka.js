@@ -1,4 +1,4 @@
-/* Samovy minihry 0.19.2 — týdenní tabulka soupeření (modul).
+/* Samovy minihry 0.19.3 — týdenní tabulka soupeření (modul).
    Rozhodnutí Jiřího 17. 12. 2026: bez svolení rodiče se doplní
    náhodná přezdívka. Dítě je v tabulce jen pod náhodnou
    přezdívkou; ukládá se jen přezdívka + věková kategorie + body

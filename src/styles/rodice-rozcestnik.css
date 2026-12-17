@@ -5,3 +5,11 @@
   box-shadow:var(--shadow);font-weight:800;font-size:18px;
   text-align:left;color:var(--ink)}
 .pmb{margin:14px 0 4px}
+.pmc{margin:14px 0 0;font-size:17px;text-transform:uppercase;
+  letter-spacing:.04em;color:var(--muted,#5a6b62)}
+.pmi-id{background:linear-gradient(135deg,#e7f4ec,#fdf3d8);
+  border:3px solid var(--accent,#1e7a5a);font-size:20px;
+  padding:16px 18px}
+.pmi-id-state{display:block;margin-top:6px;font-size:16px;
+  font-weight:600;color:var(--muted,#5a6b62)}
+.pmi-id-item{border-color:var(--accent,#1e7a5a)}

@@ -1,5 +1,5 @@
 "use strict";
-/* Týdenní tabulka soupeření 0.19.2 (bezpečná verze, Jiří 17. 12. 2026).
+/* Týdenní tabulka soupeření 0.19.3 (bezpečná verze, Jiří 17. 12. 2026).
    Bez svolení rodiče se dítě objeví pod náhodnou přezdívkou;
    rodič za PINem může přezdívku změnit, tabulku vypnout a data
    smazat. Server ukládá jen: náhodnou/změněnou přezdívku, věkovou

@@ -18,7 +18,9 @@
     "styles/vytvory-prehled.css",
     "styles/rodice-rozcestnik.css",
     "styles/balik.css",
-    "styles/tabulka.css"
+    "styles/tabulka.css",
+    "styles/id-ucet.css",
+    "styles/updater.css"
   ],
   "html": [
     "html/hlava.html",
@@ -41,6 +43,10 @@
     "js/i18n/sk-sync.js",
     "js/i18n/cs-tabulka.js",
     "js/i18n/sk-tabulka.js",
+    "js/i18n/sk-id.js",
+    "js/i18n/cs-id.js",
+    "js/i18n/cs-updater.js",
+    "js/i18n/sk-updater.js",
     "js/data/obrazky.js",
     "js/data/polozky-mapa-1.js",
     "js/data/polozky-mapa-2.js",
@@ -111,7 +117,11 @@
     "js/core/control-ramec.js",
     "js/core/sync-klient.js",
     "js/core/tabulka.js",
+    "js/core/id-rodice.js",
+    "js/core/id-profily-sync.js",
+    "js/core/id-klient.js",
     "js/core/pwa-instalace.js",
+    "js/core/updater.js",
     "js/core/zaloha-validace.js",
     "js/core/zaloha-export-obnova.js",
     "js/core/rodice-rozcestnik.js",
