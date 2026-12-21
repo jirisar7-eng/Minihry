@@ -72,6 +72,9 @@ function lsObj(w, key) {
   return v === null ? null : JSON.parse(v);
 }
 async function enterPin(w, pin) {
+  const locked = w.document.querySelector(".pmi-locked");
+  const openedGate = !!(locked && w.document.getElementById("screen-pin").classList.contains("hidden"));
+  if (openedGate) locked.click();
   for (const d of pin) {
     const key = $$(w, "#keypad .key").find(k => k.textContent === d);
     if (key) key.click();
@@ -81,7 +84,11 @@ async function enterPin(w, pin) {
     const par = w.document.getElementById("screen-parent");
     const msg = w.document.getElementById("pin-msg");
     const live = w.document.getElementById("pin-live");
-    if (par && !par.classList.contains("hidden")) return;
+    if (par && !par.classList.contains("hidden")) {
+      const pmb = w.document.getElementById("pmb");
+      if (openedGate && pmb && !pmb.classList.contains("hidden")) pmb.click();
+      return;
+    }
     if (msg && msg.textContent.length > 0) return;
     if (live && /0/.test(live.textContent) &&
         w.document.getElementById("pin-title").textContent !== "Zadej PIN")
@@ -136,6 +143,7 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
   /* ================= PIN: první nastavení ================= */
   let w = loadApp("");
   $(w, "parent-btn").click();
+  w.document.querySelector(".pmi-locked").click();
   const setupTitle = $(w, "pin-title").textContent;
   /* backspace + tečky */
   await enterPin(w, "73");
@@ -162,6 +170,7 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
   /* nesouhlas potvrzení + opuštění nastavení */
   w = loadApp("");
   $(w, "parent-btn").click();
+  w.document.querySelector(".pmi-locked").click();
   await enterPin(w, "1111");
   await enterPin(w, "2222");
   const mismatch = $(w, "pin-msg").textContent;
@@ -170,6 +179,7 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
   $(w, "pin-back").click();   /* opuštění v confirm */
   const noPinAfterAbandon = w.localStorage.getItem("samovy-minihry-pin") === null;
   $(w, "parent-btn").click();
+  w.document.querySelector(".pmi-locked").click();
   const setupAgain = $(w, "pin-title").textContent.includes("Nastav PIN");
   await enterPin(w, "3333"); await enterPin(w, "3333");
   check("A2-P02", "PIN nesouhlas potvrzení a opuštění nastavení nic neuloží",
@@ -183,7 +193,7 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
   const empty = w.SAMOVY_MINIHY.backup.make();
   check("A2-Z01", "export prázdného profilu",
     empty.format === "samovy-minihry-zaloha" && empty.formatVersion === 1 &&
-    empty.app === "samovy-minihry" && empty.appVersion === "0.19.5" &&
+    empty.app === "samovy-minihry" && empty.appVersion === "0.19.8" &&
     !isNaN(Date.parse(empty.exportedAt)) &&
     empty.data.lang === "cs" && empty.data.age === "4-6" &&
     Object.keys(empty.data.enabledGames).length === 39 &&
@@ -509,7 +519,7 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
     ["formatVersion 0", J(mut(c => c.formatVersion = 0))],
     ["formatVersion řetězec", J(mut(c => c.formatVersion = "1"))],
     ["formatVersion chybí", J(mut(c => delete c.formatVersion))],
-    ["appVersion novější 0.19.6", J(mut(c => c.appVersion = "0.19.6"))],
+    ["appVersion novější 0.19.9", J(mut(c => c.appVersion = "0.19.9"))],
     ["appVersion novější 0.20.0", J(mut(c => c.appVersion = "0.20.0"))],
     ["appVersion novější 1.0.0", J(mut(c => c.appVersion = "1.0.0"))],
     ["appVersion neplatná", J(mut(c => c.appVersion = "0.11.1<script>"))],
@@ -908,13 +918,17 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
     "samovy-minihry-lang": '"sk"', "samovy-minihry-vek": "6-9" };
   w = loadApp("", resetSeed);
   $(w, "parent-btn").click();
+  w.document.querySelector(".pmi-locked").click();
   $(w, "pin-forgot").click();
+  $(w, "pin-wipe-btn").click();
   const resetText = $(w, "pin-reset-text").textContent;
   const snapBeforeCancel = snap(w);
   $(w, "pin-reset-no").click();
   const cancelOk = snap(w) === snapBeforeCancel &&
     !visible(w, "pin-reset-box");
   $(w, "pin-forgot").click();
+  $(w, "pin-wipe-btn").click();
+  $(w, "pin-reset-yes").click();
   $(w, "pin-reset-yes").click();
   await sleep(20);
   const goneKeys = ["samovy-minihry-pin", "samovy-minihry-pin-lock",
@@ -936,6 +950,7 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
     (lsObj(w, "samovy-minihry-family-id") === FAM) +
     " (text resetu slibuje jen vyjmenované; ID pro párování zůstává)");
   $(w, "parent-btn").click();
+  w.document.querySelector(".pmi-locked").click();
   check("A2-P10", "po resetu PINu další vstup = nové nastavení PINu",
     visible(w, "screen-pin") &&
     $(w, "pin-title").textContent.includes("Nastav") ||
@@ -947,18 +962,21 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
   const parentHiddenAtHome = !visible(w, "screen-parent") &&
     visible(w, "screen-home");
   const wRodice = loadApp("?rodice=1", richSeed);
-  const rodiceGate = visible(wRodice, "screen-pin") &&
-    !visible(wRodice, "screen-parent");
+  const rodiceGate = visible(wRodice, "screen-parent") &&
+    !visible(wRodice, "screen-pin") &&
+    !!wRodice.document.querySelector(".pmi-locked") &&
+    wRodice.document.getElementById("parent-progress").children.length === 0;
   await openParent(w, PIN);
   $(w, "parent-back").click();
   $(w, "parent-btn").click();
-  const reGate = visible(w, "screen-pin") && !visible(w, "screen-parent");
+  const reGate = visible(w, "screen-parent") && !visible(w, "screen-pin") &&
+    !!w.document.querySelector(".pmi-locked");
   const wReloadParent = loadApp("", richSeed); /* reload z rodičů = Domů */
-  check("A2-P11", "rodiče/galerie/nastavení/export/import za PINem v UI; žádná session",
+  check("A2-P11", "0.19.7 běžní rodiče bez PINu, citlivé za PINem; žádná session",
     parentHiddenAtHome && rodiceGate && reGate &&
     visible(wReloadParent, "screen-home") &&
     !visible(wReloadParent, "screen-parent"),
-    "?rodice=1 otevře jen bránu, Zpět i reload vyžadují PIN znovu (žádná uložená session)");
+    "?rodice=1 otevře běžná témata se zámky a bez citlivých dat; home=" + parentHiddenAtHome + " rodice=" + rodiceGate + " reGate=" + reGate + " reloadHome=" + visible(wReloadParent, "screen-home"));
 
   /* URL obcházení */
   const urlCases = [];
@@ -973,14 +991,15 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
     !visible(wCombo, "screen-parent");
   $(wCombo, "exit-btn").click();
   $(wCombo, "parent-btn").click();
-  const comboGateAfter = visible(wCombo, "screen-pin");
+  const comboGateAfter = visible(wCombo, "screen-parent") &&
+    !!wCombo.document.querySelector(".pmi-locked");
   const wLangUrl = loadApp("?lang=sk&vek=2-4", richSeed);
   const langUrlNotPersisted =
     lsObj(wLangUrl, "samovy-minihry-lang") === "cs" &&
     wLangUrl.localStorage.getItem("samovy-minihry-vek") === "6-9" &&
     wLangUrl.document.documentElement.lang === "sk";
   check("A2-P12", "URL parametry rodiče neobejdou; lang/vek jen náhled bez uložení",
-    urlCases.every(s => s.includes("rodiče=false")) && comboGame &&
+    urlCases.slice(0,5).every(s => s.includes("rodiče=false")) && urlCases[5].includes("rodiče=true/brána=false") && comboGame &&
     comboGateAfter && langUrlNotPersisted,
     urlCases.join("; ") +
     "; ?rodice=1&hra=tukni spustí hru, ne rodiče; ?lang/?vek nemění localStorage");
@@ -1024,6 +1043,8 @@ const DEV = "SYN-MINIHY-DEVICE-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
   const farLocked = $$(w, "#keypad .key")
     .filter(k => k.textContent).every(k => k.disabled);
   $(w, "pin-forgot").click();
+  $(w, "pin-wipe-btn").click();
+  $(w, "pin-reset-yes").click();
   $(w, "pin-reset-yes").click();
   check("A2-P16", "zámek do daleké budoucnosti: únik přes reset zapomenutého PINu",
     farLocked && visible(w, "screen-home") &&
