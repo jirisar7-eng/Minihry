@@ -102,17 +102,67 @@ document.querySelectorAll(".age-btn").forEach(function(b){
     renderHome();
   });
 });
-$("parent-btn").addEventListener("click",openParentGate);
+$("parent-btn").addEventListener("click",openParentArea);
 $("pin-back").addEventListener("click",function(){
   pendingProfileSwitchId=null;
   clearParentAuth();
   if(pinLockTimer){ clearInterval(pinLockTimer); pinLockTimer=null; }
-  pinBuffer=""; show("home");
+  pinBuffer="";
+  if(pendingParentPage!==null){ pendingParentPage=null;
+    show("parent"); renderParent(); }
+  else show("home");
 });
 $("parent-back").addEventListener("click",function(){ clearParentAuth(); show("home"); renderHome(); });
-$("pin-forgot").addEventListener("click",function(){ openConfirm("pin-reset-box"); });
-$("pin-reset-no").addEventListener("click",function(){ closeConfirm("pin-reset-box"); });
+/* Zapomenutý PIN (0.19.8, kontrakt Účtu rodiče): nejdřív
+   obnova přes účet čerstvým heslem (data zůstanou), bez
+   účtu jen smazání dat zařízení s dvojím potvrzením. */
+var pinWipeConfirmed=false;
+function pinWipeResetStep(){
+  pinWipeConfirmed=false;
+  $("pin-reset-text").textContent=t("pinResetText");
+  $("pin-reset-yes").textContent=t("pinResetYes");
+}
+$("pin-forgot").addEventListener("click",function(){
+  pinWipeResetStep();
+  $("pin-reset-box").classList.add("hidden");
+  $("pin-recover-msg").textContent="";
+  openConfirm("pin-recover-box");
+});
+$("pin-recover-btn").addEventListener("click",function(){
+  var email=$("pin-recover-email").value.trim();
+  var password=$("pin-recover-password").value;
+  if(!email){ $("pin-recover-msg").textContent=
+    t("pIdEmailNeeded"); return; }
+  if(!password){ $("pin-recover-msg").textContent=
+    t("pIdPasswordNeeded"); return; }
+  $("pin-recover-msg").textContent=t("pIdBusy");
+  idLoginFresh(email,password).then(function(){
+    $("pin-recover-password").value="";
+    return idMe().catch(function(){ return null; });
+  }).then(function(){
+    pinFails=0; pinLockedUntil=0; clearPinLock();
+    openPin("recover");
+  }).catch(function(e){
+    $("pin-recover-msg").textContent=idNoteForError(e);
+  });
+});
+$("pin-wipe-btn").addEventListener("click",function(){
+  pinWipeResetStep();
+  $("pin-recover-box").classList.add("hidden");
+  openConfirm("pin-reset-box");
+});
+$("pin-reset-no").addEventListener("click",function(){
+  pinWipeResetStep();
+  closeConfirm("pin-reset-box");
+});
 $("pin-reset-yes").addEventListener("click",function(){
+  if(!pinWipeConfirmed){
+    pinWipeConfirmed=true;
+    $("pin-reset-text").textContent=t("pinResetFinalText");
+    $("pin-reset-yes").textContent=t("pinResetFinalYes");
+    return;
+  }
+  pinWipeResetStep();
   storeRemove("samovy-minihry-pin");
   storeRemove("samovy-minihry-pin-lock");
   storeRemove("samovy-minihry-hry");
@@ -129,6 +179,10 @@ $("pin-reset-yes").addEventListener("click",function(){
   storeRemove("samovy-minihry-parovani");
   storeRemove("samovy-minihry-family-id");
   storeRemove("samovy-minihry-device-id");
+  /* Reset bez účtu ruší i přihlášení k účtu v zařízení
+     (účet na serveru zůstane), aby nový PIN neodemkl cizí
+     session (0.19.8). */
+  storeRemove("samovy-minihry-synthesis-id");
   favoriteGames=[]; recentGames=[]; pendingBackup=null;
   /* Reset PINu maže i všechny dětské profily (0.16.4)
      a výtvory všech profilů (0.16.5). */
@@ -145,12 +199,11 @@ $("pin-reset-yes").addEventListener("click",function(){
 $("pin-change").addEventListener("click",function(){ if(requireParent()) openPin("change"); });
 document.querySelectorAll("#lang-seg button").forEach(function(b){
   b.addEventListener("click",function(){
-    if(requireParent()) setLang(b.dataset.lang);
+    setLang(b.dataset.lang);
   });
 });
 document.querySelectorAll("#parent-age-seg button").forEach(function(b){
   b.addEventListener("click",function(){
-    if(!requireParent()) return;
     if(!validAge(b.dataset.age)) return;
     age=b.dataset.age;
     try{ localStorage.setItem("samovy-minihry-vek",age); }catch(e){}
