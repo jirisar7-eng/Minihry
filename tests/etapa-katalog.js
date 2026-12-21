@@ -15,7 +15,7 @@ const { JSDOM, VirtualConsole } = require("jsdom");
 
 const ROOT = path.join(__dirname, "..");
 const HTML = fs.readFileSync(path.join(ROOT, "dist", "index.html"), "utf8");
-const EXPECTED_VERSION = "0.19.5";
+const EXPECTED_VERSION = "0.19.8";
 const QUICK = process.env.ETAPA_QUICK === "1"; /* jen pro vývoj skriptu */
 
 const results = [];
@@ -591,9 +591,9 @@ const catalog = hook.catalog;
   /* externí URL jen odkaz pro rodiče (+ xmlns SVG) */
   const ext = (HTML.replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, "")
     .match(/https?:\/\/[^\s"']+/g) || []);
-  /* 0.19.5: navíc předvyplněná adresa Synthesis ID, placeholder, localhost
-     a Synthesis Updater metadata na vlastním serveru v rodičích za
-     PINem; žádná jiná externí URL. */
+  /* 0.19.7: navíc pevná adresa serveru účtu rodiče a synchronizace,
+     localhost a Synthesis Updater metadata na vlastním serveru
+     v rodičích bez PINu; žádná jiná externí URL. */
   const allowedExt = ext.filter(u =>
     u.startsWith("https://zachranar.tatovacesta.cz/") ||
     u === "https://zachranar.tatovacesta.cz" ||
