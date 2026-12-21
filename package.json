@@ -13,8 +13,8 @@
     "verify:release": "node scripts/overeni-vydani.js",
     "test:audit": "node scripts/build.js && node tests/audit-0-19-1.js",
     "test:server": "node tests/server-0-19-1.js && node tests/server-tabulka-0-19-1.js",
-    "test:klient-sync": "node scripts/build.js && node tests/klient-sync-0-19-1.js && node tests/tabulka-0-19-1.js && node tests/synthesis-id-0-19-3.js",
+    "test:klient-sync": "node scripts/build.js && node tests/klient-sync-0-19-1.js && node tests/tabulka-0-19-1.js && node tests/synthesis-id-0-19-3.js && node tests/ucet-rodice-0-19-8.js",
     "test:updater": "node scripts/build.js && node tests/updater-0-19-4.js"
   },
-  "version": "0.19.5"
+  "version": "0.19.8"
 }
