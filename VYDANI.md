@@ -3,9 +3,12 @@
 **Rozhodnutí Jiřího 16. 12. 2026:** první vydání ponese veřejné
 označení **alfa 0.1.0**, které odpovídá vnitřní verzi **0.20.10**.
 Do dosažení vnitřní 0.20.10 se nic nevydává ani nenasazuje.
-Aktuálně je lokálně **0.19.5 — kandidát na alfu** (39 kategorií,
-582 variací CZ+SK, klient Synthesis ID); na Gitu je 0.19.2
-(commit 7660083a, CI #22 zelené), 0.19.3 ani 0.19.5 zatím pushnuté nejsou. Server a Synthesis Control jsou připravené, výchozí
+Aktuálně je lokálně **0.19.8 — kandidát na alfu** (39 kategorií,
+582 variací CZ+SK, klient Synthesis ID, PIN brány, jednotná
+rodičovská sekce, Účet rodiče podle kontraktu 18. 12. 2026);
+na Gitu je 0.19.5
+(commit 56d6e788, CI #23 zelené), 0.19.6–0.19.8 zatím
+pushnuté nejsou. Server a Synthesis Control jsou připravené, výchozí
 neaktivní; karta Miniher v rozcestníku Controlu je skrytá
 „Připravujeme“.
 
