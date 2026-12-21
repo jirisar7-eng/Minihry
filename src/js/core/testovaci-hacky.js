@@ -94,6 +94,7 @@ window.SAMOVY_MINIHY={
     validUrl:validServerUrl,state:syncServerState},
   synthesisId:{state:function(){ var st=idState();
       return {url:st.url,loggedIn:idLoggedIn(st),email:st.email,
+        emailVerified:st.emailVerified,
         mapping:st.mapping,queue:st.queue,unlocks:st.unlocks,
         sharedProfiles:st.sharedProfiles}; },
     login:idLogin,logout:idLogout,me:idMe,sessions:idSessions,
@@ -106,5 +107,11 @@ window.SAMOVY_MINIHY={
     familySettingsPayload:idFamilySettingsPayload,
     applyProgress:idApplyProgress,mergeProgress:idMergeProgress,
     loadUnlocks:idLoadUnlocks,unlockedGames:idUnlockedGames,
-    syncAll:idSyncAll,enqueue:idEnqueue,noteForError:idNoteForError}
+    syncAll:idSyncAll,enqueue:idEnqueue,noteForError:idNoteForError,
+    resetRequest:idResetRequest,
+    resendVerification:idResendVerification,
+    registrationOpen:idRegistrationOpen,
+    logoutEverywhere:idLogoutEverywhere,
+    exportAccount:idExportAccount,deleteAccount:idDeleteAccount,
+    loginFresh:idLoginFresh}
 };
