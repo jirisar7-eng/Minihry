@@ -42,6 +42,13 @@ const ROUTES = {
   "/v1/leaderboard/points": ["POST"],
 };
 
+function clientIp(req, cfg) {
+  const remote = (req.socket && req.socket.remoteAddress) || "unknown";
+  if (!cfg.trustProxy) return remote;
+  const xff = req.headers && req.headers["x-forwarded-for"];
+  const first = typeof xff === "string" ? xff.split(",")[0].trim() : "";
+  return /^[0-9a-fA-F:.]{3,45}$/.test(first) ? first : remote;
+}
 function createApp(options) {
   const opts = options || {};
   const cfg = Object.assign({}, configModule.fromEnv({}), opts.config || {}, opts);
@@ -52,6 +59,8 @@ function createApp(options) {
   const store = new Store(cfg.dataFile);
   const generalLimiter = new RateLimiter(cfg.rateLimit, cfg.rateWindowMs);
   const pairLimiter = new RateLimiter(cfg.pairRateLimit, cfg.rateWindowMs);
+  const boardJoinLimiter = new RateLimiter(
+    cfg.boardJoinRateLimit || 20, cfg.boardJoinWindowMs || 3600000);
 
   function control() {
     return loadControl(cfg.controlFile, catalog);
@@ -189,7 +198,7 @@ function createApp(options) {
     // Výchozí stav: projekt je prepared/neaktivní, veřejné API neexistuje.
     if (!cfg.active) throw new ApiError(404, "not_found", "Nenalezeno");
 
-    const ip = (req.socket && req.socket.remoteAddress) || "unknown";
+    const ip = clientIp(req, cfg);
     const rate = generalLimiter.check(ip, now());
     if (!rate.allowed) {
       sendJson(
@@ -496,8 +505,20 @@ function createApp(options) {
         return;
       }
       if (req.method === "POST") {
+        // Založení záznamu je bez přihlášení: vlastní přísnější
+        // limit per IP proti zaplnění tabulky falešnými záznamy.
+        const joinRate = boardJoinLimiter.check(ip, nowMs);
+        if (!joinRate.allowed) {
+          sendJson(
+            req, res, 429,
+            { error: "rate_limited", message: "Příliš mnoho nových záznamů tabulky" },
+            { "Retry-After": String(joinRate.retryAfterSec) }
+          );
+          return;
+        }
         onlyKeys(body, ["profileKey", "age", "nickname", "lang"]);
-        const out = tabulka.joinBoard(store.data, body, catalog, nowMs);
+        const out = tabulka.joinBoard(store.data, body, catalog, nowMs,
+          bearerToken(req), cfg.boardMaxEntries);
         store.save();
         sendJson(req, res, out.created ? 201 : 200, out);
         return;
