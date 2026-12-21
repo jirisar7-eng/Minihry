@@ -52,7 +52,8 @@ function renderSettingsInner(){
     btn.setAttribute("aria-label",
       (settings[def.key]?t("gameOn"):t("gameOff")) + ": " + t(def.label));
     btn.addEventListener("click",function(){
-      if(!requireParent()) return;
+      if(def.group!=="sound" && def.group!=="access" &&
+         !requireParent()) return;
       settings[def.key]=!settings[def.key];
       /* Přístupnost patří aktivnímu profilu (0.16.10). */
       if(def.group==="access" && typeof activeProfile==="function"){
