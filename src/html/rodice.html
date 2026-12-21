@@ -194,10 +194,6 @@
         <button class="btn secondary hidden" type="button" id="sync-copy-device"></button>
       </div>
       <p class="muted" id="p-sync-note"></p>
-      <div class="parent-actions">
-        <label class="pairing-label" for="server-url" id="server-url-label">Adresa serveru</label><input id="server-url" type="url" autocomplete="off" autocapitalize="none" placeholder="https://…" aria-label="Adresa serveru">
-        <button class="btn secondary" type="button" id="server-save"></button>
-      </div>
       <p class="muted" id="server-state"></p>
       <div class="parent-actions">
         <button class="btn secondary" type="button" id="server-sync"></button>
@@ -231,14 +227,13 @@
     </section>
 
     <section class="parent-card" aria-labelledby="p-id-title">
-      <h3 id="p-id-title">Synthesis ID</h3>
+      <h3 id="p-id-title">Účet rodiče (Synthesis ID)</h3>
       <p class="muted" id="p-id-parent-note"></p>
       <div id="id-account-box" class="hidden">
+        <p id="id-account-state"></p>
         <div class="parent-actions">
-          <button class="btn secondary" type="button" id="id-sync-now"></button>
-          <button class="btn secondary" type="button" id="id-logout"></button>
+          <button class="btn secondary hidden" type="button" id="id-resend-account"></button>
         </div>
-        <p class="muted" id="id-unlocks"></p>
         <h4 id="id-consents-title"></h4>
         <div class="toggle-row"><span id="id-consent-shared-label"></span><button class="toggle" type="button" id="id-consent-shared_profiles"></button></div>
         <div class="toggle-row"><span id="id-consent-sync-label"></span><button class="toggle" type="button" id="id-consent-sync"></button></div>
@@ -248,16 +243,44 @@
         <p class="muted" id="id-profiles-text"></p>
         <div class="parent-actions"><button class="btn secondary" type="button" id="id-profiles-load"></button></div>
         <div id="id-profiles"></div>
+        <h4 id="id-sync-title"></h4>
+        <div class="parent-actions">
+          <button class="btn secondary" type="button" id="id-sync-now"></button>
+        </div>
+        <p class="muted" id="id-unlocks"></p>
         <h4 id="id-sessions-title"></h4>
         <div class="parent-actions"><button class="btn secondary" type="button" id="id-sessions-load"></button></div>
         <div id="id-sessions"></div>
         <div class="id-form">
           <label class="pairing-label" for="id-password2" id="id-password2-label">Současné heslo</label><input id="id-password2" type="password" autocomplete="current-password">
           <button class="btn secondary" type="button" id="id-revoke-others"></button>
+          <button class="btn secondary" type="button" id="id-logout-all"></button>
         </div>
+        <h4 id="id-password-title"></h4>
         <div class="id-form">
           <label class="pairing-label" for="id-new-password" id="id-new-password-label">Nové heslo</label><input id="id-new-password" type="password" autocomplete="new-password">
           <button class="btn secondary" type="button" id="id-change-password"></button>
+        </div>
+        <h4 id="id-data-title"></h4>
+        <p class="muted" id="id-export-note"></p>
+        <div class="id-form">
+          <label class="pairing-label" for="id-data-password" id="id-data-password-label">Heslo účtu</label><input id="id-data-password" type="password" autocomplete="current-password">
+          <button class="btn secondary" type="button" id="id-export"></button>
+        </div>
+        <p class="muted" id="id-delete-note"></p>
+        <div class="id-form">
+          <label class="pairing-label" for="id-delete-email" id="id-delete-email-label">Pro potvrzení opište e-mail účtu</label><input id="id-delete-email" type="email" autocomplete="off" autocapitalize="none">
+          <button class="btn danger" type="button" id="id-delete-account"></button>
+        </div>
+        <div class="confirm-box hidden" id="id-delete-box" role="alertdialog" aria-labelledby="id-delete-text" tabindex="-1">
+          <div id="id-delete-text"></div>
+          <div class="done-actions">
+            <button class="btn danger" type="button" id="id-delete-yes"></button>
+            <button class="btn secondary" type="button" id="id-delete-no"></button>
+          </div>
+        </div>
+        <div class="parent-actions">
+          <button class="btn secondary" type="button" id="id-logout"></button>
         </div>
       </div>
     </section>
