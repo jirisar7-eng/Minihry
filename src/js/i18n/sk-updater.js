@@ -1,7 +1,7 @@
-/* Samove minihry 0.19.5 — texty Synthesis Updatera SK (modul). */
+/* Samove minihry 0.19.7 — texty Synthesis Updatera SK (modul). */
 Object.assign(STR.sk, {
   pUpdater:"Aktualizácia aplikácie",
-  pUpdaterText:"Aktualizáciu spúšťa len rodič tu za PINom. Dieťa nič nevidí a hra sa kvôli aktualizácii nepreruší. Kontrola sa pýta len na číslo verzie — žiadne údaje o dieťati sa neposielajú.",
+  pUpdaterText:"Aktualizáciu môžeš tu skontrolovať, stiahnuť aj nainštalovať bez PINu. Stiahnutý súbor sa pred inštaláciou overí (SHA-256) a inštaláciu vždy potvrdí systém Androidu (Google Play Protect). Hra sa kvôli aktualizácii nepreruší a kontrola sa pýta len na číslo verzie — žiadne údaje o dieťati sa neposielajú.",
   pUpdaterCurrent:"Máš najnovšiu verziu {version}.",
   pUpdaterCheck:"Skontrolovať aktualizácie",
   pUpdaterChecking:"Kontrolujem, či je nová verzia…",
