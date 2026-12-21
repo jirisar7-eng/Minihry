@@ -1,0 +1,660 @@
+
+> samovy-minihry@0.16.1 test
+> node scripts/build.js && node tests/run-tests.js
+
+build 0.16.1: asset cache 163e01b4951f, vyloučené assety hra-pismena.webp,hra-schoval.webp,pol-1f407.webp; modulů css=13 html=5 js=129, dist/index.html 575945 B, assets=503 icons=4, offline 11021337 B
+Samovy minihry — testy
+Soubor a katalog:
+  OK   N1: gameTukni definovaná právě jednou
+  OK   N1: gamePexeso definovaná právě jednou
+  OK   N1: gameTrideni definovaná právě jednou
+  OK   N1: gamePuzzle definovaná právě jednou
+  OK   N1: gamePocitej definovaná právě jednou
+  OK   N1: gamePismena definovaná právě jednou
+  OK   N1: gameOmalovanky definovaná právě jednou
+  OK   N1: gameBludiste definovaná právě jednou
+  OK   N1: gameRozdil definovaná právě jednou
+  OK   N1: gameVzory definovaná právě jednou
+  OK   N1: gameStin definovaná právě jednou
+  OK   N1: gamePatri definovaná právě jednou
+  OK   N1: gameNepatri definovaná právě jednou
+  OK   N1: gamePribeh definovaná právě jednou
+  OK   N1: gameSchoval definovaná právě jednou
+  OK   N1: gameKresleni definovaná právě jednou
+  OK   N1: gameNalepky definovaná právě jednou
+  OK   N1: gameMozaika definovaná právě jednou
+  OK   N1: gamePocasi definovaná právě jednou
+  OK   N1: gameZviratka definovaná právě jednou
+  OK   N1: gameXylofon definovaná právě jednou
+  OK   N1: gameRytmus definovaná právě jednou
+  OK   N1: gameSlysim definovaná právě jednou
+  OK   N1: gameNastroj definovaná právě jednou
+  OK   N1: gameHodiny definovaná právě jednou
+  OK   N1: gameSlova definovaná právě jednou
+  OK   N1: gameMujden definovaná právě jednou
+  OK   N1: gameKamtopatri definovaná právě jednou
+  OK   N1: gameTecky definovaná právě jednou
+  OK   N1: gameBubliny definovaná právě jednou
+  OK   N1: gameObchudek definovaná právě jednou
+  OK   N1: gameSifry definovaná právě jednou
+  OK   N1: gameTvarovy definovaná právě jednou
+  OK   N1: gameCodela definovaná právě jednou
+  OK   N1: gameOpak definovaná právě jednou
+  OK   N1: gameVelkymaly definovaná právě jednou
+  OK   žádná externí závislost kromě odkazu v rodičovské části
+  OK   verze aplikace 0.16.1
+  OK   36 kategorií her
+  OK   360 variací celkem (320 z 0.10 + 40 nových)
+  OK   každá kategorie přesně 10 variací
+  OK   katalogová ID jedinečná (36 + 360)
+  OK   Domů ukazuje 36 karet
+Hry do Hotovo (věk 4–6, první variace, vč. fáze 3):
+  OK   tukni: start přes Domů a variace, dohráno, pokrok uložený
+  OK   pexeso: start přes Domů a variace, dohráno, pokrok uložený
+  OK   trideni: start přes Domů a variace, dohráno, pokrok uložený
+  OK   puzzle: start přes Domů a variace, dohráno, pokrok uložený
+  OK   pocitej: start přes Domů a variace, dohráno, pokrok uložený
+  OK   pismena: start přes Domů a variace, dohráno, pokrok uložený
+  OK   omalovanky: start přes Domů a variace, dohráno, pokrok uložený
+  OK   bludiste: start přes Domů a variace, dohráno, pokrok uložený
+  OK   rozdil: start přes Domů a variace, dohráno, pokrok uložený
+  OK   vzory: start přes Domů a variace, dohráno, pokrok uložený
+  OK   stin: start přes Domů a variace, dohráno, pokrok uložený
+  OK   patri: start přes Domů a variace, dohráno, pokrok uložený
+  OK   nepatri: start přes Domů a variace, dohráno, pokrok uložený
+  OK   pribeh: start přes Domů a variace, dohráno, pokrok uložený
+  OK   schoval: start přes Domů a variace, dohráno, pokrok uložený
+  OK   kresleni: start přes Domů a variace, dohráno, pokrok uložený
+  OK   nalepky: start přes Domů a variace, dohráno, pokrok uložený
+  OK   mozaika: start přes Domů a variace, dohráno, pokrok uložený
+  OK   pocasi: start přes Domů a variace, dohráno, pokrok uložený
+  OK   zviratka: start přes Domů a variace, dohráno, pokrok uložený
+  OK   xylofon: start přes Domů a variace, dohráno, pokrok uložený
+  OK   rytmus: start přes Domů a variace, dohráno, pokrok uložený
+  OK   slysim: start přes Domů a variace, dohráno, pokrok uložený
+  OK   nastroj: start přes Domů a variace, dohráno, pokrok uložený
+  OK   hodiny: start přes Domů a variace, dohráno, pokrok uložený
+  OK   slova: start přes Domů a variace, dohráno, pokrok uložený
+  OK   mujden: start přes Domů a variace, dohráno, pokrok uložený
+  OK   kamtopatri: start přes Domů a variace, dohráno, pokrok uložený
+  OK   tecky: start přes Domů a variace, dohráno, pokrok uložený
+  OK   bubliny: start přes Domů a variace, dohráno, pokrok uložený
+  OK   obchudek: start přes Domů a variace, dohráno, pokrok uložený
+  OK   sifry: start přes Domů a variace, dohráno, pokrok uložený
+  OK   tvarovy: start přes Domů a variace, dohráno, pokrok uložený
+  OK   codela: start přes Domů a variace, dohráno, pokrok uložený
+  OK   opak: start přes Domů a variace, dohráno, pokrok uložený
+  OK   velkymaly: start přes Domů a variace, dohráno, pokrok uložený
+Variace:
+  OK   výběr variace ukazuje všech 10 variací hry
+  OK   poslední variace Vzory dohraná
+  OK   poslední hraná variace uložená s katalogovým ID
+  OK   Překvap mě spustí hru a jde dohrát
+Bludiště:
+  OK   60 generovaných bludišť řešitelných (60/60)
+PIN a rodiče:
+  OK   první vstup: nastavení PINu
+  OK   po nastavení a potvrzení PINu rodičovská část
+  OK   PIN uložený jen jako sůl + hash, nikdy čitelně
+  OK   rodičovská část ukazuje verzi 0.16.1
+  OK   přepínače pro všech 36 her
+  OK   pokrok v rodičovské části pro všech 36 her
+  OK   špatný PIN: zůstává na PIN obrazovce s hláškou
+  OK   správný PIN: vstup do rodičovské části
+  OK   vypnutí Pexesa uložené
+  OK   vypnutá hra není na Domů (35 karet)
+N2 regresní testy (vypnutá hra):
+  OK   N2: ?hra=pexeso u vypnuté hry vede na Domů, ne do hry ani variací
+  OK   N2: ?hra=pexeso&variace=… u vypnuté hry vede na Domů
+  OK   N2: neznámá hra v adrese vede na Domů
+  OK   kontrola: zapnutá hra adresou dál funguje (výběr variace)
+Migrace:
+  OK   nastavení z 0.2: vypnuté Pexeso zůstává, nové hry zapnuté (35 karet)
+Slovenština:
+  OK   SK Domů: Samove minihry
+  OK   SK Domů bez českého názvu hry
+  OK   SK hra dohraná (Najdi rozdíl)
+Synchronizace (lokální příprava):
+  OK   rodinné ID ve tvaru SYN-MINIHY-FAMILY-<uuid>
+  OK   ID zařízení ve tvaru SYN-MINIHY-DEVICE-<uuid>
+  OK   ID zobrazená zkráceně v rodičovské části
+Fáze 2 — katalog:
+  OK   katalog: 36 kategorií s mechanikou a věkem
+  OK   katalog: variace jako datové záznamy s ID a profily obtížnosti
+  OK   katalog: GAMES/VARIATIONS jsou pohledy na katalog
+  OK   aplikace označená jako lokální verze 0.16.1
+Fáze 2 — lokalizace CZ/SK:
+  OK   lokalizační klíče CZ a SK přesně stejné (žádný chybějící překlad)
+  OK   SK režim bez českých zbytků (Domů, hra, rodiče, ovládání)
+  OK   CZ režim bez slovenských zbytků
+Fáze 2 — zvuk a předčítání:
+  OK   výchozí: zvuk zapnutý, automatické čtení vypnuté (klidný start)
+  OK   bez automatického čtení se samo nic nepřečte
+  OK   reproduktor přečte zadání česky (cs-CZ)
+  OK   opakování zadání přečte zadání znovu a ukáže text
+  OK   SK režim čte slovensky (sk-SK)
+  OK   vypnutý zvuk: reproduktor nemluví, text zadání zůstává, bez chyby
+  OK   automatické čtení zapnuté rodičem přečte zadání samo
+  OK   bez speechSynthesis žádná chyba a hra jde dál dohrát
+  OK   žádný mikrofon/nahrávání v kódu
+Fáze 2 — nápověda a pauza:
+  OK   tukni: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   pexeso: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   trideni: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   puzzle: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   pocitej: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   pismena: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   omalovanky: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   bludiste: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   rozdil: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   vzory: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   stin: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   patri: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   nepatri: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   pribeh: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   schoval: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   kresleni: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   nalepky: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   mozaika: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   pocasi: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   zviratka: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   xylofon: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   rytmus: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   slysim: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   nastroj: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   hodiny: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   slova: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   mujden: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   kamtopatri: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   tecky: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   bubliny: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   obchudek: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   sifry: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   tvarovy: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   codela: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   opak: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   velkymaly: reproduktor, opakování, nápověda i pauza v každé hře
+  OK   pauza ukáže klidnou obrazovku přes hru
+  OK   pokračování pauzu zavře a hra jde dohrát
+  OK   z pauzy jde odejít Domů
+Fáze 2 — přístupnost:
+  OK   výchozí klidný režim zapnutý, ostatní volby vypnuté
+  OK   uložená přístupnostní nastavení se použijí (třídy na body)
+  OK   méně objektů: jen 2 odpovědi
+  OK   méně objektů: pexeso má méně karet (12 místo 16)
+  OK   rodičovské přepínače zvuku/přístupnosti/adaptace/výtvory za PINem (8 voleb)
+  OK   přepnutí většího textu se uloží a hned použije
+  OK   v nastavení ani záznamu kol není PIN
+Fáze 2 — adaptace:
+  OK   po opakovaném úspěchu nabídka těžší na obrazovce Hotovo
+  OK   přijetí nabídky uloží úroveň +1 pro hru
+  OK   těžší úroveň: i pro 2–4 jsou 3 odpovědi (max. 3 vždy)
+  OK   po obtížích nabídka lehčí, bez trestu
+  OK   odmítnutí nabídky úroveň nemění a nabídku schová
+  OK   vypnutá adaptace: žádná nabídka ani po úspěších
+  OK   záznam kol lokálně: správná i chybná odpověď pexesa
+Fáze 2 — migrace a přepínače:
+  OK   migrace z 0.3.1: pokrok, jazyk i vypnutá hra zachované, nová nastavení výchozí
+  OK   vypnutá hra nespustitelná ani se zvukem/adaptací (adresa vede Domů)
+Fáze 3 — katalog a názvy:
+  OK   5 nových kategorií fáze 3 v katalogu s mechanikou
+  OK   názvy fáze 3 CZ přesně podle kapitoly 07
+  OK   názvy fáze 3 SK na Domů, bez českých názvů
+  OK   SK nová hra dohraná (Co k sobě patří) se slovenským závěrem
+Fáze 3 — jednoznačnost a generátory:
+  OK   stín: sady 7+ položek CZ+SK, 60 zadání/variaci jednoznačných
+  OK   patří: dvojice se nekříží (a i b jedinečné), řešení právě jedno
+  OK   nepatří: vždy 3 obrázky, právě jeden nepatří, vysvětlení CZ+SK
+  OK   příběh: každá variace příběhy o 3 i 4 krocích, kroky jedinečné
+  OK   schoval: scény 9 obrázků, cíl ve scéně právě jednou
+  OK   desítky zadání na kategorii (cíle/dvojice/skupiny/příběhy/scény)
+Fáze 3 — věk, přístupnost, přepínače, migrace:
+  OK   Domů 2–4: skupiny podle věku, vhodné hry první
+  OK   příběh pro 2–4: 3 obrázky
+  OK   příběh pro 6–9: 4 obrázky
+  OK   schoval pro 2–4: scéna 6 obrázků
+  OK   méně objektů: schoval má 6 obrázků i pro 6–9
+  OK   méně objektů: stín má 2 odpovědi
+  OK   nepatří má vždy 3 obrázky (jinak nejednoznačné)
+  OK   stin: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   patri: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   nepatri: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   pribeh: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   schoval: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   vypnutá nová hra nespustitelná adresou ani s variací
+  OK   migrace z 0.4: nové hry výchozí zapnuté, vypnutá i nastavení drží
+  OK   příběh dohrán ťukáním v pořadí, pokrok uložený
+Fáze 4 — katalog a názvy:
+  OK   5 kategorií fáze 4 v katalogu (10 variací každá)
+  OK   názvy fáze 4 CZ na Domů
+  OK   názvy fáze 4 SK na Domů, bez českých názvů
+  OK   Domů 2–4: kreslení/nálepky (od 2 let) před počasím (od 3 let)
+Fáze 4 — svět: data a jednoznačnost:
+  OK   svět: 120 otázek (2×10×6) CZ+SK, právě jedna správná, vysvětlení
+  OK   mozaika: 10 vzorů, řádky stejně dlouhé, barvy známé
+  OK   nálepky: 10 scén po 8 nálepkách
+Fáze 4 — kreativní hry:
+  OK   kreslení: plátno, paleta, 3 štětce, guma
+  OK   kreslení: tah prstem se zaznamená
+  OK   kreslení: Zpět tah odebere
+  OK   kreslení: guma kreslí dalším tahem
+  OK   kreslení dohrané do Hotovo, bez záznamu kol (nehodnotí se)
+  OK   nálepky: scéna a zásobník 8 nálepek
+  OK   nálepky: ťuknutí přidá nálepku do scény
+  OK   nálepky: ťuknutí do scény nálepku přesune
+  OK   nálepky: Zpět odebere poslední přidání
+  OK   nálepky: odebrání nálepky
+  OK   nálepky dohrané do Hotovo
+  OK   mozaika: vzor viditelný, políčka s cílovou barvou
+  OK   mozaika podle vzoru: špatná barva se nevyplní, jen jemná hláška
+  OK   mozaika podle vzoru: vyplněná celá, pochvala
+  OK   mozaika dohraná do Hotovo
+  OK   mozaika volně: vzor schovaný, libovolná barva vyplní
+Fáze 4 — svět: hraní a vysvětlení:
+  OK   počasí: max. 3 odpovědi s popisky
+  OK   počasí: po správné odpovědi vysvětlení a tlačítko Další
+  OK   počasí dohrané do Hotovo
+  OK   zvířátka SK dohraná se slovenským závěrem
+  OK   méně objektů: svět má 2 odpovědi
+  OK   kresleni: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   nalepky: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   mozaika: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   pocasi: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   zviratka: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   SK kreslení: slovenské zadání
+Fáze 4 — ukládání výtvorů jen se souhlasem:
+  OK   výchozí: ukládání výtvorů vypnuté
+  OK   bez souhlasu se výtvor po Hotovo neuloží
+  OK   saveCreation bez souhlasu nic neuloží (vynucené v logice)
+  OK   se souhlasem se kresba uloží lokálně + hláška dítěti
+  OK   se souhlasem se ukládají i nálepky a mozaika
+  OK   limit 12 výtvorů: nejstarší se nahradí novým
+Fáze 4 — galerie za PINem, mazání, přepínač:
+  OK   galerie není vidět bez PINu (rodičovská část schovaná)
+  OK   galerie za PINem: 2 výtvory, počet a náhledy
+  OK   přepínač ukládání za PINem ukazuje Zapnuto
+  OK   vypnutí ukládání se uloží, galerie zůstává
+  OK   mazání jednoho výtvoru z galerie
+  OK   mazání všech chce potvrzení
+  OK   po potvrzení jsou výtvory smazané
+Fáze 4 — přepínače a migrace z 0.5:
+  OK   vypnutá nová hra nespustitelná adresou ani s variací
+  OK   migrace z 0.5: 36 karet, nové hry zapnuté, pokrok drží, ukládání výchozí vypnuté
+Fáze 5a — katalog a názvy:
+  OK   4 kategorie fáze 5a (10 variací každá)
+  OK   názvy fáze 5a CZ na Domů
+  OK   názvy fáze 5a SK na Domů, bez českých názvů
+Fáze 5a — data:
+  OK   xylofon: 8 tónů stupnice, písničky jen z platných kamenů
+  OK   rytmus: vzory délky 2–5 ze dvou obrázků, nikdy jednobarevné
+  OK   co slyšíš: 10 témat × 5 zvuků, nápověda CZ+SK, řešení právě jedno
+  OK   nástroje: 10 sad, 16 nástrojů s obrázkem a nápovědou CZ+SK
+  OK   žádné externí zvukové soubory v aplikaci
+Fáze 5a — zvuk přes mock WebAudio:
+  OK   xylofon volně: 8 kamenů, zvuk se sám nespustí
+  OK   ťuknutí na kámen zahraje tón do (261,63 Hz) klidnou hlasitostí
+  OK   xylofon se nehodnotí (žádný záznam kol) a jde dohrát
+  OK   xylofon pro 2–4: 5 kamenů a hvězdička u dalšího tónu písničky
+  OK   špatný kámen: žádný trest, hvězdička zůstává na místě
+  OK   písnička dohraná ťukáním podle hvězdičky
+  OK   rytmus: tečky i dva obrázky, vzor pro 4–6 má 3 tečky
+  OK   přehrání rytmu zahraje zvuky a řekne Teď ty
+  OK   rytmus dohraný podle teček do Hotovo
+  OK   co slyšíš: max. 3 odpovědi s popisky, nápověda schovaná
+  OK   přehrání zvuku prostředí syntetizuje (oscilátor/šum)
+  OK   obrázková nápověda jde otevřít i se zapnutým zvukem
+  OK   co slyšíš dohrané do Hotovo
+  OK   poznej nástroj: přehrání zahraje melodii v timbru nástroje
+  OK   poznej nástroj dohrané do Hotovo
+  OK   méně objektů: nástroj má 2 odpovědi
+Fáze 5a — vypnutý zvuk = vizuální alternativa:
+  OK   zvuk vypnutý: hláška, žádný AudioContext, písnička podle hvězdičky
+  OK   zvuk vypnutý: rytmus dohraný jen podle teček, bez zvuku
+  OK   zvuk vypnutý: obrázková nápověda je vidět hned
+  OK   zvuk vypnutý: Přehrát zvuk nic nepustí a hra jde dohrát
+  OK   zvuk vypnutý: nástroj dohraný podle nápovědy, bez zvuku
+  OK   bez WebAudio žádná chyba a hra jde dohrát podle nápovědy
+Fáze 5a — SK, ovládání, pauza, přepínače, migrace:
+  OK   SK co slyšíš: slovenské zadání a tlačítka
+  OK   SK xylofon dohraný se slovenským závěrem
+  OK   xylofon: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   rytmus: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   slysim: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   nastroj: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   pauza zastaví hrající zvuky
+  OK   vypnutá nová hra nespustitelná adresou ani s variací
+  OK   migrace z 0.6: 35 karet, zvukové hry zapnuté, vypnutá i zvuk drží
+Fáze 5b — katalog a názvy:
+  OK   4 kategorie fáze 5b (36 celkem, 10 variací každá, věk podle zadání)
+  OK   názvy fáze 5b CZ na Domů
+  OK   názvy fáze 5b SK na Domů, bez českých názvů
+Fáze 5b — hodiny: přesnost ručiček a jednoznačnost:
+  OK   ručičky sedí času pro všech 24 časů (celé i půl, malá se posouvá)
+  OK   hodiny: generovaná zadání všech 10 variací, právě jedna správná
+  OK   hodiny: vysvětlení CZ celá i půlhodina
+  OK   hodiny v DOM: koncové body ručiček odpovídají zobrazenému času
+  OK   hodiny dohrané do Hotovo s vysvětlením
+  OK   hodiny pro nejmenší: jen celé hodiny a 2 odpovědi
+  OK   SK hodiny: slovenské zadání a dohrání
+Fáze 5b — skládání slov CZ/SK:
+  OK   slova: 10 témat × 10 slov, slabiky skládají přesně slovo CZ i SK
+  OK   slova: české a slovenské slovo se liší, kde má (kočka/mačka, kolo/bicykel)
+  OK   slova pro 4–6: slabikové dílky a místa pro ně
+  OK   slova dohraná ťukáním dílků do Hotovo
+  OK   slova pro 6–9: písmenkové dílky (3–7 míst)
+  OK   SK slova: slovenské zadání, slovenské slovo, dohrání
+Fáze 5b — můj den:
+  OK   můj den: 40 řazení (3 i 4 kroky) a 40 otázek, právě jedna správná
+  OK   můj den pro nejmenší: řazení o 3 obrázcích
+  OK   můj den dohraný (řazení + otázky) do Hotovo
+  OK   můj den pro 6–9: řazení o 4 obrázcích a dohrání
+  OK   SK můj den: slovenské zadání a dohrání
+Fáze 5b — kam to patří:
+  OK   kam to patří: 10 sad × 9 věcí na 3 místa, právě jedno správné místo
+  OK   odpad: barvy košů CZ i SK (modrá papír, žlutá plast, zelená sklo)
+  OK   kam to patří: max. 3 barevná místa s popisky
+  OK   kam to patří dohrané do Hotovo s vysvětlením
+  OK   méně objektů: kam to patří má 2 místa
+  OK   SK kam to patří: slovenské zadání a koše, dohrání
+Fáze 5b — ovládání, přepínače, migrace z 0.7:
+  OK   hodiny: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   slova: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   mujden: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   kamtopatri: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   vypnutá nová hra nespustitelná adresou ani s variací
+  OK   migrace z 0.7: 35 karet, nové hry zapnuté, vypnutá i zvuk drží
+0.9 — 10 variací v každé kategorii:
+  OK   0.9: 118 variací označených jako nové, 242 ostatních (162 + 40 z 0.10 + 40 z 0.11)
+  OK   názvy všech 360 variací CZ i SK
+  OK   0.9: původní variace zůstávají první (stabilní pořadí a ID)
+  OK   0.9: výběr variace seskupený, Překvap mě první a zvýrazněné
+  OK   0.9: SK výběr variace se slovenskými názvy nových témat
+0.9 — vzorek nových variací do Hotovo (všech 28 mechanik):
+  OK   0.9 nová variace tukni/DOMOV dohraná do Hotovo (odpovědí na startu: 3)
+  OK   0.9 nová variace pexeso/ZELENINA dohraná do Hotovo
+  OK   0.9 nová variace trideni/PTACI-RYBY dohraná do Hotovo
+  OK   0.9 nová variace puzzle/SAM-V-ZIME dohraná do Hotovo
+  OK   0.9 nová variace pocitej/HUDBA dohraná do Hotovo (odpovědí na startu: 3)
+  OK   0.9 nová variace pismena/SKOLA dohraná do Hotovo (odpovědí na startu: 3)
+  OK   0.9 nová variace omalovanky/DOMECEK dohraná do Hotovo
+  OK   0.9 nová variace bludiste/PODZIM dohraná do Hotovo
+  OK   0.9 nová variace rozdil/KUCHYN dohraná do Hotovo
+  OK   0.9 nová variace vzory/DOPRAVA dohraná do Hotovo (odpovědí na startu: 3)
+  OK   0.9 nová variace stin/POCASI dohraná do Hotovo (odpovědí na startu: 3)
+  OK   0.9 nová variace patri/SKOLA dohraná do Hotovo (odpovědí na startu: 3)
+  OK   0.9 nová variace nepatri/SPORT dohraná do Hotovo (odpovědí na startu: 3)
+  OK   0.9 nová variace pribeh/HUDBA dohraná do Hotovo
+  OK   0.9 nová variace schoval/HRISTE dohraná do Hotovo
+  OK   0.9 nová variace kresleni/MORE dohraná do Hotovo
+  OK   0.9 nová variace nalepky/MORE dohraná do Hotovo
+  OK   0.9 nová variace mozaika/HVEZDA dohraná do Hotovo
+  OK   0.9 nová variace pocasi/DEN-NOC dohraná do Hotovo (odpovědí na startu: 3)
+  OK   0.9 nová variace zviratka/MLADATA dohraná do Hotovo (odpovědí na startu: 3)
+  OK   0.9 nová variace xylofon/HVEZDICKA dohraná do Hotovo
+  OK   0.9 nová variace rytmus/ZVONEK-TLESK dohraná do Hotovo
+  OK   0.9 nová variace slysim/ZVIRATA dohraná do Hotovo (odpovědí na startu: 3)
+  OK   0.9 nová variace nastroj/NOVE-NASTROJE dohraná do Hotovo (odpovědí na startu: 3)
+  OK   0.9 nová variace hodiny/CTVRTHODINY dohraná do Hotovo (odpovědí na startu: 3)
+  OK   0.9 nová variace slova/OBLECENI dohraná do Hotovo
+  OK   0.9 nová variace mujden/HYGIENA dohraná do Hotovo
+  OK   0.9 nová variace kamtopatri/PREDSIN dohraná do Hotovo (odpovědí na startu: 3)
+  OK   0.9: kreslení nabízí 3 nápady podle tématu a Jiný nápad
+  OK   0.9: čtvrthodiny — vysvětlení čtvrt i tři čtvrtě
+  OK   0.9: nové zvuky a timbry jdou přehrát (syntéza, bez souborů)
+0.9 — migrace z 0.8:
+  OK   0.9 migrace: pokrok, nastavení i vypnutá hra z 0.8 drží (35 karet vč. 0.11)
+  OK   0.9 migrace: nová variace hratelná, pokrok se přičte
+  OK   0.9 migrace: vypnutá hra nespustitelná ani v nové variaci
+Fáze 5c — katalog a názvy:
+  OK   4 kategorie fáze 5c (36 celkem, 10 variací každá, věk podle zadání)
+  OK   názvy fáze 5c CZ na Domů
+  OK   názvy fáze 5c SK na Domů, bez českých názvů
+Fáze 5c — spoj tečky: data a jednoznačnost:
+  OK   tečky: 10 tvarů, body v ploše a od sebe, popisky čísel/písmen jednoznačné
+  OK   tečky pro 4–6: čísla a zvýrazněná další tečka
+  OK   tečky dohrané ťukáním v pořadí do Hotovo
+  OK   tečky pro 6–9: písmena od A
+  OK   méně objektů: tečky s písmeny se přepnou na čísla se zvýrazněním
+  OK   SK tečky: slovenské zadání a dohrání
+Fáze 5c — klidné bubliny: data a jednoznačnost:
+  OK   bubliny: všech 10 variací, cíl právě jednou, popisky CZ i SK
+  OK   bubliny pro 2–4: jen 3 bubliny
+  OK   bubliny dohrané do Hotovo
+  OK   bubliny pro 6–9: 5 bublin a zadání s číslem
+  OK   méně objektů: bubliny jen 3 i pro 6–9
+  OK   SK bubliny: slovenské zadání a dohrání
+Fáze 5c — Samův obchůdek: mince CZ/SK a přesná platba:
+  OK   obchůdek: 10 sad × 6 věcí, ceny do 5/10/20, CZ Kč a SK jen mince 1 €/2 €
+  OK   obchůdek: málo mincí jen jemně napoví, bez trestu
+  OK   obchůdek: mince jdou vrátit a zaplatit přesně do Hotovo
+  OK   obchůdek pro 6–9: mince do 10 Kč a dohrání
+  OK   méně objektů: obchůdek ceny jen do 5 a mince 1/2/5
+  OK   SK obchůdek: eura, mince 1 € a 2 €, žádné Kč, dohrání
+Fáze 5c — tajné šifry: klíč a jednoznačnost:
+  OK   šifry: všech 10 variací CZ i SK, klíč jednoznačný, dekódování sedí na slovo
+  OK   šifry obrázkové: klíč i dlaždice na obrazovce a dohrání
+  OK   šifry písmenné: zadání o písmenném klíči a dohrání
+  OK   méně objektů: šifry jen krátká slova do 4 písmen
+  OK   SK šifry: slovenské zadání a dohrání
+Fáze 5c — vzorek všech 10 variací každé nové hry do Hotovo:
+  OK   0.10 variace tecky/DOMECEK dohraná do Hotovo
+  OK   0.10 variace tecky/HVEZDA dohraná do Hotovo
+  OK   0.10 variace tecky/SRDICKO dohraná do Hotovo
+  OK   0.10 variace tecky/STROM dohraná do Hotovo
+  OK   0.10 variace tecky/AUTICKO dohraná do Hotovo
+  OK   0.10 variace tecky/RYBICKA dohraná do Hotovo
+  OK   0.10 variace tecky/MOTYL dohraná do Hotovo
+  OK   0.10 variace tecky/SLUNCE dohraná do Hotovo
+  OK   0.10 variace tecky/LODKA dohraná do Hotovo
+  OK   0.10 variace tecky/KVETINA dohraná do Hotovo
+  OK   0.10 variace bubliny/ZVIRATA dohraná do Hotovo
+  OK   0.10 variace bubliny/BARVY dohraná do Hotovo
+  OK   0.10 variace bubliny/CISLA dohraná do Hotovo
+  OK   0.10 variace bubliny/OVOCE dohraná do Hotovo
+  OK   0.10 variace bubliny/TVARY dohraná do Hotovo
+  OK   0.10 variace bubliny/DOPRAVA dohraná do Hotovo
+  OK   0.10 variace bubliny/PRIRODA dohraná do Hotovo
+  OK   0.10 variace bubliny/HRACKY dohraná do Hotovo
+  OK   0.10 variace bubliny/PISMENA dohraná do Hotovo
+  OK   0.10 variace bubliny/JIDLO dohraná do Hotovo
+  OK   0.10 variace obchudek/OVOCE dohraná do Hotovo
+  OK   0.10 variace obchudek/ZELENINA dohraná do Hotovo
+  OK   0.10 variace obchudek/PECIVO dohraná do Hotovo
+  OK   0.10 variace obchudek/NAPOJE dohraná do Hotovo
+  OK   0.10 variace obchudek/HRACKY dohraná do Hotovo
+  OK   0.10 variace obchudek/SKOLA dohraná do Hotovo
+  OK   0.10 variace obchudek/OBLECENI dohraná do Hotovo
+  OK   0.10 variace obchudek/KVETINY dohraná do Hotovo
+  OK   0.10 variace obchudek/KNIHY dohraná do Hotovo
+  OK   0.10 variace obchudek/SPORT dohraná do Hotovo
+  OK   0.10 variace sifry/ZVIRATA-OBRAZKY dohraná do Hotovo
+  OK   0.10 variace sifry/ZVIRATA-PISMENA dohraná do Hotovo
+  OK   0.10 variace sifry/JIDLO-OBRAZKY dohraná do Hotovo
+  OK   0.10 variace sifry/JIDLO-PISMENA dohraná do Hotovo
+  OK   0.10 variace sifry/PRIRODA-OBRAZKY dohraná do Hotovo
+  OK   0.10 variace sifry/PRIRODA-PISMENA dohraná do Hotovo
+  OK   0.10 variace sifry/DOPRAVA-OBRAZKY dohraná do Hotovo
+  OK   0.10 variace sifry/DOPRAVA-PISMENA dohraná do Hotovo
+  OK   0.10 variace sifry/DOMOV-OBRAZKY dohraná do Hotovo
+  OK   0.10 variace sifry/DOMOV-PISMENA dohraná do Hotovo
+Fáze 5c — ovládání, přepínače, migrace z 0.9:
+  OK   tecky: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   bubliny: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   obchudek: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   sifry: nápověda, pauza a ✕ Ukončit v nové hře
+  OK   vypnutá hra tecky nespustitelná adresou
+  OK   vypnutá hra bubliny nespustitelná adresou
+  OK   vypnutá hra obchudek nespustitelná adresou
+  OK   vypnutá hra sifry nespustitelná adresou
+  OK   migrace z 0.9: 35 karet, nové hry zapnuté, pokrok/nastavení/vypnutá drží
+  OK   migrace z 0.9: nová hra hratelná, pokrok se přičte
+  OK   migrace z 0.9: vypnutá nová hra nespustitelná ani s variací
+Audit 0.10.1 — katalog pro Control (catalog.json):
+  OK   catalog.json: verze sedí s aplikací
+  OK   catalog.json: 36 kategorií a 360 variací
+  OK   catalog.json: každá kategorie/varianta sedí s aplikací (ID, věk, mechanika, názvy CZ+SK)
+  OK   catalog.json: všech 396 katalogových ID jedinečných a ve formátu SYN-MINIHY
+Audit 0.10.1 — PWA soubory (lokální, bez nasazení):
+  OK   manifest: název, start_url, scope, display a barvy
+  OK   manifest: ikony 192, 512 a maskable existují a jsou PNG správné velikosti
+  OK   manifest: maskable ikona označená purpose maskable
+  OK   service worker: verze cache sedí s verzí aplikace
+  OK   service worker: cachuje jen vlastní soubory, maže staré cache, externí ignoruje
+  OK   dist/index.html odkazuje manifest a ikony relativně
+  OK   registrace SW jen přes http(s) a s tichým selháním
+Audit 0.10.1 — bezpečnost a soukromí:
+  OK   žádný fetch/XHR/WebSocket/mikrofon/kamera v aplikaci
+  OK   žádný externí skript ani styl
+  OK   výchozí nastavení: výtvory se neukládají, klidný režim zapnutý
+  OK   PIN: po 3 špatných pokusech pauza uložená lokálně
+  OK   PIN: pauza drží i po znovuotevření (klávesnice zamčená)
+  OK   PIN: během pauzy se ani správný PIN nedostane dál
+Audit 0.10.1 — přístupnost a texty:
+  OK   žádný text menší než 15 px v CSS
+  OK   kontrastní oprava: hlášky PIN/rodičů nejsou korálové na bílé
+  OK   viditelný focus a omezení pohybu v CSS
+  OK   CZ/SK parita: stejné klíče textů (419)
+  OK   CZ/SK parita: žádné prázdné texty
+  OK   CZ/SK parita: zástupné značky {…} sedí v obou jazycích
+  OK   SK texty bez českých písmen ř/ě/ů
+  OK   verze 0.16.1 konzistentní: title, patička, package.json i package-lock
+  OK   0.15.2 safe-area + tmavší šedý stavový řádek (theme-color)
+  OK   0.15.2 obrázky položek se neořezávají (object-fit:contain)
+  OK   0.15.2 horní lišta + větší odsazení od stavového řádku
+  OK   0.15.2 adaptivní velikost podle počtu (scéna 6 = velké)
+  OK   velikost dist/index.html pod 600 kB (obrázky jako soubory)
+0.11 — nové kategorie (36 celkem):
+  OK   4 kategorie 0.11 (36 celkem, 10 variací každá, věk podle zadání)
+  OK   názvy nových kategorií CZ i SK
+  OK   tvarový: 10 obrázků, dílky známých tvarů a barev, 2. kolo jiné barvy
+  OK   codela: 10 sad po 6 slovesech, v sadě odlišná, kolo má právě jednu správnou
+  OK   opak: 10 dvojic, příklady obou stran, odpověď je vždy opak
+  OK   velký a malý: 10 sad, hodnoty jasně odlišné, právě jedna správná
+  OK   0.11: všech 10 variací hry tvarovy dohraných do Hotovo (CZ)
+  OK   0.11: všech 10 variací hry codela dohraných do Hotovo (CZ)
+  OK   0.11: všech 10 variací hry opak dohraných do Hotovo (CZ)
+  OK   0.11: všech 10 variací hry velkymaly dohraných do Hotovo (CZ)
+  OK   0.11: tvarovy dohraná i slovensky
+  OK   0.11: codela dohraná i slovensky
+  OK   0.11: opak dohraná i slovensky
+  OK   0.11: velkymaly dohraná i slovensky
+  OK   tvarový: dílky a obrys v DOM, špatný dílek se jemně odmítne
+  OK   velký a malý: množství ukazuje skupiny obrázků s počtem v popisku
+0.11 — leštění z auditu:
+  OK   karty her: všech 36 obrázků navzájem odlišných (žádné zdvojení)
+  OK   mozaika: vzory nejvýš 6 sloupců (buňka ~44+ px i na úzkém telefonu)
+  OK   mozaika CSS: větší plocha, na mobilu vzor nad mřížkou
+  OK   mozaika: mřížka má 6 sloupců
+  OK   omalovánky: ukládání do galerie jen přes saveCreation (souhlas rodiče)
+  OK   omalovánky: se souhlasem se výtvor uloží do galerie
+  OK   omalovánky: bez souhlasu se nic neuloží
+  OK   galerie: náhled omalovánky viditelný za PINem
+  OK   migrace z 0.10.1: 36 karet, nové hry zapnuté, vypnutá zůstává vypnutá
+  OK   migrace z 0.10.1: vypnutá nová hra nespustitelná ani s variací
+0.11.1 — záloha a obnova:
+  OK   migrace z 0.11: pokrok, nastavení, věk i vypnutá hra drží (35 karet)
+  OK   záloha: karta za PINem s poctivým vysvětlením (jen rodiči, bez PINu)
+  OK   export: formát, verze formátu i aplikace, datum
+  OK   export: nastavení, jazyk, věk, přepínače, pokrok i variace, ID
+  OK   export: výtvory jen se zapnutým ukládáním (tady ano)
+  OK   export: NIKDY PIN, hash, sůl, session ani tajemství
+  OK   export tlačítkem: soubor JSON se zálohou a datem v názvu
+  OK   export: bez zapnutého ukládání výtvory v záloze chybí
+  OK   import: platná záloha čeká na potvrzení (zatím nic nepřepsala)
+  OK   import: zrušení potvrzení nic nezmění
+  OK   import round-trip: jazyk, věk, nastavení, hry, pokrok, ID, výtvory
+  OK   import: PIN v zařízení zůstal stejný
+  OK   import odmítnutý bez ztráty dat: poškozený JSON
+  OK   import odmítnutý bez ztráty dat: cizí formát
+  OK   import odmítnutý bez ztráty dat: novější verze formátu
+  OK   import odmítnutý bez ztráty dat: záloha z novější aplikace
+  OK   import odmítnutý bez ztráty dat: soubor s PIN hashem
+  OK   import odmítnutý bez ztráty dat: záporný pokrok
+  OK   import odmítnutý bez ztráty dat: neznámá hra
+  OK   import odmítnutý bez ztráty dat: všechny hry vypnuté
+  OK   import odmítnutý bez ztráty dat: výtvory bez souhlasu v záloze
+  OK   import odmítnutý bez ztráty dat: škodlivý výtvor (HTML v barvě)
+  OK   import odmítnutý bez ztráty dat: škodlivý výtvor (img není data URL)
+  OK   import odmítnutý bez ztráty dat: moc velký soubor
+  OK   import zálohy bez výtvorů: galerie prázdná, ukládání vypnuté
+  OK   SK záloha: nadpis, vysvětlení a tlačítka slovensky
+  OK   SK záloha: poškozený soubor odmítnutý slovensky, nic se nezměnilo
+  OK   SK záloha: potvrzení obnovy slovensky
+0.11.2 — regresní opravy etapy:
+  OK   0.11.2 poškozené typy stavu: aplikace vždy nastartuje (36 karet)
+  OK   0.11.2 všechny hry vypnuté v LS: zapnou se, export importovatelný
+  OK   0.11.2 věk __proto__/constructor/pole odmítnut všude
+  OK   0.11.2 vlastní export ze stale stavu jde importovat, bez pin pole
+  OK   0.11.2 duplicitní ID výtvorů a at=1e20 odmítnuty
+  OK   0.11.2 poškozený PIN: brána nenabídne nové nastavení
+  OK   0.11.2 poškozený PIN: zadání odmítnuto, data zůstávají
+  OK   0.11.2 skrytá rodičovská tlačítka bez PINu neaktivní
+  OK   0.11.2 rodiče po smazání PINu jinde: export zablokovaný, zpět Domů
+  OK   0.11.2 vypnutí během hraní: nedohráno, pokrok nezapočítán
+  OK   0.11.2 stale karta Domů po vypnutí jinde hru nespustí
+  OK   0.11.2 přepnutí jazyka ve hře: zadání i titul slovensky
+  OK   0.11.2 vysvětlení Ne­patří bez obrázku mimo obrazovku
+0.13.0 — modularizace, SW, obnova zálohy, PIN PBKDF2:
+  OK   0.13.0 zdroj v malých modulech (práh 24 KiB na soubor)
+  OK   0.13.0 každá z 36 her má katalogový soubor i soubor hry
+  OK   0.13.0 dist: obrázky jako soubory, offline jeden soubor z buildu
+  OK   0.13.0 SW install přežije jeden 404 v precache (odolný precache)
+  OK   0.13.0 obnova zálohy selže bezpečně: první klíč (lang)
+  OK   0.13.0 obnova zálohy selže bezpečně: prostřední klíč (pokrok-variace)
+  OK   0.13.0 obnova zálohy selže bezpečně: poslední klíč (device-id)
+  OK   0.13.0 obnova zálohy selže bezpečně: kvóta úložiště (vytvory)
+  OK   0.13.0 obnova zálohy selže bezpečně: read-back nesedí (pokrok)
+  OK   0.13.0 obnova zálohy: selhání i rollbacku se hlásí poctivě
+  OK   0.13.0 PBKDF2 fallback sedí s referencí (vektor)
+  OK   0.13.0 starý PIN záznam: špatný PIN záznam nemigruje
+  OK   0.13.0 starý PIN záznam se po správném PINu migruje na PBKDF2 v2
+  OK   0.13.0 migrovaný PIN: špatný odmítne, správný pustí dál
+  OK   0.13.0 PIN bez crypto.subtle: fallback migruje i ověří
+0.13.0 — obrázky položek místo emoji:
+  OK   0.15.2 každá položka má vlastní obrázek (336 + 47 vlastních + 75 siluet)
+  OK   0.13.0 hra vykresluje položky jako obrázky
+  OK   0.13.0 offline soubor obsahuje obrázky položek (data URI)
+0.14.0 — Synthesis Control rámec a párování:
+  OK   0.14.0 Control: registrace projektu, server poctivě nepřipojený
+  OK   0.14.0 Control: sanitizace zahodí neznámé a špatné typy
+  OK   0.14.0 Control: vypnutá hra není na Domů
+  OK   0.14.0 Control: vypnutá hra se nespustí ani adresou ?hra=
+  OK   0.14.0 Control: vypnutá variace se nespustí adresou
+  OK   0.14.0 Control: vypnutá věková kategorie hru nespustí
+  OK   0.14.0 párovací kód: formát a kontrolní znak
+  OK   0.14.0 catalog.json nese registraci Controlu a přepínače
+0.16.0 — přístupnost a výkon:
+  OK   0.16.0 fokus po načtení na nadpisu Domů, sémantika h1/footer
+  OK   0.16.0 karty Domů: prvních 6 eager, zbytek lazy, decoding async
+  OK   0.16.0 rodiče se nevykreslují před otevřením (odložený render)
+  OK   0.16.0 hra: h2 název, fokus na zadání, textový pokrok
+  OK   0.16.0 pauza modální: inert mimo overlay, fokus na Pokračovat
+  OK   0.16.0 pauza: Escape pokračuje a fokus se vrací na Pauza
+  OK   0.16.0 PIN: fokus na nadpisu, live počet číslic
+  OK   0.16.0 PIN klávesnice: číslice a Backspace
+  OK   0.16.0 PIN klávesnice: Escape zpět Domů
+  OK   0.16.0 bludiště: souřadnice+stav v popisech, live pozice Sama
+  OK   0.16.0 mozaika: řádek/sloupec/cíl/stav, popis vzoru, režim pressed
+  OK   0.16.0 pexeso: nalezené disabled s názvem, fokus na další kartu
+  OK   0.16.0 nálepky: scéna group (ne img nad tlačítky)
+  OK   0.16.0 počítání: role=img s popisem počtu
+  OK   0.16.0 rytmus: tečky role=img, stav live status
+  OK   0.16.0 omalovánky canvas klávesnice: fokus, kurzor, live pozice
+  OK   0.16.0 kreslení klávesnice: pero úsečkou, štětec aria-pressed
+  OK   0.16.0 bublina se po ťuknutí zastaví, animace transformem
+  OK   0.16.0 kontrast a fokus v CSS (čipy, feedback, focus-visible a/input)
+  OK   0.16.0 SW: oddělená asset cache, souběžnost 5, vyloučené assety pryč
+  OK   0.16.0 prázdné src obrázků pryč, potvrzení alertdialog
+  OK   0.16.0 rodiče h2 + sekce aria-labelledby, jazyk/věk aria-pressed
+  OK   0.16.0 potvrzení: fokus do alertdialogu a zpět na tlačítko
+  OK   0.16.0 po překreslení nastavení fokus na ekvivalentním přepínači
+0.16.1 — další funkce:
+  OK   0.16.1 hvězdička oblíbené ve výběru témat (aria-pressed)
+  OK   0.16.1 oblíbená se uloží a Domů ji ukáže nahoře
+  OK   0.16.1 nedávno hraná se zaznamená po spuštění variace
+  OK   0.16.1 hledání her pro rodiče filtruje bez diakritiky
+  OK   0.16.1 hledání bez výsledku ukáže hlášku
+  OK   0.16.1 přehled pokroku ke stažení bez PINu a ID
+  OK   0.16.1 rodiče: offline stav a changelog
+
+592/592 kontrol OK
