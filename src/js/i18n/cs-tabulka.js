@@ -10,7 +10,7 @@ Object.assign(STR.cs, {
   boardLoading:"Načítám tabulku…",
   boardEmpty:"Zatím tu nikdo není. Dohraj hru a budeš první!",
   pBoard:"Týdenní tabulka",
-  pBoardText:"Dítě se v tabulce objeví pod automaticky vygenerovanou náhodnou přezdívkou — žádné jméno ani osobní údaje. Ukládá se jen přezdívka, věková kategorie a body za dohrané hry (ne za rychlost). Přezdívku můžeš změnit, tabulku vypnout a data ze serveru smazat. Server zatím není aktivovaný, bez adresy serveru se nic neposílá.",
+  pBoardText:"Dítě se v tabulce objeví pod automaticky vygenerovanou náhodnou přezdívkou — žádné jméno ani osobní údaje. Ukládá se jen přezdívka, věková kategorie a body za dohrané hry (ne za rychlost). Přezdívku můžeš změnit, tabulku vypnout a data ze serveru smazat. Server zatím není aktivovaný, bez připojení rodiče se nic neposílá.",
   pBoardOn:"Tabulka zapnutá",
   pBoardOff:"Tabulka vypnutá",
   pBoardNickname:"Přezdívka v tabulce",
