@@ -398,6 +398,9 @@ function startViaHome(w, gameId) {
   return visible(w, "screen-game");
 }
 async function enterPin(w, pin) {
+  const locked = w.document.querySelector(".pmi-locked");
+  const openedGate = !!(locked && w.document.getElementById("screen-pin").classList.contains("hidden"));
+  if (openedGate) locked.click();
   for (const d of pin) {
     const key = $$(w, "#keypad .key").find(k => k.textContent === d);
     if (key) key.click();
@@ -407,7 +410,10 @@ async function enterPin(w, pin) {
      250 ms nestačilo (0.16.0). */
   for (let i = 0; i < 40; i++) {
     await sleep(50);
-    if (visible(w, "screen-parent")) return;
+    if (visible(w, "screen-parent")) {
+      if (openedGate && $(w, "pmb") && !$(w, "pmb").classList.contains("hidden")) $(w, "pmb").click();
+      return;
+    }
     if ($(w, "pin-msg").textContent.length > 0) return;
     if ($$(w, "#keypad .key").length &&
         $(w, "pin-title").textContent !== "Zadej PIN" &&
@@ -437,7 +443,7 @@ async function enterPin(w, pin) {
     check(`N1: ${f} definovaná právě jednou`, n === 1);
   }
   /* xmlns v generovaných SVG předlohách není síťová závislost. */
-  check("žádná externí závislost kromě odkazu v rodičích, validace adresy serveru a Synthesis Updateru (0.19.5)",
+  check("žádná externí závislost kromě odkazu v rodičích, pevné adresy serveru a Synthesis Updateru (0.19.7)",
     (HTML.replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, "")
       .match(/https?:\/\//g) || []).length <= 11 &&
     HTML.includes("https://zachranar.tatovacesta.cz/") &&
@@ -445,7 +451,7 @@ async function enterPin(w, pin) {
 
   let w = loadApp("");
   const hook = w.SAMOVY_MINIHY;
-  check("verze aplikace 0.19.5", hook && hook.version === "0.19.5");
+  check("verze aplikace 0.19.8", hook && hook.version === "0.19.8");
   check("39 kategorií her", hook.games.length === 39);
   const varCounts = hook.games.map(g => (hook.variations[g.id] || []).length);
   check("582 variací celkem", varCounts.reduce((a, b) => a + b, 0) === 582);
@@ -503,7 +509,9 @@ async function enterPin(w, pin) {
   console.log("PIN a rodiče:");
   w = loadApp("");
   $(w, "parent-btn").click();
-  check("první vstup: nastavení PINu", visible(w, "screen-pin"));
+  check("0.19.7 první vstup: rodiče bez PINu, chráněné zamčené",
+    visible(w, "screen-parent") && !visible(w, "screen-pin") &&
+    !!w.document.querySelector(".pmi-locked"));
   await enterPin(w, "1234");
   await enterPin(w, "1234");
   check("po nastavení a potvrzení PINu rodičovská část", visible(w, "screen-parent"));
@@ -512,7 +520,7 @@ async function enterPin(w, pin) {
     pinRec && pinRec.salt && pinRec.hash && pinRec.hash !== "1234" &&
     !JSON.stringify(pinRec).includes('"1234"'));
   check("rodičovská část ukazuje verzi 0.17.0",
-    ($(w, "p-version") || {}).textContent?.includes("0.19.5"));
+    ($(w, "p-version") || {}).textContent?.includes("0.19.8"));
   check("přepínače pro všech 39 her", $$(w, "#parent-games .toggle").length === 39);
   check("pokrok v rodičovské části pro všech 36 her",
     $$(w, "#parent-progress .progress-row").length === 39);
@@ -607,8 +615,8 @@ async function enterPin(w, pin) {
   check("katalog: GAMES/VARIATIONS jsou pohledy na katalog",
     w.SAMOVY_MINIHY.games === cat &&
     w.SAMOVY_MINIHY.variations.tukni === cat[0].variations);
-  check("aplikace označená jako kandidát na alfu 0.19.5",
-    $(w, "foot-version").textContent.includes("0.19.5") &&
+  check("aplikace označená jako kandidát na alfu 0.19.8",
+    $(w, "foot-version").textContent.includes("0.19.8") &&
     $(w, "foot-version").textContent.includes("kandidát na alfu"));
 
   /* ---------- fáze 2: lokalizace přes klíče ---------- */
@@ -2262,7 +2270,7 @@ async function enterPin(w, pin) {
     HTML.includes('.catch(function(){})'));
 
   console.log("Audit 0.10.1 — bezpečnost a soukromí:");
-  check("fetch jen na servery rodiče za PINem (sync + Synthesis ID + updater metadat), žádný XHR/WebSocket/mikrofon/kamera (0.19.5)",
+  check("fetch jen třikrát (sync + účet rodiče za PINem, updater metadat bez PINu), žádný XHR/WebSocket/mikrofon/kamera (0.19.7)",
     (HTML.match(/fetch\s*\(/g) || []).length === 3 &&
     HTML.includes("syncFetch") && HTML.includes("idFetch") &&
     !/XMLHttpRequest|WebSocket|getUserMedia|sendBeacon/.test(HTML));
@@ -2284,6 +2292,7 @@ async function enterPin(w, pin) {
     !!lockRec && lockRec.until > Date.now());
   w = loadApp("", { ...pinSeed, "samovy-minihry-pin-lock": lockRec });
   $(w, "parent-btn").click();
+  w.document.querySelector(".pmi-locked").click();
   check("PIN: pauza drží i po znovuotevření (klávesnice zamčená)",
     visible(w, "screen-pin") &&
     $$(w, "#keypad .key").filter(k => k.textContent).every(k => k.disabled));
@@ -2305,8 +2314,8 @@ async function enterPin(w, pin) {
     HTML.includes("body.reduce-motion") && HTML.includes("body.calm"));
   const auditCsKeys = Object.keys(hookA.strings.cs).sort();
   const auditSkKeys = Object.keys(hookA.strings.sk).sort();
-  check("CZ/SK parita: stejné klíče textů (686 vč. kategorií rozcestníku 0.19.5)",
-    auditCsKeys.length === 686 && JSON.stringify(auditCsKeys) === JSON.stringify(auditSkKeys));
+  check("CZ/SK parita: stejné klíče textů (715 po kontraktu Účtu rodiče 0.19.8)",
+    auditCsKeys.length === 715 && JSON.stringify(auditCsKeys) === JSON.stringify(auditSkKeys));
   check("CZ/SK parita: žádné prázdné texty",
     auditCsKeys.every(k => String(hookA.strings.cs[k]).trim().length > 0) &&
     auditSkKeys.every(k => String(hookA.strings.sk[k]).trim().length > 0));
@@ -2317,13 +2326,13 @@ async function enterPin(w, pin) {
     }));
   check("SK texty bez českých písmen ř/ě/ů",
     !/[řěůŘĚŮ]/.test(JSON.stringify(hookA.strings.sk)));
-  check("verze 0.19.5 konzistentní: title, patička, package.json i package-lock",
-    HTML.includes("<title>Samovy minihry — 0.19.5") &&
-    $(w, "foot-version").textContent.includes("0.19.5") &&
+  check("verze 0.19.8 konzistentní: title, patička, package.json i package-lock",
+    HTML.includes("<title>Samovy minihry — 0.19.8") &&
+    $(w, "foot-version").textContent.includes("0.19.8") &&
     JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package.json"),
-      "utf8")).version === "0.19.5" &&
+      "utf8")).version === "0.19.8" &&
     JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package-lock.json"),
-      "utf8")).version === "0.19.5");
+      "utf8")).version === "0.19.8");
   check("0.15.2 safe-area + tmavší šedý stavový řádek (theme-color)",
     HTML.includes("viewport-fit=cover") &&
     HTML.includes('name="theme-color" content="#3F454A"') &&
@@ -2338,8 +2347,8 @@ async function enterPin(w, pin) {
   check("0.15.2 adaptivní velikost podle počtu (scéna 6 = velké)",
     HTML.includes(".hide-scene.pocet-6 .diff-item") &&
     HTML.includes(".choices.pocet-2 .choice"));
-  check("velikost dist/index.html pod 700 KiB (rozpočet 0.19.5 po Synthesis Updateru) (rozpočet po minifikaci 0.16.8)",
-    Buffer.byteLength(HTML, "utf8") < 700 * 1024);
+  check("velikost dist/index.html pod 720 KiB (rozpočet 0.19.8 po kontraktu Účtu rodiče) (rozpočet po minifikaci 0.16.8)",
+    Buffer.byteLength(HTML, "utf8") < 720 * 1024);
 
 
   /* ---------- 0.11: leštění z auditu + 4 nové kategorie ---------- */
@@ -2573,7 +2582,7 @@ async function enterPin(w, pin) {
   const backupTextA = JSON.stringify(backupA);
   check("export: formát, verze formátu i aplikace, datum",
     backupA.format === "samovy-minihry-zaloha" &&
-    backupA.formatVersion === 1 && backupA.appVersion === "0.19.5" &&
+    backupA.formatVersion === 1 && backupA.appVersion === "0.19.8" &&
     !isNaN(Date.parse(backupA.exportedAt)));
   check("export: nastavení, jazyk, věk, přepínače, pokrok i variace, ID",
     backupA.data.lang === "cs" && backupA.data.age === "6-9" &&
@@ -2813,6 +2822,7 @@ async function enterPin(w, pin) {
   w = loadApp("", { "samovy-minihry-pin": "{poskozeny-json",
     "samovy-minihry-pokrok": { tukni: 7 } });
   $(w, "parent-btn").click();
+  w.document.querySelector(".pmi-locked").click();
   check("0.11.2 poškozený PIN: brána nenabídne nové nastavení",
     !$(w, "pin-title").textContent.includes("Nastav PIN") &&
     visible(w, "pin-forgot"));
@@ -2848,8 +2858,9 @@ async function enterPin(w, pin) {
   w.URL.createObjectURL = b => { staleBlob = b; return "blob:t"; };
   w.URL.revokeObjectURL = () => {};
   $(w, "backup-export").click();
-  check("0.11.2 rodiče po smazání PINu jinde: export zablokovaný, zpět Domů",
-    !staleBlob && visible(w, "screen-home"));
+  check("0.19.7 rodiče po smazání PINu jinde: export zablokovaný, jen otevřená témata",
+    !staleBlob && visible(w, "screen-parent") &&
+    $(w, "parent-progress").children.length === 0);
   /* Stará relace po vypnutí hry v jiné záložce nehraje ani nepočítá. */
   w = loadApp("?hra=tukni&variace=ZVIRATA", { ...pinSeed });
   w.localStorage.setItem("samovy-minihry-hry",
@@ -3180,7 +3191,7 @@ async function enterPin(w, pin) {
   const catalogJson = JSON.parse(fs.readFileSync(
     path.join(__dirname, "..", "catalog.json"), "utf8"));
   check("0.14.0 catalog.json nese registraci Controlu a přepínače",
-    catalogJson.appVersion === "0.19.5" &&
+    catalogJson.appVersion === "0.19.8" &&
     catalogJson.control.serverConnected === false &&
     catalogJson.control.switches.join() === "game,variation,ageCategory" &&
     catalogJson.control.pinSync === "never");
@@ -3219,6 +3230,7 @@ async function enterPin(w, pin) {
     w.document.activeElement.id === "pause-btn");
   w = loadApp("", pinSeed);
   $(w, "parent-btn").click();
+  w.document.querySelector(".pmi-locked").click();
   check("0.16.0 PIN: fokus na nadpisu, live počet číslic",
     w.document.activeElement.id === "pin-title" &&
     $(w, "pin-live").textContent.includes("0"));
@@ -3233,8 +3245,8 @@ async function enterPin(w, pin) {
     a16PinLive2.includes("2") && $(w, "pin-live").textContent.includes("1"));
   w.document.dispatchEvent(new w.KeyboardEvent("keydown",
     { key: "Escape", bubbles: true }));
-  check("0.16.0 PIN klávesnice: Escape zpět Domů",
-    visible(w, "screen-home"));
+  check("0.19.7 PIN klávesnice: Escape zpět do otevřených rodičů",
+    visible(w, "screen-parent"));
   w = loadApp("?hra=bludiste&variace=ZAHRADA");
   const a16MazeCells = $$(w, ".maze-cell");
   check("0.16.0 bludiště: souřadnice+stav v popisech, live pozice Sama",
@@ -3393,7 +3405,7 @@ async function enterPin(w, pin) {
     a161Text.includes("3") && !a161Text.includes("1234"));
   check("0.16.1 rodiče: offline stav a changelog",
     $(w, "p-offline").textContent.length > 10 &&
-    $(w, "p-changelog").textContent.includes("0.19.5"));
+    $(w, "p-changelog").textContent.includes("0.19.8"));
 
 
   /* 0.16.2 — noční audit: bezpečnost, obsah, nové funkce rodičů. */
@@ -3485,7 +3497,7 @@ async function enterPin(w, pin) {
   let a162Printed = 0;
   w.print = () => { a162Printed++; };
   $(w, "print-coloring").click();
-  check("0.16.2 tisk omalovánek za PINem: 12 stránek",
+  check("0.19.7 tisk omalovánek bez PINu: 12 stránek",
     a162Printed === 1 &&
     $(w, "print-area").children.length === 12);
   w = loadApp("");
@@ -3494,8 +3506,8 @@ async function enterPin(w, pin) {
   $(w, "print-coloring").click();
   check("0.16.2 tisková oblast je mimo main (jinak se při tisku skryje)",
     HTML.indexOf('id="print-area"') > HTML.indexOf("</main>"));
-  check("0.16.2 tisk bez PINu nic neudělá",
-    a162PrintedNoPin === 0 && $(w, "print-area").children.length === 0);
+  check("0.19.7 tisk bez PINu funguje (běžná věc)",
+    a162PrintedNoPin === 1 && $(w, "print-area").children.length === 12);
   w = loadApp("", { ...pinSeed,
     "samovy-minihry-oblibene": ["tukni"],
     "samovy-minihry-nedavne": ["tukni"],
@@ -3505,7 +3517,10 @@ async function enterPin(w, pin) {
     "samovy-minihry-family-id": "SYN-MINIHY-FAMILY-x",
     "samovy-minihry-device-id": "SYN-MINIHY-DEVICE-x" });
   $(w, "parent-btn").click();
+  w.document.querySelector(".pmi-locked").click();
   $(w, "pin-forgot").click();
+  $(w, "pin-wipe-btn").click();
+  $(w, "pin-reset-yes").click();
   $(w, "pin-reset-yes").click();
   check("0.16.2 reset PINu smaže i oblíbené/čas/Control/párování/ID",
     ["samovy-minihry-oblibene", "samovy-minihry-nedavne",
@@ -3516,6 +3531,7 @@ async function enterPin(w, pin) {
     visible(w, "screen-home"));
   w = loadApp("", pinSeed);
   $(w, "parent-btn").click();
+  w.document.querySelector(".pmi-locked").click();
   for (const d of "1234")
     $$(w, "#keypad .key").find(k => k.textContent === d).click();
   check("0.16.2 během ověřování PINu je klávesnice zamčená",
@@ -3787,6 +3803,8 @@ async function enterPin(w, pin) {
     { progress: { tukni: 5 } })], 1));
   $(w, "parent-btn").click();
   $(w, "pin-forgot").click();
+  $(w, "pin-wipe-btn").click();
+  $(w, "pin-reset-yes").click();
   $(w, "pin-reset-yes").click();
   check("0.16.4 reset PINu smaže profily i jména",
     w.localStorage.getItem("samovy-minihry-profily") === null &&
@@ -4148,6 +4166,8 @@ async function enterPin(w, pin) {
   $(w, "parent-back").click();
   $(w, "parent-btn").click();
   $(w, "pin-forgot").click();
+  $(w, "pin-wipe-btn").click();
+  $(w, "pin-reset-yes").click();
   $(w, "pin-reset-yes").click();
   check("0.16.5 reset PINu smaže výtvory všech profilů i klíče",
     w.SAMOVY_MINIHY.phase4.getCreations().length === 0 &&
@@ -4272,7 +4292,8 @@ async function enterPin(w, pin) {
     !$(w, "screen-home").classList.contains("hidden") &&
     $$(w, ".profile-card").length === 1);
   $(w, "parent-btn").click();
-  check("0.16.6 po smazání rodiče chtějí nastavit nový PIN",
+  w.document.querySelector(".pmi-locked").click();
+  check("0.19.7 po smazání chráněné téma chce nastavit nový PIN",
     !$(w, "screen-pin").classList.contains("hidden"));
   /* SK texty smazání a tisku. */
   w = loadApp("?lang=sk", { ...profSeed([prof(1, "", "4-6", {})], 1),
@@ -4549,8 +4570,8 @@ async function enterPin(w, pin) {
     });
     check("0.16.14 zdroj bez šablonových řetězců a // komentářů",
       bad.length === 0);
-    check("0.16.14 index pod 700 KiB (rozpočet 0.19.3 po klientu Synthesis ID) po spojování řádků",
-      Buffer.byteLength(HTML, "utf8") < 700 * 1024);
+    check("0.16.14 index pod 720 KiB (rozpočet 0.19.8 po kontraktu Účtu rodiče) po spojování řádků",
+      Buffer.byteLength(HTML, "utf8") < 720 * 1024);
   }
 
 
@@ -4640,8 +4661,8 @@ async function enterPin(w, pin) {
 
   /* 0.16.21 — JS minifikace mezer. */
   console.log("0.16.21 — minifikace JS:");
-  check("0.16.21 index po JS minifikaci pod 700 KiB (rozpočet 0.19.3 po klientu Synthesis ID)",
-    Buffer.byteLength(HTML, "utf8") < 700 * 1024);
+  check("0.16.21 index po JS minifikaci pod 720 KiB (rozpočet 0.19.8 po kontraktu Účtu rodiče)",
+    Buffer.byteLength(HTML, "utf8") < 720 * 1024);
   w = loadApp("?hra=pismena&variace=SPORT");
   check("0.16.21 aplikace po minifikaci startuje",
     w.document.body.dataset.screen === "game");
@@ -4677,8 +4698,8 @@ async function enterPin(w, pin) {
 
   /* 0.16.24 — JS minifikace mezer před závorkou. */
   console.log("0.16.24 — minifikace JS:");
-  check("0.16.24 index pod 700 KiB (rozpočet 0.19.3 po klientu Synthesis ID)",
-    Buffer.byteLength(HTML, "utf8") < 700 * 1024);
+  check("0.16.24 index pod 720 KiB (rozpočet 0.19.8 po kontraktu Účtu rodiče)",
+    Buffer.byteLength(HTML, "utf8") < 720 * 1024);
   w = loadApp("?hra=pribeh&variace=SPORT");
   check("0.16.24 aplikace po minifikaci startuje",
     w.document.body.dataset.screen === "game");
@@ -4686,8 +4707,8 @@ async function enterPin(w, pin) {
 
   /* 0.16.25 — JS minifikace mezer kolem operátorů. */
   console.log("0.16.25 — minifikace JS:");
-  check("0.16.25 index pod 700 KiB (rozpočet 0.19.3 po klientu Synthesis ID)",
-    Buffer.byteLength(HTML, "utf8") < 700 * 1024);
+  check("0.16.25 index pod 720 KiB (rozpočet 0.19.8 po kontraktu Účtu rodiče)",
+    Buffer.byteLength(HTML, "utf8") < 720 * 1024);
   w = loadApp("?hra=sifry&variace=SPORT-PISMENA");
   check("0.16.25 aplikace po minifikaci startuje",
     w.document.body.dataset.screen === "game");
@@ -4902,6 +4923,114 @@ async function enterPin(w, pin) {
      "hra-pravda.webp"].every(f =>
       fs.existsSync(path.join(__dirname, "..", "assets", f))));
 
+
+  /* 0.19.7 — PIN brány: jen chráněné věci za PINem (Jiří 22:52). */
+  console.log("0.19.7 — PIN brány:");
+  w = loadApp("", pinSeed);
+  $(w, "parent-btn").click();
+  check("0.19.7 rodiče bez PINu: rozcestník, citlivá data nevykreslená",
+    visible(w, "screen-parent") && !visible(w, "screen-pin") &&
+    $(w, "parent-profiles").children.length === 0 &&
+    $(w, "parent-progress").children.length === 0 &&
+    $$(w, ".pmi-locked").length >= 10);
+  $$(w, ".pmi").find(b => b.textContent === "Jazyk").click();
+  $$(w, "#lang-seg button").find(b => b.dataset.lang === "sk").click();
+  check("0.19.7 jazyk bez PINu", $(w, "p-lang-title").textContent === "Jazyk" &&
+    w.localStorage.getItem("samovy-minihry-lang").includes("sk"));
+  $(w, "pmb").click();
+  $$(w, ".pmi").find(b => b.textContent === "Prístupnosť").click();
+  const a196Access = $$(w, "#screen-parent [data-setting]")
+    .find(b => b.dataset.setting === "bigText");
+  a196Access.click();
+  check("0.19.7 přístupnost bez PINu",
+    JSON.parse(w.localStorage.getItem("samovy-minihry-nastaveni")).bigText === true);
+  $(w, "pmb").click();
+  $$(w, ".pmi-locked").find(b => b.textContent === "Pokrok").click();
+  check("0.19.7 chráněné téma chce PIN", visible(w, "screen-pin"));
+  await enterPin(w, "1234");
+  check("0.19.7 po PINu chráněné téma otevřené",
+    visible(w, "screen-parent") &&
+    !$(w, "p-progress-title").closest(".parent-card").classList.contains("hidden") &&
+    $(w, "parent-progress").children.length === 39);
+
+  /* 0.19.7 — jednotná rodičovská sekce (návrh 17. 12. 2026,
+     instalace aktualizace bez PINu Jiří 18. 12. 06:18). */
+  console.log("0.19.7 — jednotná rodičovská sekce:");
+  w = loadApp("", pinSeed);
+  $(w, "parent-btn").click();
+  const cats197 = $$(w, ".pmc").map(h => h.textContent);
+  check("0.19.7 pět kategorií ve stejném pořadí",
+    JSON.stringify(cats197) === JSON.stringify(
+      ["Dítě a hry", "Nastavení", "Účet a propojení",
+       "Zabezpečení a data", "Aplikace"]));
+  const items197 = $$(w, ".pmi");
+  const account197 = items197.filter(b =>
+    b.textContent.startsWith("Účet rodiče (Synthesis ID)"));
+  check("0.19.7 účet rodiče v rozcestníku právě jednou, za PINem",
+    account197.length === 1 &&
+    account197[0].classList.contains("pmi-locked") &&
+    !items197.some(b => b.textContent.startsWith("Synthesis ID")));
+  const open197 = ["Jazyk", "Zvuk a předčítání", "Přístupnost",
+    "Průvodce pro rodiče", "Aktualizace aplikace", "O aplikaci"];
+  check("0.19.7 necitlivé položky vč. aktualizace bez PINu",
+    open197.every(name => {
+      const b = items197.find(x => x.textContent === name);
+      return b && !b.classList.contains("pmi-locked");
+    }));
+  const age197 = items197.find(b =>
+    b.textContent === "Výchozí věk dítěte");
+  check("0.19.7 výchozí věk za PINem",
+    !!age197 && age197.classList.contains("pmi-locked"));
+  check("0.19.7 adresa serveru se rodiči neukazuje",
+    !$(w, "id-url") && !$(w, "server-url") &&
+    !$(w, "id-save-url") && !$(w, "server-save"));
+  items197.find(b => b.textContent === "Aktualizace aplikace")
+    .click();
+  check("0.19.7 aktualizace otevřená bez PINu, zpět ← Zpět",
+    visible(w, "screen-parent") && !visible(w, "screen-pin") &&
+    !$(w, "p-updater-title").closest(".parent-card")
+      .classList.contains("hidden") &&
+    $(w, "pmb").textContent === "← Zpět" &&
+    $(w, "p-updater-text").textContent.includes("bez PINu"));
+
+  /* 0.19.8 — kontrakt Účtu rodiče (18. 12. 2026): bez PINu
+     bez e-mailu, zapomenuté heslo/ověření, věta o registraci,
+     obnova PINu přes účet, export bez údajů Sama, smazání
+     celého účtu přes v1, odhlásit všude. */
+  console.log("0.19.8 — kontrakt Účtu rodiče:");
+  w = loadApp("", { ...pinSeed,
+    "samovy-minihry-synthesis-id": {
+      token: "tok-test", expiresAt: "2999-01-01T00:00:00.000Z",
+      email: "rodic@example.cz", emailVerified: false } });
+  check("0.19.8 e-mail se bez PINu neukazuje (Domů ani účet)",
+    !$(w, "id-home-state").textContent.includes("rodic@example.cz") &&
+    $(w, "id-home-state").textContent === "Přihlášeno." &&
+    !$(w, "id-state").textContent.includes("rodic@example.cz"));
+  $(w, "parent-btn").click();
+  const acct198 = $$(w, ".pmi").find(b =>
+    b.textContent.startsWith("Účet rodiče (Synthesis ID)"));
+  check("0.19.8 podtitulek rozcestníku bez e-mailu",
+    !!acct198 && !acct198.textContent.includes("rodic@example.cz") &&
+    acct198.textContent.includes("Přihlášeno."));
+  check("0.19.8 zapomenuté heslo, ověření znovu a věta o registraci bez PINu",
+    !!$(w, "id-forgot") && !!$(w, "id-resend") &&
+    $(w, "id-forgot").closest("#screen-id") &&
+    $(w, "id-registration").textContent ===
+      "Registrace zatím není otevřená.");
+  check("0.19.8 export s pravdivým názvem a smazání celého účtu za PINem",
+    $(w, "id-export").textContent.includes("bez údajů Bezpečně se Samem") &&
+    $(w, "id-delete-account").textContent === "Smazat celý účet" &&
+    $(w, "id-logout-all").textContent.includes("Odhlásit všude") &&
+    $(w, "id-export").closest("#screen-parent") &&
+    HTML.includes("/api/v1/id/account/delete") &&
+    HTML.includes("/api/v1/id/account/export") &&
+    HTML.includes("/api/auth/reset-request") &&
+    HTML.includes("/api/auth/resend-verification") &&
+    HTML.includes("/api/features"));
+  check("0.19.8 obnova PINu přes účet v PIN obrazovce",
+    !!$(w, "pin-recover-btn") && !!$(w, "pin-wipe-btn") &&
+    $(w, "pin-recover-btn").textContent ===
+      "Nastavit nový PIN přes účet");
 
   console.log(`\n${checks - failures}/${checks} kontrol OK` +
     (failures ? `, ${failures} FAIL` : ""));
