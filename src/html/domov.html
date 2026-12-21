@@ -17,7 +17,7 @@
     </div>
 
     <button class="id-home-card" type="button" id="id-home-btn">
-      <span class="id-home-title" id="id-home-title">Synthesis ID — Přihlásit se</span>
+      <span class="id-home-title" id="id-home-title">Účet rodiče (Synthesis ID) — Přihlásit se</span>
       <span class="id-home-state" id="id-home-state"></span>
     </button>
 
@@ -47,26 +47,28 @@
     </footer>
   </section>
 
-  <!-- ======== SYNTHESIS ID PŘIHLÁŠENÍ (bez PINu, Jiří 17. 12. 22:22) ======== -->
+  <!-- ======== ÚČET RODIČE (SYNTHESIS ID) — přihlášení, zapomenuté
+       heslo a ověření e-mailu bez PINu, e-mail se bez PINu
+       neukazuje, adresa serveru pevná (0.19.8) ======== -->
   <section id="screen-id" class="hidden" aria-labelledby="id-title">
     <div class="topbar">
-      <div class="brand"><span id="id-title" tabindex="-1">Synthesis ID — společný účet</span></div>
+      <div class="brand"><span id="id-title" tabindex="-1">Účet rodiče (Synthesis ID)</span></div>
       <button class="parent-btn" type="button" id="id-back">✕ Zpět</button>
     </div>
     <section class="parent-card">
       <p class="muted" id="p-id-text"></p>
       <p class="parent-note" id="id-note" role="status"></p>
-      <div class="id-form">
-        <label class="pairing-label" for="id-url" id="id-url-label">Adresa serveru</label><input id="id-url" type="url" autocomplete="off" autocapitalize="none" aria-label="Adresa serveru Synthesis ID">
-        <button class="btn secondary" type="button" id="id-save-url"></button>
-      </div>
       <p class="muted" id="id-state"></p>
+      <p class="muted hidden" id="id-manage-note"></p>
       <div id="id-login-box">
         <div class="id-form">
           <label class="pairing-label" for="id-email" id="id-email-label">E-mail</label><input id="id-email" type="email" autocomplete="username" autocapitalize="none">
           <label class="pairing-label" for="id-password" id="id-password-label">Heslo</label><input id="id-password" type="password" autocomplete="current-password">
           <button class="btn" type="button" id="id-login"></button>
+          <button class="link-btn" type="button" id="id-forgot"></button>
+          <button class="link-btn" type="button" id="id-resend"></button>
         </div>
+        <p class="muted" id="id-registration"></p>
       </div>
     </section>
   </section>
