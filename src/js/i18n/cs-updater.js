@@ -1,7 +1,7 @@
-/* Samovy minihry 0.19.5 — texty Synthesis Updateru CS (modul). */
+/* Samovy minihry 0.19.7 — texty Synthesis Updateru CS (modul). */
 Object.assign(STR.cs, {
   pUpdater:"Aktualizace aplikace",
-  pUpdaterText:"Aktualizace spouští jen rodič tady za PINem. Dítě nic nevidí a hra se kvůli aktualizaci nepřeruší. Kontrola se ptá jen na číslo verze — žádné údaje o dítěti se neposílají.",
+  pUpdaterText:"Aktualizaci můžeš tady zkontrolovat, stáhnout i nainstalovat bez PINu. Stažený soubor se před instalací ověří (SHA-256) a instalaci vždy potvrdí systém Androidu (Google Play Protect). Hra se kvůli aktualizaci nepřeruší a kontrola se ptá jen na číslo verze — žádné údaje o dítěti se neposílají.",
   pUpdaterCurrent:"Máš nejnovější verzi {version}.",
   pUpdaterCheck:"Zkontrolovat aktualizace",
   pUpdaterChecking:"Kontroluju, jestli je nová verze…",
