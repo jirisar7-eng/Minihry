@@ -13,3 +13,4 @@
 .pmi-id-state{display:block;margin-top:6px;font-size:16px;
   font-weight:600;color:var(--muted,#5a6b62)}
 .pmi-id-item{border-color:var(--accent,#1e7a5a)}
+.pmi-locked::after{content:" 🔒";float:right}
