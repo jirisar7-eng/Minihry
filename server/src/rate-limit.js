@@ -15,7 +15,15 @@ class RateLimiter {
     if (!bucket || nowMs >= bucket.resetAt) {
       bucket = { count: 0, resetAt: nowMs + this.windowMs };
       this.buckets.set(ip, bucket);
-      if (this.buckets.size > 10000) this.prune(nowMs);
+      if (this.buckets.size > 10000) {
+        this.prune(nowMs);
+        // Strop paměti: při záplavě různých IP (např. IPv6 rotace)
+        // v rámci okna prune nic nesmaže; nejstarší kyblíky
+        // zahodíme, ať mapa neroste bez omezení.
+        while (this.buckets.size > 20000) {
+          this.buckets.delete(this.buckets.keys().next().value);
+        }
+      }
     }
     bucket.count += 1;
     const allowed = bucket.count <= this.limit;
