@@ -10,7 +10,7 @@ Object.assign(STR.sk, {
   boardLoading:"Načítavam tabuľku…",
   boardEmpty:"Zatiaľ tu nikto nie je. Dohraj hru a budeš prvý!",
   pBoard:"Týždenná tabuľka",
-  pBoardText:"Dieťa sa v tabuľke objaví pod automaticky vygenerovanou náhodnou prezývkou — žiadne meno ani osobné údaje. Ukladá sa len prezývka, veková kategória a body za dohrané hry (nie za rýchlosť). Prezývku môžeš zmeniť, tabuľku vypnúť a dáta zo servera zmazať. Server zatiaľ nie je aktivovaný, bez adresy servera sa nič neposiela.",
+  pBoardText:"Dieťa sa v tabuľke objaví pod automaticky vygenerovanou náhodnou prezývkou — žiadne meno ani osobné údaje. Ukladá sa len prezývka, veková kategória a body za dohrané hry (nie za rýchlosť). Prezývku môžeš zmeniť, tabuľku vypnúť a dáta zo servera zmazať. Server zatiaľ nie je aktivovaný, bez pripojenia rodiča sa nič neposiela.",
   pBoardOn:"Tabuľka zapnutá",
   pBoardOff:"Tabuľka vypnutá",
   pBoardNickname:"Prezývka v tabuľke",
