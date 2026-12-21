@@ -1,8 +1,8 @@
 /* Samovy minihry 0.13.0 — PIN: obrazovka a klávesnice (modul, skládá scripts/build.js). */
 function pinTitles(){
   if(pinMode==="setup") return [t("pinSetupTitle"),t("pinSetupSub")];
-  if(pinMode==="confirm"||pinMode==="changeConfirm") return [t("pinConfirmTitle"),t("pinConfirmSub")];
-  if(pinMode==="change") return [t("pinChangeTitle"),t("pinChangeSub")];
+  if(pinMode==="confirm"||pinMode==="changeConfirm"||pinMode==="recoverConfirm") return [t("pinConfirmTitle"),t("pinConfirmSub")];
+  if(pinMode==="change"||pinMode==="recover") return [t("pinChangeTitle"),t("pinChangeSub")];
   if(pinMode==="profileSwitch") return [t("pinProfileTitle"),t("pinProfileSub")];
   return [t("pinEnterTitle"),t("pinEnterSub")];
 }
@@ -61,9 +61,15 @@ document.addEventListener("keydown",function(ev){
 function openPin(mode){
   pinMode=mode; pinBuffer=""; pinFirst="";
   $("pin-reset-box").classList.add("hidden");
+  if($("pin-recover-box")) $("pin-recover-box").classList.add("hidden");
   pinMessage("");
   updatePinTexts();
   show("pin");
+}
+function openParentArea(){
+  parentPage = null;
+  show("parent");
+  renderParent();
 }
 function openParentGate(){
   clearParentAuth();
@@ -85,29 +91,41 @@ function pinKey(key){
   }
 }
 function pinComplete(entered){
-  if(pinMode==="setup"||pinMode==="change"){
+  if(pinMode==="setup"||pinMode==="change"||pinMode==="recover"){
     pinFirst=entered; pinBuffer="";
-    pinMode=(pinMode==="setup")?"confirm":"changeConfirm";
+    pinMode=(pinMode==="setup")?"confirm"
+      :(pinMode==="recover")?"recoverConfirm":"changeConfirm";
     updatePinTexts(); return;
   }
-  if(pinMode==="confirm"||pinMode==="changeConfirm"){
+  if(pinMode==="confirm"||pinMode==="changeConfirm"||
+     pinMode==="recoverConfirm"){
     var wasChange=(pinMode==="changeConfirm");
+    var wasRecover=(pinMode==="recoverConfirm");
     if(entered!==pinFirst){
       pinBuffer=""; pinFirst="";
-      pinMode=wasChange?"change":"setup";
+      pinMode=wasRecover?"recover":wasChange?"change":"setup";
       updatePinTexts(); pinMessage(t("pinMismatch")); return;
     }
     /* Nastavení nesmí přepsat PIN, který mezitím vznikl jinde;
-       změna vyžaduje platnou rodičovskou relaci. */
-    if(!wasChange&&storedPinRaw()!==null){ openPin("enter"); return; }
+       změna vyžaduje platnou rodičovskou relaci. Obnova přes
+       účet (0.19.8) přepisuje PIN až po čerstvém přihlášení
+       e-mail+heslo a platné session účtu. */
+    if(!wasChange&&!wasRecover&&storedPinRaw()!==null){
+      openPin("enter"); return; }
     if(wasChange&&!requireParent()){ openParentGate(); return; }
+    if(wasRecover&&!(typeof idLoggedIn==="function"&&idLoggedIn())){
+      openPin("enter"); return; }
     pinBusy=true; renderKeypad();
     savePin(entered).then(function(){
       pinBusy=false;
       pinBuffer=""; pinFirst=""; clearPinLock();
       setParentAuthed(storedPin());
-      show("parent"); renderParent();
-      parentNote(wasChange?t("pPinChanged"):"",true);
+      show("parent");
+      if(pendingParentPage!==null){ parentPage=pendingParentPage;
+        pendingParentPage=null; }
+      renderParent();
+      parentNote(wasRecover?t("pIdPinRecoverDone")
+        :wasChange?t("pPinChanged"):"",true);
     });
     return;
   }
@@ -146,7 +164,10 @@ function pinComplete(entered){
           return;
         }
         setParentAuthed(storedPin()||rec);
-        show("parent"); renderParent(); parentNote("");
+        show("parent");
+        if(pendingParentPage!==null){ parentPage=pendingParentPage;
+          pendingParentPage=null; }
+        renderParent(); parentNote("");
       };
       if(rec.v===2) enter();
       else savePin(entered).then(enter,enter);
