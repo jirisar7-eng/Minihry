@@ -1,4 +1,4 @@
-/* Synthesis Updater 0.19.5: klidný pruh stahování a poznámky vydání.
+/* Synthesis Updater 0.19.7: klidný pruh stahování a poznámky vydání.
    Text drží minimální velikost rodičovské části, žádné blikání. */
 .updater-bar{height:14px;border-radius:7px;background:var(--surface-muted,#e6efe9);overflow:hidden;margin:10px 0}
 .updater-bar-fill{height:14px;background:var(--accent,#2e7d5b);border-radius:7px;transition:width .3s ease}
