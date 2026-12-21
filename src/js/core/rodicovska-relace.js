@@ -17,7 +17,10 @@ function requireParent(){
   if(!rec||rec.hash!==parentAuthHash||
      Date.now()-parentAuthAt>PARENT_TIMEOUT_MS){
     clearParentAuth();
-    if(screenVisible("parent")){ renderHome(); show("home"); }
+    if(screenVisible("parent")){
+      if(typeof parentPage!=="undefined") parentPage=null;
+      if(typeof renderParent==="function") renderParent();
+    }
     return false;
   }
   parentAuthAt=Date.now();
