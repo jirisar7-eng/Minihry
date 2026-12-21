@@ -1,4 +1,4 @@
-/* Synthesis ID: rodičovská karta účtu. 0.19.5: formulář
+/* Synthesis ID: rodičovská karta účtu. 0.19.7: formulář
    přihlášení ve sloupci (popisek nad polem, plná šířka). */
 .id-profile-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
   padding:10px 0;border-bottom:1px solid var(--line,#d8e2dc)}
