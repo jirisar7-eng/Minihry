@@ -6,19 +6,35 @@ function renderParentInner(){
   parentDirty=false;
   renderSettings();
   renderParentGuide();
-  renderParentProfiles();
-  renderControl();
-  renderCreations();
-  renderParentOverview();
-  if(typeof renderParentBoard==="function") renderParentBoard();
-  if(typeof renderParentId==="function") renderParentId();
-  paintPlayTime();
+  var unlocked = typeof parentUnlocked==="function" && parentUnlocked();
+  if(unlocked){
+    renderParentProfiles();
+    renderControl();
+    renderCreations();
+    renderParentOverview();
+    if(typeof renderParentBoard==="function") renderParentBoard();
+    if(typeof renderParentId==="function") renderParentId();
+    paintPlayTime();
+  } else {
+    /* Bez PINu se citlivá data ani nevykreslí (jména, pokrok,
+       výtvory, čas, souhlasy); zůstanou jen běžná témata. */
+    ["parent-profiles","parent-gallery","parent-overview",
+     "parent-progress","parent-games","p-play-profiles",
+     "id-profiles","id-sessions"].forEach(function(id){
+       var el=$(id); if(el) el.innerHTML="";
+     });
+    ["p-progress-profile","p-play-today","p-board-profile",
+     "sync-family-id","sync-device-id","pairing-code"]
+      .forEach(function(id){
+        var el=$(id); if(el) el.textContent="";
+      });
+  }
   document.querySelectorAll("#parent-age-seg button").forEach(function(b){
     b.classList.toggle("on", b.dataset.age===age);
     b.setAttribute("aria-pressed", b.dataset.age===age?"true":"false");
   });
   var gl=$("parent-games"); gl.innerHTML="";
-  GAMES.forEach(function(game){
+  if(unlocked) GAMES.forEach(function(game){
     var row=document.createElement("div"); row.className="toggle-row";
     var name=document.createElement("span"); name.textContent=game.name[lang];
     var btn=document.createElement("button");
@@ -42,10 +58,10 @@ function renderParentInner(){
     });
     row.appendChild(name); row.appendChild(btn); gl.appendChild(row);
   });
-  $("p-progress-profile").textContent=
+  if(unlocked) $("p-progress-profile").textContent=
     tf("pProgressProfile",{name:profileDisplayName(activeProfile())});
   var pl=$("parent-progress"); pl.innerHTML="";
-  GAMES.forEach(function(game){
+  if(unlocked) GAMES.forEach(function(game){
     var row=document.createElement("div"); row.className="progress-row";
     var name=document.createElement("span"); name.textContent=game.name[lang];
     var count=document.createElement("span"); count.className="progress-count";

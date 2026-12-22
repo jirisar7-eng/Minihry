@@ -1,11 +1,13 @@
-/* Samovy minihry 0.19.5 — Synthesis Updater (modul).
+/* Samovy minihry 0.19.8 — Synthesis Updater (modul).
    Společný kontrakt metadat pro aplikace se Samem (návrh 17. 12. 2026):
    metadata i APK jen z vlastního serveru přes HTTPS, nabídka jen při
    vyšším versionCode, SHA-256 musí sedět před systémovým instalátorem.
-   Obrazovka jen v rodičích za PINem, dítě nic nespouští, žádná
-   vynucená aktualizace a žádné údaje o dítěti v dotazu (prostý GET). */
+   Kontrola, stažení i instalace jsou v rodičovské sekci bez PINu
+   (Jiří 18. 12. 2026 06:18); instalaci vždy potvrzuje systém
+   Androidu. Žádná vynucená aktualizace a žádné údaje o dítěti
+   v dotazu (prostý GET). */
 var UPDATER_PRODUCT = "samovy-minihry";
-var UPDATER_VERSION_CODE = 1905;
+var UPDATER_VERSION_CODE = 1908;
 var UPDATER_METADATA_URL =
   "https://soubory.tatovacesta.cz/samovy-minihry/metadata.json";
 var UPDATER_APK_PREFIX =
@@ -128,7 +130,7 @@ async function updaterDownloadWeb(metadata) {
 }
 function updaterDownload() {
   var metadata = updaterState.metadata;
-  if (!metadata || !requireParent()) return;
+  if (!metadata) return;
   updaterSet("stahuju", { percent: 0, done: 0, total: metadata.sizeBytes });
   var bridge = updaterBridge();
   if (bridge) {
@@ -150,7 +152,6 @@ function updaterCancel() {
   if (updaterAbort) updaterAbort.abort();
 }
 function updaterInstall() {
-  if (!requireParent()) return;
   var bridge = updaterBridge();
   if (bridge && typeof bridge.installPreparedUpdate === "function") {
     var ok = false;
@@ -181,7 +182,7 @@ function bindUpdater() {
   });
   var check = $("updater-check");
   if (check) check.addEventListener("click", function () {
-    if (requireParent()) updaterCheck();
+    updaterCheck();
   });
 }
 function updaterButton(label, primary, onClick) {
@@ -207,7 +208,7 @@ function renderUpdater() {
   if (st.kind === "klid" || st.kind === "aktualni") {
     p.textContent = tf("pUpdaterCurrent", { version: VERSION });
     actions.appendChild(updaterButton(t("pUpdaterCheck"), false,
-      function () { if (requireParent()) updaterCheck(); }));
+      function () { updaterCheck(); }));
   } else if (st.kind === "kontroluju") {
     p.textContent = t("pUpdaterChecking");
   } else if (st.kind === "nova" && m) {
@@ -284,11 +285,11 @@ function renderUpdater() {
   } else if (st.kind === "sha-chyba") {
     p.textContent = t("pUpdaterShaError");
     actions.appendChild(updaterButton(t("pUpdaterRetry"), false,
-      function () { if (requireParent()) updaterCheck(); }));
+      function () { updaterCheck(); }));
   } else {
     p.textContent = t("pUpdaterError");
     actions.appendChild(updaterButton(t("pUpdaterRetry"), false,
-      function () { if (requireParent()) updaterCheck(); }));
+      function () { updaterCheck(); }));
   }
   box.appendChild(p);
   if (actions.children.length) box.appendChild(actions);

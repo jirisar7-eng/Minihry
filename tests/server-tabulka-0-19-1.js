@@ -67,6 +67,14 @@ async function main(){
   check("tabulka: bez osobních údajů",!JSON.stringify(r.json).includes(me)&&!JSON.stringify(r.json).includes(token));
   r=await req(base,"GET","/v1/leaderboard?age=6-9");
   check("tabulka: jiná věková kategorie prázdná",r.json.total===0);
+  r=await req(base,"POST","/v1/leaderboard",{profileKey:me,age:"6-9",nickname:"Cizi jmeno 1"});
+  check("GPT P1: opakovaný POST bez tokenu 409 a nic nemění",r.status===409);
+  r=await req(base,"POST","/v1/leaderboard",{profileKey:me,age:"6-9",nickname:"Cizi jmeno 1"},"spatny");
+  check("GPT P1: opakovaný POST s cizím tokenem 409",r.status===409);
+  r=await req(base,"GET","/v1/leaderboard?age=4-6&profileKey="+me);
+  check("GPT P1: záznam po cizích pokusech beze změny",r.json.own&&r.json.own.age==="4-6"&&r.json.own.nickname!=="Cizi jmeno 1");
+  r=await req(base,"POST","/v1/leaderboard",{profileKey:me,age:"4-6"},token);
+  check("opakovaný POST s tokenem vlastníka projde",r.status===200&&r.json.created===false);
   r=await req(base,"PUT","/v1/leaderboard",{profileKey:me,nickname:"Statečná sova 7"},token);
   check("rodič změní přezdívku",r.status===200&&r.json.entry.nickname==="Statečná sova 7");
   r=await req(base,"PUT","/v1/leaderboard",{profileKey:me,nickname:"x"},token);
@@ -76,6 +84,34 @@ async function main(){
   r=await req(base,"GET","/v1/leaderboard?age=4-6&profileKey="+me);
   check("po smazání záznam není",r.json.own===null);
   s.close();
+  const capped=await (async()=>{const cf=path.join(tmp,"cap.json");
+    fs.writeFileSync(cf,JSON.stringify({leaderboard:true}));
+    const srv=createServer({active:true,boardMaxEntries:1,
+      dataFile:path.join(tmp,"cap-data.json"),controlFile:cf,now:()=>nowMs});
+    await new Promise(r2=>srv.listen(0,"127.0.0.1",r2));
+    return{s:srv,base:"http://127.0.0.1:"+srv.address().port};})();
+  r=await req(capped.base,"POST","/v1/leaderboard",{profileKey:pk(),age:"4-6"});
+  check("strop tabulky: první záznam projde",r.status===201);
+  r=await req(capped.base,"POST","/v1/leaderboard",{profileKey:pk(),age:"4-6"});
+  check("strop tabulky: další záznam 429 board_full",r.status===429&&r.json.error==="board_full");
+  capped.s.close();
+  // Vlastní limit založení záznamu (audit směny 18. 12. 2026):
+  // POST bez přihlášení nesmí jít použít k zaplnění tabulky.
+  const limited=await (async()=>{const cf=path.join(tmp,"lim.json");
+    fs.writeFileSync(cf,JSON.stringify({leaderboard:true}));
+    const srv=createServer({active:true,boardJoinRateLimit:2,boardJoinWindowMs:3600000,
+      dataFile:path.join(tmp,"lim-data.json"),controlFile:cf,now:()=>nowMs});
+    await new Promise(r2=>srv.listen(0,"127.0.0.1",r2));
+    return{s:srv,base:"http://127.0.0.1:"+srv.address().port};})();
+  r=await req(limited.base,"POST","/v1/leaderboard",{profileKey:pk(),age:"4-6"});
+  check("limit joinu: první záznam projde",r.status===201);
+  r=await req(limited.base,"POST","/v1/leaderboard",{profileKey:pk(),age:"4-6"});
+  check("limit joinu: druhý záznam projde",r.status===201);
+  r=await req(limited.base,"POST","/v1/leaderboard",{profileKey:pk(),age:"4-6"});
+  check("limit joinu: třetí záznam 429 rate_limited",r.status===429&&r.json.error==="rate_limited",JSON.stringify(r.json));
+  r=await req(limited.base,"GET","/v1/leaderboard?age=4-6");
+  check("limit joinu: čtení tabulky dál funguje",r.status===200&&r.json.total===2);
+  limited.s.close();
   console.log(`\nTabulka server: ${pass} PASS, ${fail} FAIL`);
   process.exit(fail?1:0);
 }

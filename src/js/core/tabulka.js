@@ -4,7 +4,7 @@
    přezdívkou; ukládá se jen přezdívka + věková kategorie + body
    za dohrané hry (ne za rychlost). Rodič za PINem může přezdívku
    změnit, tabulku vypnout a data ze serveru smazat.
-   Bez adresy serveru (výchozí stav, server neaktivovaný) se nic
+   Bez připojení rodiče (výchozí stav, server neaktivovaný) se nic
    neposílá; body se počítají lokálně a čekají na odeslání.
    Stav per profil v klíči samovy-minihry-tabulka, není v záloze. */
 var BOARD_KEY = "samovy-minihry-tabulka";
@@ -96,7 +96,14 @@ function boardFlush(e) {
       return boardFetch("/v1/leaderboard/points", { method: "POST",
         body: JSON.stringify({ profileKey: e.profileKey,
           gameId: e.lastGame || "tukni" }) })
-        .then(function () { e.pending--; boardSave(e); return send(); });
+        .then(function (r) {
+          /* Server připisuje nejvýš jednou za 20 s a při stropu
+             vrací awarded 0. Čekající bod se smí odečíst jen za
+             skutečně připsané body, jinak by se offline nasbírané
+             body při odeslání zahodily (audit 18. 12. 2026). */
+          if (!r || !r.awarded) { boardSave(e); return; }
+          e.pending--; boardSave(e); return send();
+        });
     };
     return chain.then(send);
   }).then(function () { return e; }).catch(function () { return e; });

@@ -1,6 +1,6 @@
-# Samovy minihry — 0.19.5 kandidát na alfu (LOKÁLNÍ, nepushnutá)
+# Samovy minihry — 0.19.8 kandidát na alfu (LOKÁLNÍ, nepushnutá)
 
-Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026. Tohle je verze **0.19.5 — kandidát na alfu 0.1.0, lokální, zatím nepushnutá na GitHub** (oprava formuláře přihlášení, rozcestník v kategoriích a přihlášení mimo PIN podle Jiřího 17. 12. 2026 večer; Synthesis Updater z 0.19.4, klient Synthesis ID z 0.19.3; na Gitu je 0.19.2, commit 7660083a, CI #22 zelené). Celkem **39 kategorií, 582 pojmenovaných variací CZ+SK**; server, Synthesis Control i Synthesis ID backend jsou připravené, ale neaktivované. **Obsah zatím není odborně ani právně ověřený; revize proběhne, pokud se najde někdo, kdo s ní pomůže, a alfu neblokuje (Jiří 17. 12. 2026). Rozhodnutí Jiřího 16. 12. 2026: první vydání ponese veřejné označení alfa 0.1.0, které odpovídá vnitřní verzi 0.20.10; do té doby se nic nevydává ani nenasazuje.**
+Samostatná dětská aplikace propojená s **Bezpečně se Samem**. Název i výběr her schválil Jiří 15. 12. 2026. Tohle je verze **0.19.8 — kandidát na alfu 0.1.0, lokální, zatím nepushnutá na GitHub** (Účet rodiče (Synthesis ID) srovnaný podle kontraktu 18. 12. 2026 nad lokální 0.19.7 s jednotnou rodičovskou sekcí; na Gitu je 0.19.5, commit 56d6e788, CI #23 zelené). Celkem **39 kategorií, 582 pojmenovaných variací CZ+SK**; server, Synthesis Control i Synthesis ID backend jsou připravené, ale neaktivované. **Obsah zatím není odborně ani právně ověřený; revize proběhne, pokud se najde někdo, kdo s ní pomůže, a alfu neblokuje (Jiří 17. 12. 2026). Rozhodnutí Jiřího 16. 12. 2026: první vydání ponese veřejné označení alfa 0.1.0, které odpovídá vnitřní verzi 0.20.10; do té doby se nic nevydává ani nenasazuje.**
 
 Repo projektu: https://github.com/jirisar7-eng/Minihry.git
 
@@ -1094,3 +1094,71 @@ do hlavní aplikace bez duplicitních kategorií:
   vlastní stránka, CZ+SK.
 - Nic pushnuté ani nenasazené bez schválení Jiřího.
   Alfa 0.1.0 = vnitřní 0.20.10 platí.
+
+## 0.19.6 (lokální): PIN brány a opravy GPT auditu
+
+- Pravidlo Jiřího 17. 12. 2026 22:52 pro všechny projekty:
+  za PINem musí být jen věci, které je potřeba chránit.
+  Sekce pro rodiče mají vypadat stejně napříč projekty se
+  Samem (22:53); Bezpečně se Samem je vzor, Minihry jsou
+  zjednodušená podoba se stejnými kategoriemi.
+- Bez PINu: průvodce, jazyk, výchozí věk, zvuk a
+  předčítání, přístupnost, omalovánky k tisku, O aplikaci
+  a přihlášení Synthesis ID na Domů.
+- Za PINem dál: dětské profily, zapínání her, obtížnost,
+  pokrok a čas hraní, výtvory, týdenní tabulka, souhlasy
+  a sdílené profily Synthesis ID, synchronizace, Control
+  a párování, PIN, záloha a obnova, smazání dat a
+  aktualizace aplikace. Citlivá data se bez PINu ani
+  nevykreslí; chráněná témata mají v rozcestníku zámek.
+- GPT audit C-20261217-19 ověřený v kódu a opravený:
+  POST /v1/leaderboard už nemění existující záznam bez
+  tokenu vlastníka (409), strop počtu záznamů tabulky a
+  úklid neaktivních, X-Forwarded-For jen při explicitním
+  MINIHY_TRUST_PROXY=1 za důvěryhodnou proxy, CI spouští
+  i serverové, klient-sync a updater testy, README aktuální.
+- Nic pushnuté ani nenasazené bez schválení Jiřího.
+  Alfa 0.1.0 = vnitřní 0.20.10 platí.
+
+## 0.19.7 (lokální): jednotná rodičovská sekce
+
+- Rodičovská sekce srovnaná podle návrhu jednotné rodičovské
+  sekce (17. 12. 2026) nad lokální 0.19.6: pět kategorií ve
+  stejném pořadí jako v Matematice se Samem (Dítě a hry,
+  Nastavení, Účet a propojení, Zabezpečení a data, Aplikace),
+  pořadí položek určuje kategorie, zpět vždy „← Zpět“ CZ+SK.
+- Bez PINu: jazyk, zvuk a předčítání, přístupnost, průvodce,
+  omalovánky k tisku, aktualizace aplikace vč. stažení
+  a instalace (Jiří 18. 12. 2026 06:18; ověření SHA-256
+  a systémová instalace Androidu dál platí) a O aplikaci.
+  Výchozí věk je omezení obsahu, proto nově za PINem.
+- Účet se všude jmenuje **Účet rodiče (Synthesis ID)**
+  (SK Účet rodiča) a v rozcestníku je jen jednou, v kategorii
+  Účet a propojení se stavem přihlášení; zvýrazněné dvojí
+  Synthesis ID nahoře je odstraněné. Přihlášení na Domů dál
+  bez PINu, souhlasy/profily/heslo/zařízení za PINem.
+- Adresa serveru je pevná a rodiči se neukazuje: pole adresy
+  u přihlášení i v Synchronizaci jsou pryč, dříve uložená jiná
+  adresa se ignoruje. Synchronizace a týdenní tabulka se dál
+  samy na síť nerozjedou — aktivují se až vědomým připojením
+  rodiče za PINem se souhlasem; server dál neaktivovaný.
+- Texty CZ+SK aktuální vč. changelogu. Nic pushnuté,
+  nemergnuté ani nenasazené bez schválení Jiřího (push
+  0.19.6 i 0.19.7 čeká). Alfa 0.1.0 = 0.20.10 platí.
+
+## 0.19.8 (lokální): Účet rodiče podle kontraktu
+
+- Účet rodiče (Synthesis ID) srovnaný podle společného
+  kontraktu 18. 12. 2026 nad lokální 0.19.7: zapomenuté
+  heslo a ověření e-mailu znovu bez PINu, obnova PINu přes
+  účet čerstvým heslem (bez účtu jen smazání dat zařízení
+  s dvojím potvrzením), export účtu bez údajů Bezpečně se
+  Samem, smazání celého účtu, odhlásit všude, e-mail se bez
+  PINu neukazuje, věta o registraci se řídí přepínačem.
+  Texty CZ+SK vč. changelogu.
+- APK 0.19.8 (versionCode 1908) a updater metadata jsou na
+  soubory.tatovacesta.cz ve vlně SYN-VLNA-2026-12-02
+  (ověřeno 22. 12. 2026); na Gitu je dál 0.19.5 na mainu
+  (56d6e788) a 0.19.8 na auditní větvi
+  audit/gpt-20261221-minihry-0.19.8 (a625124), merge do
+  mainu čeká na schválení Jiřího. Alfa 0.1.0 = 0.20.10 platí.

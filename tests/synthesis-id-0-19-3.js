@@ -140,14 +140,14 @@ const dom = new JSDOM(HTML, {
 const w = dom.window, d = w.document, api = w.SAMOVY_MINIHY;
 const id = api.synthesisId;
 (async () => {
-  check("verze 0.19.5 (klient Synthesis ID z 0.19.3)", api.version === "0.19.5");
+  check("verze 0.19.7 (klient Synthesis ID z 0.19.3)", api.version === "0.19.8");
   check("UI Synthesis ID za PINem existuje",
     !!d.getElementById("id-login") &&
     !!d.getElementById("id-consent-shared_profiles") &&
     !!d.getElementById("id-consent-sync") &&
     !!d.getElementById("id-consent-cross_app_unlock"));
-  /* 0.19.5 regresní: formulář ve sloupci + výchozí adresa */
-  check("formulář přihlášení ve sloupci (0.19.5)",
+  /* 0.19.7 regresní: formulář ve sloupci + výchozí adresa */
+  check("formulář přihlášení ve sloupci (0.19.7)",
     d.getElementById("id-email").closest(".id-form") &&
     d.getElementById("id-password").closest(".id-form") ===
       d.getElementById("id-email").closest(".id-form") &&
@@ -157,20 +157,24 @@ const id = api.synthesisId;
     HTML.indexOf('for="id-password"') <
       HTML.indexOf('id="id-password"'));
   w.localStorage.removeItem("samovy-minihry-synthesis-id");
-  check("výchozí adresa serveru předvyplněná (0.19.5)",
-    id.state().url === "https://zachranar.tatovacesta.cz");
+  check("pevná adresa serveru, neukazuje se (0.19.7)",
+    id.state().url === "https://zachranar.tatovacesta.cz" &&
+    !d.getElementById("id-url") &&
+    api.strings.cs.pIdTitle === "Účet rodiče (Synthesis ID)" &&
+    api.strings.sk.pIdTitle === "Účet rodiča (Synthesis ID)");
   w.localStorage.setItem("samovy-minihry-synthesis-id",
     JSON.stringify({ url: "https://id.example.cz" }));
-  check("přihlášení mimo PIN na Domů (0.19.5)",
+  check("přihlášení mimo PIN na Domů (0.19.7)",
     !!d.getElementById("id-home-btn") &&
     d.getElementById("id-login").closest("#screen-id") &&
     !d.getElementById("id-login").closest("#screen-parent") &&
     d.getElementById("id-consent-sync")
       .closest("#screen-parent"));
-  check("rozcestník seskupený do kategorií (0.19.5)",
+  check("rozcestník seskupený do kategorií (0.19.7)",
     !!api.strings.cs.pCatChild && !!api.strings.sk.pCatAccount &&
     HTML.includes("PARENT_CATEGORIES") &&
-    HTML.includes("pmi-id"));
+    HTML.includes("pmi-id-item") &&
+    id.state().url === "https://zachranar.tatovacesta.cz");
   check("bez přihlášení lokální režim",
     !id.state().loggedIn && calls.length === 0);
   let err = null;

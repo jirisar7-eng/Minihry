@@ -1,14 +1,19 @@
-/* Samovy minihry 0.18.0 — klient serveru a synchronizace (modul).
-   Výchozí stav: žádná adresa serveru, žádné požadavky, vše lokálně.
-   Server se použije jen za PINem, s adresou od rodiče a souhlasem.
+/* Samovy minihry — klient serveru a synchronizace (modul).
+   0.19.7: adresa serveru je pevná a rodiči se neukazuje.
+   Výchozí stav dál: žádné požadavky, vše lokálně — server se
+   aktivuje až vědomým připojením rodiče za PINem se souhlasem
+   (uložená adresa je jen příznak aktivace, hodnota se ignoruje
+   a vždy se použije pevná). Týdenní tabulka se tak sama na
+   síť nerozjede.
    Synchronizuje se pokrok, jazyk, výchozí věk a zapnuté hry.
    PIN, session, hesla ani tokeny se nikdy neposílají v dokumentu;
    token zařízení je jen v hlavičce Authorization a v záloze není. */
 var SYNC_SERVER_KEY = "samovy-minihry-server";
+var SYNC_SERVER_URL = "https://zachranar.tatovacesta.cz";
 function syncServerState() {
   var v = storeGetObj(SYNC_SERVER_KEY);
   return {
-    url: typeof v.url === "string" ? v.url : "",
+    url: v.url ? SYNC_SERVER_URL : "",
     token: typeof v.token === "string" ? v.token : "",
     familyId: typeof v.familyId === "string" ? v.familyId : ""
   };
@@ -93,8 +98,6 @@ function ensureSyncIds() {
 }
 function renderSyncServer() {
   var st = syncServerState();
-  var input = $("server-url");
-  if (input && document.activeElement !== input) input.value = st.url;
   $("server-state").textContent = !st.url ? t("pServerStateOff")
     : st.token ? t("pServerStateOn") : t("pServerStateReady");
 }
@@ -102,7 +105,8 @@ function syncNow() {
   var cfg = controlConfig();
   var st = syncServerState();
   if (!cfg.consentSync) { parentNote(t("pServerNeedConsent")); return; }
-  if (!validServerUrl(st.url)) { parentNote(t("pServerNeedUrl")); return; }
+  /* Vědomé připojení rodiče za PINem aktivuje pevnou adresu. */
+  if (!st.url) { st.url = SYNC_SERVER_URL; saveSyncServerState(st); }
   parentNote(t("pServerBusy"), true);
   var connect = st.token ? Promise.resolve(st)
     : syncFetch("/v1/families", {
@@ -150,18 +154,6 @@ function syncNow() {
   });
 }
 function bindSyncServer() {
-  $("server-save").addEventListener("click", function () {
-    if (!requireParent()) return;
-    var url = $("server-url").value.trim().replace(/\/+$/, "");
-    if (url && !validServerUrl(url)) {
-      parentNote(t("pServerBadUrl")); return;
-    }
-    var st = syncServerState();
-    st.url = url;
-    saveSyncServerState(st);
-    parentNote(t("pServerSaved"), true);
-    renderSyncServer();
-  });
   $("server-sync").addEventListener("click", function () {
     if (!requireParent()) return;
     syncNow();
@@ -169,7 +161,7 @@ function bindSyncServer() {
   $("server-export").addEventListener("click", function () {
     if (!requireParent()) return;
     var st = syncServerState();
-    if (!st.token) { parentNote(t("pServerNeedUrl")); return; }
+    if (!st.token) { parentNote(t("pServerNotConnected")); return; }
     parentNote(t("pServerBusy"), true);
     syncFetch("/v1/export", { method: "GET" }).then(function (r) {
       var blob = new Blob([JSON.stringify(r, null, 2)],
@@ -185,7 +177,7 @@ function bindSyncServer() {
   $("server-delete").addEventListener("click", function () {
     if (!requireParent()) return;
     var st = syncServerState();
-    if (!st.token) { parentNote(t("pServerNeedUrl")); return; }
+    if (!st.token) { parentNote(t("pServerNotConnected")); return; }
     if (!window.confirm(t("pServerDeleteConfirm"))) return;
     syncFetch("/v1/family", { method: "DELETE" }).then(function () {
       st.token = ""; st.familyId = "";

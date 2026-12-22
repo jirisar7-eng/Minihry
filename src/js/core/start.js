@@ -20,7 +20,7 @@ try{
   var params=new URLSearchParams(location.search);
   var v=params.get("vek");
   if(validAge(v)){ age=v; renderHome(); }
-  if(params.get("rodice")==="1") openParentGate();
+  if(params.get("rodice")==="1") openParentArea();
   var q=params.get("hra");
   var qv=params.get("variace");
   if(q && GAMES.some(function(g){return g.id===q;})){

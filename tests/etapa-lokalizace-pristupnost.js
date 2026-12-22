@@ -152,6 +152,10 @@ function mockAudio(window) {
   };
 }
 async function enterPin(w, pin) {
+  if ($(w, "screen-pin").classList.contains("hidden")) {
+    const locked = w.document.querySelector(".pmi-locked");
+    if (locked) locked.click();
+  }
   for (const d of pin) {
     const key = $$(w, "#keypad .key").find(k => k.textContent === d);
     if (key) key.click();
@@ -161,7 +165,8 @@ async function enterPin(w, pin) {
     const par = w.document.getElementById("screen-parent");
     const msg = w.document.getElementById("pin-msg");
     const live = w.document.getElementById("pin-live");
-    if (par && !par.classList.contains("hidden")) return;
+    if (par && !par.classList.contains("hidden") &&
+        w.document.getElementById("screen-pin").classList.contains("hidden")) return;
     if (msg && msg.textContent.length > 0) return;
     if (live && /0/.test(live.textContent) &&
         w.document.getElementById("pin-title").textContent !== "Zadej PIN")
@@ -279,7 +284,7 @@ function staticOffline() {
   const netHits = netApis.filter(p =>
     new RegExp(p).test(HTML_NODATA));
   const fetchCount = (HTML_NODATA.match(/fetch\s*\(/g) || []).length;
-  check("A3-O02", "dist/index.html: fetch jen třikrát (syncFetch/idFetch/updater za PINem, 0.19.5), žádný XHR/WebSocket/SSE/beacon",
+  check("A3-O02", "dist/index.html: fetch jen třikrát (syncFetch/idFetch za PINem, updater bez PINu, 0.19.7), žádný XHR/WebSocket/SSE/beacon",
     netHits.length === 0 && fetchCount === 3 &&
     HTML_NODATA.includes("function syncFetch") &&
     HTML_NODATA.includes("function idFetch"),
@@ -313,7 +318,7 @@ function staticOffline() {
   const lsKeys = [...new Set(
     HTML_NODATA.match(/samovy-minihry-(?:lang|vek|hry|pokrok-variace|pokrok|posledni-variace|nastaveni|kola|vytvory|pin-lock|pin|family-id|device-id)/g) || [])].sort();
   check("A3-O06",
-    "PIN nikam neodchází; síť jen sync, Synthesis ID a updater za PINem (0.19.5)",
+    "PIN nikam neodchází; síť jen sync a účet rodiče za PINem, updater bez PINu (0.19.7)",
     netHits.length === 0 && fetchCount === 3 &&
     HTML_NODATA.includes("tombstones:[]") &&
       /new Blob\(\[text\]/.test(HTML_NODATA) &&

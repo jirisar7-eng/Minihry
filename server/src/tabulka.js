@@ -58,6 +58,12 @@ function requireProfileKey(v) {
   return v.toLowerCase();
 }
 function hash(v) { return crypto.createHash("sha256").update(String(v)).digest("hex"); }
+function tokenSedi(token, tokenHash) {
+  if (!token || typeof tokenHash !== "string") return false;
+  const a = Buffer.from(hash(token), "hex");
+  const b = Buffer.from(tokenHash, "hex");
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
 function entryId(profileKey) { return hash("tabulka:" + profileKey); }
 function ensureBoard(data) {
   if (!data.leaderboard || typeof data.leaderboard !== "object" ||
@@ -88,7 +94,7 @@ function boardView(data, age, week, ownId) {
   }
   return { week, age, top, own, neighborhood, total: all.length };
 }
-function joinBoard(data, body, catalog, nowMs) {
+function joinBoard(data, body, catalog, nowMs, ownerToken, maxEntries) {
   const profileKey = requireProfileKey(body.profileKey);
   if (!catalog.ageIds.includes(body.age)) throw bad("age musí být věková kategorie");
   if (body.lang !== undefined && body.lang !== "cs" && body.lang !== "sk")
@@ -97,11 +103,27 @@ function joinBoard(data, body, catalog, nowMs) {
   const id = entryId(profileKey);
   let e = board.entries[id];
   if (e) {
+    /* GPT audit C-20261217-19 P1: existující záznam smí měnit
+       jen vlastník s tokenem; bez něj konflikt, žádná změna. */
+    if (!tokenSedi(ownerToken, e.tokenHash))
+      throw new ApiError(409, "board_conflict",
+        "Záznam tabulky už existuje; změna vyžaduje token vlastníka");
     e.age = body.age;
     if (body.nickname !== undefined) e.nickname = cleanNickname(body.nickname);
     e.updatedAt = new Date(nowMs).toISOString();
     return { entry: publicEntry(e, weekKey(nowMs)), created: false, token: null };
   }
+  /* Provozní strop růstu + úklid záznamů neaktivních přes rok. */
+  const cutoff = nowMs - 370 * 86400000;
+  for (const k of Object.keys(board.entries)) {
+    const at = Date.parse(board.entries[k].updatedAt || "");
+    if (Number.isFinite(at) && at < cutoff) delete board.entries[k];
+  }
+  const cap = Number.isInteger(maxEntries) && maxEntries > 0
+    ? maxEntries : 10000;
+  if (Object.keys(board.entries).length >= cap)
+    throw new ApiError(429, "board_full",
+      "Tabulka je dočasně plná; zkus to prosím později");
   const token = crypto.randomBytes(32).toString("base64url");
   e = { id, tokenHash: hash(token),
     nickname: body.nickname !== undefined ? cleanNickname(body.nickname) : randomNickname(null, body.lang),
@@ -113,7 +135,7 @@ function joinBoard(data, body, catalog, nowMs) {
 }
 function requireEntry(data, profileKey, token) {
   const e = ensureBoard(data).entries[entryId(requireProfileKey(profileKey))];
-  if (!e || !token || hash(token) !== e.tokenHash)
+  if (!e || !tokenSedi(token, e.tokenHash))
     throw new ApiError(401, "unauthorized", "Chybí nebo neplatí token tabulky");
   return e;
 }

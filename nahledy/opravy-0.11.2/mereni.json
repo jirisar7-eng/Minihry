@@ -1,0 +1,947 @@
+[
+  {
+    "name": "nepatri-320x720",
+    "innerW": 320,
+    "innerH": 720,
+    "scrollH": 720,
+    "scrollW": 320,
+    "task": "Ťukni na obrázek, který sem nepatří.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 106,
+        "cw": 106,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 94,
+        "cw": 94,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 68,
+        "cw": 68,
+        "sh": 45,
+        "ch": 45
+      }
+    ],
+    "gameBodyMaxBottom": 350,
+    "version": "0.11.2"
+  },
+  {
+    "name": "mozaika-320x720",
+    "innerW": 320,
+    "innerH": 720,
+    "scrollH": 772,
+    "scrollW": 320,
+    "task": "Květina: vyber barvu a ťukej.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 106,
+        "cw": 106,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 94,
+        "cw": 94,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 68,
+        "cw": 68,
+        "sh": 45,
+        "ch": 45
+      }
+    ],
+    "gameBodyMaxBottom": 688,
+    "version": "0.11.2"
+  },
+  {
+    "name": "bludiste-320x720",
+    "innerW": 320,
+    "innerH": 720,
+    "scrollH": 733,
+    "scrollW": 320,
+    "task": "Doveď Sama domů. Ťukej na políčka vedle něj.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 106,
+        "cw": 106,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 94,
+        "cw": 94,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 68,
+        "cw": 68,
+        "sh": 45,
+        "ch": 45
+      }
+    ],
+    "gameBodyMaxBottom": 653,
+    "version": "0.11.2"
+  },
+  {
+    "name": "hodiny-320x720",
+    "innerW": 320,
+    "innerH": 720,
+    "scrollH": 720,
+    "scrollW": 320,
+    "task": "Kolik je hodin? Podívej se na ručičky.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 106,
+        "cw": 106,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 94,
+        "cw": 94,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 68,
+        "cw": 68,
+        "sh": 45,
+        "ch": 45
+      }
+    ],
+    "gameBodyMaxBottom": 559,
+    "version": "0.11.2"
+  },
+  {
+    "name": "sifry-320x720",
+    "innerW": 320,
+    "innerH": 720,
+    "scrollH": 720,
+    "scrollW": 320,
+    "task": "Rozlušti tajné slovo. Obrázek v klíči ti řekne písmeno.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 106,
+        "cw": 106,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 94,
+        "cw": 94,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 68,
+        "cw": 68,
+        "sh": 45,
+        "ch": 45
+      }
+    ],
+    "gameBodyMaxBottom": 583,
+    "version": "0.11.2"
+  },
+  {
+    "name": "slysim-320x720",
+    "innerW": 320,
+    "innerH": 720,
+    "scrollH": 720,
+    "scrollW": 320,
+    "task": "Co slyšíš? Ťukni na Přehrát zvuk a pak na obrázek.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 106,
+        "cw": 106,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 94,
+        "cw": 94,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 68,
+        "cw": 68,
+        "sh": 45,
+        "ch": 45
+      }
+    ],
+    "gameBodyMaxBottom": 462,
+    "version": "0.11.2"
+  },
+  {
+    "name": "omalovanky-320x720",
+    "innerW": 320,
+    "innerH": 720,
+    "scrollH": 755,
+    "scrollW": 320,
+    "task": "Vyber si obrázek a vybarvi ho.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 106,
+        "cw": 106,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 94,
+        "cw": 94,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 68,
+        "cw": 68,
+        "sh": 45,
+        "ch": 45
+      }
+    ],
+    "gameBodyMaxBottom": 675,
+    "version": "0.11.2"
+  },
+  {
+    "name": "nepatri-412x915",
+    "innerW": 412,
+    "innerH": 915,
+    "scrollH": 915,
+    "scrollW": 412,
+    "task": "Ťukni na obrázek, který sem nepatří.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 143,
+        "cw": 143,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 126,
+        "cw": 126,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 92,
+        "cw": 92,
+        "sh": 44,
+        "ch": 44
+      }
+    ],
+    "gameBodyMaxBottom": 269,
+    "version": "0.11.2"
+  },
+  {
+    "name": "mozaika-412x915",
+    "innerW": 412,
+    "innerH": 915,
+    "scrollH": 915,
+    "scrollW": 412,
+    "task": "Květina: vyber barvu a ťukej.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 143,
+        "cw": 143,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 126,
+        "cw": 126,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 92,
+        "cw": 92,
+        "sh": 44,
+        "ch": 44
+      }
+    ],
+    "gameBodyMaxBottom": 794,
+    "version": "0.11.2"
+  },
+  {
+    "name": "bludiste-412x915",
+    "innerW": 412,
+    "innerH": 915,
+    "scrollH": 915,
+    "scrollW": 412,
+    "task": "Doveď Sama domů. Ťukej na políčka vedle něj.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 143,
+        "cw": 143,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 126,
+        "cw": 126,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 92,
+        "cw": 92,
+        "sh": 44,
+        "ch": 44
+      }
+    ],
+    "gameBodyMaxBottom": 714,
+    "version": "0.11.2"
+  },
+  {
+    "name": "hodiny-412x915",
+    "innerW": 412,
+    "innerH": 915,
+    "scrollH": 915,
+    "scrollW": 412,
+    "task": "Kolik je hodin? Podívej se na ručičky.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 143,
+        "cw": 143,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 126,
+        "cw": 126,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 92,
+        "cw": 92,
+        "sh": 44,
+        "ch": 44
+      }
+    ],
+    "gameBodyMaxBottom": 541,
+    "version": "0.11.2"
+  },
+  {
+    "name": "sifry-412x915",
+    "innerW": 412,
+    "innerH": 915,
+    "scrollH": 915,
+    "scrollW": 412,
+    "task": "Rozlušti tajné slovo. Obrázek v klíči ti řekne písmeno.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 143,
+        "cw": 143,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 126,
+        "cw": 126,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 92,
+        "cw": 92,
+        "sh": 44,
+        "ch": 44
+      }
+    ],
+    "gameBodyMaxBottom": 556,
+    "version": "0.11.2"
+  },
+  {
+    "name": "slysim-412x915",
+    "innerW": 412,
+    "innerH": 915,
+    "scrollH": 915,
+    "scrollW": 412,
+    "task": "Co slyšíš? Ťukni na Přehrát zvuk a pak na obrázek.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 143,
+        "cw": 143,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 126,
+        "cw": 126,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 92,
+        "cw": 92,
+        "sh": 44,
+        "ch": 44
+      }
+    ],
+    "gameBodyMaxBottom": 434,
+    "version": "0.11.2"
+  },
+  {
+    "name": "omalovanky-412x915",
+    "innerW": 412,
+    "innerH": 915,
+    "scrollH": 915,
+    "scrollW": 412,
+    "task": "Vyber si obrázek a vybarvi ho.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 143,
+        "cw": 143,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 126,
+        "cw": 126,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 92,
+        "cw": 92,
+        "sh": 44,
+        "ch": 44
+      }
+    ],
+    "gameBodyMaxBottom": 655,
+    "version": "0.11.2"
+  },
+  {
+    "name": "nepatri-1280x800",
+    "innerW": 1280,
+    "innerH": 800,
+    "scrollH": 800,
+    "scrollW": 1280,
+    "task": "Ťukni na obrázek, který sem nepatří.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 276,
+        "cw": 276,
+        "sh": 52,
+        "ch": 52
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 244,
+        "cw": 244,
+        "sh": 52,
+        "ch": 52
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 179,
+        "cw": 179,
+        "sh": 52,
+        "ch": 52
+      }
+    ],
+    "gameBodyMaxBottom": 338,
+    "version": "0.11.2"
+  },
+  {
+    "name": "mozaika-1280x800",
+    "innerW": 1280,
+    "innerH": 800,
+    "scrollH": 886,
+    "scrollW": 1265,
+    "task": "Květina: vyber barvu a ťukej.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 276,
+        "cw": 276,
+        "sh": 52,
+        "ch": 52
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 244,
+        "cw": 244,
+        "sh": 52,
+        "ch": 52
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 179,
+        "cw": 179,
+        "sh": 52,
+        "ch": 52
+      }
+    ],
+    "gameBodyMaxBottom": 790,
+    "version": "0.11.2"
+  },
+  {
+    "name": "bludiste-1280x800",
+    "innerW": 1280,
+    "innerH": 800,
+    "scrollH": 838,
+    "scrollW": 1265,
+    "task": "Doveď Sama domů. Ťukej na políčka vedle něj.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 276,
+        "cw": 276,
+        "sh": 52,
+        "ch": 52
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 244,
+        "cw": 244,
+        "sh": 52,
+        "ch": 52
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 179,
+        "cw": 179,
+        "sh": 52,
+        "ch": 52
+      }
+    ],
+    "gameBodyMaxBottom": 746,
+    "version": "0.11.2"
+  },
+  {
+    "name": "hodiny-1280x800",
+    "innerW": 1280,
+    "innerH": 800,
+    "scrollH": 800,
+    "scrollW": 1280,
+    "task": "Kolik je hodin? Podívej se na ručičky.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 276,
+        "cw": 276,
+        "sh": 52,
+        "ch": 52
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 244,
+        "cw": 244,
+        "sh": 52,
+        "ch": 52
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 179,
+        "cw": 179,
+        "sh": 52,
+        "ch": 52
+      }
+    ],
+    "gameBodyMaxBottom": 630,
+    "version": "0.11.2"
+  },
+  {
+    "name": "sifry-1280x800",
+    "innerW": 1280,
+    "innerH": 800,
+    "scrollH": 800,
+    "scrollW": 1280,
+    "task": "Rozlušti tajné slovo. Obrázek v klíči ti řekne písmeno.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 276,
+        "cw": 276,
+        "sh": 52,
+        "ch": 52
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 244,
+        "cw": 244,
+        "sh": 52,
+        "ch": 52
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 179,
+        "cw": 179,
+        "sh": 52,
+        "ch": 52
+      }
+    ],
+    "gameBodyMaxBottom": 559,
+    "version": "0.11.2"
+  },
+  {
+    "name": "slysim-1280x800",
+    "innerW": 1280,
+    "innerH": 800,
+    "scrollH": 800,
+    "scrollW": 1280,
+    "task": "Co slyšíš? Ťukni na Přehrát zvuk a pak na obrázek.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 276,
+        "cw": 276,
+        "sh": 52,
+        "ch": 52
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 244,
+        "cw": 244,
+        "sh": 52,
+        "ch": 52
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 179,
+        "cw": 179,
+        "sh": 52,
+        "ch": 52
+      }
+    ],
+    "gameBodyMaxBottom": 413,
+    "version": "0.11.2"
+  },
+  {
+    "name": "omalovanky-1280x800",
+    "innerW": 1280,
+    "innerH": 800,
+    "scrollH": 857,
+    "scrollW": 1265,
+    "task": "Vyber si obrázek a vybarvi ho.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 276,
+        "cw": 276,
+        "sh": 52,
+        "ch": 52
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 244,
+        "cw": 244,
+        "sh": 52,
+        "ch": 52
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 179,
+        "cw": 179,
+        "sh": 52,
+        "ch": 52
+      }
+    ],
+    "gameBodyMaxBottom": 765,
+    "version": "0.11.2"
+  },
+  {
+    "name": "nepatri-sk-412x915",
+    "innerW": 412,
+    "innerH": 915,
+    "scrollH": 915,
+    "scrollW": 412,
+    "task": "Ťukni na obrázok, ktorý sem nepatrí.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovať",
+        "sw": 143,
+        "cw": 143,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "💡 Nápoveda",
+        "sw": 126,
+        "cw": 126,
+        "sh": 44,
+        "ch": 44
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 92,
+        "cw": 92,
+        "sh": 44,
+        "ch": 44
+      }
+    ],
+    "gameBodyMaxBottom": 269,
+    "version": "0.11.2"
+  },
+  {
+    "name": "nepatri-sk-320x720",
+    "innerW": 320,
+    "innerH": 720,
+    "scrollH": 720,
+    "scrollW": 320,
+    "task": "Ťukni na obrázok, ktorý sem nepatrí.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovať",
+        "sw": 106,
+        "cw": 106,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "💡 Nápoveda",
+        "sw": 94,
+        "cw": 94,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 68,
+        "cw": 68,
+        "sh": 45,
+        "ch": 45
+      }
+    ],
+    "gameBodyMaxBottom": 296,
+    "version": "0.11.2"
+  },
+  {
+    "name": "pin-320x720",
+    "innerW": 320,
+    "innerH": 720,
+    "scrollH": 720,
+    "scrollW": 320,
+    "task": "",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 0,
+        "cw": 0,
+        "sh": 0,
+        "ch": 0
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 0,
+        "cw": 0,
+        "sh": 0,
+        "ch": 0
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 0,
+        "cw": 0,
+        "sh": 0,
+        "ch": 0
+      }
+    ],
+    "gameBodyMaxBottom": 0,
+    "version": "0.11.2"
+  },
+  {
+    "name": "variace-pexeso-320x720",
+    "innerW": 320,
+    "innerH": 720,
+    "scrollH": 1096,
+    "scrollW": 320,
+    "task": "Vyber si téma. Další témata najdeš posunutím dolů.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 106,
+        "cw": 106,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 94,
+        "cw": 94,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 68,
+        "cw": 68,
+        "sh": 45,
+        "ch": 45
+      }
+    ],
+    "gameBodyMaxBottom": 1026,
+    "version": "0.11.2"
+  },
+  {
+    "name": "mozaika-velkytext-320x720",
+    "innerW": 320,
+    "innerH": 720,
+    "scrollH": 820,
+    "scrollW": 320,
+    "task": "Květina: vyber barvu a ťukej.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovat",
+        "sw": 106,
+        "cw": 106,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "💡 Nápověda",
+        "sw": 94,
+        "cw": 94,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 68,
+        "cw": 68,
+        "sh": 45,
+        "ch": 45
+      }
+    ],
+    "gameBodyMaxBottom": 710,
+    "version": "0.11.2"
+  },
+  {
+    "name": "nepatri-sk-velkytext-320x720",
+    "innerW": 320,
+    "innerH": 720,
+    "scrollH": 720,
+    "scrollW": 320,
+    "task": "Ťukni na obrázok, ktorý sem nepatrí.",
+    "smallCount": 0,
+    "small": [],
+    "help": [
+      {
+        "text": "🔁 Zopakovať",
+        "sw": 106,
+        "cw": 106,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "💡 Nápoveda",
+        "sw": 94,
+        "cw": 94,
+        "sh": 45,
+        "ch": 45
+      },
+      {
+        "text": "⏸ Pauza",
+        "sw": 68,
+        "cw": 68,
+        "sh": 45,
+        "ch": 45
+      }
+    ],
+    "gameBodyMaxBottom": 350,
+    "version": "0.11.2"
+  }
+]

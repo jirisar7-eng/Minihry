@@ -10,7 +10,7 @@ const dom=new JSDOM(html,{url:"https://localhost/",runScripts:"dangerously",pret
 const w=dom.window;
 setTimeout(()=>{
   const hook=w.__minihryTest||w.MinihryTest||null;
-  check("verze 0.19.5 v patičce",w.document.getElementById("foot-version").textContent.includes("0.19.5"));
+  check("verze 0.19.7 v patičce",w.document.getElementById("foot-version").textContent.includes("0.19.8"));
   const board=w.document.getElementById("board-list");
   check("tabulka na Domů s náhodnou přezdívkou",!!board&&/\S+ \S+ \d{2}/.test(board.textContent),board&&board.textContent);
   check("bez serveru text o neaktivovaném serveru",board.textContent.includes("server aktivovaný")||board.textContent.includes("serveru"));

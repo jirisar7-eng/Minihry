@@ -79,9 +79,13 @@ curl -s -H "Authorization: Bearer $MINIHY_ADMIN_TOKEN" "$BASE/v1/stats"; echo
 
 ## Otevřené body před produkcí (NOT_VERIFIED)
 
-- Reverzní proxy / HTTPS před serverem a dopad na rate limit per IP
-  (`X-Forwarded-For` se nedůvěřuje) — rozhodnout podle skutečného
-  nasazení, otestovat naživo.
+- Reverzní proxy / HTTPS před serverem: rate limit per IP používá
+  `X-Forwarded-For` jen při `MINIHY_TRUST_PROXY=1`, což se smí
+  zapnout výhradně za vlastní důvěryhodnou proxy, která hlavičku
+  přepisuje; jinak se věří jen adrese socketu. Otestovat naživo
+  před produkcí (GPT audit C-20261217-19).
+- Tabulka má provozní strop `MINIHY_BOARD_MAX_ENTRIES`
+  (výchozí 10000) a maže záznamy neaktivní přes rok.
 - Automatická synchronizace přepínačů ze Synthesis Controlu do
   `control.json` zatím neexistuje; soubor se udržuje ručně podle
   Controlu.

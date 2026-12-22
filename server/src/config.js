@@ -45,6 +45,16 @@ function fromEnv(env) {
     rateLimit: intFromEnv(e.MINIHY_RATE_LIMIT, 120, 1, 100000),
     rateWindowMs: intFromEnv(e.MINIHY_RATE_WINDOW_MS, 60000, 100, 3600000),
     pairRateLimit: intFromEnv(e.MINIHY_PAIR_RATE_LIMIT, 10, 1, 100000),
+    boardMaxEntries: intFromEnv(e.MINIHY_BOARD_MAX_ENTRIES, 10000, 1, 1000000),
+    /* POST /v1/leaderboard zakládá záznam bez přihlášení (náhodná
+       přezdívka), proto má vlastní přísnější limit než obecný:
+       jinak by jedna IP zaplnila strop tabulky a skutečné děti
+       by dostávaly board_full (audit směny 18. 12. 2026). */
+    boardJoinRateLimit: intFromEnv(e.MINIHY_BOARD_JOIN_RATE_LIMIT, 20, 1, 100000),
+    boardJoinWindowMs: intFromEnv(e.MINIHY_BOARD_JOIN_WINDOW_MS, 3600000, 1000, 86400000),
+    /* X-Forwarded-For se věří jen při explicitním zapnutí za
+       vlastní důvěryhodnou proxy (GPT audit C-20261217-19). */
+    trustProxy: e.MINIHY_TRUST_PROXY === "1",
     bodyLimitBytes: 256 * 1024,
     pairingTtlMs: 10 * 60 * 1000,
   };

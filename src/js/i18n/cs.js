@@ -1,7 +1,7 @@
 /* Samovy minihry 0.16.1 — české texty (modul, skládá scripts/build.js). */
 var STR = {
 cs:{
-  title:"Samovy minihry — 0.19.5, kandidát na alfu (lokální)", brand:"Samovy minihry", brandSub:"Klidné hry pro děti",
+  title:"Samovy minihry — 0.19.8, kandidát na alfu (lokální)", brand:"Samovy minihry", brandSub:"Klidné hry pro děti",
   parentBtn:"Pro rodiče", heroTitle:"Ahoj! Já jsem Sam.",
   heroText:"Co si spolu zahrajeme? Žádný spěch, žádný čas.",
   heroAlt:"Sam, štěně v modré vestě, mává tlapkou",
@@ -9,7 +9,7 @@ cs:{
   ageMain:{"2-4":"2–4 roky","4-6":"4–6 let","6-9":"6–9 let"},
   ageSub:{"2-4":"s dospělým","4-6":"první hraní","6-9":"větší výzva"},
   footAds:"Bez reklam", footOffline:"Funguje offline", footSam:"Bezpečně se Samem",
-  playGame:"Hrát hru ", exit:"✕ Ukončit", pMenuTitle:"Vyber téma", pMenuBack:"← Rozcestník", back:"✕ Zpět",
+  playGame:"Hrát hru ", exit:"✕ Ukončit", pMenuTitle:"Vyber téma", pMenuBack:"← Zpět", back:"✕ Zpět",
   doneTitle:"Hotovo!", doneDefault:"Hotovo! Sam má z tebe radost.",
   doneAlt:"Sam mává tlapkou na rozloučenou", again:"Hrát znovu", home:"Domů",
   praise:["Výborně!","Přesně tak!","Skvělé!","Máš to!","Paráda!"],
@@ -66,7 +66,7 @@ cs:{
   pinWrong:"PIN nesedí. Zkus to znovu.",
   pinLocked:"Chvilku počkej a zkus to znovu. ({n} s)",
   pinForgot:"Zapomenutý PIN",
-  pinResetText:"Zapomenutý PIN nejde zjistit. Můžeš rodičovskou část resetovat: smaže se PIN, nastavení her, pokrok, záznam kol, uložené výtvory, oblíbené a nedávné hry, čas hraní, přepínače Controlu, párování i ID zařízení a ukládání výtvorů se vypne. Nastavení zvuku a přístupnosti zůstane. Opravdu?",
+  pinResetText:"Zapomenutý PIN nejde zjistit. Bez Účtu rodiče můžete rodičovskou část jen resetovat: smaže se PIN, nastavení her, pokrok, záznam kol, uložené výtvory, oblíbené a nedávné hry, čas hraní, přepínače Controlu, párování i ID zařízení, ukládání výtvorů se vypne a přihlášení k účtu v tomto zařízení se zruší (účet na serveru zůstane). Nastavení zvuku a přístupnosti zůstane. Opravdu?",
   pinResetYes:"Ano, smazat", cancel:"Zrušit",
   pinDeleteLabel:"Smazat číslici",
   parentTitle:"Pro rodiče",

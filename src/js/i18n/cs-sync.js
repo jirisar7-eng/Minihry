@@ -1,24 +1,20 @@
 /* Samovy minihry 0.19.3 — texty serveru a synchronizace CS (modul). */
 Object.assign(STR.cs, {
-  pSyncText:"Synchronizace je připravená, ale server zatím není aktivovaný. Bez adresy serveru a tvého souhlasu se nic nikam neposílá a všechna data zůstávají jen v tomto zařízení. Po aktivaci se synchronizuje jen pokrok, jazyk, výchozí věk a zapnuté hry. PIN, hesla ani tokeny se nikdy nesynchronizují.",
+  pSyncText:"Synchronizace je připravená, ale server zatím není aktivovaný. Bez tvého souhlasu a vědomého připojení se nic nikam neposílá a všechna data zůstávají jen v tomto zařízení. Po aktivaci se synchronizuje jen pokrok, jazyk, výchozí věk a zapnuté hry. PIN, hesla ani tokeny se nikdy nesynchronizují.",
   pControlText:"Projekt Samovy minihry je připravený na registraci v Synthesis Controlu (stav prepared, veřejně neaktivní). Přepínače her, variací a věkových kategorií jsou vynucené v aplikaci i na serveru. Souhlasy níže platí zvlášť pro synchronizaci a zvlášť pro anonymní statistiky a jdou kdykoli odvolat; odvolání synchronizace smaže data ze serveru.",
   pControlState:"Stav: připraveno lokálně, produkční Control ani server nejsou aktivované.",
   pPairingText:"Párovací kód propojí další zařízení přes rodinné ID bez účtu. Kód platí 10 minut, je jednorázový a patří jen rodiči — je to tajemství jako heslo. PIN se nikdy nesynchronizuje.",
   pPairingOk:"Zařízení je propojené.",
   pPairingLocal:"Zařízení je propojené se serverem.",
-  pServerUrl:"Adresa serveru (https)",
-  pServerSave:"Uložit adresu",
   pServerConnect:"Připojit a synchronizovat",
   pServerSyncNow:"Synchronizovat teď",
   pServerExport:"Stáhnout data ze serveru",
   pServerDelete:"Smazat data ze serveru",
-  pServerStateOff:"Server není nastavený. Nic se neposílá.",
-  pServerStateReady:"Server je nastavený, zařízení zatím není propojené.",
+  pServerStateOff:"Server není připojený. Nic se neposílá.",
+  pServerStateReady:"Zařízení zatím není propojené se serverem.",
   pServerStateOn:"Zařízení je propojené se serverem.",
   pServerNeedConsent:"Nejdřív zapni souhlas se synchronizací výše.",
-  pServerNeedUrl:"Nejdřív vyplň adresu serveru (https).",
-  pServerBadUrl:"Adresa serveru musí začínat https:// (pro lokální test http://localhost).",
-  pServerSaved:"Adresa serveru je uložená. Nic se zatím neposlalo.",
+  pServerNotConnected:"Nejdřív se připoj tlačítkem Připojit a synchronizovat.",
   pServerBusy:"Pracuji se serverem…",
   pServerDone:"Hotovo. Pokrok je synchronizovaný.",
   pServerFail:"Server neodpověděl nebo požadavek odmítl. Data v zařízení zůstávají beze změny.",
@@ -26,5 +22,5 @@ Object.assign(STR.cs, {
   pServerDeleted:"Data ze serveru jsou smazaná a zařízení odpojené. Lokální data zůstávají.",
   pServerDeleteConfirm:"Opravdu smazat všechna data rodiny ze serveru? Lokální pokrok v tomto zařízení zůstane.",
   pServerControlDone:"Přepínače z Controlu jsou načtené a platí v aplikaci.",
-  pChangelog:"Co je nového: opravený formulář přihlášení Synthesis ID (popisky nad poli, plná šířka) a předvyplněná adresa serveru; klient Synthesis ID a Synthesis Updater zůstávají, kandidát na alfu 0.1.0 — 39 kategorií a 582 témat CZ+SK, server neaktivovaný; obsah zatím není odborně ověřený (0.19.5)."
+  pChangelog:"Co je nového: Účet rodiče (Synthesis ID) srovnaný podle společného kontraktu — zapomenuté heslo a ověření e-mailu znovu bez PINu, obnova PINu přes účet čerstvým heslem (bez účtu jen smazání dat zařízení s dvojím potvrzením), export účtu bez údajů Bezpečně se Samem, smazání celého účtu, odhlásit všude, e-mail se bez PINu neukazuje a věta o registraci se řídí přepínačem. Kandidát na alfu 0.1.0 — 39 kategorií a 582 témat CZ+SK, server neaktivovaný; obsah zatím není odborně ověřený (0.19.8)."
 });

@@ -2,7 +2,7 @@
   "schema": "synthesis-minihy-catalog/1",
   "project": "samovy-minihry",
   "projectCatalogId": "SYN-MINIHY",
-  "appVersion": "0.19.5",
+  "appVersion": "0.19.8",
   "generatedFrom": "src/js/katalog/*.js (build -> dist/index.html, CATALOG)",
   "note": "Data pro Synthesis Control a server Miniher (server/ čte catalog.json). Server je připravený lokálně, produkčně neaktivní (prepared). ID jsou stabilní a nerecyklují se.",
   "control": {

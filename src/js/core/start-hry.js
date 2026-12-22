@@ -81,7 +81,7 @@ try{
     }
     if(!e.key||e.key==="samovy-minihry-pin"){
       if(parentAuthed&&!requireParent()&&screenVisible("parent")){
-        renderHome(); show("home");
+        parentPage=null; renderParent();
       }
     }
   });

@@ -37,6 +37,16 @@
       <div class="pin-msg" id="pin-msg" aria-live="polite"></div>
       <div class="keypad" id="keypad" role="group" aria-label="Číselná klávesnice PINu"></div>
       <button class="link-btn hidden" type="button" id="pin-forgot">Zapomněl jsem PIN</button>
+      <div class="confirm-box hidden" id="pin-recover-box">
+        <p id="pin-recover-text"></p>
+        <div class="id-form">
+          <label class="pairing-label" for="pin-recover-email" id="pin-recover-email-label">E-mail rodiče</label><input id="pin-recover-email" type="email" autocomplete="username" autocapitalize="none">
+          <label class="pairing-label" for="pin-recover-password" id="pin-recover-password-label">Heslo</label><input id="pin-recover-password" type="password" autocomplete="current-password">
+          <button class="btn" type="button" id="pin-recover-btn"></button>
+          <button class="link-btn" type="button" id="pin-wipe-btn"></button>
+        </div>
+        <p class="pin-msg" id="pin-recover-msg" aria-live="polite"></p>
+      </div>
       <div class="confirm-box hidden" id="pin-reset-box" role="alertdialog" aria-labelledby="pin-reset-text" tabindex="-1">
         <div id="pin-reset-text"></div>
         <div class="done-actions">

@@ -1,24 +1,20 @@
 /* Samovy minihry 0.19.3 — texty servera a synchronizácie SK (modul). */
 Object.assign(STR.sk, {
-  pSyncText:"Synchronizácia je pripravená, ale server zatiaľ nie je aktivovaný. Bez adresy servera a tvojho súhlasu sa nič nikam neposiela a všetky údaje zostávajú len v tomto zariadení. Po aktivácii sa synchronizuje len pokrok, jazyk, predvolený vek a zapnuté hry. PIN, heslá ani tokeny sa nikdy nesynchronizujú.",
+  pSyncText:"Synchronizácia je pripravená, ale server zatiaľ nie je aktivovaný. Bez tvojho súhlasu a vedomého pripojenia sa nič nikam neposiela a všetky údaje zostávajú len v tomto zariadení. Po aktivácii sa synchronizuje len pokrok, jazyk, predvolený vek a zapnuté hry. PIN, heslá ani tokeny sa nikdy nesynchronizujú.",
   pControlText:"Projekt Samove minihry je pripravený na registráciu v Synthesis Controle (stav prepared, verejne neaktívny). Prepínače hier, variácií a vekových kategórií sú vynútené v aplikácii aj na serveri. Súhlasy nižšie platia zvlášť pre synchronizáciu a zvlášť pre anonymné štatistiky a dajú sa kedykoľvek odvolať; odvolanie synchronizácie zmaže údaje zo servera.",
   pControlState:"Stav: pripravené lokálne, produkčný Control ani server nie sú aktivované.",
   pPairingText:"Párovací kód prepojí ďalšie zariadenie cez rodinné ID bez účtu. Kód platí 10 minút, je jednorazový a patrí len rodičovi — je to tajomstvo ako heslo. PIN sa nikdy nesynchronizuje.",
   pPairingOk:"Zariadenie je prepojené.",
   pPairingLocal:"Zariadenie je prepojené so serverom.",
-  pServerUrl:"Adresa servera (https)",
-  pServerSave:"Uložiť adresu",
   pServerConnect:"Pripojiť a synchronizovať",
   pServerSyncNow:"Synchronizovať teraz",
   pServerExport:"Stiahnuť údaje zo servera",
   pServerDelete:"Zmazať údaje zo servera",
-  pServerStateOff:"Server nie je nastavený. Nič sa neposiela.",
-  pServerStateReady:"Server je nastavený, zariadenie zatiaľ nie je prepojené.",
+  pServerStateOff:"Server nie je pripojený. Nič sa neposiela.",
+  pServerStateReady:"Zariadenie zatiaľ nie je prepojené so serverom.",
   pServerStateOn:"Zariadenie je prepojené so serverom.",
   pServerNeedConsent:"Najprv zapni súhlas so synchronizáciou vyššie.",
-  pServerNeedUrl:"Najprv vyplň adresu servera (https).",
-  pServerBadUrl:"Adresa servera musí začínať https:// (pre lokálny test http://localhost).",
-  pServerSaved:"Adresa servera je uložená. Nič sa zatiaľ neposlalo.",
+  pServerNotConnected:"Najprv sa pripoj tlačidlom Pripojiť a synchronizovať.",
   pServerBusy:"Pracujem so serverom…",
   pServerDone:"Hotovo. Pokrok je synchronizovaný.",
   pServerFail:"Server neodpovedal alebo požiadavku odmietol. Údaje v zariadení zostávajú bez zmeny.",
@@ -26,5 +22,5 @@ Object.assign(STR.sk, {
   pServerDeleted:"Údaje zo servera sú zmazané a zariadenie odpojené. Lokálne údaje zostávajú.",
   pServerDeleteConfirm:"Naozaj zmazať všetky údaje rodiny zo servera? Lokálny pokrok v tomto zariadení zostane.",
   pServerControlDone:"Prepínače z Controlu sú načítané a platia v aplikácii.",
-  pChangelog:"Čo je nové: opravený formulár prihlásenia Synthesis ID (popisky nad poľami, plná šírka) a predvyplnená adresa servera; klient Synthesis ID a Synthesis Updater zostávajú, kandidát na alfu 0.1.0 — 39 kategórií a 582 tém CZ+SK, server neaktivovaný; obsah zatiaľ nie je odborne overený (0.19.5)."
+  pChangelog:"Čo je nové: Účet rodiča (Synthesis ID) zrovnaný podľa spoločného kontraktu — zabudnuté heslo a overenie e-mailu znova bez PINu, obnova PINu cez účet čerstvým heslom (bez účtu len zmazanie dát zariadenia s dvojím potvrdením), export účtu bez údajov Bezpečne se Samem, zmazanie celého účtu, odhlásiť všade, e-mail sa bez PINu neukazuje a veta o registrácii sa riadi prepínačom. Kandidát na alfu 0.1.0 — 39 kategórií a 582 tém CZ+SK, server neaktivovaný; obsah zatiaľ nie je odborne overený (0.19.8)."
 });

@@ -1,6 +1,6 @@
 /* Samovy minihry 0.16.1 — slovenské texty (modul, skládá scripts/build.js). */
 STR.sk = {
-  title:"Samove minihry — 0.19.5, kandidát na alfu (lokálna verzia)", brand:"Samove minihry", brandSub:"Pokojné hry pre deti",
+  title:"Samove minihry — 0.19.8, kandidát na alfu (lokálna verzia)", brand:"Samove minihry", brandSub:"Pokojné hry pre deti",
   parentBtn:"Pre rodičov", heroTitle:"Ahoj! Ja som Sam.",
   heroText:"Čo si spolu zahráme? Žiadny zhon, žiadny čas.",
   heroAlt:"Sam, šteniatko v modrej veste, máva labkou",
@@ -8,7 +8,7 @@ STR.sk = {
   ageMain:{"2-4":"2–4 roky","4-6":"4–6 rokov","6-9":"6–9 rokov"},
   ageSub:{"2-4":"s dospelým","4-6":"prvé hranie","6-9":"väčšia výzva"},
   footAds:"Bez reklám", footOffline:"Funguje offline", footSam:"Bezpečne so Samom",
-  playGame:"Zahrať hru ", exit:"✕ Ukončiť", pMenuTitle:"Vyber tému", pMenuBack:"← Rozcestník", back:"✕ Späť",
+  playGame:"Zahrať hru ", exit:"✕ Ukončiť", pMenuTitle:"Vyber tému", pMenuBack:"← Späť", back:"✕ Späť",
   doneTitle:"Hotovo!", doneDefault:"Hotovo! Sam má z teba radosť.",
   doneAlt:"Sam máva labkou na rozlúčku", again:"Hrať znova", home:"Domov",
   praise:["Výborne!","Presne tak!","Skvelé!","Máš to!","Paráda!"],
@@ -64,7 +64,7 @@ STR.sk = {
   pinWrong:"PIN nesedí. Skús to znova.",
   pinLocked:"Chvíľku počkaj a skús to znova. ({n} s)",
   pinForgot:"Zabudnutý PIN",
-  pinResetText:"Zabudnutý PIN sa nedá zistiť. Môžeš rodičovskú časť resetovať: zmaže sa PIN, nastavenie hier, pokrok, záznam kôl, uložené výtvory, obľúbené a nedávne hry, čas hrania, prepínače Controlu, párovanie aj ID zariadenia a ukladanie výtvorov sa vypne. Nastavenie zvuku a prístupnosti zostane. Naozaj?",
+  pinResetText:"Zabudnutý PIN sa nedá zistiť. Bez Účtu rodiča môžete rodičovskú časť len resetovať: zmaže sa PIN, nastavenie hier, pokrok, záznam kôl, uložené výtvory, obľúbené a nedávne hry, čas hrania, prepínače Controlu, párovanie aj ID zariadenia, ukladanie výtvorov sa vypne a prihlásenie k účtu v tomto zariadení sa zruší (účet na serveri zostane). Nastavenie zvuku a prístupnosti zostane. Naozaj?",
   pinResetYes:"Áno, zmazať", cancel:"Zrušiť",
   pinDeleteLabel:"Zmazať číslicu",
   parentTitle:"Pre rodičov",

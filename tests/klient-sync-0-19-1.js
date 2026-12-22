@@ -30,12 +30,13 @@ const dom = new JSDOM(HTML, {
   }
 });
 const w = dom.window, d = w.document, api = w.SAMOVY_MINIHY;
-check("verze 0.19.5", api.version === "0.19.5");
+check("verze 0.19.7", api.version === "0.19.8");
 check("39 kategorií / 582 variací",
   api.catalog.length === 39 &&
   api.catalog.reduce((n, g) => n + g.variations.length, 0) === 582);
-check("server UI za PINem existuje",
-  !!d.getElementById("server-url") &&
+check("server UI za PINem existuje, adresa se neukazuje (0.19.7)",
+  !d.getElementById("server-url") &&
+  !d.getElementById("id-url") &&
   !!d.getElementById("server-sync") &&
   !!d.getElementById("server-export") &&
   !!d.getElementById("server-delete"));

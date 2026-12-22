@@ -49,6 +49,7 @@ async function pinRecord() {
   /* hashPinPbkdf2 není v háčcích; záznam vyrobíme přes UI nastavení PINu
      v prázdné aplikaci (první vstup do rodičů PIN zakládá). */
   $(w, "parent-btn").click();
+  w.document.querySelector(".pmi-locked").click();
   for (const d of "1234")
     $$(w, "#keypad .key").find(k => k.textContent === d).click();
   await sleep(300);
@@ -60,6 +61,8 @@ async function pinRecord() {
   return JSON.parse(rec);
 }
 async function enterPin(w, pin) {
+  const locked = w.document.querySelector(".pmi-locked");
+  if (locked && $(w, "screen-pin").classList.contains("hidden")) locked.click();
   for (const d of pin)
     $$(w, "#keypad .key").find(k => k.textContent === d).click();
   await sleep(300);
@@ -109,15 +112,15 @@ async function enterPin(w, pin) {
     skText.includes("Súkromie, bezpečie a offline") &&
     !/[řěůŘĚŮ]/.test(skText) &&
     $(w, "p-guide-title").textContent === "Sprievodca pre rodičov");
-  check("A9 changelog 0.19.5 CZ+SK",
-    $(w, "p-changelog").textContent.includes("0.19.5"));
+  check("A9 changelog 0.19.7 CZ+SK",
+    $(w, "p-changelog").textContent.includes("0.19.8"));
 
   /* ---------- B: výkonnostní rozpočet ---------- */
   console.log("B výkonnostní rozpočet:");
   const dist = path.join(ROOT, "dist");
   const size = f => fs.statSync(path.join(dist, f)).size;
   const indexBytes = size("index.html");
-  check("B1 dist/index.html ≤ 700 KiB", indexBytes <= 700 * 1024,
+  check("B1 dist/index.html ≤ 720 KiB (rozpočet 0.19.8 kontrakt Účtu rodiče)", indexBytes <= 720 * 1024,
     indexBytes + " B");
   const assetFiles = fs.readdirSync(path.join(dist, "assets"));
   const iconFiles = fs.readdirSync(path.join(dist, "icons"));
@@ -518,8 +521,8 @@ async function backupTests(pinSeed) {
     "samovy-minihry-nastaveni": { bigText: true, sound: false }
   });
   const backup = w.SAMOVY_MINIHY.backup.make();
-  check("E1 export 0.19.5: verze, profily, bez PINu/tajemství",
-    backup.appVersion === "0.19.5" && !!backup.data.profiles &&
+  check("E1 export 0.19.7: verze, profily, bez PINu/tajemství",
+    backup.appVersion === "0.19.8" && !!backup.data.profiles &&
     !/pin|hash|salt|token/i.test(JSON.stringify(Object.keys(backup.data))));
 
   /* Obnova do čerstvé aplikace (jiné zařízení, jiný PIN). */
@@ -556,8 +559,8 @@ async function backupTests(pinSeed) {
   }
   /* Novější záloha se odmítne (dopředná nekompatibilita poctivě). */
   const future = JSON.parse(JSON.stringify(backup));
-  future.appVersion = "0.19.6";
-  check("E6 záloha z novější verze 0.19.6 odmítnutá",
+  future.appVersion = "0.19.9";
+  check("E6 záloha z novější verze 0.19.9 odmítnutá",
     !w2.SAMOVY_MINIHY.backup.validate(future));
   /* Zpětně: export po obnově staré zálohy je znovu importovatelný. */
   const again = w2.SAMOVY_MINIHY.backup.make();
@@ -858,9 +861,10 @@ async function profileAuditTests(pinSeed) {
     cards.every(b => b.getAttribute("aria-label").includes("Hrát jako")));
   $(w, "parent-btn").click();
   await enterPin(w, "1234");
-  const profCard = $$ (w, "#screen-parent .parent-card")
-    .findIndex(c => c.querySelector("#profile-add"));
-  w.document.querySelector('[data-parent-page="' + profCard + '"]').click();
+  if (!$(w, "pmb").classList.contains("hidden")) $(w, "pmb").click();
+  const profBtn = $$ (w, ".pmi")
+    .find(b => b.textContent.includes("profily"));
+  if (profBtn) profBtn.click();
   $(w, "profile-add").click();
   const nameInput = $(w, "profile-name");
   check("J2 formulář profilu: fokus na jméno, popisek, výběry fokusovatelné",
@@ -1048,8 +1052,10 @@ async function creationsAuditTests(pinSeed) {
   await enterPin(w, "1234");
   for (let i = 0; i < 30 && !visible(w, "screen-parent"); i++)
     await sleep(200);
+  if (!$(w, "pmb").classList.contains("hidden")) $(w, "pmb").click();
   const galCard = $$ (w, "#screen-parent .parent-card")
     .findIndex(c => c.querySelector("#gallery-profiles"));
+  if (!$(w, "pmb").classList.contains("hidden")) $(w, "pmb").click();
   w.document.querySelector('[data-parent-page="' + galCard + '"]').click();
   const css = fs.readFileSync(path.join(ROOT, "src", "styles",
     "vytvory-prehled.css"), "utf8");
@@ -1081,6 +1087,7 @@ async function creationsAuditTests(pinSeed) {
     await sleep(200);
   const galCard2 = $$ (w, "#screen-parent .parent-card")
     .findIndex(c => c.querySelector("#gallery-profiles"));
+  if (!$(w, "pmb").classList.contains("hidden")) $(w, "pmb").click();
   w.document.querySelector('[data-parent-page="' + galCard2 + '"]').click();
   const openMs = Date.now() - t0;
   const t1 = Date.now();
@@ -1133,8 +1140,10 @@ async function erasePrintAuditTests(pinSeed) {
   await enterPin(w, "1234");
   for (let i = 0; i < 30 && !visible(w, "screen-parent"); i++)
     await sleep(200);
+  if (!$(w, "pmb").classList.contains("hidden")) $(w, "pmb").click();
   const galCard = $$ (w, "#screen-parent .parent-card")
     .findIndex(c => c.querySelector("#gallery-profiles"));
+  if (!$(w, "pmb").classList.contains("hidden")) $(w, "pmb").click();
   w.document.querySelector('[data-parent-page="' + galCard + '"]').click();
   const prn = $$(w, "[data-creation-print]")[0];
   if (prn) prn.click();
@@ -1159,6 +1168,7 @@ async function erasePrintAuditTests(pinSeed) {
     await sleep(200);
   const galCard3 = $$ (w, "#screen-parent .parent-card")
     .findIndex(c => c.querySelector("#gallery-profiles"));
+  if (!$(w, "pmb").classList.contains("hidden")) $(w, "pmb").click();
   w.document.querySelector('[data-parent-page="' + galCard3 + '"]').click();
   $(w, "erase-all").click();
   $(w, "erase-all-yes").click();
@@ -1173,6 +1183,7 @@ async function erasePrintAuditTests(pinSeed) {
 
   /* L4: po smazání jde znovu nastavit PIN a rodiče fungují. */
   $(w, "parent-btn").click();
+  w.document.querySelector(".pmi-locked").click();
   for (const d of "4321")
     $$(w, "#keypad .key").find(k => k.textContent === d).click();
   await sleep(300);
@@ -1217,8 +1228,8 @@ async function profileLockAuditTests(pinSeed) {
   const switched = w.SAMOVY_MINIHY.profiles.active().name === "B";
   $(w, "parent-btn").click();
   check("M2 zámek: přepnutí neotevře rodičovskou relaci",
-    switched && visible(w, "screen-pin") &&
-    $(w, "pin-title").textContent !== "Přepnout profil");
+    switched && visible(w, "screen-parent") &&
+    !!w.document.querySelector(".pmi-locked"));
 
   /* M3: zámek bez PINu v zařízení neblokuje (není co ověřit),
      přepnutí funguje a rodiče nabídnou nastavení PINu. */
@@ -1234,8 +1245,8 @@ async function profileLockAuditTests(pinSeed) {
 async function perfAccessAuditTests(pinSeed) {
   const dist = path.join(ROOT, "dist");
   const indexBytes = fs.statSync(path.join(dist, "index.html")).size;
-  check("N1 index po minifikaci ≤ 700 KiB (rozpočet 0.19.3)",
-    indexBytes <= 700 * 1024, indexBytes + " B");
+  check("N1 index po minifikaci ≤ 720 KiB (rozpočet 0.19.8 kontrakt Účtu rodiče) (rozpočet 0.19.3)",
+    indexBytes <= 720 * 1024, indexBytes + " B");
   check("N2 dist bez celých řádků komentářů, zdroj komentáře má",
     !HTML.includes("\n/*") &&
     fs.readFileSync(path.join(ROOT, "src/js/core/verze.js"), "utf8")
@@ -1483,8 +1494,8 @@ async function newTopics1613Tests() {
 /* ---------- T: spojování řádků minifikace 0.16.14 ---------- */
 function minify1614Tests() {
   const bytes = fs.statSync(path.join(ROOT, "dist", "index.html")).size;
-  check("T1 index po spojování řádků ≤ 700 KiB",
-    bytes <= 700 * 1024, bytes + " B");
+  check("T1 index po spojování řádků ≤ 720 KiB (rozpočet 0.19.8 kontrakt Účtu rodiče)",
+    bytes <= 720 * 1024, bytes + " B");
   const w = loadApp("?hra=patri&variace=SPORT");
   check("T2 aplikace po minifikaci startuje a hra běží",
     w.document.body.dataset.screen === "game" &&
@@ -1578,8 +1589,8 @@ function newTopics1620Tests() {
 /* ---------- AA: JS minifikace 0.16.21 ---------- */
 function minify1621Tests() {
   const bytes = fs.statSync(path.join(ROOT, "dist", "index.html")).size;
-  check("AA1 index po JS minifikaci ≤ 700 KiB",
-    bytes <= 700 * 1024, bytes + " B");
+  check("AA1 index po JS minifikaci ≤ 720 KiB (rozpočet 0.19.8 kontrakt Účtu rodiče)",
+    bytes <= 720 * 1024, bytes + " B");
   const w = loadApp("?hra=slova&variace=SPORT");
   check("AA2 hra po minifikaci běží",
     w.document.body.dataset.screen === "game");
@@ -1616,7 +1627,7 @@ function newTopics1623Tests() {
 /* ---------- AD: JS minifikace 0.16.24 ---------- */
 function minify1624Tests() {
   const bytes = fs.statSync(path.join(ROOT, "dist", "index.html")).size;
-  check("AD1 index ≤ 700 KiB", bytes <= 700 * 1024, bytes + " B");
+  check("AD1 index ≤ 720 KiB (rozpočet 0.19.8 kontrakt Účtu rodiče)", bytes <= 720 * 1024, bytes + " B");
   const w = loadApp("?hra=omalovanky&variace=JABLKO");
   check("AD2 hra po minifikaci běží",
     w.document.body.dataset.screen === "game");
@@ -1625,7 +1636,7 @@ function minify1624Tests() {
 /* ---------- AE: JS minifikace 0.16.25 ---------- */
 function minify1625Tests() {
   const bytes = fs.statSync(path.join(ROOT, "dist", "index.html")).size;
-  check("AE1 index ≤ 700 KiB", bytes <= 700 * 1024, bytes + " B");
+  check("AE1 index ≤ 720 KiB (rozpočet 0.19.8 kontrakt Účtu rodiče)", bytes <= 720 * 1024, bytes + " B");
   const w = loadApp("?hra=obchudek&variace=ZVIRATA");
   check("AE2 hra po minifikaci běží",
     w.document.body.dataset.screen === "game");

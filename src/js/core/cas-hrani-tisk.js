@@ -94,7 +94,7 @@ function paintPlayTime() {
     host.appendChild(row);
   });
 }
-/* Tisk omalovánek jen za PINem: sestaví tiskovou oblast se všemi
+/* Tisk omalovánek bez PINu (běžná věc, Jiří 17. 12. 22:52): sestaví tiskovou oblast se všemi
    šablonami (každá na vlastní stránku) a zavolá tisk prohlížeče.
    V APK WebView tisk není, rodičovský text to říká poctivě. */
 function buildPrintArea() {
@@ -115,7 +115,6 @@ function buildPrintArea() {
   return area;
 }
 $("print-coloring").addEventListener("click", function () {
-  if (!requireParent()) return;
   buildPrintArea();
   document.body.classList.add("printing-coloring");
   try { window.print(); } catch (e) {}
