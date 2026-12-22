@@ -1145,3 +1145,20 @@ do hlavní aplikace bez duplicitních kategorií:
 - Texty CZ+SK aktuální vč. changelogu. Nic pushnuté,
   nemergnuté ani nenasazené bez schválení Jiřího (push
   0.19.6 i 0.19.7 čeká). Alfa 0.1.0 = 0.20.10 platí.
+
+## 0.19.8 (lokální): Účet rodiče podle kontraktu
+
+- Účet rodiče (Synthesis ID) srovnaný podle společného
+  kontraktu 18. 12. 2026 nad lokální 0.19.7: zapomenuté
+  heslo a ověření e-mailu znovu bez PINu, obnova PINu přes
+  účet čerstvým heslem (bez účtu jen smazání dat zařízení
+  s dvojím potvrzením), export účtu bez údajů Bezpečně se
+  Samem, smazání celého účtu, odhlásit všude, e-mail se bez
+  PINu neukazuje, věta o registraci se řídí přepínačem.
+  Texty CZ+SK vč. changelogu.
+- APK 0.19.8 (versionCode 1908) a updater metadata jsou na
+  soubory.tatovacesta.cz ve vlně SYN-VLNA-2026-12-02
+  (ověřeno 22. 12. 2026); na Gitu je dál 0.19.5 na mainu
+  (56d6e788) a 0.19.8 na auditní větvi
+  audit/gpt-20261221-minihry-0.19.8 (a625124), merge do
+  mainu čeká na schválení Jiřího. Alfa 0.1.0 = 0.20.10 platí.
